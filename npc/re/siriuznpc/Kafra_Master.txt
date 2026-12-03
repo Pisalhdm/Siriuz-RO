@@ -1,0 +1,234 @@
+prt_mk,164,149,3	script	Kafra Master	3528,{
+
+    .@menu$ = "เซฟ:คลัง:สกิล:เช่า:กิลด์";
+    .@select = select(.@menu$);
+
+    switch(.@select) {
+        case 1:
+            savepoint "prt_mk",162,144;
+            end;
+
+        case 2:
+			mes "[คลัง]";
+			switch(select("คลังหลัก:คลังกิลด์:^990B0Bคลัง VIP 1:คลัง VIP 2:คลัง VIP 3:คลัง VIP 4:คลัง VIP 5:คลัง VIP 6:คลัง VIP 7:คลัง VIP 8:คลัง VIP 9^000000")){
+				case 1:
+					mes "^คลังหลัก^000000";
+					close2;
+					openstorage;
+					end;
+				case 2:
+					mes "^คลังกิลด์^000000";
+				    if (!getcharid(2)) { 
+				        close;
+				    }
+				    close2;
+				    guildopenstorage;
+				    end;
+				case 3:
+					mes "^0000FFผู้เล่น VIP เท่านั้น^000000";
+					if (!vip_status(1)) {
+						close;
+					}
+					close2;
+					openstorage2 1,STOR_MODE_GET|STOR_MODE_PUT;
+					end;
+				case 4:
+					mes "^0000FFผู้เล่น VIP เท่านั้น^000000";
+					if (!vip_status(1)) {
+						close;
+					}
+					close2;
+					openstorage2 2,STOR_MODE_GET|STOR_MODE_PUT;
+					end;
+				case 5:
+					mes "^0000FFผู้เล่น VIP เท่านั้น^000000";
+					if (!vip_status(1)) {
+						close;
+					}
+					close2;
+					openstorage2 3,STOR_MODE_GET|STOR_MODE_PUT;
+					end;
+				case 6:
+					mes "^0000FFผู้เล่น VIP เท่านั้น^000000";
+					if (!vip_status(1)) {
+						close;
+					}
+					close2;
+					openstorage2 4,STOR_MODE_GET|STOR_MODE_PUT;
+					end;
+				case 7:
+					mes "^0000FFผู้เล่น VIP เท่านั้น^000000";
+					if (!vip_status(1)) {
+						close;
+					}
+					close2;
+					openstorage2 5,STOR_MODE_GET|STOR_MODE_PUT;
+					end;
+				case 8:
+					mes "^0000FFผู้เล่น VIP เท่านั้น^000000";
+					if (!vip_status(1)) {
+						close;
+					}
+					close2;
+					openstorage2 6,STOR_MODE_GET|STOR_MODE_PUT;
+					end;
+				case 9:
+					mes "^0000FFผู้เล่น VIP เท่านั้น^000000";
+					if (!vip_status(1)) {
+						close;
+					}
+					close2;
+					openstorage2 7,STOR_MODE_GET|STOR_MODE_PUT;
+					end;
+				case 10:
+					mes "^0000FFผู้เล่น VIP เท่านั้น^000000";
+					if (!vip_status(1)) {
+						close;
+					}
+					close2;
+					openstorage2 8,STOR_MODE_GET|STOR_MODE_PUT;
+					end;
+				case 11:
+					if (!vip_status(1)) {
+						mes "^0000FFผู้เล่น VIP เท่านั้น^000000";
+						close;
+					}
+					close2;
+					openstorage2 9,STOR_MODE_GET|STOR_MODE_PUT;
+					end;
+				default: break;
+			}
+
+        case 3:
+            .@s_menu$ = "เพิ่มน้ำหนักขึ้นด้วย Gym Pass:รับสกิล Greed";
+            .@s_select = select(.@s_menu$);
+
+            if (.@s_select == 1) {
+                if (gympassmemory >= 10) { end; }
+                if (countitem(7776) > 0) { 
+                    set .@add_carry, gympassmemory + 1;
+                    delitem 7776, 1;
+                    set gympassmemory, .@add_carry;
+                    skill "ALL_INCCARRY", .@add_carry, SKILL_PERM_GRANT;
+                    specialeffect2 EF_EARTHSPIKE;
+                    specialeffect2 EF_DEVIL;
+                    specialeffect2 EF_COIN;
+                    specialeffect2 EF_SIGHTRASHER;
+                }
+                end;
+            } else if (.@s_select == 2) {
+                skill "BS_GREED", 1, SKILL_PERM_GRANT;
+                specialeffect2 EF_MAGICAL;
+                specialeffect2 EF_MAPEFFECT;
+                end;
+            }
+            break;
+
+        case 4: // Rental Service
+            // ยุบเหลือ 3 ตัวเลือก: 1. Cart / 2. Peco & Dragon / 3. Falcon
+            .@r_select = select("เช่ารถเข็น:เช่าสัตว์ขี่:เช่านก");
+
+            if (.@r_select == 1) { 
+                if (!getskilllv("MC_PUSHCART") || checkcart()) {
+                    end;
+                }
+                setcart;
+                end;
+
+            } else if (.@r_select == 2) { 
+                // เช็คเงื่อนไขพื้นฐาน (ต้องมีสกิลขี่ และยังไม่ได้ขี่อะไรอยู่)
+                if (!getskilllv("KN_RIDING") || ismounting() || checkdragon()) {
+                    end;
+                }
+                
+                // ถ้าเป็น Dragon Knight (4252) หรือ Rune Knight ให้ใช้มังกร
+                if (Class == 4252 || Class == 4060 || Class == 4054 || (eaclass() & EAJ_THIRDMASK) == EAJ_RUNE_KNIGHT) {
+                    // ต้องมีสกิล RK_DRAGONTRAINING ถึงจะใช้คำสั่ง setdragon ได้
+                    if (getskilllv("RK_DRAGONTRAINING") > 0) {
+                        setdragon;
+                    }
+                } else {
+                    // อาชีพอื่นที่มีแค่สกิลขี่ปกติ (เช่น Knight, Crusader)
+                    setriding;
+                }
+                end;
+
+            } else if (.@r_select == 3) { 
+                if (!getskilllv("HT_FALCON") || checkfalcon()) {
+                    end;
+                }
+                setfalcon;
+                end;
+            }
+            break;
+			
+        case 5: // Guild Service
+            .@g_select = select("สร้างกิลด์:เพิ่มเลเวลกิล");
+
+            if (.@g_select == 1) { 
+                if (getcharid(2)) {
+                    mes "คุณเป็นสมาชิกของกิลด์อยู่แล้ว";
+                    close;
+                }
+                if (Zeny < 10000000) {
+                    mes "คุณต้องมีเงิน ^FF000010,000,000 Zeny^000000 ";
+                    mes "ถึงจะสามารถสร้างกิลด์ได้";
+                    close;
+                }
+
+                mes "โปรดใส่ชื่อกิลด์ของคุณ";
+                input .@guild_name$; 
+
+                if (.@guild_name$ == "") {
+                    mes "^FF0000ชื่อกิลด์นี้ถูกใช้งานแล้ว^000000";
+                    mes "โปรดใช้ชื่ออี่น";
+                    close;
+                }
+
+                // หักเงินก่อน
+                set Zeny, Zeny - 10000000;
+                
+                // สั่งสร้างกิลด์
+                atcommand "@guild " + .@guild_name$;
+                
+                // หน่วงเวลาเล็กน้อยเพื่อให้ระบบ Database อัปเดต (สำคัญมาก)
+                sleep2 500; 
+
+                // เช็คว่ามี Guild ID หรือยัง (ถ้าไม่มีแปลว่าสร้างไม่สำเร็จ/ชื่อซ้ำ)
+                if (getcharid(2) == 0) {
+                    set Zeny, Zeny + 10000000; // คืนเงิน
+                    mes "สร้างกิลด์ไม่สำเร็จ";
+                    mes "ชื่อกิลด์ ^FF0000" + .@guild_name$ + "^000000 นี้ถูกใช้งานแล้ว";
+                    close;
+                }
+                
+                mes "ชื่อกิลด์ของคุณคือ ^0000FF" + .@guild_name$ + "^000000 สร้างเสร็จเรียบร้อย";
+                close;
+
+
+            } else if (.@g_select == 2) { 
+                // Check if character has a guild
+                if (getcharid(2) == 0) {
+                    mes "คุณต้องเป็นสมาชิกของกิลด์จึงจะใช้บริการนี้ได้";
+                    close;
+                }
+
+                // ใช้ atcommand แทน query_sql เพื่อให้เซิร์ฟเวอร์อัปเดตค่าทันที
+                atcommand "@glevel 100"; 
+                
+                mes "เลเวลกิลด์ของคุณได้รับการเพิ่มให้เต็มแล้ว";
+                close;
+            }
+
+            break;
+    }
+OnInit:
+    delwaitingroom; 
+    waitingroom "  Kafra Master",0;
+    end;
+}
+
+// Duplicates
+//============================================================
+prt_mk,211,166,3	duplicate(Kafra Master)	Kafra Master#prtmk1	3528
+prt_mk,262,166,3	duplicate(Kafra Master)	Kafra Master#prtmk2	3528

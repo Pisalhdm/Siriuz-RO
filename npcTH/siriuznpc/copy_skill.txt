@@ -1,0 +1,96 @@
+-	script	Skill_Master	-1,{
+
+L_MainMenu:
+    // --- [แก้ไขใหม่] ใช้ตัวแปร .@ (Scope Local) เพื่อจำพิกัด ---
+    // ระบบจะถามว่า "ตอนนี้ฉันยืนอยู่ที่ไหน" แล้วจำไว้ในใจของการคุยรอบนี้
+    // วิธีนี้รองรับ Duplicate ได้ไม่จำกัด และไม่ตีกันแน่นอน
+    getmapxy(.@home_map$, .@home_x, .@home_y, BL_NPC);
+
+    mes "[ ^FF0000Skill Master^000000 ]";
+    mes "สวัสดี! ข้าคือผู้เชี่ยวชาญด้านการต่อสู้";
+    mes "เจ้าต้องการให้ข้าแสดงทักษะสายไหนให้ดู?";
+    next;
+
+    .@main_sel = select("สายกายภาพระยะใกล้ (Melee):สายกายภาพระยะไกล (Ranged):สายเวทมนตร์ 1 (A-H):สายเวทมนตร์ 2 (J-Z):ยกเลิก");
+
+    if (.@main_sel == 5) close;
+
+    deletearray .@sk_id[0], getarraysize(.@sk_id);
+    deletearray .@sk_lv[0], getarraysize(.@sk_lv);
+    deletearray .@sk_name$[0], getarraysize(.@sk_name$);
+
+    if (.@main_sel == 1) { 
+        // --- 1. สายกายภาพระยะใกล้ (Melee) : Sorted A-Z ---
+		setarray .@sk_id[0], 271, 5, 62, 2022, 5001, 2023, 229, 2056, 2323, 267, 421, 528, 2343, 253, 2006, 266, 2336, 7, 42, 2034, 530, 251, 250, 2310, 2002, 263, 141, 2005, 2337;
+        setarray .@sk_lv[0], 10, 10, 10, 5, 5, 5, 5, 10, 5, 5, 7, 10, 10, 10, 5, 5, 10, 10, 10, 1, 5, 5, 5, 10, 10, 10, 10, 5, 1;
+        setarray .@sk_name$[0], "Asura Strike", "Bash", "Bowling Bash", "Cross Impact", "Dark Claw", "Dark Illusion", "Demonstration", "Duple Light", "Earth Drive", "Finger Offensive", "Flying Kick", "Haze Slasher", "Hell Gate", "Holy Cross", "Ignition Break", "Infiltration", "Knuckle Arrow", "Magnum Break", "Mammonite", "Phantom Menace", "Shadow Slash", "Shield Boomerang", "Shield Charge", "Shield Press", "Sonic Wave", "Triple Attack", "Venom Splasher", "Wind Cutter", "Wind Mill";
+
+	} else if (.@main_sel == 2) { 
+        // --- 2. สายกายภาพระยะไกล (Ranged) : Sorted A-Z ---
+        setarray .@sk_id[0], 230, 2236, 47, 2233, 122, 2239, 148, 123, 2483, 2328, 2253, 2344, 5003, 2491, 2254, 116, 5006, 2518, 2517, 2332, 2418, 2481, 337, 1004;
+        setarray .@sk_lv[0], 5, 10, 10, 10, 5, 5, 1, 5, 10, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 10, 1, 1;
+        setarray .@sk_name$[0], "Acid Terror", "Aimed Bolt", "Arrow Shower", "Arrow Storm", "Blast Mine", "Bomb Cluster", "Charged Arrow", "Claymore Trap", "Crazy Weed", "Earth Shaker", "Firing Trap", "Gentle Touch - Silence", "Illusion Doping", "Hell Plant", "Ice Bound Trap", "Land Mine", "Magm Eruption", "Ride in Lightning", "Howling Lion", "Rampage Blast", "Severe Rainstorm", "Spore Explosion", "Tomahawk Throwing", "Venom Knife";
+
+	} else if (.@main_sel == 3) { 
+        // --- 3. สายเวทมนตร์ 1 (Magic A-H) : Sorted A-Z ---
+        setarray .@sk_id[0], 69, 2214, 14, 2213, 2211, 2210, 90, 2216, 536, 17, 19, 80, 18, 534, 537, 15, 2203, 88, 91, 2212, 156;
+        setarray .@sk_lv[0], 5, 5, 10, 5, 5, 5, 5, 5, 10, 10, 10, 10, 10, 10, 5, 10, 5, 10, 5, 5, 1;
+        setarray .@sk_name$[0], "B.S Sacramenti", "Chain Lightning", "Cold Bolt", "Comet", "Crimson Rock", "Drain Life", "Earth Spike", "Earth Strain", "Exploding Dragon", "Fire Ball", "Fire Bolt", "Fire Pillar", "Fire Wall", "Flaming Petals", "Freezing Spear", "Frost Diver", "Frost Misty", "Frost Nova", "Heaven's Drive", "Hell Inferno", "Holy Light";
+
+	} else if (.@main_sel == 4) { 
+        // --- 4. สายเวทมนตร์ 2 (Magic J-Z) : Sorted A-Z ---
+        setarray .@sk_id[0], 2204, 2038, 84, 2450, 20, 79, 2413, 83, 11, 2448, 2449, 70, 81, 2202, 13, 89, 21, 77, 2454, 86, 540;
+        setarray .@sk_lv[0], 5, 10, 10, 5, 10, 10, 10, 10, 10, 5, 5, 10, 10, 5, 10, 10, 10, 10, 10, 10, 1;
+        setarray .@sk_name$[0], "Jack Frost", "Judex", "Jupitel Thunder", "Killing Cloud", "Lightening Bolt", "Magnus Exorcismus", "Metalic Sound", "Meteor Storm", "Napalm Beat", "Poison Burst", "Psychic Wave", "Sanctuary", "Sightrasher", "Soul Expansion", "Soul Strike", "Storm Gust", "Thunder Storm", "Turn Undead", "Varetyr Spear", "Water Ball", "Wind Blade";
+    }
+
+    // สร้างเมนูย่อย
+    .@menu$ = "";
+    for (.@i = 0; .@i < getarraysize(.@sk_id); .@i++) {
+        .@menu$ += .@sk_name$[.@i] + " (Lv." + .@sk_lv[.@i] + "):";
+    }
+    .@menu$ += "ย้อนกลับ";
+
+    .@sel = select(.@menu$) - 1;
+
+    if (.@sel == getarraysize(.@sk_id)) {
+        next;
+        goto L_MainMenu;
+    }
+
+    mes "[ ^FF0000Skill Master^000000 ]";
+    mes "เตรียมตัวรับสกิล ^0000FF" + .@sk_name$[.@sel] + "^000000 นะเจ้าคะ!";
+    close2; 
+    
+    // สั่งให้ NPC ร่ายสกิลใส่ผู้เล่น
+    npcskill .@sk_id[.@sel], .@sk_lv[.@sel], 20, 200;
+    
+    // ==========================================
+    // หน่วงเวลารออนิเมชั่น (ปรับตามเงื่อนไขสกิล)
+    // ==========================================
+    if (.@sk_id[.@sel] == 83 || .@sk_id[.@sel] == 70 || .@sk_id[.@sel] == 89 || .@sk_id[.@sel] == 21) {
+        // ถ้าเป็น Meteor Storm, Sanctuary, Storm Gust, Thunder Storm ให้รอ 2 วินาที
+        sleep2 2000;
+    } else {
+        // ถ้าเป็นสกิลอื่นๆ รอแค่ 0.1 วินาที
+        sleep2 500;
+    }
+    
+    // ดึงกลับพิกัดเดิมโดยใช้ค่าที่บันทึกไว้ในตัวแปรชั่วคราว .@
+    unitwarp getnpcid(0), .@home_map$, .@home_x, .@home_y;
+    
+    dispbottom "[Skill Master] เรียบร้อยแล้ว! หวังว่าเจ้าจะจดจำทักษะนี้ได้นะ";
+    end;
+
+OnInit:
+    // ตั้งค่าสเตตัสให้ NPC แม่นยำ
+    setunitdata(getnpcid(0), UNPC_DEX, 500);
+    setunitdata(getnpcid(0), UNPC_HIT, 1000);
+    setunitdata(getnpcid(0), UNPC_CRIT, 1000);
+    setunitdata(getnpcid(0), UNPC_ATKMIN, 1000);
+    setunitdata(getnpcid(0), UNPC_ATKMAX, 1000);
+    end;
+}
+
+jro_kuma,173,153,3	duplicate(Skill_Master)	Skill Master#jro_kuma1	747
+1@exse,30,52,5	duplicate(Skill_Master)	Skill Master#1@exse	747

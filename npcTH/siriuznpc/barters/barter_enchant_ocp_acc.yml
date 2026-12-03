@@ -1,0 +1,316 @@
+Header:
+  Type: BARTER_DB
+  Version: 2
+Body:
+  - Name: barter_orb4_jro_acc
+    Items:
+      - Index: 0
+        Item: Signet_Of_Pow1
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 1
+        Item: Signet_Of_Pow2
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 2
+        Item: Signet_Of_Pow3
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 3
+        Item: Signet_Of_Pow4
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 4
+        Item: Signet_Of_Pow5
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 5
+        Item: Signet_Of_Con1
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 6
+        Item: Signet_Of_Con2
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 7
+        Item: Signet_Of_Con3
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 8
+        Item: Signet_Of_Con4
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 9
+        Item: Signet_Of_Con5
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 10
+        Item: Signet_Of_Spl1
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 11
+        Item: Signet_Of_Spl2
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 12
+        Item: Signet_Of_Spl3
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 13
+        Item: Signet_Of_Spl4
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 14
+        Item: Signet_Of_Spl5
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 15
+        Item: Signet_Of_Sta1
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 16
+        Item: Signet_Of_Sta2
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 17
+        Item: Signet_Of_Sta3
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 18
+        Item: Signet_Of_Sta4
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 19
+        Item: Signet_Of_Sta5
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 20
+        Item: Signet_Of_Crt1
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 21
+        Item: Signet_Of_Crt2
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 22
+        Item: Signet_Of_Crt3
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 23
+        Item: Signet_Of_Crt4
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 24
+        Item: Signet_Of_Crt5
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 25
+        Item: Signet_Of_Wis1
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 26
+        Item: Signet_Of_Wis2
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 27
+        Item: Signet_Of_Wis3
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 28
+        Item: Signet_Of_Wis4
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 29
+        Item: Signet_Of_Wis5
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+  - Name: barter_orb3_jro_acc
+    Items:
+      - Index: 0
+        Item: Star_Cluster_Of_Str1
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 1
+        Item: Star_Cluster_Of_Str2
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 2
+        Item: Star_Cluster_Of_Str3
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 3
+        Item: Star_Cluster_Of_Str4
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 4
+        Item: Star_Cluster_Of_Str5
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 5
+        Item: Star_Cluster_Of_Luk1
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 6
+        Item: Star_Cluster_Of_Luk2
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 7
+        Item: Star_Cluster_Of_Luk3
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 8
+        Item: Star_Cluster_Of_Luk4
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 9
+        Item: Star_Cluster_Of_Luk5
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 10
+        Item: Star_Cluster_Of_Int1
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 11
+        Item: Star_Cluster_Of_Int2
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 12
+        Item: Star_Cluster_Of_Int3
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 13
+        Item: Star_Cluster_Of_Int4
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 14
+        Item: Star_Cluster_Of_Int5
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 15
+        Item: Star_Cluster_Of_Res1
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 16
+        Item: Star_Cluster_Of_Res2
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 17
+        Item: Star_Cluster_Of_Res3
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 18
+        Item: Star_Cluster_Of_Res4
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 19
+        Item: Star_Cluster_Of_Res5
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+  - Name: barter_orb2_jro_acc
+    Items:
+      - Index: 0
+        Item: Token_Of_Life
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000

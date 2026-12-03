@@ -1,0 +1,262 @@
+Header:
+  Type: BARTER_DB
+  Version: 2
+Body:
+  - Name: barter_orb4_sd_trait
+    Items:
+      - Index: 0
+        Item: Strength5
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 1
+        Item: Inteligence5
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 2
+        Item: Agility5
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 3
+        Item: Dexterity5
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 4
+        Item: Vitality5
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 5
+        Item: Luck5
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 6
+        Item: M_Pow3
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 7
+        Item: M_Spl3
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 8
+        Item: M_Sta3
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 9
+        Item: M_Spl3
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 10
+        Item: M_Wis3
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 11
+        Item: M_Crt3
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+  - Name: barter_orb3_sd_trait
+    Items:
+      - Index: 0
+        Item: Shadow_ATK_1
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 1
+        Item: Shadow_ATK_2
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 2
+        Item: Shadow_ATK_3
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 3
+        Item: Shadow_ATK_4
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 4
+        Item: Shadow_ATK_5
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 5
+        Item: Shadow_MATK_1
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 6
+        Item: Shadow_MATK_2
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 7
+        Item: Shadow_MATK_3
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 8
+        Item: Shadow_MATK_4
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 9
+        Item: Shadow_MATK_5
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 10
+        Item: Shadow_CRI_1
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 11
+        Item: Shadow_CRI_2
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 12
+        Item: Shadow_CRI_3
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 13
+        Item: Shadow_CRI_4
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 14
+        Item: Shadow_CRI_5
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 15
+        Item: Shadow_HP_1
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 16
+        Item: Shadow_HP_2
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 17
+        Item: Shadow_HP_3
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 18
+        Item: Shadow_HP_4
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 19
+        Item: Shadow_HP_5
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 20
+        Item: Shadow_SP_1
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 21
+        Item: Shadow_SP_2
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 22
+        Item: Shadow_SP_3
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 23
+        Item: Shadow_SP_4
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 24
+        Item: Shadow_SP_5
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+  - Name: barter_orb2_sd_trait
+    Items:
+      - Index: 0
+        Item: Nimble_Soul
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 1
+        Item: Casting_Soul
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 2
+        Item: Critical_Soul
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 3
+        Item: Expert_Soul
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 4
+        Item: Robust_Soul
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000

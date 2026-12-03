@@ -1,0 +1,52 @@
+diff --git a/src/map/script_constants.hpp b/src/map/script_constants.hpp
+index d8268f8f0..1379b2d89 100644
+--- a/src/map/script_constants.hpp
++++ b/src/map/script_constants.hpp
+@@ -4905,6 +4905,7 @@
+ 	export_constant(UMOB_RES);
+ 	export_constant(UMOB_MRES);
+ 	export_constant(UMOB_DAMAGETAKEN);
++	export_constant(UMOB_AURA);
+ 
+ 	/* unit control - homunculus */
+ 	export_constant(UHOM_SIZE);
+@@ -4948,6 +4949,7 @@
+ 	export_constant(UHOM_DMOTION);
+ 	export_constant(UHOM_TARGETID);
+ 	export_constant(UHOM_GROUP_ID);
++	export_constant(UHOM_AURA);
+ 
+ 	/* unit control - pet */
+ 	export_constant(UPET_SIZE);
+@@ -4988,6 +4990,7 @@
+ 	export_constant(UPET_ADELAY);
+ 	export_constant(UPET_DMOTION);
+ 	export_constant(UPET_GROUP_ID);
++	export_constant(UPET_AURA);
+ 
+ 	/* unit control - mercenary */
+ 	export_constant(UMER_SIZE);
+@@ -5028,6 +5031,7 @@
+ 	export_constant(UMER_DMOTION);
+ 	export_constant(UMER_TARGETID);
+ 	export_constant(UMER_GROUP_ID);
++	export_constant(UMER_AURA);
+ 
+ 	/* unit control - elemental */
+ 	export_constant(UELE_SIZE);
+@@ -5070,6 +5074,7 @@
+ 	export_constant(UELE_DMOTION);
+ 	export_constant(UELE_TARGETID);
+ 	export_constant(UELE_GROUP_ID);
++	export_constant(UELE_AURA);
+ 
+ 	/* unit control - NPC */
+ 	export_deprecated_constant3("UNPC_DISPLAY", UNPC_CLASS, "UNPC_CLASS");
+@@ -5119,6 +5124,7 @@
+ 	export_constant(UNPC_BODY2);
+ 	export_constant(UNPC_DEADSIT);
+ 	export_constant(UNPC_GROUP_ID);
++	export_constant(UNPC_AURA);
+ 
+ 	export_constant(NAV_NONE);
+ 	export_constant(NAV_AIRSHIP_ONLY);

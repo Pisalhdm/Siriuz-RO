@@ -1,0 +1,615 @@
+diff --git a/src/common/mmo.hpp b/src/common/mmo.hpp
+index 4d7a5fc51..93bc7b5ab 100644
+--- a/src/common/mmo.hpp
++++ b/src/common/mmo.hpp
+@@ -5,6 +5,9 @@
+ #define MMO_HPP
+ 
+ #include <time.h>
++#include <vector>
++#include <memory>
++#include <map>
+ 
+ #include "../config/core.hpp"
+ 
+@@ -278,6 +281,19 @@ enum e_mode {
+ #define ATR_MASK 0x0FF0000
+ #define CL_MASK 0xF000000
+ 
++struct s_aura_effect {
++	uint16 effect_id = 0;
++	uint32 replay_interval = 0;
++	int32 replay_tid = INVALID_TIMER;
++};
++
++struct s_unit_common_data {
++		struct s_ucd_aura {
++			uint32 id = 0;			// 该单位启用的光环编号
++			std::vector<std::shared_ptr<s_aura_effect>> effects;	// 该单位生效的特效组合
++		} aura;
++};
++
+ // Questlog states
+ enum e_quest_state : uint8 {
+ 	Q_INACTIVE, ///< Inactive quest (the user can toggle between active and inactive quests)
+diff --git a/src/map/atcommand.cpp b/src/map/atcommand.cpp
+index e4dfe4071..724aaa49c 100644
+--- a/src/map/atcommand.cpp
++++ b/src/map/atcommand.cpp
+@@ -24,6 +24,7 @@
+ #include "../common/utils.hpp"
+ 
+ #include "achievement.hpp"
++#include "aura.hpp"
+ #include "battle.hpp"
+ #include "buyingstore.hpp"
+ #include "cashshop.hpp"
+@@ -11260,6 +11261,40 @@ ACMD_FUNC( roulette ){
+ #endif
+ }
+ 
++/* ===========================================================
++ * 指令: aura
++ * 描述: 激活指定的光环组合
++ * 用法: @aura
++ * 作者: Sola丶小克
++ * -----------------------------------------------------------*/
++ACMD_FUNC(aura) {
++	uint32 aura_id = 0;
++
++	if (!message || !*message || sscanf(message, "%11d", &aura_id) < 1) {
++		clif_displaymessage(fd, "How to use: @Aura <aura number, if it is set to 0, cancel the aura>");
++		clif_displaymessage(fd, "The aura number is defined in the aura combination database of DB/Aura_db.yml. For more information, please check the comments on the top of the database.");
++		return -1;
++	}
++
++	aura_id = max(aura_id, 0);
++
++	if (aura_id && !aura_search(aura_id)) {
++		clif_displaymessage(fd, "Sorry, the specified aura number is invalid, please re-enter after checking.");
++		return -1;
++	}
++
++	aura_make_effective(&sd->bl, aura_id);
++
++	if (aura_id != 0) {
++		clif_displaymessage(fd, "Activated the specified aura effect.");
++	}
++	else {
++		clif_displaymessage(fd, "Turned off the aura effect");
++	}
++
++	return 0;
++}
++
+ #include "../custom/atcommand.inc"
+ 
+ /**
+@@ -11277,6 +11312,7 @@ void atcommand_basecommands(void) {
+ 	 **/
+ 	AtCommandInfo atcommand_base[] = {
+ #include "../custom/atcommand_def.inc"
++		ACMD_DEF(aura),	
+ 		ACMD_DEF2R("warp", mapmove, ATCMD_NOCONSOLE),
+ 		ACMD_DEF(where),
+ 		ACMD_DEF(jumpto),
+diff --git a/src/map/clif.cpp b/src/map/clif.cpp
+index 221f6cd75..28bfc1c22 100644
+--- a/src/map/clif.cpp
++++ b/src/map/clif.cpp
+@@ -25840,6 +25840,63 @@ void do_init_clif(void) {
+ 	delay_clearunit_ers = ers_new(sizeof(struct block_list),"clif.cpp::delay_clearunit_ers",ERS_OPT_CLEAR);
+ }
+ 
++//************************************
++// Method:      clif_send_auras_single
++// Description: 将 bl 的光环效果信息发送给 tsd 的客户端
++// Access:      public 
++// Parameter:   struct block_list * bl
++// Parameter:   map_session_data * dsd
++// Returns:     void
++// Author:      Sola丶小克(CairoLee)  2020/09/26 16:38
++//************************************
++void clif_send_auras_single(struct block_list* bl, map_session_data* tsd) {
++	if (!bl || !tsd || bl->m == -1) return;
++
++	struct s_unit_common_data* ucd = status_get_ucd(bl);
++	if (!ucd) return;
++	if (aura_need_hiding(bl, &tsd->bl)) return;
++
++#ifdef Pandas_MapFlag_NoAura
++	if (map_getmapflag(bl->m, MF_NOAURA)) return;
++#endif // Pandas_MapFlag_NoAura
++
++	for (auto it : ucd->aura.effects) {
++		if (it->replay_tid != INVALID_TIMER) continue;
++		clif_specialeffect_single(bl, it->effect_id, tsd->fd);
++	}
++}
++
++//************************************
++// Method:      clif_send_auras
++// Description: 将 sd 的光环信息发送给指定范围的其他客户端
++// Access:      public 
++// Parameter:   struct block_list * bl
++// Parameter:   enum send_target target
++// Parameter:   bool ignore_when_hidden 若角色处于隐藏状态则不发送光环信息
++// Parameter:   enum e_aura_special flag 指定仅发送某些特殊效果
++// Returns:     void
++// Author:      Sola丶小克(CairoLee)  2020/10/11 11:49
++//************************************
++void clif_send_auras(struct block_list* bl, enum send_target target, bool ignore_when_hidden, enum e_aura_special flag) {
++	if (!bl || bl->m == -1) return;
++
++#ifdef Pandas_MapFlag_NoAura
++	if (map_getmapflag(bl->m, MF_NOAURA)) return;
++#endif // Pandas_MapFlag_NoAura
++
++	if (aura_need_hiding(bl) && ignore_when_hidden)
++		return;
++
++	struct s_unit_common_data* ucd = status_get_ucd(bl);
++	if (!ucd) return;
++
++	for (auto it : ucd->aura.effects) {
++		if (it->replay_tid != INVALID_TIMER) continue;
++		if (flag != AURA_SPECIAL_NOTHING && (aura_special(it->effect_id) & flag) != flag) continue;
++		clif_specialeffect(bl, it->effect_id, target);
++	}
++}
++
+ void do_final_clif(void) {
+ 	ers_destroy(delay_clearunit_ers);
+ }
+diff --git a/src/map/clif.hpp b/src/map/clif.hpp
+index 7df4f7c81..07ee47f2d 100644
+--- a/src/map/clif.hpp
++++ b/src/map/clif.hpp
+@@ -15,6 +15,7 @@
+ 
+ #include "packets.hpp"
+ #include "script.hpp"
++#include "aura.hpp"
+ 
+ struct Channel;
+ struct clan;
+@@ -1341,4 +1342,6 @@ void clif_macro_reporter_status(map_session_data &sd, e_macro_report_status styp
+ 
+ void clif_dynamicnpc_result( map_session_data& sd, e_dynamicnpc_result result );
+ 
++void clif_send_auras(struct block_list* bl, enum send_target target, bool ignore_when_hidden, enum e_aura_special flag);
++
+ #endif /* CLIF_HPP */
+diff --git a/src/map/elemental.hpp b/src/map/elemental.hpp
+index fec0ceff0..951a5b3bd 100644
+--- a/src/map/elemental.hpp
++++ b/src/map/elemental.hpp
+@@ -91,6 +91,7 @@ struct s_elemental_data {
+ 	t_tick last_thinktime, last_linktime, last_spdrain_time;
+ 	short min_chase;
+ 	int target_id, attacked_id;
++	struct s_unit_common_data ucd;
+ };
+ 
+ class ElementalDatabase : public TypesafeYamlDatabase<int32, s_elemental_db> {
+diff --git a/src/map/homunculus.hpp b/src/map/homunculus.hpp
+index a8a5caeac..6b735d4ac 100644
+--- a/src/map/homunculus.hpp
++++ b/src/map/homunculus.hpp
+@@ -87,6 +87,7 @@ struct homun_data {
+ 	int hungry_timer;	//[orn]
+ 	t_exp exp_next;
+ 	std::vector<uint16> blockskill;	// [orn]
++	struct s_unit_common_data ucd;
+ };
+ 
+ #define MAX_HOM_SKILL_REQUIRE 5
+diff --git a/src/map/map.cpp b/src/map/map.cpp
+index fb731f663..217c8a2ec 100644
+--- a/src/map/map.cpp
++++ b/src/map/map.cpp
+@@ -25,6 +25,7 @@
+ 
+ #include "achievement.hpp"
+ #include "atcommand.hpp"
++#include "aura.hpp"
+ #include "battle.hpp"
+ #include "battleground.hpp"
+ #include "cashshop.hpp"
+@@ -4890,6 +4891,7 @@ void MapServer::finalize(){
+ 	do_final_achievement();
+ 	do_final_script();
+ 	do_final_instance();
++	do_final_aura();
+ 	do_final_itemdb();
+ 	do_final_storage();
+ 	do_final_guild();
+@@ -5245,6 +5247,7 @@ bool MapServer::initialize( int argc, char *argv[] ){
+ #endif
+ 	do_init_script();
+ 	do_init_itemdb();
++	do_init_aura();
+ 	do_init_channel();
+ 	do_init_cashshop();
+ 	do_init_skill();
+diff --git a/src/map/mercenary.hpp b/src/map/mercenary.hpp
+index 0dff4d840..83625f129 100644
+--- a/src/map/mercenary.hpp
++++ b/src/map/mercenary.hpp
+@@ -55,6 +55,8 @@ struct s_mercenary_data {
+ 	int contract_timer;
+ 
+ 	unsigned devotion_flag : 1;
++
++	struct s_unit_common_data ucd;
+ };
+ 
+ struct view_data * mercenary_get_viewdata(uint16 class_);
+diff --git a/src/map/mob.hpp b/src/map/mob.hpp
+index 96dab37ff..e9dfa09ea 100644
+--- a/src/map/mob.hpp
++++ b/src/map/mob.hpp
+@@ -272,6 +272,7 @@ struct s_mob_db {
+ 	uint32 zenydrop;
+ 
+ 	e_mob_bosstype get_bosstype();
++
+ };
+ 
+ class MobDatabase : public TypesafeCachedYamlDatabase <uint32, s_mob_db> {
+@@ -390,6 +391,7 @@ struct mob_data {
+ 	char market_message[CHAT_SIZE_MAX];
+ 
+ 	e_mob_bosstype get_bosstype();
++	struct s_unit_common_data ucd;
+ };
+ 
+ class MobAvailDatabase : public YamlDatabase {
+diff --git a/src/map/npc.hpp b/src/map/npc.hpp
+index 1d12fba4e..22f41d400 100644
+--- a/src/map/npc.hpp
++++ b/src/map/npc.hpp
+@@ -221,6 +221,7 @@ struct npc_data {
+ 	struct navi_link navi; // for warps and the src of npcs
+ 	std::vector<navi_link> links; // for extra links, like warper npc
+ #endif
++	struct s_unit_common_data ucd;
+ };
+ 
+ struct eri;
+diff --git a/src/map/pc.hpp b/src/map/pc.hpp
+index f6ec1cdc6..6aa5173d9 100644
+--- a/src/map/pc.hpp
++++ b/src/map/pc.hpp
+@@ -68,6 +68,7 @@ enum sc_type : int16;
+ #define REPUTATION_VAR "Reputation"
+ #define SETBASEEXP_VAR "BEXPSETRATE"
+ #define SETJOBEXP_VAR "JEXPSETRATE"
++#define AURA_VARIABLE "PANDAS_AURASET"
+ 
+ //Total number of classes (for data storage)
+ #define CLASS_COUNT (JOB_MAX - JOB_NOVICE_HIGH + JOB_MAX_BASIC)
+@@ -953,6 +954,7 @@ public:
+ 
+ 	short setlook_head_top, setlook_head_mid, setlook_head_bottom, setlook_robe; ///< Stores 'setlook' script command values.
+ 	t_itemid last_lapine_box;
++	struct s_unit_common_data ucd;
+ 
+ #if PACKETVER_MAIN_NUM >= 20150507 || PACKETVER_RE_NUM >= 20150429 || defined(PACKETVER_ZERO)
+ 	std::vector<int16> hatEffects;
+diff --git a/src/map/pet.hpp b/src/map/pet.hpp
+index 472e768f2..bcd9f5870 100644
+--- a/src/map/pet.hpp
++++ b/src/map/pet.hpp
+@@ -206,6 +206,7 @@ struct pet_data {
+ 
+ 	int masterteleport_timer;
+ 	map_session_data *master;
++	struct s_unit_common_data ucd;
+ 
+ 	std::shared_ptr<s_pet_db> get_pet_db() {
+ 		return pet_db.find(this->pet.class_);
+diff --git a/src/map/script.cpp b/src/map/script.cpp
+index 5e507ecab..4c7141de9 100644
+--- a/src/map/script.cpp
++++ b/src/map/script.cpp
+@@ -33,6 +33,7 @@
+ 
+ #include "achievement.hpp"
+ #include "atcommand.hpp"
++#include "aura.hpp"
+ #include "battle.hpp"
+ #include "battleground.hpp"
+ #include "cashshop.hpp"
+@@ -19346,6 +19347,7 @@ BUILDIN_FUNC(setunitdata)
+ 			case UMOB_RES: md->base_status->res = (short)value; calc_status = true; break;
+ 			case UMOB_MRES: md->base_status->mres = (short)value; calc_status = true; break;
+ 			case UMOB_DAMAGETAKEN: md->damagetaken = (unsigned short)value; break;
++			case UMOB_AURA: aura_make_effective(bl, value); break;
+ 			default:
+ 				ShowError("buildin_setunitdata: Unknown data identifier %d for BL_MOB.\n", type);
+ 				return SCRIPT_CMD_FAILURE;
+@@ -19413,6 +19415,7 @@ BUILDIN_FUNC(setunitdata)
+ 				break;
+ 			}
+ 			case UHOM_GROUP_ID: hd->ud.group_id = value; unit_refresh(bl); break;
++			case UHOM_AURA: aura_make_effective(bl, value); break;
+ 			default:
+ 				ShowError("buildin_setunitdata: Unknown data identifier %d for BL_HOM.\n", type);
+ 				return SCRIPT_CMD_FAILURE;
+@@ -19465,6 +19468,7 @@ BUILDIN_FUNC(setunitdata)
+ 			case UPET_ADELAY: pd->status.adelay = (short)value; break;
+ 			case UPET_DMOTION: pd->status.dmotion = (short)value; break;
+ 			case UPET_GROUP_ID: pd->ud.group_id = value; unit_refresh(bl); break;
++			case UPET_AURA: aura_make_effective(bl, value); break;
+ 			default:
+ 				ShowError("buildin_setunitdata: Unknown data identifier %d for BL_PET.\n", type);
+ 				return SCRIPT_CMD_FAILURE;
+@@ -19527,6 +19531,7 @@ BUILDIN_FUNC(setunitdata)
+ 				break;
+ 			}
+ 			case UMER_GROUP_ID: mc->ud.group_id = value; unit_refresh(bl); break;
++			case UMER_AURA: aura_make_effective(bl, value); break;
+ 			default:
+ 				ShowError("buildin_setunitdata: Unknown data identifier %d for BL_MER.\n", type);
+ 				return SCRIPT_CMD_FAILURE;
+@@ -19594,6 +19599,7 @@ BUILDIN_FUNC(setunitdata)
+ 				break;
+ 			}
+ 			case UELE_GROUP_ID: ed->ud.group_id = value; unit_refresh(bl); break;
++			case UELE_AURA: aura_make_effective(bl, value); break;
+ 			default:
+ 				ShowError("buildin_setunitdata: Unknown data identifier %d for BL_ELEM.\n", type);
+ 				return SCRIPT_CMD_FAILURE;
+@@ -19653,6 +19659,7 @@ BUILDIN_FUNC(setunitdata)
+ 			case UNPC_BODY2: clif_changelook(bl, LOOK_BODY2, (unsigned short)value); break;
+ 			case UNPC_DEADSIT: nd->vd.dead_sit = (char)value; unit_refresh(bl); break;
+ 			case UNPC_GROUP_ID: nd->ud.group_id = value; unit_refresh(bl); break;
++			case UNPC_AURA: aura_make_effective(bl, value); break;
+ 			default:
+ 				ShowError("buildin_setunitdata: Unknown data identifier %d for BL_NPC.\n", type);
+ 				return SCRIPT_CMD_FAILURE;
+@@ -27148,6 +27155,74 @@ BUILDIN_FUNC(macro_detector) {
+ 	return SCRIPT_CMD_SUCCESS;
+ }
+ 
++//MUH IMPORTED / CUSTOM / PANDAWS
++/* ===========================================================
++ * 指令: aura
++ * 描述: 激活指定的光环组合
++ * 用法: aura <光环编号>{,<角色编号>};
++ * 返回: 成功返回 1 失败返回 0
++ * 作者: Sola丶小克
++ * -----------------------------------------------------------*/
++BUILDIN_FUNC(aura) {
++	uint32 aura_id = script_getnum(st, 2);
++	map_session_data* sd = nullptr;
++
++	if (!script_charid2sd(3, sd)) {
++		script_pushint(st, 0);
++		return SCRIPT_CMD_SUCCESS;
++	}
++
++	aura_id = max(aura_id, 0);
++
++	if (aura_id && !aura_search(aura_id)) {
++		ShowError("buildin_aura: The specified aura id '%d' is invalid.\n", aura_id);
++		script_pushint(st, 0);
++		return SCRIPT_CMD_FAILURE;
++	}
++
++	aura_make_effective(&sd->bl, aura_id);
++
++	script_pushint(st, 1);
++	return SCRIPT_CMD_SUCCESS;
++}
++/* ===========================================================
++ * 指令: unitaura
++ * 描述: 用于调整七种单位的光环组合 (但仅 BL_PC 会被持久化)
++ * 用法: unitaura <单位编号>,<光环编号>;
++ * 返回: 成功返回 1 失败返回 0
++ * 作者: Sola丶小克
++ * -----------------------------------------------------------*/
++BUILDIN_FUNC(unitaura) {
++	uint32 aura_id = script_getnum(st, 3);
++	struct s_unit_common_data* ucd = nullptr;
++	struct block_list* bl = nullptr;
++
++	if (!script_rid2bl(2, bl)) {
++		script_pushint(st, 0);
++		return SCRIPT_CMD_SUCCESS;
++	}
++
++	ucd = status_get_ucd(bl);
++	if (!ucd) {
++		script_pushint(st, 0);
++		return SCRIPT_CMD_SUCCESS;
++	}
++
++	aura_id = max(aura_id, 0);
++
++	if (aura_id && !aura_search(aura_id)) {
++		ShowError("buildin_unitaura: The specified aura id '%d' is invalid.\n", aura_id);
++		script_pushint(st, 0);
++		return SCRIPT_CMD_FAILURE;
++	}
++
++	aura_make_effective(bl, aura_id);
++
++	script_pushint(st, 1);
++	return SCRIPT_CMD_SUCCESS;
++}
++
++
+ #include "../custom/script.inc"
+ 
+ // declarations that were supposed to be exported from npc_chat.cpp
+@@ -27935,6 +28010,10 @@ struct script_function buildin_func[] = {
+ 	BUILDIN_DEF(isdead, "?"),
+ 	BUILDIN_DEF(macro_detector, "?"),
+ 
++	//MUH CUSTOM / IMPORTED / PANDAWS
++	BUILDIN_DEF(aura, "i?"),
++	BUILDIN_DEF(unitaura, "ii"),
++
+ #include "../custom/script_def.inc"
+ 
+ 	{NULL,NULL,NULL},
+diff --git a/src/map/script.hpp b/src/map/script.hpp
+index bc2967108..469a6e35c 100644
+--- a/src/map/script.hpp
++++ b/src/map/script.hpp
+@@ -498,6 +498,7 @@ enum unitdata_mobtypes {
+ 	UMOB_RES,
+ 	UMOB_MRES,
+ 	UMOB_DAMAGETAKEN,
++	UMOB_AURA,
+ };
+ 
+ enum unitdata_homuntypes {
+@@ -542,6 +543,7 @@ enum unitdata_homuntypes {
+ 	UHOM_DMOTION,
+ 	UHOM_TARGETID,
+ 	UHOM_GROUP_ID,
++	UHOM_AURA,
+ };
+ 
+ enum unitdata_pettypes {
+@@ -583,6 +585,7 @@ enum unitdata_pettypes {
+ 	UPET_ADELAY,
+ 	UPET_DMOTION,
+ 	UPET_GROUP_ID,
++	UPET_AURA,
+ };
+ 
+ enum unitdata_merctypes {
+@@ -624,6 +627,7 @@ enum unitdata_merctypes {
+ 	UMER_DMOTION,
+ 	UMER_TARGETID,
+ 	UMER_GROUP_ID,
++	UMER_AURA,
+ };
+ 
+ enum unitdata_elemtypes {
+@@ -667,6 +671,7 @@ enum unitdata_elemtypes {
+ 	UELE_DMOTION,
+ 	UELE_TARGETID,
+ 	UELE_GROUP_ID,
++	UELE_AURA,
+ };
+ 
+ enum unitdata_npctypes {
+@@ -716,6 +721,7 @@ enum unitdata_npctypes {
+ 	UNPC_BODY2,
+ 	UNPC_DEADSIT,
+ 	UNPC_GROUP_ID,
++	UNPC_AURA,
+ };
+ 
+ enum navigation_service {
+diff --git a/src/map/status.cpp b/src/map/status.cpp
+index 82a259929..b4258758c 100644
+--- a/src/map/status.cpp
++++ b/src/map/status.cpp
+@@ -9495,6 +9495,70 @@ status_change *status_get_sc(struct block_list *bl)
+ 	return NULL;
+ }
+ 
++struct s_unit_common_data *status_get_ucd(struct block_list* bl)
++{
++	if( bl )
++	switch (bl->type) {
++		case BL_PC:  return &((TBL_PC*)bl)->ucd;
++		case BL_MOB: return &((TBL_MOB*)bl)->ucd;
++		case BL_NPC: return &((TBL_NPC*)bl)->ucd;
++		case BL_HOM: return &((TBL_HOM*)bl)->ucd;
++		case BL_MER: return &((TBL_MER*)bl)->ucd;
++		case BL_PET: return &((TBL_PET*)bl)->ucd;
++		case BL_ELEM: return &((TBL_ELEM*)bl)->ucd;
++	}
++	return NULL;
++}
++
++//************************************
++// Method:      status_ishiding
++// Description: 与 pc_ishiding 类似, 可以判断一个单位是否隐藏
++// Access:      public 
++// Parameter:   struct block_list * bl
++//				该参数用于指定需要判断哪个 bl 单位的是否处于隐藏状态
++// Parameter:   struct block_list * observer_bl
++//				观察者的 bl 指针 (默认为 nullptr 表示没有观察者, 无需考虑 cloak 影响)
++//				通常情况下一个如果被检测的 bl 单位是一个 npc,
++//				那么可能会因为这个 npc 已经在某个 observer_bl 的视野中被隐藏/显示 (cloakonnpc/cloakoffnpc)
++//				因此想判断一个目标 bl 单位的是否处于隐藏状态的时候, 把 observer_bl 带上判断就会代入观察者视野
++// Returns:     bool
++// Author:      Sola丶小克(CairoLee)  2021/12/29 22:52
++//************************************ 
++bool status_ishiding(struct block_list* bl, struct block_list* observer_bl) {
++	if (!bl) return false;
++	status_change* sc = status_get_sc(bl);
++	if (!sc) return false;
++
++	int option = sc->option;
++
++#ifdef Pandas_Fix_Cloak_Status_Baffling
++	if (observer_bl && observer_bl->type == BL_PC && bl->type == BL_NPC && !sc->cloak_reverting) {
++		map_session_data* sd = BL_CAST(BL_PC, observer_bl);
++
++		if (std::find(sd->cloaked_npc.begin(), sd->cloaked_npc.end(), bl->id) != sd->cloaked_npc.end()) {
++			option ^= OPTION_CLOAK;
++		}
++	}
++#endif // Pandas_Fix_Cloak_Status_Baffling
++
++	return (option & (OPTION_HIDE | OPTION_CLOAK | OPTION_CHASEWALK)) != 0;
++}
++
++//************************************
++// Method:      status_isinvisible
++// Description: 与 pc_isinvisible 类似, 可以判断一个单位是否处于不可见状态
++// Access:      public 
++// Parameter:   struct block_list * bl
++// Returns:     bool
++// Author:      Sola丶小克(CairoLee)  2020/10/11 17:53
++//************************************
++bool status_isinvisible(struct block_list* bl) {
++	if (!bl) return false;
++	status_change* sc = status_get_sc(bl);
++	if (!sc) return false;
++	return (sc->option & OPTION_INVISIBLE) != 0;
++}
++
+ /**
+  * Initiate (memset) the status change data of an object
+  * @param bl: Object whose sc data to memset [PC|MOB|HOM|MER|ELEM|NPC]
+diff --git a/src/map/status.hpp b/src/map/status.hpp
+index 80f55c9bc..35346556b 100644
+--- a/src/map/status.hpp
++++ b/src/map/status.hpp
+@@ -3491,6 +3491,10 @@ void status_set_viewdata(struct block_list *bl, int class_);
+ void status_change_init(struct block_list *bl);
+ status_change *status_get_sc(struct block_list *bl);
+ 
++struct s_unit_common_data *status_get_ucd(struct block_list* bl);
++bool status_ishiding(struct block_list* bl, struct block_list* observer_bl = nullptr);
++bool status_isinvisible(struct block_list* bl);
++
+ int status_isdead(struct block_list *bl);
+ int status_isimmune(struct block_list *bl);
+ 
+diff --git a/src/map/unit.cpp b/src/map/unit.cpp
+index ef9f04fc3..0a1277cfb 100644
+--- a/src/map/unit.cpp
++++ b/src/map/unit.cpp
+@@ -2968,6 +2968,11 @@ void unit_dataset(struct block_list *bl)
+ 	ud->attackabletime =
+ 	ud->canact_tick    =
+ 	ud->canmove_tick   = gettick();
++
++	struct s_unit_common_data* ucd = status_get_ucd(bl);
++	if (ucd) {
++		memset(ucd, 0, sizeof(struct s_unit_common_data));
++	}
+ }
+ 
+ /**

@@ -1,0 +1,760 @@
+// Advance Punching Bag with Parameter settings
+// by pajodex
+// Video preview : https://www.youtube.com/watch?v=RoLhYx-Iny8
+
+//jro_kuma,171,143,3	script	ครูฝึก#00	10437,{
+////-	script	ครูฝึก#00	-1,{
+//function get_size_name;
+//function get_race_name;
+//function get_ele_name;
+//	ignoretimeout 1;
+//    cutin "ex_se_happycloud01.png",2;
+//	mes "ไง! เจ้าอยากดูข้อมูลหุ่นไม้ตัวปัจจุบันสินะ";
+//	next;
+//	
+//	mes "นี้คือข้อมูลหุ่นไม้ตัวปัจจุบัน";
+//	.@dupid = atoi(strnpcinfo(2));
+//	getunitdata .gid[.@dupid], .@data;
+//	mes "ขนาด : ^0000FF"+ get_size_name(.@data[UMOB_SIZE]);
+//	mes "เลเวล : ^0000FF"+ .@data[UMOB_LEVEL];
+//	mes "เผ่า : ^0000FF"+ get_race_name(.@data[UMOB_RACE]);
+//	mes "ธาตุ : ^0000FF"+ get_ele_name(.@data[UMOB_ELETYPE]) +"^000000 Lv.^0000FF"+ .@data[UMOB_ELELEVEL];
+//	mes "สแตค : ^0000FF";
+//	mes "=======================";
+//	mes "Str : ^0000FF"+ .@data[UMOB_STR] +"^000000    Agi : ^0000FF"+ .@data[UMOB_AGI] +"^000000    Vit : ^0000FF"+ .@data[UMOB_VIT];
+//	mes "Int : ^0000FF"+ .@data[UMOB_INT] +"^000000    Dex : ^0000FF"+ .@data[UMOB_DEX] +"^000000    Luk : ^0000FF"+ .@data[UMOB_LUK];
+//	mes "Def : ^0000FF"+ .@data[UMOB_DEF] +"^000000    Mdef : ^0000FF"+ .@data[UMOB_MDEF];
+//	mes "Res : ^0000FF"+ .@data[UMOB_RES] +"^000000    MRes : ^0000FF"+ .@data[UMOB_MRES];
+//	next;
+//	if ( select("เรียกคนใหม่:ยกเลิก") == 2 ) {
+//        cutin "ex_se_happycloud03.png",2;
+//		mes "ขอให้สนุกกับหุ่นไม้ขอข้า";
+//		next;
+//        cutin "",255;
+//		mes "แล้วเจอกัน";
+//		close;
+//	}
+//	do {
+//		cutin "ex_se_happycloud02.png",2;
+//		mes "ว่าไงนะ! เจ้ายังไม่พอใจกับหุ่นไม้ของข้ารื";
+//		next;
+//		.@dupid = atoi(strnpcinfo(2));
+//		getunitdata .gid[.@dupid], .@data;
+//		mes "ข้อมูลปรับแต่ง";
+//		mes "ขนาด : ^FF0000"+ get_size_name((.@size_select ? .@UMOB_SIZE:.UMOB_SIZE));
+//		mes "เลเวล : ^FF0000"+ (.@UMOB_LEVEL ? .@UMOB_LEVEL:.UMOB_LEVEL);
+//		mes "เผ่า : ^FF0000"+ get_race_name((.@race_select ? .@UMOB_RACE:.UMOB_RACE));
+//		mes "ธาตุ : ^FF0000"+ get_ele_name((.@ele_select ? .@UMOB_ELETYPE:.UMOB_ELETYPE)) +"^000000 Lv. ^FF0000"+ (.@UMOB_ELELEVEL ? .@UMOB_ELELEVEL:.UMOB_ELELEVEL);
+//		mes "สแตก : ";
+//		mes "=======================";
+//		mes "Str : ^FF0000"+ (.@UMOB_STR ? .@UMOB_STR:.UMOB_STR) +"^000000    Agi : ^FF0000"+ (.@UMOB_AGI ? .@UMOB_AGI:.UMOB_AGI) +"^000000    Vit : ^FF0000"+ (.@UMOB_VIT ? .@UMOB_VIT:.UMOB_VIT);
+//		mes "Int : ^FF0000"+ (.@UMOB_INT ? .@UMOB_INT:.UMOB_INT) +"^000000    Dex : ^FF0000"+ (.@UMOB_DEX ? .@UMOB_DEX:.UMOB_DEX) +"^000000    Luk : ^FF0000"+ (.@UMOB_LUK ? .@UMOB_LUK:.UMOB_LUK);
+//		mes "Def : ^FF0000"+ (.@UMOB_DEF ? .@UMOB_DEF:.UMOB_DEF) +"^000000    Mdef : ^FF0000"+ (.@UMOB_MDEF ? .@UMOB_MDEF:.UMOB_MDEF);
+//		mes "Res : ^FF0000"+ (.@UMOB_RES ? .@UMOB_RES:.UMOB_RES) +"^000000    Mres : ^FF0000"+ (.@UMOB_MRES ? .@UMOB_MRES:.UMOB_MRES);
+//		next;
+//		switch(select("- ขนาด [ ^ff0000"+(.@size_select ? get_size_name(.@UMOB_SIZE):get_size_name(.UMOB_SIZE))+"^000000 ]:- เลเวล [ ^ff0000"+(.@UMOB_LEVEL ? .@UMOB_LEVEL:.UMOB_LEVEL)+"^000000 ]:- เผ่า [ ^ff0000"+(.@race_select ? get_race_name(.@UMOB_RACE):get_race_name(.UMOB_RACE))+"^000000 ]:- ธาตุ [ ^ff0000"+(.@ele_select ? get_ele_name(.@UMOB_ELETYPE):get_ele_name(.UMOB_ELETYPE))+" Lv "+(.@UMOB_ELELEVEL ? .@UMOB_ELELEVEL:.UMOB_ELELEVEL)+"^000000 ]:- สแตค:^FF0000ยกเลิก^000000:^0000ffยืนยันการปรับแต่ง^000000")) {
+//		case 1:
+//			.@UMOB_SIZE = select("- ขนาดเล็ก:- ขนาดกลาง:- ขนาดใหญ่")-1;
+//			.@size_select = true;
+//			break;
+//		case 2:
+//			mes "ใส่เลเวล (1-"+.maxlv+"):";
+//			next;
+//			input .@UMOB_LEVEL, 1, .maxlv;
+//			break;
+//		case 3:
+//			mes "เผ่า:";
+//			next;
+//			.@UMOB_RACE = select("- Formless:- Undead:- Brute:- Plant:- Insect:- Fish:- Demon:- Demihuman:- Angel:- Dragon:- Player") - 1;
+//			.@race_select = true;
+//			break;
+//		case 4:
+//			mes "เลือกธาตุ:";
+//			next;
+//			.@UMOB_ELETYPE = select("- Neutral:- Water:- Earth:- Fire:- Wind:- Poison:- Holy:- Shadow:- Ghost:- Undead") - 1;
+//			.@ele_select = true;
+//			mes "เลือกเลเวลธาตุ:";
+//			next;
+//			.@UMOB_ELELEVEL = select("Lv 1:Lv 2:Lv 3:Lv 4");
+//			break;
+//		case 5:
+//			mes "เลือกสแตก:";
+//			next;
+//			switch(select("- STR [ ^ff0000"+(.@UMOB_STR ? .@UMOB_STR:.UMOB_STR)+"^000000 ]:- AGI [ ^ff0000"+(.@UMOB_AGI ? .@UMOB_AGI:.UMOB_AGI)+"^000000 ]:- VIT [ ^ff0000"+(.@UMOB_VIT ? .@UMOB_VIT:.UMOB_VIT)+"^000000 ]:- INT [ ^ff0000"+(.@UMOB_INT ? .@UMOB_INT:.UMOB_INT)+"^000000 ]:- DEX [ ^ff0000"+(.@UMOB_DEX ? .@UMOB_DEX:.UMOB_DEX)+"^000000 ]:- LUK [ ^ff0000"+(.@UMOB_LUK ? .@UMOB_LUK:.UMOB_LUK)+"^000000 ]:- DEF [ ^ff0000"+(.@UMOB_DEF ? .@UMOB_DEF:.UMOB_DEF)+"^000000 ]:- MDEF [ ^ff0000"+(.@UMOB_MDEF ? .@UMOB_MDEF:.UMOB_MDEF)+"^000000 ]:- RES [ ^ff0000"+(.@UMOB_RES ? .@UMOB_RES:.UMOB_RES)+"^000000 ]:- MRES [ ^ff0000"+(.@UMOB_MRES ? .@UMOB_MRES:.UMOB_MRES)+"^000000 ]")) {
+//				case 1: .@data$ = "STR"; break;
+//				case 2: .@data$ = "AGI"; break;
+//				case 3: .@data$ = "VIT"; break;
+//				case 4: .@data$ = "INT"; break;
+//				case 5: .@data$ = "DEX"; break;
+//				case 6: .@data$ = "LUK"; break;
+//				case 7: .@data$ = "DEF"; break;
+//				case 8: .@data$ = "MDEF"; break;
+//				case 9: .@data$ = "RES"; break;
+//				case 10: .@data$ = "MRES"; break;
+//			}
+//			mes "ใส่จำนวนสแตก (1 - "+.max_stat+")";
+//			next;
+//			input .@val, 1, .max_stat;
+//			setd ".@UMOB_"+.@data$, .@val;
+//			break;
+//		case 6:
+//			cutin "ex_se_happycloud03.png",2;
+//			mes "ขอให้สนุกกับหุ่นไม้ขอข้า";
+//			next;
+//			cutin "",255;
+//			mes "แล้วเจอกัน";
+//			end;
+//			input .@val;
+//			if ( (.@name_english$ = getmonsterinfo(.@val, MOB_NAME)) == "null" ) {
+//				mes "ไม่พบมอนสเตอร์เลข "+.@val+" ในระบบ";
+//				next;
+//				break;
+//			}
+//			query_sql("SELECT `element_level` FROM `"+(checkre(0) ? "mob_db_re":"mob_db")+"` WHERE `id` = '"+.@val+"'", .@UMOB_ELELEVEL);
+//			.@UMOB_LEVEL = getmonsterinfo(.@val, MOB_LV);
+//			.@UMOB_SIZE = getmonsterinfo(.@val, MOB_SIZE);
+//			.@UMOB_RACE = getmonsterinfo(.@val, MOB_RACE);
+//			.@UMOB_ELETYPE = getmonsterinfo(.@val, MOB_ELEMENT);
+//			.@UMOB_DEF = getmonsterinfo(.@val, MOB_DEF);
+//			.@UMOB_MDEF = getmonsterinfo(.@val, MOB_MDEF);
+//			.@UMOB_STR = getmonsterinfo(.@val, MOB_STR);
+//			.@UMOB_AGI = getmonsterinfo(.@val, MOB_AGI);
+//			.@UMOB_VIT = getmonsterinfo(.@val, MOB_VIT);
+//			.@UMOB_INT = getmonsterinfo(.@val, MOB_INT);
+//			.@UMOB_DEX = getmonsterinfo(.@val, MOB_DEX);
+//			.@UMOB_LUK = getmonsterinfo(.@val, MOB_LUK);
+//			.@size_select = 1; 
+//			.@race_select = 1;
+//			.@ele_select = 1;
+//			.@UMOB_LEVEL = getmonsterinfo(.@val, MOB_LV);
+//			mes "ข้อมูลมอนเตอร์ที่จำลองมาใส่กระสอบทราย";
+//			mes "ชื่อมอนเตอร์  : ^0000FF"+.@name_english$+"^000000";
+//			mes "รหัสมอนเตอร์ : ^FF0000"+.@val+"^000000";
+//			mes "เลเวลธาตุ : ^FF0000"+(.@UMOB_ELELEVEL ? .@UMOB_ELELEVEL : 1)+"^000000"; 
+//			next;
+//			break;
+//	
+//		default: // Finalize
+//			.@done = true;
+//			break;
+//		}
+//	} while ( !.@done );
+//	cutin "ex_se_happycloud02.png",2;
+//	mes "เจ้าลองตรวจสอบข้อมูลหุ่นไม้ ที่เจ้าอยากต่อสู้ด้วยก่อนเรียกหุ่นไม้ตัวใหม่มา";
+//	mes "ขนาด : ^FF0000"+ get_size_name((.@size_select ? .@UMOB_SIZE:.UMOB_SIZE));
+//	mes "เลเวล : ^FF0000"+ (.@UMOB_LEVEL ? .@UMOB_LEVEL:.UMOB_LEVEL);
+//	mes "เผ่า : ^FF0000"+ get_race_name((.@race_select ? .@UMOB_RACE:.UMOB_RACE));
+//	mes "ธาตุ : ^FF0000"+ get_ele_name((.@ele_select ? .@UMOB_ELETYPE:.UMOB_ELETYPE)) +"^000000 Lv. ^FF0000"+ (.@UMOB_ELELEVEL ? .@UMOB_ELELEVEL:.UMOB_ELELEVEL);
+//	mes "สแตก : ";
+//	mes "=======================";
+//	mes "Str : ^FF0000"+ (.@UMOB_STR ? .@UMOB_STR:.UMOB_STR) +"^000000    Agi : ^FF0000"+ (.@UMOB_AGI ? .@UMOB_AGI:.UMOB_AGI) +"^000000    Vit : ^FF0000"+ (.@UMOB_VIT ? .@UMOB_VIT:.UMOB_VIT);
+//	mes "Int : ^FF0000"+ (.@UMOB_INT ? .@UMOB_INT:.UMOB_INT) +"^000000    Dex : ^FF0000"+ (.@UMOB_DEX ? .@UMOB_DEX:.UMOB_DEX) +"^000000    Luk : ^FF0000"+ (.@UMOB_LUK ? .@UMOB_LUK:.UMOB_LUK);
+//	mes "Def : ^FF0000"+ (.@UMOB_DEF ? .@UMOB_DEF:.UMOB_DEF) +"^000000    Mdef : ^FF0000"+ (.@UMOB_MDEF ? .@UMOB_MDEF:.UMOB_MDEF);
+//	mes "Res : ^FF0000"+ (.@UMOB_RES ? .@UMOB_RES:.UMOB_RES) +"^000000    Mres : ^FF0000"+ (.@UMOB_MRES ? .@UMOB_MRES:.UMOB_MRES);
+//	next;
+//	if (select("- ^0000FFเรียกคนใหม่^000000:- ^FF0000ยกเลิก^000000") == 2) {
+//        cutin "ex_se_happycloud03.png",2;
+//		mes "ขอให้สนุกกับหุ่นไม้ขอข้า";
+//		next;
+//        cutin "",255;
+//		mes "แล้วเจอกัน";
+//		end;
+//	}
+//
+//	.UMOB_SIZE = (.@size_select) ? .@UMOB_SIZE:.UMOB_SIZE;
+//	.UMOB_LEVEL = (.@UMOB_LEVEL) ? .@UMOB_LEVEL:.UMOB_LEVEL;
+//	.UMOB_RACE = (.@race_select) ? .@UMOB_RACE:.UMOB_RACE;
+//	.UMOB_ELETYPE = (.@ele_select) ? .@UMOB_ELETYPE:.UMOB_ELETYPE;
+//	.UMOB_ELELEVEL = (.@ele_select || .@UMOB_ELELEVEL) ? .@UMOB_ELELEVEL : .UMOB_ELELEVEL;
+//	.UMOB_STR = (.@UMOB_STR) ? .@UMOB_STR:.UMOB_STR;
+//	.UMOB_AGI = (.@UMOB_AGI) ? .@UMOB_AGI:.UMOB_AGI;
+//	.UMOB_VIT = (.@UMOB_VIT) ? .@UMOB_VIT:.UMOB_VIT;
+//	.UMOB_INT = (.@UMOB_INT) ? .@UMOB_INT:.UMOB_INT;
+//	.UMOB_DEX = (.@UMOB_DEX) ? .@UMOB_DEX:.UMOB_DEX;
+//	.UMOB_LUK = (.@UMOB_LUK) ? .@UMOB_LUK:.UMOB_LUK;
+//	.UMOB_DEF = (.@UMOB_DEF) ? .@UMOB_DEF:.UMOB_DEF;
+//	.UMOB_MDEF = (.@UMOB_MDEF) ? .@UMOB_MDEF:.UMOB_MDEF;
+//	.UMOB_RES = (.@UMOB_RES) ? .@UMOB_RES:.UMOB_RES;
+//	.UMOB_MRES = (.@UMOB_MRES) ? .@UMOB_MRES:.UMOB_MRES;
+//	killmonster strnpcinfo(4),strnpcinfo(0)+"::OnMyMobDead";
+//	donpcevent strnpcinfo(0)+"::OnMyMobDead";
+//	mes "ข้าเรียนหุ่นไม้ตัวใหม่มาให้เจ้าแล้ว";
+//	close2;
+//	cutin "",255;
+//	end;
+//	
+//OnInit:
+//	// Max level players can input
+//	.maxlv = 300; 
+//
+//	// Max stats players can input 
+//	.max_stat = 2000;
+//	
+//	// Max hp - don't change if you dont know what you are doing
+//	.UMOB_MAXHP = 2000000000;
+//
+//	// Default values on initial spawn
+//	.UMOB_SIZE = 1;
+//	.UMOB_LEVEL = 200;
+//	.UMOB_RACE = 0;
+//	.UMOB_ELETYPE = 0;
+//	.UMOB_ELELEVEL = 1;
+//	.UMOB_STR = 200;
+//	.UMOB_AGI = 200;
+//	.UMOB_VIT = 200;
+//	.UMOB_INT = 200;
+//	.UMOB_DEX = 200;
+//	.UMOB_LUK = 200;
+//	.UMOB_DEF = 200;
+//	.UMOB_MDEF = 200;
+//	.UMOB_RES = 200;
+//	.UMOB_MRES = 200;
+//
+//OnMyMobDead:
+//	getunitdata(getnpcid(0), .@d);
+//	monster strnpcinfo(4),.@d[UNPC_X] - 5,.@d[UNPC_Y] + 5,"หุ่นไม้ 0.1%",(!checkre(0))?1905:21088,1,strnpcinfo(0)+"::OnMyMobDead";
+//	.@dupid = atoi(strnpcinfo(2));
+//	.gid[.@dupid] = $@mobid[0];
+//	.mhp[.@dupid] = .UMOB_MAXHP;
+//	setunitdata $@mobid[0], UMOB_LOOKDIR, 1; 
+//	setunitdata .gid[.@dupid],UMOB_MODE,.@d[UMOB_MODE]|0x4000000|0x0200000; // Set MD_STATUS_IMMUNE (0x4000000) because EDP/burn/%MHP based status can skew the DPS counter so much.
+//	setunitdata .gid[.@dupid],UMOB_MAXHP,.UMOB_MAXHP;
+//	setunitdata .gid[.@dupid],UMOB_SIZE,.UMOB_SIZE;
+//	setunitdata .gid[.@dupid],UMOB_LEVEL,.UMOB_LEVEL;
+//	setunitdata .gid[.@dupid],UMOB_RACE,.UMOB_RACE;
+//	setunitdata .gid[.@dupid],UMOB_ELETYPE,.UMOB_ELETYPE;
+//	setunitdata .gid[.@dupid],UMOB_ELELEVEL,.UMOB_ELELEVEL;
+//	setunitdata .gid[.@dupid],UMOB_STR,.UMOB_STR;
+//	setunitdata .gid[.@dupid],UMOB_AGI,.UMOB_AGI;
+//	setunitdata .gid[.@dupid],UMOB_VIT,.UMOB_VIT;
+//	setunitdata .gid[.@dupid],UMOB_INT,.UMOB_INT;
+//	setunitdata .gid[.@dupid],UMOB_DEX,.UMOB_DEX;
+//	setunitdata .gid[.@dupid],UMOB_LUK,.UMOB_LUK;
+//	setunitdata .gid[.@dupid],UMOB_DEF,.UMOB_DEF;
+//	setunitdata .gid[.@dupid],UMOB_MDEF,.UMOB_MDEF;
+//	setunitdata .gid[.@dupid],UMOB_RES,.UMOB_RES;
+//	setunitdata .gid[.@dupid],UMOB_MRES,.UMOB_MRES;
+//	initnpctimer;
+//	end;
+//	
+//OnTimer5000:
+//	.@dupid = atoi(strnpcinfo(2));
+//	if(unitexists(.gid[.@dupid])){
+//		getunitdata(.gid[.@dupid],.@d);
+//		.@diff = (.mhp[.@dupid] - .@d[UMOB_HP]);
+//		if(.@diff > 0){
+//			npctalk "เจ้าทำดาเมจใส่หุ่นไม้ 0.1% ของข้าได้ " + F_InsertComma(.@diff/5) + " ภายใน 5 วินาที";
+//			setunitdata .gid[.@dupid],UMOB_HP,.mhp[.@dupid];
+//			specialeffect EF_HEAL;
+//		}
+//	}
+//	initnpctimer;
+//
+//	function	get_size_name	{
+//		switch ( getarg(0) ) {
+//			case 0 : .@val$ = "Small"; break;
+//			case 1 : .@val$ = "Medium"; break;
+//			case 2 : .@val$ = "Large"; break;
+//		}
+//		return .@val$;
+//	}
+//	
+//	function	get_race_name	{
+//		switch ( getarg(0) ) {
+//			case 0: .@val$ = "Formless"; break;
+//			case 1: .@val$ = "Undead"; break;
+//			case 2: .@val$ = "Brute"; break;
+//			case 3: .@val$ = "Plant"; break;
+//			case 4: .@val$ = "Insect"; break;
+//			case 5: .@val$ = "Fish"; break;
+//			case 6: .@val$ = "Demon"; break;
+//			case 7: .@val$ = "Demihuman"; break;
+//			case 8: .@val$ = "Angel"; break;
+//			case 9: .@val$ = "Dragon"; break;
+//			case 10: .@val$ = "Player"; break;
+//		}
+//		return .@val$;
+//	}
+//	
+//	function	get_ele_name	{
+//		switch ( getarg(0) ) {
+//			case 0: .@val$ = "Neutral"; break;
+//			case 1: .@val$ = "Water"; break;
+//			case 2: .@val$ = "Earth"; break;
+//			case 3: .@val$ = "Fire"; break;
+//			case 4: .@val$ = "Wind"; break;
+//			case 5: .@val$ = "Poison"; break;
+//			case 6: .@val$ = "Holy"; break;
+//			case 7: .@val$ = "Shadow"; break;
+//			case 8: .@val$ = "Ghost"; break;
+//			case 9: .@val$ = "Undead"; break;
+//		}
+//		return .@val$;
+//	}
+//}
+
+
+//jro_kuma,152,143,5	script	ครูฝึก#0	10437,{
+////-	script	ครูฝึก#0	-1,{
+//function get_size_name;
+//function get_race_name;
+//function get_ele_name;
+//	ignoretimeout 1;
+//    cutin "ex_se_happycloud01.png",2;
+//	mes "ไง! เจ้าอยากดูข้อมูลหุ่นไม้ตัวปัจจุบันสินะ";
+//	next;
+//	
+//	mes "นี้คือข้อมูลหุ่นไม้ตัวปัจจุบัน";
+//	.@dupid = atoi(strnpcinfo(2));
+//	getunitdata .gid[.@dupid], .@data;
+//	mes "ขนาด : ^0000FF"+ get_size_name(.@data[UMOB_SIZE]);
+//	mes "เลเวล : ^0000FF"+ .@data[UMOB_LEVEL];
+//	mes "เผ่า : ^0000FF"+ get_race_name(.@data[UMOB_RACE]);
+//	mes "ธาตุ : ^0000FF"+ get_ele_name(.@data[UMOB_ELETYPE]) +"^000000 Lv.^0000FF"+ .@data[UMOB_ELELEVEL];
+//	mes "สแตค : ^0000FF";
+//	mes "=======================";
+//	mes "Str : ^0000FF"+ .@data[UMOB_STR] +"^000000    Agi : ^0000FF"+ .@data[UMOB_AGI] +"^000000    Vit : ^0000FF"+ .@data[UMOB_VIT];
+//	mes "Int : ^0000FF"+ .@data[UMOB_INT] +"^000000    Dex : ^0000FF"+ .@data[UMOB_DEX] +"^000000    Luk : ^0000FF"+ .@data[UMOB_LUK];
+//	mes "Def : ^0000FF"+ .@data[UMOB_DEF] +"^000000    Mdef : ^0000FF"+ .@data[UMOB_MDEF];
+//	mes "Res : ^0000FF"+ .@data[UMOB_RES] +"^000000    MRes : ^0000FF"+ .@data[UMOB_MRES];
+//	next;
+//	if ( select("เรียกคนใหม่:ยกเลิก") == 2 ) {
+//        cutin "ex_se_happycloud03.png",2;
+//		mes "ขอให้สนุกกับหุ่นไม้ขอข้า";
+//		next;
+//        cutin "",255;
+//		mes "แล้วเจอกัน";
+//		close;
+//	}
+//	do {
+//		cutin "ex_se_happycloud02.png",2;
+//		mes "ว่าไงนะ! เจ้ายังไม่พอใจกับหุ่นไม้ของข้ารื";
+//		next;
+//		.@dupid = atoi(strnpcinfo(2));
+//		getunitdata .gid[.@dupid], .@data;
+//		mes "ข้อมูลปรับแต่ง";
+//		mes "ขนาด : ^FF0000"+ get_size_name((.@size_select ? .@UMOB_SIZE:.UMOB_SIZE));
+//		mes "เลเวล : ^FF0000"+ (.@UMOB_LEVEL ? .@UMOB_LEVEL:.UMOB_LEVEL);
+//		mes "เผ่า : ^FF0000"+ get_race_name((.@race_select ? .@UMOB_RACE:.UMOB_RACE));
+//		mes "ธาตุ : ^FF0000"+ get_ele_name((.@ele_select ? .@UMOB_ELETYPE:.UMOB_ELETYPE)) +"^000000 Lv. ^FF0000"+ (.@UMOB_ELELEVEL ? .@UMOB_ELELEVEL:.UMOB_ELELEVEL);
+//		mes "สแตก : ";
+//		mes "=======================";
+//		mes "Str : ^FF0000"+ (.@UMOB_STR ? .@UMOB_STR:.UMOB_STR) +"^000000    Agi : ^FF0000"+ (.@UMOB_AGI ? .@UMOB_AGI:.UMOB_AGI) +"^000000    Vit : ^FF0000"+ (.@UMOB_VIT ? .@UMOB_VIT:.UMOB_VIT);
+//		mes "Int : ^FF0000"+ (.@UMOB_INT ? .@UMOB_INT:.UMOB_INT) +"^000000    Dex : ^FF0000"+ (.@UMOB_DEX ? .@UMOB_DEX:.UMOB_DEX) +"^000000    Luk : ^FF0000"+ (.@UMOB_LUK ? .@UMOB_LUK:.UMOB_LUK);
+//		mes "Def : ^FF0000"+ (.@UMOB_DEF ? .@UMOB_DEF:.UMOB_DEF) +"^000000    Mdef : ^FF0000"+ (.@UMOB_MDEF ? .@UMOB_MDEF:.UMOB_MDEF);
+//		mes "Res : ^FF0000"+ (.@UMOB_RES ? .@UMOB_RES:.UMOB_RES) +"^000000    Mres : ^FF0000"+ (.@UMOB_MRES ? .@UMOB_MRES:.UMOB_MRES);
+//		next;
+//		switch(select("- ขนาด [ ^ff0000"+(.@size_select ? get_size_name(.@UMOB_SIZE):get_size_name(.UMOB_SIZE))+"^000000 ]:- เลเวล [ ^ff0000"+(.@UMOB_LEVEL ? .@UMOB_LEVEL:.UMOB_LEVEL)+"^000000 ]:- เผ่า [ ^ff0000"+(.@race_select ? get_race_name(.@UMOB_RACE):get_race_name(.UMOB_RACE))+"^000000 ]:- ธาตุ [ ^ff0000"+(.@ele_select ? get_ele_name(.@UMOB_ELETYPE):get_ele_name(.UMOB_ELETYPE))+" Lv "+(.@UMOB_ELELEVEL ? .@UMOB_ELELEVEL:.UMOB_ELELEVEL)+"^000000 ]:- สแตค:^FF0000ยกเลิก^000000:^0000ffยืนยันการปรับแต่ง^000000")) {
+//		case 1:
+//			.@UMOB_SIZE = select("- ขนาดเล็ก:- ขนาดกลาง:- ขนาดใหญ่")-1;
+//			.@size_select = true;
+//			break;
+//		case 2:
+//			mes "ใส่เลเวล (1-"+.maxlv+"):";
+//			next;
+//			input .@UMOB_LEVEL, 1, .maxlv;
+//			break;
+//		case 3:
+//			mes "เผ่า:";
+//			next;
+//			.@UMOB_RACE = select("- Formless:- Undead:- Brute:- Plant:- Insect:- Fish:- Demon:- Demihuman:- Angel:- Dragon:- Player") - 1;
+//			.@race_select = true;
+//			break;
+//		case 4:
+//			mes "เลือกธาตุ:";
+//			next;
+//			.@UMOB_ELETYPE = select("- Neutral:- Water:- Earth:- Fire:- Wind:- Poison:- Holy:- Shadow:- Ghost:- Undead") - 1;
+//			.@ele_select = true;
+//			mes "เลือกเลเวลธาตุ:";
+//			next;
+//			.@UMOB_ELELEVEL = select("Lv 1:Lv 2:Lv 3:Lv 4");
+//			break;
+//		case 5:
+//			mes "เลือกสแตก:";
+//			next;
+//			switch(select("- STR [ ^ff0000"+(.@UMOB_STR ? .@UMOB_STR:.UMOB_STR)+"^000000 ]:- AGI [ ^ff0000"+(.@UMOB_AGI ? .@UMOB_AGI:.UMOB_AGI)+"^000000 ]:- VIT [ ^ff0000"+(.@UMOB_VIT ? .@UMOB_VIT:.UMOB_VIT)+"^000000 ]:- INT [ ^ff0000"+(.@UMOB_INT ? .@UMOB_INT:.UMOB_INT)+"^000000 ]:- DEX [ ^ff0000"+(.@UMOB_DEX ? .@UMOB_DEX:.UMOB_DEX)+"^000000 ]:- LUK [ ^ff0000"+(.@UMOB_LUK ? .@UMOB_LUK:.UMOB_LUK)+"^000000 ]:- DEF [ ^ff0000"+(.@UMOB_DEF ? .@UMOB_DEF:.UMOB_DEF)+"^000000 ]:- MDEF [ ^ff0000"+(.@UMOB_MDEF ? .@UMOB_MDEF:.UMOB_MDEF)+"^000000 ]:- RES [ ^ff0000"+(.@UMOB_RES ? .@UMOB_RES:.UMOB_RES)+"^000000 ]:- MRES [ ^ff0000"+(.@UMOB_MRES ? .@UMOB_MRES:.UMOB_MRES)+"^000000 ]")) {
+//				case 1: .@data$ = "STR"; break;
+//				case 2: .@data$ = "AGI"; break;
+//				case 3: .@data$ = "VIT"; break;
+//				case 4: .@data$ = "INT"; break;
+//				case 5: .@data$ = "DEX"; break;
+//				case 6: .@data$ = "LUK"; break;
+//				case 7: .@data$ = "DEF"; break;
+//				case 8: .@data$ = "MDEF"; break;
+//				case 9: .@data$ = "RES"; break;
+//				case 10: .@data$ = "MRES"; break;
+//			}
+//			mes "ใส่จำนวนสแตก (1 - "+.max_stat+")";
+//			next;
+//			input .@val, 1, .max_stat;
+//			setd ".@UMOB_"+.@data$, .@val;
+//			break;
+//		case 6:
+//			cutin "ex_se_happycloud03.png",2;
+//			mes "ขอให้สนุกกับหุ่นไม้ขอข้า";
+//			next;
+//			cutin "",255;
+//			mes "แล้วเจอกัน";
+//			end;
+//			input .@val;
+//			if ( (.@name_english$ = getmonsterinfo(.@val, MOB_NAME)) == "null" ) {
+//				mes "ไม่พบมอนสเตอร์เลข "+.@val+" ในระบบ";
+//				next;
+//				break;
+//			}
+//			query_sql("SELECT `element_level` FROM `"+(checkre(0) ? "mob_db_re":"mob_db")+"` WHERE `id` = '"+.@val+"'", .@UMOB_ELELEVEL);
+//			.@UMOB_LEVEL = getmonsterinfo(.@val, MOB_LV);
+//			.@UMOB_SIZE = getmonsterinfo(.@val, MOB_SIZE);
+//			.@UMOB_RACE = getmonsterinfo(.@val, MOB_RACE);
+//			.@UMOB_ELETYPE = getmonsterinfo(.@val, MOB_ELEMENT);
+//			.@UMOB_DEF = getmonsterinfo(.@val, MOB_DEF);
+//			.@UMOB_MDEF = getmonsterinfo(.@val, MOB_MDEF);
+//			.@UMOB_STR = getmonsterinfo(.@val, MOB_STR);
+//			.@UMOB_AGI = getmonsterinfo(.@val, MOB_AGI);
+//			.@UMOB_VIT = getmonsterinfo(.@val, MOB_VIT);
+//			.@UMOB_INT = getmonsterinfo(.@val, MOB_INT);
+//			.@UMOB_DEX = getmonsterinfo(.@val, MOB_DEX);
+//			.@UMOB_LUK = getmonsterinfo(.@val, MOB_LUK);
+//			.@size_select = 1; 
+//			.@race_select = 1;
+//			.@ele_select = 1;
+//			.@UMOB_LEVEL = getmonsterinfo(.@val, MOB_LV);
+//			mes "ข้อมูลมอนเตอร์ที่จำลองมาใส่กระสอบทราย";
+//			mes "ชื่อมอนเตอร์  : ^0000FF"+.@name_english$+"^000000";
+//			mes "รหัสมอนเตอร์ : ^FF0000"+.@val+"^000000";
+//			mes "เลเวลธาตุ : ^FF0000"+(.@UMOB_ELELEVEL ? .@UMOB_ELELEVEL : 1)+"^000000"; 
+//			next;
+//			break;
+//	
+//		default: // Finalize
+//			.@done = true;
+//			break;
+//		}
+//	} while ( !.@done );
+//	cutin "ex_se_happycloud02.png",2;
+//	mes "เจ้าลองตรวจสอบข้อมูลหุ่นไม้ ที่เจ้าอยากต่อสู้ด้วยก่อนเรียกหุ่นไม้ตัวใหม่มา";
+//	mes "ขนาด : ^FF0000"+ get_size_name((.@size_select ? .@UMOB_SIZE:.UMOB_SIZE));
+//	mes "เลเวล : ^FF0000"+ (.@UMOB_LEVEL ? .@UMOB_LEVEL:.UMOB_LEVEL);
+//	mes "เผ่า : ^FF0000"+ get_race_name((.@race_select ? .@UMOB_RACE:.UMOB_RACE));
+//	mes "ธาตุ : ^FF0000"+ get_ele_name((.@ele_select ? .@UMOB_ELETYPE:.UMOB_ELETYPE)) +"^000000 Lv. ^FF0000"+ (.@UMOB_ELELEVEL ? .@UMOB_ELELEVEL:.UMOB_ELELEVEL);
+//	mes "สแตก : ";
+//	mes "=======================";
+//	mes "Str : ^FF0000"+ (.@UMOB_STR ? .@UMOB_STR:.UMOB_STR) +"^000000    Agi : ^FF0000"+ (.@UMOB_AGI ? .@UMOB_AGI:.UMOB_AGI) +"^000000    Vit : ^FF0000"+ (.@UMOB_VIT ? .@UMOB_VIT:.UMOB_VIT);
+//	mes "Int : ^FF0000"+ (.@UMOB_INT ? .@UMOB_INT:.UMOB_INT) +"^000000    Dex : ^FF0000"+ (.@UMOB_DEX ? .@UMOB_DEX:.UMOB_DEX) +"^000000    Luk : ^FF0000"+ (.@UMOB_LUK ? .@UMOB_LUK:.UMOB_LUK);
+//	mes "Def : ^FF0000"+ (.@UMOB_DEF ? .@UMOB_DEF:.UMOB_DEF) +"^000000    Mdef : ^FF0000"+ (.@UMOB_MDEF ? .@UMOB_MDEF:.UMOB_MDEF);
+//	mes "Res : ^FF0000"+ (.@UMOB_RES ? .@UMOB_RES:.UMOB_RES) +"^000000    Mres : ^FF0000"+ (.@UMOB_MRES ? .@UMOB_MRES:.UMOB_MRES);
+//	next;
+//	if (select("- ^0000FFเรียกคนใหม่^000000:- ^FF0000ยกเลิก^000000") == 2) {
+//        cutin "ex_se_happycloud03.png",2;
+//		mes "ขอให้สนุกกับหุ่นไม้ขอข้า";
+//		next;
+//        cutin "",255;
+//		mes "แล้วเจอกัน";
+//		end;
+//	}
+//
+//	.UMOB_SIZE = (.@size_select) ? .@UMOB_SIZE:.UMOB_SIZE;
+//	.UMOB_LEVEL = (.@UMOB_LEVEL) ? .@UMOB_LEVEL:.UMOB_LEVEL;
+//	.UMOB_RACE = (.@race_select) ? .@UMOB_RACE:.UMOB_RACE;
+//	.UMOB_ELETYPE = (.@ele_select) ? .@UMOB_ELETYPE:.UMOB_ELETYPE;
+//	.UMOB_ELELEVEL = (.@ele_select || .@UMOB_ELELEVEL) ? .@UMOB_ELELEVEL : .UMOB_ELELEVEL;
+//	.UMOB_STR = (.@UMOB_STR) ? .@UMOB_STR:.UMOB_STR;
+//	.UMOB_AGI = (.@UMOB_AGI) ? .@UMOB_AGI:.UMOB_AGI;
+//	.UMOB_VIT = (.@UMOB_VIT) ? .@UMOB_VIT:.UMOB_VIT;
+//	.UMOB_INT = (.@UMOB_INT) ? .@UMOB_INT:.UMOB_INT;
+//	.UMOB_DEX = (.@UMOB_DEX) ? .@UMOB_DEX:.UMOB_DEX;
+//	.UMOB_LUK = (.@UMOB_LUK) ? .@UMOB_LUK:.UMOB_LUK;
+//	.UMOB_DEF = (.@UMOB_DEF) ? .@UMOB_DEF:.UMOB_DEF;
+//	.UMOB_MDEF = (.@UMOB_MDEF) ? .@UMOB_MDEF:.UMOB_MDEF;
+//	.UMOB_RES = (.@UMOB_RES) ? .@UMOB_RES:.UMOB_RES;
+//	.UMOB_MRES = (.@UMOB_MRES) ? .@UMOB_MRES:.UMOB_MRES;
+//	killmonster strnpcinfo(4),strnpcinfo(0)+"::OnMyMobDead";
+//	donpcevent strnpcinfo(0)+"::OnMyMobDead";
+//	mes "ข้าเรียนหุ่นไม้ตัวใหม่มาให้เจ้าแล้ว";
+//	close2;
+//	cutin "",255;
+//	end;
+//	
+//OnInit:
+//	// Max level players can input
+//	.maxlv = 300; 
+//
+//	// Max stats players can input 
+//	.max_stat = 2000;
+//	
+//	// Max hp - don't change if you dont know what you are doing
+//	.UMOB_MAXHP = 2000000000;
+//
+//	// Default values on initial spawn
+//	.UMOB_SIZE = 1;
+//	.UMOB_LEVEL = 200;
+//	.UMOB_RACE = 0;
+//	.UMOB_ELETYPE = 0;
+//	.UMOB_ELELEVEL = 1;
+//	.UMOB_STR = 200;
+//	.UMOB_AGI = 200;
+//	.UMOB_VIT = 200;
+//	.UMOB_INT = 200;
+//	.UMOB_DEX = 200;
+//	.UMOB_LUK = 200;
+//	.UMOB_DEF = 200;
+//	.UMOB_MDEF = 200;
+//	.UMOB_RES = 200;
+//	.UMOB_MRES = 200;
+//
+//OnMyMobDead:
+//	getunitdata(getnpcid(0), .@d);
+//	monster strnpcinfo(4),.@d[UNPC_X] + 5,.@d[UNPC_Y] - 5,"หุ่นไม้ 1%",(!checkre(0))?1905:21087,1,strnpcinfo(0)+"::OnMyMobDead";
+//	.@dupid = atoi(strnpcinfo(2));
+//	.gid[.@dupid] = $@mobid[0];
+//	.mhp[.@dupid] = .UMOB_MAXHP;
+//	setunitdata $@mobid[0], UMOB_LOOKDIR, 0; 
+//	setunitdata .gid[.@dupid],UMOB_MODE,.@d[UMOB_MODE]|0x4000000|0x0200000; // Set MD_STATUS_IMMUNE (0x4000000) because EDP/burn/%MHP based status can skew the DPS counter so much.
+//	setunitdata .gid[.@dupid],UMOB_MAXHP,.UMOB_MAXHP;
+//	setunitdata .gid[.@dupid],UMOB_SIZE,.UMOB_SIZE;
+//	setunitdata .gid[.@dupid],UMOB_LEVEL,.UMOB_LEVEL;
+//	setunitdata .gid[.@dupid],UMOB_RACE,.UMOB_RACE;
+//	setunitdata .gid[.@dupid],UMOB_ELETYPE,.UMOB_ELETYPE;
+//	setunitdata .gid[.@dupid],UMOB_ELELEVEL,.UMOB_ELELEVEL;
+//	setunitdata .gid[.@dupid],UMOB_STR,.UMOB_STR;
+//	setunitdata .gid[.@dupid],UMOB_AGI,.UMOB_AGI;
+//	setunitdata .gid[.@dupid],UMOB_VIT,.UMOB_VIT;
+//	setunitdata .gid[.@dupid],UMOB_INT,.UMOB_INT;
+//	setunitdata .gid[.@dupid],UMOB_DEX,.UMOB_DEX;
+//	setunitdata .gid[.@dupid],UMOB_LUK,.UMOB_LUK;
+//	setunitdata .gid[.@dupid],UMOB_DEF,.UMOB_DEF;
+//	setunitdata .gid[.@dupid],UMOB_MDEF,.UMOB_MDEF;
+//	setunitdata .gid[.@dupid],UMOB_RES,.UMOB_RES;
+//	setunitdata .gid[.@dupid],UMOB_MRES,.UMOB_MRES;
+//	initnpctimer;
+//	end;
+//	
+//OnTimer5000:
+//	.@dupid = atoi(strnpcinfo(2));
+//	if(unitexists(.gid[.@dupid])){
+//		getunitdata(.gid[.@dupid],.@d);
+//		.@diff = (.mhp[.@dupid] - .@d[UMOB_HP]);
+//		if(.@diff > 0){
+//			npctalk "เจ้าทำดาเมจใส่หุ่นไม้ 1% ของข้าได้ " + F_InsertComma(.@diff/5) + " ภายใน 5 วินาที";
+//			setunitdata .gid[.@dupid],UMOB_HP,.mhp[.@dupid];
+//			specialeffect EF_HEAL;
+//		}
+//	}
+//	initnpctimer;
+//
+//	function	get_size_name	{
+//		switch ( getarg(0) ) {
+//			case 0 : .@val$ = "Small"; break;
+//			case 1 : .@val$ = "Medium"; break;
+//			case 2 : .@val$ = "Large"; break;
+//		}
+//		return .@val$;
+//	}
+//	
+//	function	get_race_name	{
+//		switch ( getarg(0) ) {
+//			case 0: .@val$ = "Formless"; break;
+//			case 1: .@val$ = "Undead"; break;
+//			case 2: .@val$ = "Brute"; break;
+//			case 3: .@val$ = "Plant"; break;
+//			case 4: .@val$ = "Insect"; break;
+//			case 5: .@val$ = "Fish"; break;
+//			case 6: .@val$ = "Demon"; break;
+//			case 7: .@val$ = "Demihuman"; break;
+//			case 8: .@val$ = "Angel"; break;
+//			case 9: .@val$ = "Dragon"; break;
+//			case 10: .@val$ = "Player"; break;
+//		}
+//		return .@val$;
+//	}
+//	
+//	function	get_ele_name	{
+//		switch ( getarg(0) ) {
+//			case 0: .@val$ = "Neutral"; break;
+//			case 1: .@val$ = "Water"; break;
+//			case 2: .@val$ = "Earth"; break;
+//			case 3: .@val$ = "Fire"; break;
+//			case 4: .@val$ = "Wind"; break;
+//			case 5: .@val$ = "Poison"; break;
+//			case 6: .@val$ = "Holy"; break;
+//			case 7: .@val$ = "Shadow"; break;
+//			case 8: .@val$ = "Ghost"; break;
+//			case 9: .@val$ = "Undead"; break;
+//		}
+//		return .@val$;
+//	}
+//}
+//
+//jro_kuma,171,143,3	duplicate(ครูฝึก#00)	ครูฝึก#11	10437
+//jro_kuma,152,143,5	duplicate(ครูฝึก#0)	ครูฝึก#1	10437
+//prontera,224,70,0	duplicate(Set Parameters#0)	Set Parameters#2	844
+//prontera,216,58,0	duplicate(Set Parameters#0)	Set Parameters#3	844
+//prontera,224,58,0	duplicate(Set Parameters#0)	Set Parameters#4	844
+
+jro_kuma,171,143,3	script	ครูฝึก#00	10437,{
+	ignoretimeout 1;
+	cutin "ex_se_happycloud01.png",2;
+	mes "Level: 200  Hp: 2,000,000,000";
+	mes "All Stats: 200";
+	mes "Def: 2000  MDef: 2000";
+	mes "Res: 2000  MRes: 2000";
+	mes "ขนาด: ^FF26F5Medium^000000  เผ่า: ^006400Formless^000000";
+	mes "ธาตุ: ^C426FFNeutral Lv1^000000  ประเภท: ^0040B6Boss^000000";
+	next;
+	
+	if (select("- เรียกหุ่นไม้ตัวใหม่:- ยกเลิก") == 1) {
+		killmonster strnpcinfo(4), strnpcinfo(0)+"::OnMyMobDead";
+		donpcevent strnpcinfo(0)+"::OnMyMobDead";
+		cutin "ex_se_happycloud03.png",2;
+		mes "เรียกหุ่นไม้ตัวใหม่เรียบร้อยแล้ว";
+		next;
+		cutin "",255;
+		close;
+	} else {
+		cutin "ex_se_happycloud03.png",2;
+		mes "ขอให้สนุกกับการซ้อมครับ";
+		next;
+		cutin "",255;
+		close;
+	}
+
+OnInit:
+	.target_mob_id = 21088;
+	donpcevent strnpcinfo(0)+"::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	.@dupid = atoi(strnpcinfo(2));
+	
+	// ถ้ามอนสเตอร์ตายเพราะโดนตีจนเลือดหมด (ดาเมจเกิน Max HP ก่อนครบ 3 วิ)
+	if (unitexists(.gid[.@dupid])) {
+		getunitdata(.gid[.@dupid], .@d);
+		.@max_hp = .@d[UMOB_MAXHP];
+		.@current_hp = .@d[UMOB_HP];
+		.@diff = .@max_hp - .@current_hp;
+		
+		// ถ้ามีความเสียหายเกิดขึ้นก่อนตาย ให้ประกาศดาเมจครั้งสุดท้ายทันที
+		if (.@diff > 0) {
+			npctalk "เจ้าทำดาเมจใส่หุ่นไม้ได้ " + F_InsertComma(.@diff) + " (หุ่นพังทลายลง!)";
+		}
+	}
+
+	// หยุด Timer ตัวเก่าก่อนเพื่อไม่ให้เวลาตีกัน
+	stopnpctimer;
+
+	// สปอนมอนสเตอร์ ID 21088 ตัวใหม่
+	getunitdata(getnpcid(0), .@d_npc);
+	monster strnpcinfo(4), .@d_npc[UNPC_X] - 5, .@d_npc[UNPC_Y] + 5, "หุ่นไม้ 0.1%", .target_mob_id, 1, strnpcinfo(0)+"::OnMyMobDead";
+	
+	.gid[.@dupid] = $@mobid[0];
+	setunitdata $@mobid[0], UMOB_LOOKDIR, 1; 
+	
+	// เริ่มจับเวลาใหม่ทุกๆ 3 วินาที
+	initnpctimer;
+	end;
+	
+OnTimer3000:
+	.@dupid = atoi(strnpcinfo(2));
+	if (unitexists(.gid[.@dupid])) {
+		getunitdata(.gid[.@dupid], .@d);
+		
+		.@max_hp = .@d[UMOB_MAXHP];
+		.@current_hp = .@d[UMOB_HP];
+		.@diff = .@max_hp - .@current_hp;
+		
+		if (.@diff > 0) {
+			// ประกาศดาเมจรวมที่ทำได้ภายใน 3 วินาที
+			npctalk "เจ้าทำดาเมจใส่หุ่นไม้ได้ " + F_InsertComma(.@diff) + " ภายใน 3 วินาที";
+			
+			// รีเซ็ตเลือดมอนสเตอร์ให้กลับมาเต็ม (Max HP) เหมือนเดิม
+			setunitdata .gid[.@dupid], UMOB_HP, .@max_hp;
+			specialeffect EF_HEAL;
+		}
+	}
+	initnpctimer;
+	end;
+}
+
+jro_kuma,152,143,3	script	ครูฝึก#0	10437,{
+	ignoretimeout 1;
+	cutin "ex_se_happycloud01.png",2;
+	mes "Level: 200  Hp: 2,000,000,000";
+	mes "All Stats: 200";
+	mes "Def: 2000  MDef: 2000";
+	mes "Res: 2000  MRes: 2000";
+	mes "ขนาด: ^FF26F5Medium^000000  เผ่า: ^006400Formless^000000";
+	mes "ธาตุ: ^C426FFNeutral Lv1^000000  ประเภท: ^0040B6Boss^000000";
+	next;
+	
+	if (select("- เรียกหุ่นไม้ตัวใหม่:- ยกเลิก") == 1) {
+		killmonster strnpcinfo(4), strnpcinfo(0)+"::OnMyMobDead";
+		donpcevent strnpcinfo(0)+"::OnMyMobDead";
+		cutin "ex_se_happycloud03.png",2;
+		mes "เรียกหุ่นไม้ตัวใหม่เรียบร้อยแล้ว";
+		next;
+		cutin "",255;
+		close;
+	} else {
+		cutin "ex_se_happycloud03.png",2;
+		mes "ขอให้สนุกกับการซ้อมครับ";
+		next;
+		cutin "",255;
+		close;
+	}
+
+OnInit:
+	.target_mob_id = 21087;
+	donpcevent strnpcinfo(0)+"::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	.@dupid = atoi(strnpcinfo(2));
+	
+	// ถ้ามอนสเตอร์ตายเพราะโดนตีจนเลือดหมด (ดาเมจเกิน Max HP ก่อนครบ 3 วิ)
+	if (unitexists(.gid[.@dupid])) {
+		getunitdata(.gid[.@dupid], .@d);
+		.@max_hp = .@d[UMOB_MAXHP];
+		.@current_hp = .@d[UMOB_HP];
+		.@diff = .@max_hp - .@current_hp;
+		
+		// ถ้ามีความเสียหายเกิดขึ้นก่อนตาย ให้ประกาศดาเมจครั้งสุดท้ายทันที
+		if (.@diff > 0) {
+			npctalk "เจ้าทำดาเมจใส่หุ่นไม้ได้ " + F_InsertComma(.@diff) + " (หุ่นพังทลายลง!)";
+		}
+	}
+
+	// หยุด Timer ตัวเก่าก่อนเพื่อไม่ให้เวลาตีกัน
+	stopnpctimer;
+
+	// สปอนมอนสเตอร์ ID 21087 ตัวใหม่
+	getunitdata(getnpcid(0), .@d_npc);
+	monster strnpcinfo(4), .@d_npc[UNPC_X] + 5, .@d_npc[UNPC_Y] - 5, "หุ่นไม้ 1%", .target_mob_id, 1, strnpcinfo(0)+"::OnMyMobDead";
+	
+	.gid[.@dupid] = $@mobid[0];
+	setunitdata $@mobid[0], UMOB_LOOKDIR, 1; 
+	
+	// เริ่มจับเวลาใหม่ทุกๆ 3 วินาที
+	initnpctimer;
+	end;
+	
+OnTimer3000:
+	.@dupid = atoi(strnpcinfo(2));
+	if (unitexists(.gid[.@dupid])) {
+		getunitdata(.gid[.@dupid], .@d);
+		
+		.@max_hp = .@d[UMOB_MAXHP];
+		.@current_hp = .@d[UMOB_HP];
+		.@diff = .@max_hp - .@current_hp;
+		
+		if (.@diff > 0) {
+			// ประกาศดาเมจรวมที่ทำได้ภายใน 3 วินาที
+			npctalk "เจ้าทำดาเมจใส่หุ่นไม้ได้ " + F_InsertComma(.@diff) + " ภายใน 3 วินาที";
+			
+			// รีเซ็ตเลือดมอนสเตอร์ให้กลับมาเต็ม (Max HP) เหมือนเดิม
+			setunitdata .gid[.@dupid], UMOB_HP, .@max_hp;
+			specialeffect EF_HEAL;
+		}
+	}
+	initnpctimer;
+	end;
+}

@@ -1,0 +1,479 @@
+1@exse,42,66,3	script	Kafra Master	10435,{
+	//cutin "ex_sa_masterj01.png",2;
+	mes "สวัสดีเจ้าอยากให้ข้าช่วยอะไร";
+	next;
+    .@menu$ = "เซฟ:คลัง:สกิล:เช่า:กิลด์:สัตว์เลี้ยง โฮมุนครุส";
+    .@select = select(.@menu$);
+
+    switch(.@select) {
+        case 1:
+            specialeffect2 EF_BEGINASURA;
+            //cutin "ex_sa_masterj02.png",2;
+			next;
+            mes "^0000FFบันทึกเรียบร้อยแล้ว^000000";
+            savepoint "1@exse",37,63;
+            //cutin "",255;
+            end;
+
+        case 2:
+            //cutin "ex_sa_masterj03.png", 2;
+            mes "คลัง";
+            // เก็บค่าที่เลือกไว้ในตัวแปร .@storage_choice
+            .@storage_choice = select("คลังหลัก:คลังกิลด์:^990B0Bคลัง VIP 1:คลัง VIP 2:คลัง VIP 3:คลัง VIP 4:คลัง VIP 5:คลัง VIP 6:คลัง VIP 7:คลัง VIP 8:คลัง VIP 9^000000:Collection");
+			next;
+            switch(.@storage_choice) {
+                case 1:
+                    mes "^0000FFคลังหลัก^000000";
+                    close2;
+                    openstorage;
+                    //cutin "", 255;
+                    end;
+        
+                case 2:
+                    mes "^0000FFคลังกิลด์^000000";
+                    next;
+                    if (!getcharid(2)) { 
+                        mes "คุณไม่มีกิลด์";
+						//cutin "", 255;
+                        close;
+                    }
+                    close2;
+                    guildopenstorage;
+                    //cutin "", 255;
+                    end;
+        
+                default: // ตั้งแต่ Case 3 ถึง 11 (คลัง VIP 1-9)
+                    // 1. ตรวจสอบสถานะ VIP (เช่า 30 วัน)
+                    if (#VIP_Storage_Expire < gettimetick(2)) {
+                        mes "^FF0000คุณยังไม่ได้สมัครสมาชิกคลัง VIP^000000";
+                        mes "ต้องการเช่าใช้งานคลัง VIP 30 วัน";
+                        mes "ในราคา^0000FF 100 Cash ^000000หรือไม่?";
+                        next;
+                        if (select("สมัครสมาชิก:ยกเลิก") == 2) close;
+        
+                        if (#CASHPOINTS < 100) {
+                            mes "คุณมี Cash ไม่เพียงพอ";
+                            close;
+                        }
+        
+                        set #CASHPOINTS, #CASHPOINTS - 100;
+                        set #VIP_Storage_Expire, gettimetick(2) + 2592000;
+                        mes "สมัครสมาชิกคลัง VIP เรียบร้อยแล้ว!";
+                        next;
+                    }
+        
+                    // 2. ถ้าผ่านเงื่อนไข (เป็น VIP แล้ว) ให้เปิดคลังตามลำดับที่เลือก
+                    // คำนวณ Index ของคลัง (Case 3 คือคลัง 1, Case 4 คือคลัง 2...)
+                    .@vip_idx = .@storage_choice - 1; 
+                    
+                    mes "^0000FFคลัง VIP " + (.@vip_idx -1) + "^000000";
+                    dispbottom "สมาชิกคลัง VIP ของคุณจะหมดอายุใน: " + callfunc("Time2Str", #VIP_Storage_Expire);
+                    
+                    close2;
+                    openstorage2 .@vip_idx, STOR_MODE_GET|STOR_MODE_PUT;
+                    //cutin "", 255;
+                    end;
+					
+                case 12:
+                    mes "^0000FFCollection^000000";
+                    close2;
+                    openstorage2 1,STOR_MODE_GET|STOR_MODE_PUT;
+                    //cutin "", 255;
+                    end;
+            }
+        case 3:
+            //cutin "ex_sa_masterj03.png",2;
+            .@s_menu$ = "เพิ่มน้ำหนักขึ้นด้วย Gym Pass:รับสกิล Greed";
+            .@s_select = select(.@s_menu$);
+
+            if (.@s_select == 1) {
+                if (gympassmemory >= 10) { end; }
+                if (countitem(7776) > 0) { 
+                    set .@add_carry, gympassmemory + 1;
+                    delitem 7776, 1;
+                    set gympassmemory, .@add_carry;
+                    skill "ALL_INCCARRY", .@add_carry, SKILL_PERM_GRANT;
+                    specialeffect2 EF_EARTHSPIKE;
+                    specialeffect2 EF_DEVIL;
+                    specialeffect2 EF_COIN;
+                    specialeffect2 EF_SIGHTRASHER;
+                }
+                //cutin "",255;
+                end;
+            } else if (.@s_select == 2) {
+                skill "BS_GREED", 1, SKILL_PERM_GRANT;
+                specialeffect2 EF_MAGNUM2;
+                //cutin "",255;
+                end;
+            }
+            break;
+
+        case 4: // Rental Service
+            //cutin "ex_sa_masterj03.png",2;
+            // ยุบเหลือ 3 ตัวเลือก: 1. Cart / 2. Peco & Dragon / 3. Falcon
+            .@r_select = select("เช่ารถเข็น:เช่าสัตว์ขี่:เช่านก");
+
+            if (.@r_select == 1) { 
+                if (!getskilllv("MC_PUSHCART") || checkcart()) {
+                    //cutin "",255;
+                    end;
+                }
+				specialeffect2 EF_BASH3D2;
+                setcart;
+                //cutin "",255;
+                end;
+
+            } else if (.@r_select == 2) { 
+                // เช็คเงื่อนไขพื้นฐาน (ต้องมีสกิลขี่ และยังไม่ได้ขี่อะไรอยู่)
+                if (!getskilllv("KN_RIDING") || ismounting() || checkdragon()) {
+                    //cutin "",255;
+                    end;
+                }
+                
+                // ถ้าเป็น Dragon Knight (4252) หรือ Rune Knight ให้ใช้มังกร
+                if (Class == 4252 || Class == 4060 || Class == 4054 || (eaclass() & EAJ_THIRDMASK) == EAJ_RUNE_KNIGHT) {
+                    // ต้องมีสกิล RK_DRAGONTRAINING ถึงจะใช้คำสั่ง setdragon ได้
+                    if (getskilllv("RK_DRAGONTRAINING") > 0) {
+						specialeffect2 EF_BASH3D2;
+                        setdragon;
+                    }
+                } else {
+                    specialeffect2 EF_BASH3D2;
+                    setriding;
+                }
+                //cutin "",255;
+                end;
+
+            } else if (.@r_select == 3) { 
+                if (!getskilllv("HT_FALCON") || checkfalcon()) {
+                    //cutin "",255;
+                    end;
+                }
+				specialeffect2 EF_BASH3D2;
+                setfalcon;
+                //cutin "",255;
+                end;
+            }
+            break;
+			
+        case 5: // Guild Service
+            //cutin "ex_sa_masterj03.png",2;
+            .@g_select = select("สร้างกิลด์:เพิ่มเลเวลกิล");
+
+            if (.@g_select == 1) { 
+                if (getcharid(2)) {
+                    mes "คุณเป็นสมาชิกของกิลด์อยู่แล้ว";
+                    //cutin "",255;
+                    close;
+                }
+                if (Zeny < 10000000) {
+                    mes "คุณต้องมีเงิน ^FF000010,000,000 Zeny^000000 ";
+                    mes "ถึงจะสามารถสร้างกิลด์ได้";
+                    //cutin "",255;
+                    close;
+                }
+
+                mes "โปรดใส่ชื่อกิลด์ของคุณ";
+                input .@guild_name$; 
+
+                if (.@guild_name$ == "") {
+                    mes "^FF0000ชื่อกิลด์นี้ถูกใช้งานแล้ว^000000";
+                    mes "โปรดใช้ชื่ออี่น";
+                    //cutin "",255;
+                    close;
+                }
+
+                // หักเงินก่อน
+                set Zeny, Zeny - 10000000;
+                
+                // สั่งสร้างกิลด์
+                atcommand "@guild " + .@guild_name$;
+                
+                // หน่วงเวลาเล็กน้อยเพื่อให้ระบบ Database อัปเดต (สำคัญมาก)
+                sleep2 500; 
+
+                // เช็คว่ามี Guild ID หรือยัง (ถ้าไม่มีแปลว่าสร้างไม่สำเร็จ/ชื่อซ้ำ)
+                if (getcharid(2) == 0) {
+                    set Zeny, Zeny + 10000000; // คืนเงิน
+                    mes "สร้างกิลด์ไม่สำเร็จ";
+                    mes "ชื่อกิลด์ ^FF0000" + .@guild_name$ + "^000000 นี้ถูกใช้งานแล้ว";
+                    //cutin "",255;
+                    close;
+                }
+                
+                mes "ชื่อกิลด์ของคุณคือ ^0000FF" + .@guild_name$ + "^000000 สร้างเสร็จเรียบร้อย";
+				specialeffect2 EF_COLORPAPER;
+                //cutin "",255;
+                close;
+
+
+            } else if (.@g_select == 2) { 
+                // Check if character has a guild
+                if (getcharid(2) == 0) {
+                    mes "คุณต้องเป็นสมาชิกของกิลด์จึงจะใช้บริการนี้ได้";
+                    //cutin "",255;
+                    close;
+                }
+
+                // ใช้ atcommand แทน query_sql เพื่อให้เซิร์ฟเวอร์อัปเดตค่าทันที
+                atcommand "@glevel 100"; 
+                
+                mes "เลเวลกิลด์ของคุณได้รับการเพิ่มให้เต็มแล้ว";
+                //cutin "",255;
+                close;
+            }
+            break;
+			
+		case 6:
+			mes "ต้องการให้ข้าช่วยดูแล";
+			mes "เด็กๆ ของท่านในด้านไหนดีละ";
+			next;
+			
+			set .@menu, select("ดูแลพื้นฐาน (สัตว์เลี้ยง/โฮมุน):"
+							 + "วิวัฒนาการโฮมุนครุส:"
+							 + "กลายพันธุ์โฮมุนครุส:"
+							 + "ไว้วันหลังนะ");
+
+			// --- 1. ดูแลพื้นฐาน ---
+			if (.@menu == 1) {
+				set .pet_ok, 0;
+				set .hom_ok, 0;
+
+				if (getpetinfo(PETINFO_INTIMATE) > 0) { 
+					atcommand "@petfriendly 1000";
+					atcommand "@pethungry 100";
+					set .pet_ok, 1;
+				}
+
+				if (gethominfo(0) > 0) { 
+					atcommand "@homfriendly 1000";
+					atcommand "@homhungry 100";
+					atcommand "@homlevel 250"; 
+					set .hom_ok, 1;
+				}
+
+				if (.pet_ok) mes "สัตว์เลี้ยง: ^0000FFสนิท/อิ่ม เรียบร้อย^000000";
+				if (.hom_ok) mes "โฮมุนครุส: ^0000FFสนิท/อิ่ม/เลเวลเต็ม เรียบร้อย^000000";
+				if (!.pet_ok && !.hom_ok) mes "^FF0000*กรุณาเรียกพวกมันออกมาก่อน*^000000";
+				else specialeffect2 EF_ANGEL2;
+				//cutin "",255;
+				close;
+			}
+
+			// --- 2. วิวัฒนาการ (Evolve) ---
+			if (.@menu == 2) {
+				if (gethominfo(0) <= 0) {
+					mes "เจ้าต้องเรียกโฮมุนครุสออกมาก่อน";
+					close;
+				}
+				mes "ฉันจะทำการวิวัฒนาการให้เดี๋ยวนี้!";
+				atcommand "@homevolution";
+				//cutin "",255;
+				close;
+			}
+
+			// --- 3. กลายพันธุ์ (Mutate / Homunculus S) ---
+			if (.@menu == 3) {
+				if (gethominfo(0) <= 0) {
+					mes "เจ้าต้องเรียกโฮมุนครุสออกมาก่อน";
+					//cutin "",255;
+					close;
+				}
+				mes "ต้องการให้กลายเป็นสายไหนดีละ";
+				//cutin "",255;
+				next;
+				
+				// เมนูย่อยสำหรับ Homunculus S
+				set .@s_type, select("Eira:"
+								   + "Bayeri:"
+								   + "Sera:"
+								   + "Dieter:"
+								   + "Eleanor:"
+								   + "ยกเลิก");
+				
+				if (.@s_type == 6)  close;
+
+				// ใช้คำสั่ง @hommutate ตามด้วย ID ของ Homunculus S
+				// 6048: Eira, 6049: Bayeri, 6050: Sera, 6051: Dieter, 6052: Eleanor
+				setarray .hom_s_ids[1], 6048, 6049, 6050, 6051, 6052;
+				atcommand "@hommutate " + .hom_s_ids[.@s_type];
+				
+				mes "การกลายพันธุ์เสร็จสิ้น!";
+				close;
+			}
+
+			// --- 4. ปิดเมนู ---
+			if (.@menu == 4) {
+				mes "รับทราบครับ แล้วเจอกันใหม่!";
+				//cutin "",255;
+				close;
+			}
+		}
+//OnInit:
+//    delwaitingroom; 
+//    waitingroom "  Kafra Master",0;
+    end;
+}
+
+// Duplicates
+//============================================================
+jro_kuma,185,103,5	duplicate(Kafra Master)	Kafra Master#jro_kuma1	10435
+jro_kuma,139,103,3	duplicate(Kafra Master)	Kafra Master#jro_kuma2	10435
+jro_kuma,153,149,5	duplicate(Kafra Master)	Kafra Master#jro_kuma3	10435
+6@tower,13,90,5	duplicate(Kafra Master)	Kafra Master#6@tower	10435
+1@tower,46,362,5	duplicate(Kafra Master)	Kafra Master#1@tower	10435
+1@ch1a,82,147,5	duplicate(Kafra Master)	Kafra Master#1@ch1a	31225
+
+// รูปแบบ: เมือง,พิกัดX,พิกัดY,ทิศทาง	script	ชื่อ NPC	ID รูปลักษณ์,{
+jro_kuma,172,44,4	script	เจ้าหน้าที่นำทาง	758,{
+
+
+    mes "ยินดีต้อนรับ ท่านนักผจญภัย";
+    mes "มีอะไรให้ฉันรับใช้หรือไม่";
+    next;
+    
+    if (select("นำทางฉันไปที่พักหน่อย:ไม่เป็นไรครับ") == 2) {
+        mes "ขอเป็นวันที่ดี";
+        close;
+    }
+
+    mes "ท่านคือนักผจญภัยหน้าใหม่สินะ";
+    mes "เดียวฉันจะพาท่านไปยังที่พักเดียวนี้และ";
+    close2;
+    message strcharinfo(0), "ไปยังบ้านพัก";
+	specialeffect2 EF_READYPORTAL;
+	sleep2 2000;
+    warp "jro_kuma",210,131;
+    end;
+}
+-	script	VIP_Login_Manager	-1,{
+OnPCLoginEvent:
+    // ใช้ vip_status(0) เพื่อเช็คว่ายังมีเวลา VIP เหลือในระบบหรือไม่
+    if (vip_status(0)) {
+        // ถ้ามีเวลาเหลือ แต่ Group ยังไม่ใช่ 5 ให้ปรับเป็น 5
+        if (getgroupid() != 5) {
+            atcommand "@adjgroup 5";
+            dispbottom "Your VIP permissions (Group 5) are active.";
+        }
+    } else {
+        // ถ้าเวลาหมดแล้ว แต่ Group ยังค้างเป็น 5 ให้ปรับกลับเป็น 0
+        if (getgroupid() == 5) {
+            atcommand "@adjgroup 0";
+            dispbottom "Your VIP status has expired. Group returned to Player.";
+        }
+    }
+    end;
+}
+
+
+//============================================================
+// market
+//============================================================
+1@exse	mapflag	novending
+1@exse	mapflag	nobuyingstore
+1@exse	mapflag	nobranch
+
+jro_kuma	mapflag	nobranch
+
+//============================================================
+// damage
+//============================================================
+//1@exse	mapflag	skill_damage	all,1,-99,-99,-99,0
+jro_kuma	mapflag	skill_damage	all,1,-99,-99,-99,0
+jro_kuma	mapflag	attack_damage	-99
+martialarts	mapflag	skill_damage	all,1,-99,-99,-99,0
+martialarts	mapflag	attack_damage	-99
+
+jro_kuma,197,137	boss_monster	test1	23841,1,10000,0,0
+//hero_in2,150,110	boss_monster	test1	1288,1,5000,0,0
+//hero_in2,150,109	boss_monster	test1	1288,1,5000,0,0
+//hero_in2,150,108	boss_monster	test1	1288,1,5000,0,0
+//hero_in2,150,107	boss_monster	test1	1288,1,5000,0,0
+//hero_in2,150,106	boss_monster	test1	1288,1,5000,0,0
+
+
+
+
+1@exse,38,40	boss_monster	Neutral Lv1	21077,1,5000,0,0
+1@exse,38,34	boss_monster	Poison Lv1	21082,1,5000,0,0
+1@exse,38,28	boss_monster	Ghost Lv1	21085,1,5000,0,0
+
+1@exse,55,40	boss_monster	Holy Lv1	21083,1,5000,0,0
+1@exse,55,34	boss_monster	Dark Lv1	21084,1,5000,0,0
+1@exse,55,28	boss_monster	Undead Lv1	21086,1,5000,0,0
+
+
+
+prontera,0,0,0	script	GM_Map_Restrict	-1,{
+	OnPCLoginEvent:
+	OnPCMapChangeEvent:
+		// ทำงานเฉพาะ GM Group ID: 4 เท่านั้น
+		if (getgmlevel() == 4 || getgroupid() == 4) {
+			
+			set .@map$, strcharinfo(3);
+			
+			// ถ้าแมพปัจจุบัน "ไม่ใช่" 3 แมพนี้ ให้ดีดกลับทันที
+			if (.@map$ != "jro_kuma" && .@map$ != "1@exse" && .@map$ != "payon") {
+				dispbottom "[GM Security] ไม่อนุญาตให้ออกนอกพื้นที่ที่กำหนด";
+				warp "jro_kuma", 165, 140;
+			}
+		}
+		end;
+}
+
+
+
+// --------------------------------------------------
+//	วาปหมู่บ้าน
+// --------------------------------------------------
+jro_kuma,210,134,0	script	#warp_01	GATE_SKYBLUE,2,2,{
+    warp "1@exse",47,29;
+    end;
+}
+1@exse,47,21,0	script	#warp_02	GATE_SKYBLUE,2,2,{
+    warp "jro_kuma",210,131;
+    end;
+}
+1@exse,23,48,0	script	#วาปหมู่บ้านซ้ายใน	HIDDEN_WARP_NPC,3,1,{
+	end;
+OnTouch:
+	specialeffect2 EF_FLOWERCAST;
+	setpcblock PCBLOCK_NPC, true;
+	sleep2 1000;
+	setpcblock PCBLOCK_NPC, false;
+	warp "jro_kuma",197,147;
+	end;
+}
+
+jro_kuma,202,143,0	script	#วาปหมู่บ้านซ้ายนอก	HIDDEN_WARP_NPC,3,1,{
+	end;
+OnTouch:
+	specialeffect2 EF_FLOWERCAST;
+	setpcblock PCBLOCK_NPC, true;
+	sleep2 1000;
+	setpcblock PCBLOCK_NPC, false;
+	warp "1@exse",30,47;
+	end;
+}
+
+1@exse,61,36,0	script	#วาปหมู่บ้านขวาใน	HIDDEN_WARP_NPC,3,1,{
+	end;
+OnTouch:
+	specialeffect2 EF_FLOWERCAST;
+	setpcblock PCBLOCK_NPC, true;
+	sleep2 1000;
+	setpcblock PCBLOCK_NPC, false;
+	warp "jro_kuma",221,145;
+	end;
+}
+
+jro_kuma,217,143,0	script	#วาปหมู่บ้านขวานอก	HIDDEN_WARP_NPC,3,1,{
+	end;
+OnTouch:
+	specialeffect2 EF_FLOWERCAST;
+	setpcblock PCBLOCK_NPC, true;
+	sleep2 1000;
+	setpcblock PCBLOCK_NPC, false;
+	warp "1@exse",54,36;
+	end;
+}

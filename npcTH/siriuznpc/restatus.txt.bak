@@ -1,0 +1,62 @@
+1@exse,31,40,5	script	รีเซ็ต	10436,{
+    cutin "ex_sa_seo01.png",2;
+    mes "ข้าสามารถชำระล้างมลทินให้เจ้าได้";
+    mes "เจ้าอยากให้ข้าช่วยเจ้าหรือไม่";
+    next;
+
+    // เลือกประเภทที่ต้องการ
+    set .@type, select("- ชำระล้างสเตตัส (10,000 Zeny):- ชำระล้างสกิล (10,000 Zeny):- ชำระล้างทั้งคู่ (20,000 Zeny)");
+
+    // ส่วนของการยืนยัน
+    cutin "ex_sa_seo02.png",2;
+    mes "การชำระล้างมีค่าใช้จ่าย";
+    mes "เจ้าแน่ใจแล้วใช่ไหมว่าต้องการชำระล้างสิ่งนี้";
+
+    next;
+
+    if(select("- ยืนยันการชำระล้าง:- ยกเลิกการชำระล้าง") == 2) {
+        mes "ถ้าเจ้าต้องการชำระล้าง โปรดกลับมาหาฉันอีกครั้ง";
+        cutin "",255;
+        close;
+    }
+
+    // ตรวจสอบเงื่อนไขตามที่เลือก
+    switch(.@type) {
+        case 1: // Reset Status
+            if (Zeny < 10000) goto L_NoZeny;
+            set Zeny, Zeny - 10000;
+            resetstatus;
+            break;
+
+        case 2: // Reset Skill
+            if (Zeny < 10000) goto L_NoZeny;
+            set Zeny, Zeny - 10000;
+            resetskill;
+            break;
+
+        case 3: // Reset All
+            if (Zeny < 20000) goto L_NoZeny;
+            set Zeny, Zeny - 20000;
+            resetstatus;
+            resetskill;
+            break;
+    }
+
+    specialeffect2 EF_DECAGILITY;
+    mes "ข้าชำระล้างมลทินให้เจ้าแล้ว";
+    mes "ตอนนี้เจ้าบริสุทธิ์เรียบร้อยแล้ว";
+    cutin "",255;
+    close;
+
+L_NoZeny:
+    mes "^FF0000มีแค่นี้ยังไม่พอค่าชำระล้าง เจ้าต้องเตรียมมามากกว่านี้^000000";
+    cutin "",255;
+    close;
+
+//OnInit:
+//    delwaitingroom; 
+//    waitingroom "       รีเซ็ต",0;
+    end;
+}
+
+jro_kuma,176,151,3	duplicate(รีเซ็ต)	รีเซ็ต#jro_kuma1	10436

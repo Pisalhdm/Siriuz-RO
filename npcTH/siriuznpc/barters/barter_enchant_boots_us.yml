@@ -1,0 +1,720 @@
+Header:
+  Type: BARTER_DB
+  Version: 2
+Body:
+  - Name: barter_items_boots_us
+    Items:
+      - Index: 0
+        Item: Mecha_Greaves_US
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 1
+        Item: Dragon_Shoes_US
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 2
+        Item: Knight_Shoes_US
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 3
+        Item: Dark_Chaser_US
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 4
+        Item: Olympian_Boots_US
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 5
+        Item: Flush_Sandals_US
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 6
+        Item: Mocadas_Boots_US
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 7
+        Item: Ancient_Sky_US
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 8
+        Item: Poison_Shoes_US
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 9
+        Item: Last_Performer_US
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 10
+        Item: Ranger_Shoes_US
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 11
+        Item: Corruption_Boots_US
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 12
+        Item: Circul_Follower_US
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 13
+        Item: Grand_Arcanist_US
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 14
+        Item: Stray_Acolyte_US
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 15
+        Item: Stray_Swordman_US
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 16
+        Item: Stray_Thief_US
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 17
+        Item: Stray_Merchant_US
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 18
+        Item: Stray_Taekwon_US
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 19
+        Item: Stray_Mage_US
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 20
+        Item: Stray_Ninja_US
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 21
+        Item: Stray_Archer_US
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+  - Name: barter_orb4_boots_us
+    Items:
+      - Index: 0
+        Item: Ch01_S_E_Life01
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 1
+        Item: Ch01_S_E_Life02
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 2
+        Item: Ch01_S_E_Life03
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 3
+        Item: Ch01_S_E_Life04
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 4
+        Item: Ch01_S_E_Life05
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 5
+        Item: Ch01_S_E_Life06
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 6
+        Item: Ch01_S_E_Regiment01
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 7
+        Item: Ch01_S_E_Regiment02
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 8
+        Item: Ch01_S_E_Regiment03
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 9
+        Item: Ch01_S_E_Regiment04
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 10
+        Item: Ch01_S_E_Regiment05
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 11
+        Item: Ch01_S_E_Regiment06
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 12
+        Item: Ch01_S_E_GAE01
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 13
+        Item: Ch01_S_E_GAE02
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 14
+        Item: Ch01_S_E_GAE03
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 15
+        Item: Ch01_S_E_GAE04
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 16
+        Item: Ch01_S_E_GAE05
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 17
+        Item: Ch01_S_E_GAE06
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 18
+        Item: Ch01_S_E_Immo01
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 19
+        Item: Ch01_S_E_Immo02
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 20
+        Item: Ch01_S_E_Immo03
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 21
+        Item: Ch01_S_E_Immo04
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 22
+        Item: Ch01_S_E_Immo05
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 23
+        Item: Ch01_S_E_Immo06
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 24
+        Item: Ch01_S_E_Vain01
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 25
+        Item: Ch01_S_E_Vain02
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 26
+        Item: Ch01_S_E_Vain03
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 27
+        Item: Ch01_S_E_Vain04
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 28
+        Item: Ch01_S_E_Vain05
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 29
+        Item: Ch01_S_E_Vain06
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+  - Name: barter_orb3_boots_us
+    Items:
+      - Index: 0
+        Item: Ch01_S_E_Flame01
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 1
+        Item: Ch01_S_E_Flame02
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 2
+        Item: Ch01_S_E_Flame03
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 3
+        Item: Ch01_S_E_Flame04
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 4
+        Item: Ch01_S_E_Flame05
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 5
+        Item: Ch01_S_E_Flame06
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 6
+        Item: Ch01_S_E_Frozen01
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 7
+        Item: Ch01_S_E_Frozen02
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 8
+        Item: Ch01_S_E_Frozen03
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 9
+        Item: Ch01_S_E_Frozen04
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 10
+        Item: Ch01_S_E_Frozen05
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 11
+        Item: Ch01_S_E_Frozen06
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 12
+        Item: Ch01_S_E_Earth01
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 13
+        Item: Ch01_S_E_Earth02
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 14
+        Item: Ch01_S_E_Earth03
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 15
+        Item: Ch01_S_E_Earth04
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 16
+        Item: Ch01_S_E_Earth05
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 17
+        Item: Ch01_S_E_Earth06
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 18
+        Item: Ch01_S_E_Death01
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 19
+        Item: Ch01_S_E_Death02
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 20
+        Item: Ch01_S_E_Death03
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 21
+        Item: Ch01_S_E_Death04
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 22
+        Item: Ch01_S_E_Death05
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 23
+        Item: Ch01_S_E_Death06
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 24
+        Item: Ch01_S_E_Poison01
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 25
+        Item: Ch01_S_E_Poison02
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 26
+        Item: Ch01_S_E_Poison03
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 27
+        Item: Ch01_S_E_Poison04
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 28
+        Item: Ch01_S_E_Poison05
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 29
+        Item: Ch01_S_E_Poison06
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+  - Name: barter_orb2_boots_us
+    Items:
+      - Index: 0
+        Item: Ch01_S_E_Fighting01
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 1
+        Item: Ch01_S_E_Fighting02
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 2
+        Item: Ch01_S_E_Fighting03
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 3
+        Item: Ch01_S_E_Fighting04
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 4
+        Item: Ch01_S_E_Fighting05
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 5
+        Item: Ch01_S_E_Fighting06
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 6
+        Item: Ch01_S_E_Prudence01
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 7
+        Item: Ch01_S_E_Prudence02
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 8
+        Item: Ch01_S_E_Prudence03
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 9
+        Item: Ch01_S_E_Prudence04
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 10
+        Item: Ch01_S_E_Prudence05
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 11
+        Item: Ch01_S_E_Prudence06
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 12
+        Item: Ch01_S_E_Pride01
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 13
+        Item: Ch01_S_E_Pride02
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 14
+        Item: Ch01_S_E_Pride03
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 15
+        Item: Ch01_S_E_Pride04
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 16
+        Item: Ch01_S_E_Pride05
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 17
+        Item: Ch01_S_E_Pride06
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 18
+        Item: Ch01_S_E_Sageness01
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 19
+        Item: Ch01_S_E_Sageness02
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 20
+        Item: Ch01_S_E_Sageness03
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 21
+        Item: Ch01_S_E_Sageness04
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 22
+        Item: Ch01_S_E_Sageness05
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 23
+        Item: Ch01_S_E_Sageness06
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 24
+        Item: Ch01_S_E_Volition01
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 25
+        Item: Ch01_S_E_Volition02
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 26
+        Item: Ch01_S_E_Volition03
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 27
+        Item: Ch01_S_E_Volition04
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 28
+        Item: Ch01_S_E_Volition05
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 29
+        Item: Ch01_S_E_Volition06
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 30
+        Item: Ch01_S_E_Will01
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 31
+        Item: Ch01_S_E_Will02
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 32
+        Item: Ch01_S_E_Will03
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 33
+        Item: Ch01_S_E_Will04
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 34
+        Item: Ch01_S_E_Will05
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 35
+        Item: Ch01_S_E_Will06
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000

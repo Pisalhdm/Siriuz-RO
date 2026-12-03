@@ -1,0 +1,319 @@
+//prt_mk,216,148,4	script	Dim Glacier Ring Enchant#prtmk1	22169,{
+-	script	sd_nebula_Enchant	-1,{
+
+	disable_items;
+	if(.s_only_vip && !vip_status(VIP_STATUS_ACTIVE)){ mes "บริการนี้สำหรับสมาชิก VIP เท่านั้น"; close; }
+	if (BaseLevel < .s_level_min || BaseLevel > .s_level_max){ mes "เลเวลของคุณไม่ผ่านเกณฑ์ที่กำหนด"; close; }
+
+	mes "ฉันสามารถเอนชานให้อุปกรณ์ของคุณได้";
+	next;
+	
+	switch(select("- เอนชาน:- ล้างเอนชาน:- อุปกรณ์ที่คุณสามารถเอนชานได้")){
+		case 1: goto L_Enchant;
+		case 2: goto L_Remove;
+		case 3: goto L_item_enchant;
+	}
+
+L_Remove:
+	mes "โปรดเลือกอุปกรณ์ที่คุณจะล้างเอนชาน";
+	next;
+	
+	.@armor_menu_rm$ = ""; 
+	for(.@i=0; .@i<getarraysize(.s_all$); .@i++) {
+		.@id = getequipid(.s_all_loc[.@i]);
+		
+		// ปรับชื่อตำแหน่งเมนูล้างเอนชานให้ตรงกับ Shadow Gear ทั้ง 2 ตำแหน่ง
+		if(.s_all_loc[.@i] == EQI_SHADOW_WEAPON) .@pos_name$ = "Shadow อาวุธ";
+		else if(.s_all_loc[.@i] == EQI_SHADOW_SHIELD) .@pos_name$ = "Shadow โล่";
+		else .@pos_name$ = "อุปกรณ์";
+		
+		.@armor_menu_rm$ = .@armor_menu_rm$ + .@pos_name$ + " - [ " + (.@id > -1 ? "^0000FF"+getitemname(.@id) : "^D6C4E8ไม่ได้สวมใส่") + "^000000 ]:";
+	}
+	
+	.@s_rm_selected = select(.@armor_menu_rm$) - 1;
+	.@target_loc = .s_all_loc[.@s_rm_selected]; 
+	.@target_rm = getequipid(.@target_loc);
+
+	if(.@target_rm < 0){ mes "^FF0000ไม่สามารถล้างเอนชานได้^000000"; close; }
+
+	// --- [ส่วนที่ 1: เช็ค Whitelist ID (คงไว้ตามเดิม)] ---
+	.@found_allowed = 0;
+	for(.@i=0; .@i < getarraysize(.allow_remove_ids); .@i++) {
+		if(.@target_rm == .allow_remove_ids[.@i]) {
+			.@found_allowed = 1;
+			break;
+		}
+	}
+	if(!.@found_allowed) { mes "^FF0000อุปกรณ์ชิ้นนี้ไม่สามารถล้างเอนชานได้^000000"; close; }
+	
+	if (countitem(.@target_rm) > 1) {
+		mes "^0000FF" + getitemname(.@target_rm) + "^000000";
+		mes "ของคุณในกระเป๋ามีมากกว่า 1 ชิ้น โปรดนำส่วนเกินไปเก็บในคลังก่อน";
+		close;
+	}
+
+	// --- [ส่วนที่ 2: ตรวจสอบ Enchant ช่อง 2-4] ---
+	if (getequipcardid(.@target_loc, 1) == 0 && 
+		getequipcardid(.@target_loc, 2) == 0 && 
+		getequipcardid(.@target_loc, 3) == 0) {
+		mes "^FF0000อุปกรณ์ชิ้นนี้ยังไม่ได้เอนชาน^000000";
+		close;
+	}
+
+	next;
+	mes "คุณต้องการล้างเอนชานทุกช่องใช่หรือไม่";
+	mes "ค่าใช้จ่าย : ^0000FF"+callfunc("F_InsertComma", .s_zeny_remove)+"^000000 Zeny.";
+	if(select("ยกเลิก:ล้างเอนชาน") == 1) close;
+	if(Zeny < .s_zeny_remove){ mes "^FF0000คุณมีเงินไม่พอให้ล้างเอนชาน^000000"; close; }
+	
+	// --- [ส่วนที่ 3: ดึงข้อมูลเดิมรวมถึง Grade] ---
+	.@refine = getequiprefinerycnt(.@target_loc);
+	.@c0 = getequipcardid(.@target_loc, 0); 
+	
+	getinventorylist;
+	.@grade = 0;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+		if (@inventorylist_id[.@i] == .@target_rm && @inventorylist_equip[.@i]) {
+			.@grade = (@inventorylist_enchantgrade[.@i] > 0) ? @inventorylist_enchantgrade[.@i] : @inventorylist_grade[.@i]; 
+			break;
+		}
+	}
+
+	// เก็บค่า Random Options เดิมไว้
+	for(.@i=0; .@i<5; .@i++){
+		.@r_id[.@i] = getequiprandomoption(.@target_loc,.@i,ROA_ID);
+		.@r_v[.@i] = getequiprandomoption(.@target_loc,.@i,ROA_VALUE);
+		.@r_p[.@i] = getequiprandomoption(.@target_loc,.@i,ROA_PARAM);
+	}
+	
+	// --- [ส่วนที่ 4: หักเงิน ลบระบบเซฟตี้ และสร้างใหม่ด้วย getitem4] ---
+	set Zeny, Zeny - .s_zeny_remove;
+	
+	// ปรับเป็น delitem2 เพื่อความปลอดภัยสูงสุด ล็อกไอดีออฟเดิมป้องกันลบผิดชิ้น
+	delitem2 .@target_rm, 1, 1, .@refine, 0, getequipcardid(.@target_loc, 0), getequipcardid(.@target_loc, 1), getequipcardid(.@target_loc, 2), getequipcardid(.@target_loc, 3);
+	
+	// คืนไอเทมแบบล้างช่อง 2-4 (ส่งค่า 0 ไปแทน) และรักษา Grade ไว้
+	getitem4 .@target_rm, 1, 1, .@refine, 0, .@c0, 0, 0, 0, .@grade, .@r_id, .@r_v, .@r_p;
+	
+	specialeffect2 EF_REPAIRWEAPON;
+	mes "ล้างเอนชานเรียบร้อย (รักษาเกรดเดิม)";
+	close;
+
+L_Enchant:
+	mes "เลือกอุปกรณ์ที่จะเอนชาน";
+	next;
+	.@armor_menu_en$ = "";
+	for(.@i=0; .@i<getarraysize(.s_all$); .@i++) {
+		.@id = getequipid(.s_all_loc[.@i]);
+		
+		// ปรับชื่อตำแหน่งเมนูเอนชานให้ตรงกับ Shadow Gear ทั้ง 2 ตำแหน่ง
+		if(.s_all_loc[.@i] == EQI_SHADOW_WEAPON) .@pos_name$ = "Shadow อาวุธ";
+		else if(.s_all_loc[.@i] == EQI_SHADOW_SHIELD) .@pos_name$ = "Shadow โล่";
+		else .@pos_name$ = " ";
+		
+		.@armor_menu_en$ = .@armor_menu_en$ + .@pos_name$ + " - [ " + (.@id > -1 ? "^0000FF"+getitemname(.@id) : "^D6C4E8ไม่ได้สวมใส่อุปกรณ์") + "^000000 ]:";
+	}
+
+	.@s_all_selected = select(.@armor_menu_en$) - 1;
+	.@target_loc = .s_all_loc[.@s_all_selected]; 
+	.@target_item = getequipid(.@target_loc);
+	
+	if(.@target_item < 0){ mes "^FF0000ไม่พบอุปกรณ์สำหรับเอนชาน^000000"; close; }
+
+	// --- [ส่วนตรวจสอบ Whitelist ID (คงไว้ตามเดิม)] ---
+	.@found_allowed = 0;
+	for(.@i=0; .@i < getarraysize(.allow_remove_ids); .@i++) {
+		if(.@target_item == .allow_remove_ids[.@i]) { .@found_allowed = 1; break; }
+	}
+	if(!.@found_allowed) { mes "^FF0000อุปกรณ์ชิ้นนี้ไม่สามารถเอนชานได้^000000"; close; }
+
+	if (countitem(.@target_item) > 1) {
+		mes "^0000FF" + getitemname(.@target_item) + "^000000";
+		mes "ของคุณในกระเป๋ามีมากกว่า 1 ชิ้น โปรดนำส่วนเกินไปเก็บในคลังก่อน";
+		close;
+	}
+
+	next;
+	mes "เลือกช่องที่จะทำการเอนชาน";
+	
+	.@slot_menu$ = ""; 
+	for(.@i = 3; .@i >= 1; .@i--) { 
+		.@c_id = getequipcardid(.@target_loc, .@i);
+		.@is_locked = (.@i < 3 && getequipcardid(.@target_loc, .@i + 1) == 0) ? 1 : 0;
+		if (.@is_locked) .@slot_menu$ = .@slot_menu$ + "ช่อง "+(.@i+1)+" [ ^FF0000เอนชานช่องบนก่อน^000000 ]:";
+		else .@slot_menu$ = .@slot_menu$ + "ช่อง "+(.@i+1)+( .@c_id > 0 ? " [ ^0000FF"+getitemname(.@c_id)+"^000000 ]" : " [ ^6600CCเอนชานได้^000000 ]" ) + ":";
+	}
+	
+	.@s_choice = select(.@slot_menu$); 
+	.@s_slot_selected = 4 - .@s_choice; 
+
+	if (getequipcardid(.@target_loc, .@s_slot_selected) > 0) { mes "^FF0000ช่องนี้มีเอนชานอยู่แล้ว^000000"; close; }
+	
+	// --- [ตรวจสอบลำดับการเอนชาน 4 > 3 > 2] ---
+	if (.@s_slot_selected < 3 && getequipcardid(.@target_loc, .@s_slot_selected + 1) == 0) {
+		mes "^FF0000คุณต้องเอนชานช่อง " + (.@s_slot_selected + 2) + " ก่อน ถึงจะสามารถเอนชานช่องนี้ได้^000000";
+		close;
+	}
+	
+	.@price_zeny = .s_zeny[.@s_slot_selected];
+	.@item_req_var$ = ".req_items_S" + (.@s_slot_selected + 1);
+	
+	next;
+	mes "ช่อง "+(.@s_slot_selected+1)+" มีค่าใช้จ่าย";
+	mes "- ^0000FFZeny^000000 : " + callfunc("F_InsertComma", .@price_zeny);
+	for(.@i=0; .@i<getarraysize(getd(.@item_req_var$)); .@i+=2) {
+		.@item_id = getd(.@item_req_var$+"["+.@i+"]");
+		.@item_amt = getd(.@item_req_var$+"["+(.@i+1)+"]");
+		mes "- ^FF0000" + .@item_amt + "^000000 ชิ้น : ^3b50ce<ITEM>" + getitemname(.@item_id) + "<INFO>" + .@item_id + "</INFO></ITEM>^000000";
+	}
+	
+	if(select("ยกเลิก:เอนชาน")==1) close;
+
+	if(Zeny < .@price_zeny){ mes "^FF0000Zeny ไม่เพียงพอ^000000"; close; }
+	for(.@i=0; .@i<getarraysize(getd(.@item_req_var$)); .@i+=2) {
+		if(countitem(getd(.@item_req_var$+"["+.@i+"]")) < getd(.@item_req_var$+"["+(.@i+1)+"]")){ mes "^FF0000วัตถุดิบไม่เพียงพอ^000000"; close; }
+	}
+
+	// ผูกดึงตัวแปรหินออฟร่วมกันผ่านกลุ่มชื่อไอดี "sd_nebula"
+	.@slot_orb_var$ = "." + .s_all$[.@s_all_selected] + "_S" + (.@s_slot_selected + 1) + "$";
+	if (.slot_random_mode[.@s_slot_selected] == 1) {
+		.@selected_orb_id = getd(.@slot_orb_var$ + "[" + rand(getarraysize(getd(.@slot_orb_var$))) + "]");
+		next; mes "^FF0000ระบบจะทำการสุ่มเอนชาน พร้อมหรือไม่?^000000";
+		if(select("ยังไม่พร้อม:พร้อม")==1) close;
+	} else {
+		next; 
+		mes "^0000FFโปรดเลือกเอนชานที่คุณอยากได้^000000";
+		
+		for (set .@i, 0; .@i < getarraysize(getd(.@slot_orb_var$)); set .@i, .@i + 1) {
+			set .@item_id, getd(.@slot_orb_var$ + "[" + .@i + "]");
+			mes "<ITEM>" + getitemname(.@item_id) + "<INFO>" + .@item_id + "</INFO></ITEM>";
+		}
+
+		for(.@i=0; .@i<getarraysize(getd(.@slot_orb_var$)); .@i++)
+			.@orb_list$ = .@orb_list$ + getitemname(atoi(getd(.@slot_orb_var$+"["+.@i+"]"))) + ":";
+		.@selected_orb_id = getd(.@slot_orb_var$ + "[" + (select(.@orb_list$)-1) + "]");
+	}
+
+	close2;
+
+	// --- [จุดสำคัญ: รักษา Grade และ Option เดิม] ---
+	.@refine = getequiprefinerycnt(.@target_loc);
+	.@c0 = getequipcardid(.@target_loc, 0); 
+	.@c1 = getequipcardid(.@target_loc, 1);
+	.@c2 = getequipcardid(.@target_loc, 2); 
+	.@c3 = getequipcardid(.@target_loc, 3);
+
+	getinventorylist;
+	.@grade = 0;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+		if (@inventorylist_id[.@i] == .@target_item && @inventorylist_equip[.@i]) {
+			.@grade = (@inventorylist_enchantgrade[.@i] > 0) ? @inventorylist_enchantgrade[.@i] : @inventorylist_grade[.@i];
+			break;
+		}
+	}
+
+	for(.@i=0; .@i<5; .@i++){
+		.@r_id[.@i] = getequiprandomoption(.@target_loc, .@i, ROA_ID);
+		.@r_v[.@i] = getequiprandomoption(.@target_loc, .@i, ROA_VALUE);
+		.@r_p[.@i] = getequiprandomoption(.@target_loc, .@i, ROA_PARAM);
+	}
+
+	set Zeny, Zeny - .@price_zeny;
+	for(.@i=0; .@i<getarraysize(getd(.@item_req_var$)); .@i+=2)
+		delitem getd(.@item_req_var$+"["+.@i+"]"), getd(.@item_req_var$+"["+(.@i+1)+"]");
+
+	if (rand(100) < .success_chanse[.@s_slot_selected]){
+		if(.@s_slot_selected == 1) .@c1 = .@selected_orb_id;
+		else if(.@s_slot_selected == 2) .@c2 = .@selected_orb_id;
+		else if(.@s_slot_selected == 3) .@c3 = .@selected_orb_id;
+
+		// ใช้ delitem2 เพื่อความปลอดภัย ป้องกันปัญหาระบบหยิบของสลับชิ้นในกระเป๋ามาลบ
+		delitem2 .@target_item, 1, 1, .@refine, 0, getequipcardid(.@target_loc, 0), getequipcardid(.@target_loc, 1), getequipcardid(.@target_loc, 2), getequipcardid(.@target_loc, 3);
+		getitem4 .@target_item, 1, 1, .@refine, 0, .@c0, .@c1, .@c2, .@c3, .@grade, .@r_id, .@r_v, .@r_p;
+		
+		specialeffect2 154; 
+		dispbottom "เอนชานสำเร็จ! ได้รับ [" + getitemname(.@selected_orb_id) + "]";
+		
+		mes "เอนชานสำเร็จเรียบร้อย!";
+		mes "^3b50ce<ITEM>" + getitemname(.@selected_orb_id) + "<INFO>" + .@selected_orb_id + "</INFO></ITEM>^000000";
+		close;
+
+	} else {
+		specialeffect2 155;
+		if (rand(100) < .brack_chance){ 
+			delitem2 .@target_item, 1, 1, .@refine, 0, getequipcardid(.@target_loc, 0), getequipcardid(.@target_loc, 1), getequipcardid(.@target_loc, 2), getequipcardid(.@target_loc, 3);
+			dispbottom "เอนชานล้มเหลว อุปกรณ์แตกสลาย!"; 
+			mes "^FF0000เอนชานล้มเหลว อุปกรณ์แตกสลาย!^000000";
+		}
+		else { 
+			dispbottom "เอนชานล้มเหลว!"; 
+			mes "^FF0000เอนชานล้มเหลว!^000000";
+		}
+		close;
+	}
+
+L_item_enchant:
+	mes "[ตรวจสอบอุปกรณ์ที่เกี่ยวข้อง]";
+	mes "เลือกหมวดหมู่ที่คุณต้องการตรวจสอบ";
+	switch(select("- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4:")){
+		case 1:  close2; callshop "enchantable_items_sd_nebula",1; break;
+		case 2:  close2; callshop "orb_slot2_sd_nebula",1; break;
+		case 3:  close2; callshop "orb_slot3_sd_nebula",1; break;
+		case 4:  close2; callshop "orb_slot4_sd_nebula",1; break;
+	}
+	end;
+
+OnL_Enchant:
+	goto L_Enchant;
+	end;
+
+OnL_Remove:
+	goto L_Remove;
+	end;
+
+OnL_ItemInfo:
+	goto L_item_enchant;
+	end;
+	
+OnInit:
+	// กำหนดชื่อกลุ่มออฟให้แมตช์ 2 ช่องตำแหน่ง Shadow Weapon และ Shadow Shield ร่วมกัน
+	setarray .s_all$, "sd_nebula", "sd_nebula"; 
+	setarray .s_all_loc, EQI_SHADOW_WEAPON, EQI_SHADOW_SHIELD;
+
+	.s_level_min = 0; .s_level_max = 300;
+	.s_zeny_remove = 10000;
+	
+	// ไอเทม ID ของ Shadow อาวุธ/โล่ ที่ระบุอนุญาตให้เอนชานได้ (คงระบบ Whitelist ไว้ตามเดิม)
+	setarray .allow_remove_ids, 1270142, 1270143, 1270144, 1270145, 1270146, 1270147;
+
+	// --- โหมดสุ่มแยกช่อง (0=เลือกเอง, 1=สุ่ม) ---
+	setarray .slot_random_mode, 0, 0, 1, 1;
+	
+	// Orbs สำหรับ Slot 2, 3, 4 แยกเก็บตามโครงสร้างกลุ่มชื่อเดิมของคุณ
+	setarray .sd_nebula_S2$, 314380,314382,314383; 
+	setarray .sd_nebula_S3$, 4704,4714,4724,4734,4744,4754,312189,312190,312191,312192,312193,312194; 
+	setarray .sd_nebula_S4$, 4704,4714,4724,4734,4744,4754,312189,312190,312191,312192,312193,312194; 
+
+	setarray .s_zeny, 0,0,500000,500000; 
+	setarray .req_items_S2, 1000442,200, 1000443,200, 1000444,200, 1000445,200, 1000446,200, 1000447,200, 1000874,4;    
+	setarray .req_items_S3, 1000442,10, 1000443,10, 1000444,10, 1000445,10, 1000446,10, 1000447,10;    
+	setarray .req_items_S4, 1000442,10, 1000443,10, 1000444,10, 1000445,10, 1000446,10, 1000447,10;    
+
+	setarray .success_chanse, 0, 100, 100, 100;
+	.brack_chance = 0;
+	
+	waitingroom "sd_nebula", 0;
+	end;
+}
+
+// รายการไอเทมที่สามารถออฟได้ (ดึงฐานข้อมูล Whitelist ขึ้น Pointshop)
+-	pointshop	enchantable_items_sd_nebula	-1,อุปกรณ์ที่สามารถเอนชานได้,1270142:1,1270143:1,1270144:1,1270145:1,1270146:1,1270147:1;
+
+// รายการ Orb สำหรับ Slot 2
+-	pointshop	orb_slot2_sd_nebula	-1,หินเอนชานช่อง 2,314380:1,314382:1,314383:1;
+
+// รายการ Orb สำหรับ Slot 3
+-	pointshop	orb_slot3_sd_nebula	-1,หินเอนชานช่อง 3,4704:1,4714:1,4724:1,4734:1,4744:1,4754:1,312189:1,312190:1,312191:1,312192:1,312193:1,312194:1;
+
+// รายการ Orb สำหรับ Slot 4
+-	pointshop	orb_slot4_sd_nebula	-1,หินเอนชานช่อง 4,4704:1,4714:1,4724:1,4734:1,4744:1,4754:1,312189:1,312190:1,312191:1,312192:1,312193:1,312194:1;

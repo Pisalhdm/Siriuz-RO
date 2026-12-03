@@ -1,0 +1,270 @@
+Header:
+  Type: BARTER_DB
+  Version: 2
+Body:
+  - Name: barter_items_furious_ring
+    Items:
+      - Index: 0
+        Item: FuriousRing_DK
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 1
+        Item: FuriousRing_EM
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 2
+        Item: FuriousRing_ABC
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 3
+        Item: FuriousRing_SHC
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 4
+        Item: FuriousRing_AG
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 5
+        Item: FuriousRing_IQ
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 6
+        Item: FuriousRing_SKE
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 7
+        Item: FuriousRing_SOA
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 8
+        Item: FuriousRing_WH
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 20
+        Item: FuriousRing_ABC2
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 21
+        Item: FuriousRing_SHC2
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 22
+        Item: FuriousRing_DK2
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 23
+        Item: FuriousRing_EM2
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 24
+        Item: FuriousRing_SS2
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 25
+        Item: FuriousRing_IQ2
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 26
+        Item: FuriousRing_SKE2
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 27
+        Item: FuriousRing_SOA2
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+  - Name: barter_orb4_furious_ring
+    Items:
+      - Index: 0
+        Item: Spell3
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 1
+        Item: Spell5
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 2
+        Item: Attack_Delay_2
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 3
+        Item: Attack_Delay_4
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 4
+        Item: Expert_Archer3
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 5
+        Item: Expert_Archer5
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 6
+        Item: Expert_Fighter3
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 7
+        Item: Expert_Fighter5
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 8
+        Item: Expert_Magician3
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 9
+        Item: Expert_Magician5
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+  - Name: barter_orb3_furious_ring
+    Items:
+      - Index: 0
+        Item: Pow_Assist
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 1
+        Item: Pow_Enforce
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 2
+        Item: SPL_Assist
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 3
+        Item: SPL_Enforce
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 4
+        Item: STA_Assist
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 5
+        Item: STA_Enforce
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 6
+        Item: WIS_Assist
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 7
+        Item: WIS_Enforce
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 8
+        Item: CON_Assist
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 9
+        Item: CON_Enforce_Melee
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 10
+        Item: CON_Enforce_Magic
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 11
+        Item: CRT_Assist
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 12
+        Item: CRT_Enforce
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+  - Name: barter_orb2_furious_ring
+    Items:
+      - Index: 0
+        Item: Warrior_Orb_15
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 1
+        Item: Shooter_Orb_15
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 2
+        Item: Magician_Orb_15
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000

@@ -1,0 +1,344 @@
+//prt_mk,211,148,4	script	Unknown Watch Enchant#prtmk1	22169,{
+-	script	Unknown_Watch_Enchant	-1,{
+	
+	disable_items;
+	if(.s_only_vip && !vip_status(VIP_STATUS_ACTIVE)){ mes "บริการนี้สำหรับสมาชิก VIP เท่านั้น"; close; }
+	if (BaseLevel < .s_level_min || BaseLevel > .s_level_max){ mes "เลเวลของคุณไม่ผ่านเกณฑ์ที่กำหนด"; close; }
+
+	mes "ฉันสามารถเอนชานให้อุปกรณ์ของคุณได้";
+	next;
+	
+	switch(select("- เอนชาน:- ล้างเอนชาน:- อุปกรณ์ที่คุณสามามรถเอนชานได้")){
+		case 1: goto L_Enchant;
+		case 2: goto L_Remove;
+		case 3: goto L_item_enchant;
+	}
+
+L_Remove:
+	mes "โปรดเลือกอุปกรณ์ที่คุณจะล้างเอนชาน";
+	next;
+	
+	.@armor_menu_rm$ = ""; 
+	for(.@i=0; .@i<getarraysize(.s_all$); .@i++) {
+		.@id = getequipid(.s_all_loc[.@i]);
+		
+		// ปรับชื่อตำแหน่งตามความเหมาะสม (จาก OnInit ของคุณคือ EQI_HEAD_TOP)
+		if(.s_all_loc[.@i] == EQI_ACC_R) .@pos_name$ = "ประดับขวา";
+		else .@pos_name$ = " ";
+		
+		.@armor_menu_rm$ = .@armor_menu_rm$ + .@pos_name$ + " - [ " + (.@id > -1 ? "^0000FF"+getitemname(.@id) : "^D6C4E8ไม่ได้สวมใส่") + "^000000 ]:";
+	}
+	
+	.@s_rm_selected = select(.@armor_menu_rm$) - 1;
+	.@target_loc = .s_all_loc[.@s_rm_selected]; 
+	.@target_rm = getequipid(.@target_loc);
+
+	if(.@target_rm < 0){ mes "^FF0000ไม่สามารถล้างเอนชานได้^000000"; close; }
+
+	// --- [ส่วนที่ 1: เช็ค Whitelist ID] ---
+	.@found_allowed = 0;
+	for(.@i=0; .@i < getarraysize(.allow_remove_ids); .@i++) {
+		if(.@target_rm == .allow_remove_ids[.@i]) {
+			.@found_allowed = 1;
+			break;
+		}
+	}
+	if(!.@found_allowed) { mes "^FF0000อุปกรณ์ชิ้นนี้ไม่สามารถล้างเอนชานได้^000000"; close; }
+	
+	if (countitem(.@target_rm) > 1) {
+		mes "^0000FF" + getitemname(.@target_rm) + "^000000";
+		mes "ของคุณในกระเป๋ามีมากกว่า 1 ชิ้น โปรดนำส่วนเกินไปเก็บในคลังก่อน";
+		close;
+	}
+
+	// --- [ส่วนที่ 2: ตรวจสอบ Enchant ช่อง 2-4] ---
+	if (getequipcardid(.@target_loc, 1) == 0 && 
+		getequipcardid(.@target_loc, 2) == 0 && 
+		getequipcardid(.@target_loc, 3) == 0) {
+		mes "^FF0000อุปกรณ์ชิ้นนี้ยังไม่ได้เอนชาน^000000";
+		close;
+	}
+
+	next;
+	mes "คุณต้องการล้างเอนชานทุกช่องใช่หรือไม่";
+	mes "ค่าใช้จ่าย : ^0000FF"+callfunc("F_InsertComma", .s_zeny_remove)+"^000000 Zeny.";
+	if(select("ยกเลิก:ล้างเอนชาน") == 1) close;
+	if(Zeny < .s_zeny_remove){ mes "^FF0000คุณมีเงินไม่พอให้ล้างเอนชาน^000000"; close; }
+	
+	// --- [ส่วนที่ 3: ดึงข้อมูลเดิมรวมถึง Grade] ---
+	.@refine = getequiprefinerycnt(.@target_loc);
+	.@c0 = getequipcardid(.@target_loc, 0); 
+	
+	// ดึงค่า Grade ด้วย getinventorylist (อ้างอิงจากวิธีที่ Enchant ทำสำเร็จ)
+	getinventorylist;
+	.@grade = 0;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+		if (@inventorylist_id[.@i] == .@target_rm && @inventorylist_equip[.@i]) {
+			// พยายามดึงค่าเกรดจากตัวแปรที่รองรับ (ใช้ชื่อเดียวกับส่วน Enchant ที่คุณทำสำเร็จ)
+			.@grade = (@inventorylist_enchantgrade[.@i] > 0) ? @inventorylist_enchantgrade[.@i] : @inventorylist_grade[.@i]; 
+			break;
+		}
+	}
+
+	// เก็บค่า Random Options เดิมไว้
+	for(.@i=0; .@i<5; .@i++){
+		.@r_id[.@i] = getequiprandomoption(.@target_loc,.@i,ROA_ID);
+		.@r_v[.@i] = getequiprandomoption(.@target_loc,.@i,ROA_VALUE);
+		.@r_p[.@i] = getequiprandomoption(.@target_loc,.@i,ROA_PARAM);
+	}
+	
+	// --- [ส่วนที่ 4: หักเงิน ลบ และสร้างใหม่ด้วย getitem4] ---
+	set Zeny, Zeny - .s_zeny_remove;
+	delitem .@target_rm, 1;
+	
+	// คืนไอเทมแบบล้างช่อง 2-4 (ส่งค่า 0 ไปแทน) และรักษา Grade ไว้ในตำแหน่งที่ 10
+	getitem4 .@target_rm, 1, 1, .@refine, 0, .@c0, 0, 0, 0, .@grade, .@r_id, .@r_v, .@r_p;
+	
+	specialeffect2 EF_REPAIRWEAPON;
+	mes "ล้างเอนชานเรียบร้อย (รักษาเกรดเดิม)";
+	close;
+
+L_Enchant:
+	mes "เลือกอุปกรณ์ที่จะเอนชาน";
+	next;
+	for(.@i=0; .@i<getarraysize(.s_all$); .@i++) {
+		.@id = getequipid(.s_all_loc[.@i]);
+		if(.s_all_loc[.@i] == EQI_ACC_R) .@pos_name$ = "ประดับขวา"; // ปรับตาม OnInit ของคุณ
+		else .@pos_name$ = " ";
+		.@armor_menu_en$ = .@armor_menu_en$ + .@pos_name$ + " - [ " + (.@id > -1 ? "^0000FF"+getitemname(.@id) : "^D6C4E8ไม่ได้สวมใส่อุปกรณ์") + "^000000 ]:";
+	}
+
+	.@s_all_selected = select(.@armor_menu_en$) - 1;
+	.@target_loc = .s_all_loc[.@s_all_selected]; 
+	.@target_item = getequipid(.@target_loc);
+	
+	if(.@target_item < 0){ mes "^FF0000ไม่พบอุปกรณ์สำหรับเอนชาน^000000"; close; }
+
+	// --- [ส่วนตรวจสอบ Whitelist ID] ---
+	.@found_allowed = 0;
+	for(.@i=0; .@i < getarraysize(.allow_remove_ids); .@i++) {
+		if(.@target_item == .allow_remove_ids[.@i]) { .@found_allowed = 1; break; }
+	}
+	if(!.@found_allowed) { mes "^FF0000อุปกรณ์ชิ้นนี้ไม่สามารถเอนชานได้^000000"; close; }
+
+	if (countitem(.@target_item) > 1) {
+		mes "^0000FF" + getitemname(.@target_item) + "^000000";
+		mes "ของคุณในกระเป๋ามีมากกว่า 1 ชิ้น โปรดนำส่วนเกินไปเก็บในคลังก่อน";
+		close;
+	}
+
+	next;
+	mes "เลือกช่องที่จะทำการเอนชาน";
+	
+	.@slot_menu$ = ""; 
+	for(.@i = 3; .@i >= 1; .@i--) { 
+		.@c_id = getequipcardid(.@target_loc, .@i);
+		.@is_locked = (.@i < 3 && getequipcardid(.@target_loc, .@i + 1) == 0) ? 1 : 0;
+		if (.@is_locked) .@slot_menu$ = .@slot_menu$ + "ช่อง "+(.@i+1)+" [ ^FF0000เอนชานช่องบนก่อน^000000 ]:";
+		else .@slot_menu$ = .@slot_menu$ + "ช่อง "+(.@i+1)+( .@c_id > 0 ? " [ ^0000FF"+getitemname(.@c_id)+"^000000 ]" : " [ ^6600CCเอนชานได้^000000 ]" ) + ":";
+	}
+	
+	.@s_choice = select(.@slot_menu$); 
+	.@s_slot_selected = 4 - .@s_choice; 
+
+	if (getequipcardid(.@target_loc, .@s_slot_selected) > 0) { mes "^FF0000ช่องนี้มีเอนชานอยู่แล้ว^000000"; close; }
+	
+	// --- [แก้ไขข้อ 1: ตรวจสอบลำดับการเอนชาน 4 > 3 > 2] ---
+	// ถ้าช่องที่เลือกไม่ใช่ช่อง 4 (index 3) และช่องก่อนหน้า (index + 1) ยังว่างเปล่าอยู่ ให้บล็อก
+	if (.@s_slot_selected < 3 && getequipcardid(.@target_loc, .@s_slot_selected + 1) == 0) {
+		mes "^FF0000คุณต้องเอนชานช่อง " + (.@s_slot_selected + 2) + " ก่อน ถึงจะสามารถเอนชานช่องนี้ได้^000000";
+		close;
+	}
+	// ---------------------------------------------------
+	
+	.@price_zeny = .s_zeny[.@s_slot_selected];
+	.@item_req_var$ = ".req_items_S" + (.@s_slot_selected + 1);
+	
+	next;
+	mes "ช่อง "+(.@s_slot_selected+1)+" มีค่าใช้จ่าย";
+	mes "- ^0000FFZeny^000000 : " + callfunc("F_InsertComma", .@price_zeny);
+	for(.@i=0; .@i<getarraysize(getd(.@item_req_var$)); .@i+=2) {
+		.@item_id = getd(.@item_req_var$+"["+.@i+"]");
+		.@item_amt = getd(.@item_req_var$+"["+(.@i+1)+"]");
+		
+		// นำจำนวนชิ้นมาไว้ด้านหน้า จัดรูปแบบให้มี - นำหน้าเพื่อให้เข้ากับบรรทัด Zeny 
+		mes "- ^FF0000" + .@item_amt + "^000000 ชิ้น : ^3b50ce<ITEM>" + getitemname(.@item_id) + "<INFO>" + .@item_id + "</INFO></ITEM>^000000";
+	}
+	
+	if(select("ยกเลิก:เอนชาน")==1) close;
+
+	if(Zeny < .@price_zeny){ mes "^FF0000Zeny ไม่เพียงพอ^000000"; close; }
+	for(.@i=0; .@i<getarraysize(getd(.@item_req_var$)); .@i+=2) {
+		if(countitem(getd(.@item_req_var$+"["+.@i+"]")) < getd(.@item_req_var$+"["+(.@i+1)+"]")){ mes "^FF0000วัตถุดิบไม่เพียงพอ^000000"; close; }
+	}
+
+	.@slot_orb_var$ = "." + .s_all$[.@s_all_selected] + "_S" + (.@s_slot_selected + 1) + "$";
+	if (.slot_random_mode[.@s_slot_selected] == 1) {
+		.@selected_orb_id = getd(.@slot_orb_var$ + "[" + rand(getarraysize(getd(.@slot_orb_var$))) + "]");
+		next; mes "^FF0000ระบบจะทำการสุ่มเอนชาน พร้อมหรือไม่?^000000";
+		if(select("ยังไม่พร้อม:พร้อม")==1) close;
+    } else {
+        next; 
+        mes "^0000FFโปรดเลือกเอนชานที่คุณอยากได้^000000";
+        
+        for (set .@i, 0; .@i < getarraysize(getd(.@slot_orb_var$)); set .@i, .@i + 1) {
+            set .@item_id, getd(.@slot_orb_var$ + "[" + .@i + "]");
+            mes "<ITEM>" + getitemname(.@item_id) + "<INFO>" + .@item_id + "</INFO></ITEM>";
+        }
+
+		for(.@i=0; .@i<getarraysize(getd(.@slot_orb_var$)); .@i++)
+			.@orb_list$ = .@orb_list$ + getitemname(atoi(getd(.@slot_orb_var$+"["+.@i+"]"))) + ":";
+		.@selected_orb_id = getd(.@slot_orb_var$ + "[" + (select(.@orb_list$)-1) + "]");
+	}
+
+	close2;
+
+	// --- [จุดสำคัญ: รักษา Grade และ Option] ---
+	.@refine = getequiprefinerycnt(.@target_loc);
+	.@c0 = getequipcardid(.@target_loc, 0); 
+	.@c1 = getequipcardid(.@target_loc, 1);
+	.@c2 = getequipcardid(.@target_loc, 2); 
+	.@c3 = getequipcardid(.@target_loc, 3);
+
+	// ดึงค่า Grade (ใช้ @inventorylist_grade หรือ _enchantgrade ตามที่ระบบรองรับ)
+	getinventorylist;
+	.@grade = 0;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+		if (@inventorylist_id[.@i] == .@target_item && @inventorylist_equip[.@i]) {
+			// พยายามดึงค่าจากตัวแปรที่น่าจะเป็นไปได้ที่สุด
+			.@grade = (@inventorylist_enchantgrade[.@i] > 0) ? @inventorylist_enchantgrade[.@i] : @inventorylist_grade[.@i];
+			break;
+		}
+	}
+
+	for(.@i=0; .@i<5; .@i++){
+		.@r_id[.@i] = getequiprandomoption(.@target_loc, .@i, ROA_ID);
+		.@r_v[.@i] = getequiprandomoption(.@target_loc, .@i, ROA_VALUE);
+		.@r_p[.@i] = getequiprandomoption(.@target_loc, .@i, ROA_PARAM);
+	}
+
+	set Zeny, Zeny - .@price_zeny;
+	for(.@i=0; .@i<getarraysize(getd(.@item_req_var$)); .@i+=2)
+		delitem getd(.@item_req_var$+"["+.@i+"]"), getd(.@item_req_var$+"["+(.@i+1)+"]");
+
+	if (rand(100) < .success_chanse[.@s_slot_selected]){
+		if(.@s_slot_selected == 1) .@c1 = .@selected_orb_id;
+		else if(.@s_slot_selected == 2) .@c2 = .@selected_orb_id;
+		else if(.@s_slot_selected == 3) .@c3 = .@selected_orb_id;
+
+		delitem .@target_item, 1;
+		getitem4 .@target_item, 1, 1, .@refine, 0, .@c0, .@c1, .@c2, .@c3, .@grade, .@r_id, .@r_v, .@r_p;
+		
+		specialeffect2 154; 
+		// แจ้งเตือนลงช่องแชท
+		dispbottom "เอนชานสำเร็จ! ได้รับ [" + getitemname(.@selected_orb_id) + "]";
+		
+		// แสดงหน้าต่าง NPC ให้คลิกดู Info ได้
+		mes "เอนชานสำเร็จเรียบร้อย!";
+		mes "^3b50ce<ITEM>" + getitemname(.@selected_orb_id) + "<INFO>" + .@selected_orb_id + "</INFO></ITEM>^000000";
+		close;
+
+	} else {
+		specialeffect2 155;
+		if (rand(100) < .brack_chance){ 
+			delitem .@target_item, 1; 
+			dispbottom "เอนชานล้มเหลว อุปกรณ์แตกสลาย!"; 
+			mes "^FF0000เอนชานล้มเหลว อุปกรณ์แตกสลาย!^000000";
+		}
+		else { 
+			dispbottom "เอนชานล้มเหลว!"; 
+			mes "^FF0000เอนชานล้มเหลว!^000000";
+		}
+		close;
+	}
+
+L_item_enchant:
+	mes "[ตรวจสอบอุปกรณ์ที่เกี่ยวข้อง]";
+	mes "เลือกหมวดหมู่ที่คุณต้องการตรวจสอบ";
+	// สร้างเมนูเลือกดูรายการไอเทม หรือ Orbs แยกตามช่อง
+	switch(select("- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4:")){
+		case 1:  close2; callshop "enchantable_items_Unknown_Watch",1; break;
+		case 2:  close2; callshop "orb_slot2_Unknown_Watch",1; break;
+		case 3:  close2; callshop "orb_slot3_Unknown_Watch",1; break;
+		case 4:  close2; callshop "orb_slot4_Unknown_Watch",1; break;
+	}
+	end;
+// --- Label สำหรับให้ตัวหลักเรียกใช้ ---
+OnL_Enchant:
+	goto L_Enchant;
+	end;
+
+OnL_Remove:
+	goto L_Remove;
+	end;
+
+OnL_ItemInfo:
+	goto L_item_enchant;
+	end;
+
+	///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////ชื่อกลุ่มใหม่
+OnInit:
+	setarray .s_all$, "Unknown_Watch"; // ชื่อกลุ่มใหม่
+	setarray .s_all_loc, EQI_ACC_R;
+//EQI_HEAD_TOP	หมวกส่วนบน (Headgear Top)
+//EQI_HEAD_MID	หมวกส่วนกลาง / แว่น (Headgear Mid)
+//EQI_HEAD_LOW	หมวกส่วนล่าง / คาบ (Headgear Low)
+//EQI_ARMOR	เสื้อเกราะ (Armor)
+//EQI_HAND_R	อาวุธ / มือขวา (Weapon / Right Hand)
+//EQI_HAND_L	โล่ / มือซ้าย (Shield / Left Hand)
+//EQI_GARMENT	ผ้าคลุม (Garment / Robe)
+//EQI_SHOES	รองเท้า (Shoes)
+//EQI_ACC_R	เครื่องประดับขวา (Accessory Right)
+//EQI_ACC_L	เครื่องประดับซ้าย (Accessory Left)
+//ตำแหน่งเพิ่มเติม (Shadow & Others)
+//ค่าคงที่ (Constant)	คำอธิบายตำแหน่ง
+//EQI_COSTUME_HEAD_TOP	คอสตูมส่วนบน
+//EQI_COSTUME_HEAD_MID	คอสตูมส่วนกลาง
+//EQI_COSTUME_HEAD_LOW	คอสตูมส่วนล่าง
+//EQI_COSTUME_GARMENT	คอสตูมผ้าคลุม
+//EQI_AMMO	ลูกธนู / กระสุน (Ammo)
+//EQI_SHADOW_ARMOR	Shadow Armor
+//EQI_SHADOW_WEAPON	Shadow Weapon
+//EQI_SHADOW_SHIELD	Shadow Shield
+//EQI_SHADOW_SHOES	Shadow Shoes
+//EQI_SHADOW_ACC_R	Shadow Accessory Right
+//EQI_SHADOW_ACC_L	Shadow Accessory Left
+	.s_level_min = 0; .s_level_max = 300;
+	.s_zeny_remove = 10000;
+	// ไอเทม ID ที่ยอมให้ออฟได้ถึงช่องที่ 4 (แต่ NPC จะโชว์แค่ช่อง 2-4)
+    setarray .allow_remove_ids, 490783, 490784, 490785, 490795, 490796, 490797, 490798, 490800;
+
+	
+	// --- โหมดสุ่มแยกช่อง (0=เลือกเอง, 1=สุ่ม) ---
+	// Index 2 = Slot 3 | Index 3 = Slot 4
+	setarray .slot_random_mode, 0, 0, 1, 1;
+	
+	// Orbs สำหรับ Slot 2, 3, 4 (เว้น S1 ไว้ได้เลยเพราะ NPC จะไม่เรียกใช้)
+	setarray .Unknown_Watch_S2$, 314199,314200,314201,314237,314238,314239,314240,314242; // Orbs ช่อง 2 
+	setarray .Unknown_Watch_S3$, 4813,4826,4872,4881,4834,4836,311386,311388,311391,311393; // Orbs ช่อง 3 
+	setarray .Unknown_Watch_S4$, 4813,4826,4872,4881,4834,4836,311386,311388,311391,311393; // Orbs ช่อง 4 
+
+	setarray .s_zeny, 0,100000000,2000000,2000000; // Index 1,2,3 คือ Slot 2,3,4
+	setarray .req_items_S2, 1000681,200,1000680,500;    //Item,จำนวน
+	setarray .req_items_S3, 1000681,20,1000680,100;    //Item,จำนวน
+	setarray .req_items_S4, 1000681,20,1000680,100;    //Item,จำนวน
+
+	setarray .success_chanse, 0, 100, 100, 100;
+	.brack_chance = 0;
+	
+    waitingroom "Unknown Watch Enchant", 0;
+    end;
+
+}
+	// รายการไอเทมที่สามารถออฟได้
+-	pointshop	enchantable_items_Unknown_Watch	-1,อุปกรณ์ที่สามารถเอนชานได้,490783:1,490784:1,490785:1,490795:1,490796:1,490797:1,490798:1,490800:1;
+
+// รายการ Orb สำหรับ Slot 2
+-	pointshop	orb_slot2_Unknown_Watch	-1,หินเอนชานช่อง 2,314199:1,314200:1,314201:1,314237:1,314238:1,314239:1,314240:1,314242:1;
+
+// รายการ Orb สำหรับ Slot 3
+-	pointshop	orb_slot3_Unknown_Watch	-1,หินเอนชานช่อง 3,4813:1,4826:1,4872:1,4881:1,4834:1,4836:1,311386:1,311388:1,311391:1,311393:1;
+
+// รายการ Orb สำหรับ Slot 4
+-	pointshop	orb_slot4_Unknown_Watch	-1,หินเอนชานช่อง 4,4813:1,4826:1,4872:1,4881:1,4834:1,4836:1,311386:1,311388:1,311391:1,311393:1;
+

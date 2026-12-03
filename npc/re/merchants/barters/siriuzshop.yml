@@ -1,0 +1,3697 @@
+## Shop Crown Good and Evil
+##==========================================================================================================
+
+Header:
+  Type: BARTER_DB
+  Version: 2
+Body:
+  - Name: barter_g_e_1
+    Items:
+      - Index: 0
+        Item: GoodnEvil_Circlet_DK
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 50
+          - Index: 1
+            Item: Fate_Fragment
+            Amount: 50  
+      - Index: 1
+        Item: GoodnEvil_Circlet_IG
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 50
+          - Index: 1
+            Item: Fate_Fragment
+            Amount: 50  
+      - Index: 2
+        Item: GoodnEvil_Circlet_AG
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 50
+          - Index: 1
+            Item: Fate_Fragment
+            Amount: 50  
+      - Index: 3
+        Item: GoodnEvil_Circlet_CD
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 50
+          - Index: 1
+            Item: Fate_Fragment
+            Amount: 50  
+      - Index: 4
+        Item: GoodnEvil_Circlet_MT
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 50
+          - Index: 1
+            Item: Fate_Fragment
+            Amount: 50  
+      - Index: 5
+        Item: GoodnEvil_Circlet_BO
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 50
+          - Index: 1
+            Item: Fate_Fragment
+            Amount: 50  
+      - Index: 6
+        Item: GoodnEvil_Circlet_SHC
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 50
+          - Index: 1
+            Item: Fate_Fragment
+            Amount: 50  
+      - Index: 7
+        Item: GoodnEvil_Circlet_ABC
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 50
+          - Index: 1
+            Item: Fate_Fragment
+            Amount: 50  
+      - Index: 8
+        Item: GoodnEvil_Circlet_WH
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 50
+          - Index: 1
+            Item: Fate_Fragment
+            Amount: 50  
+      - Index: 9
+        Item: GoodnEvil_Circlet_TR
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 50
+          - Index: 1
+            Item: Fate_Fragment
+            Amount: 50  
+      - Index: 10
+        Item: GoodnEvil_Circlet_SS
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 50
+          - Index: 1
+            Item: Fate_Fragment
+            Amount: 50  
+      - Index: 11
+        Item: GoodnEvil_Circlet_SKE
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 50
+          - Index: 1
+            Item: Fate_Fragment
+            Amount: 50  
+      - Index: 12
+        Item: GoodnEvil_Circlet_SOA
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 50
+          - Index: 1
+            Item: Fate_Fragment
+            Amount: 50  
+      - Index: 13
+        Item: GoodnEvil_Circlet_HN
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 50
+          - Index: 1
+            Item: Fate_Fragment
+            Amount: 50  
+      - Index: 14
+        Item: GoodnEvil_Circlet_SH
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 50
+          - Index: 1
+            Item: Fate_Fragment
+            Amount: 50  
+      - Index: 15
+        Item: GoodnEvil_Circlet_NW
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 50
+          - Index: 1
+            Item: Fate_Fragment
+            Amount: 50  
+      - Index: 16
+        Item: GoodnEvil_Circlet_NW2
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 50
+          - Index: 1
+            Item: Fate_Fragment
+            Amount: 50  
+      - Index: 17
+        Item: GoodnEvil_Circlet_NW3
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 50
+          - Index: 1
+            Item: Fate_Fragment
+            Amount: 50  
+      - Index: 17
+        Item: GoodnEvil_Circlet_NW4
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 50
+          - Index: 1
+            Item: Fate_Fragment
+            Amount: 50  
+      - Index: 18
+        Item: GoodnEvil_Circlet_NW5
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 50
+          - Index: 1
+            Item: Fate_Fragment
+            Amount: 50  
+##==========================================================================================================
+## Shop Poenitentia
+##==========================================================================================================
+  - Name: barter_poenitentia
+    Items:
+      - Index: 0
+        Item: Poenetentia_Aegis
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 1
+        Item: Poenetentia_Attendo
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 2
+        Item: Poenetentia_Dilacero
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 3
+        Item: Poenetentia_Vatia
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 4
+        Item: Poenitentia_Ascia
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 5
+        Item: Poenitentia_Caestus
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 6
+        Item: Poenitentia_Catapulta
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 7
+        Item: Poenitentia_Chorda
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 8
+        Item: Poenitentia_Clava
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 9
+        Item: Poenitentia_Codex
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 10
+        Item: Poenitentia_Crystallum
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 11
+        Item: Poenitentia_Ensis
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 12
+        Item: Poenitentia_Ferrum
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 13
+        Item: Poenitentia_Flagellum
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 14
+        Item: Poenitentia_Foramen
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 15
+        Item: Poenitentia_Gladius
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 16
+        Item: Poenitentia_Hasta
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 17
+        Item: Poenitentia_Jana
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 18
+        Item: Poenitentia_Liber
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 19
+        Item: Poenitentia_Ligula
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 20
+        Item: Poenitentia_Manus
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 21
+        Item: Poenitentia_Mucro
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 22
+        Item: Poenitentia_Nervus
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 23
+        Item: Poenitentia_Orbis
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 24
+        Item: Poenitentia_Pendulus
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 25
+        Item: Poenitentia_Penet
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 26
+        Item: Poenitentia_Planta
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 27
+        Item: Poenitentia_Radius
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 28
+        Item: Poenitentia_Ramus
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 29
+        Item: Poenitentia_Ruina
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 30
+        Item: Poenitentia_Scipio
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 31
+        Item: Poenitentia_Sol
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 32
+        Item: Poenitentia_Tenon
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 33
+        Item: Poenitentia_Termes
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 34
+        Item: Poenitentia_Ungula
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 35
+        Item: Poenitentia_Veloci
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+      - Index: 36
+        Item: Poenitentia_Virga
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Mine_As
+            Amount: 700
+##==========================================================================================================
+## Shop Weapon Good
+##==========================================================================================================
+
+  - Name: barter_g_e_2
+    Items:
+      - Index: 0
+        Item: Punish_Hall
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Fate_Fragment
+            Amount: 20
+      - Index: 1
+        Item: Saint_Bringer
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Fate_Fragment
+            Amount: 20
+      - Index: 2
+        Item: Humma_Brilliance
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Fate_Fragment
+            Amount: 20
+      - Index: 3
+        Item: Luppiter_Spear
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Fate_Fragment
+            Amount: 20 
+      - Index: 4
+        Item: Holy_Raise_Spear
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Fate_Fragment
+            Amount: 20 
+      - Index: 5
+        Item: Lightforce_Foxtail_Wand
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Fate_Fragment
+            Amount: 20 
+      - Index: 6
+        Item: Shining_Light_Katar
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Fate_Fragment
+            Amount: 20
+      - Index: 7
+        Item: Angel_Wing_Bow
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Fate_Fragment
+            Amount: 20 
+      - Index: 8
+        Item: Guardian_Saber
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Fate_Fragment
+            Amount: 20  
+      - Index: 9
+        Item: Holy_Light_Dagger
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Fate_Fragment
+            Amount: 20 
+      - Index: 10
+        Item: Light_Power_Harp
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Fate_Fragment
+            Amount: 20 
+      - Index: 11
+        Item: Light_Power_Spark
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Fate_Fragment
+            Amount: 20 
+      - Index: 12
+        Item: Lighting_Splatter
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Fate_Fragment
+            Amount: 20 
+      - Index: 13
+        Item: Last_Dawn
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Fate_Fragment
+            Amount: 20  
+      - Index: 14
+        Item: Devil_Hunter
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Fate_Fragment
+            Amount: 20
+      - Index: 15
+        Item: Road_Of_Glory
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Fate_Fragment
+            Amount: 20 
+      - Index: 16
+        Item: Victory_Sword
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Fate_Fragment
+            Amount: 20
+      - Index: 17
+        Item: Divine_Buster
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Fate_Fragment
+            Amount: 20
+      - Index: 17
+        Item: Orign_Of_Life
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Fate_Fragment
+            Amount: 20
+      - Index: 18
+        Item: Destiny_Staff
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Fate_Fragment
+            Amount: 20
+      - Index: 19
+        Item: Blessed_Bible
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Fate_Fragment
+            Amount: 20
+      - Index: 20
+        Item: Soul_Liberator
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Fate_Fragment
+            Amount: 20          
+      - Index: 21
+        Item: Justice_Bomber
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Fate_Fragment
+            Amount: 20   
+##==========================================================================================================
+## Shop Weapon Evil
+##==========================================================================================================
+
+  - Name: barter_g_e_3
+    Items:
+      - Index: 0
+        Item: Demonic_Claw
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 20
+      - Index: 1
+        Item: Sealed_Bible
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 20
+      - Index: 2
+        Item: Darkness_Tablet
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 20
+      - Index: 3
+        Item: Devil_Wing_Staff
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 20 
+      - Index: 4
+        Item: Doom_Bible
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 20 
+      - Index: 5
+        Item: Soul_Harvest
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 20 
+      - Index: 6
+        Item: The_Reaper
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 20
+      - Index: 7
+        Item: Underworld_Knife
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 20 
+      - Index: 8
+        Item: Devil_Cursed_Sword
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 20  
+      - Index: 9
+        Item: Dark_Angel_Ray_Bow
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 20
+      - Index: 10
+        Item: Crime_Violine
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 20
+      - Index: 11
+        Item: Crime_Whip
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 20 
+      - Index: 12
+        Item: RG_5649
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 20 
+      - Index: 13
+        Item: Devil_L_Launcher
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 20  
+      - Index: 14
+        Item: Screaming_Rifle
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 20
+      - Index: 15
+        Item: Devils_Bullet
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 20 
+      - Index: 16
+        Item: Outlaw_Cursed_Shotgun
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 20
+      - Index: 17
+        Item: Blood_Rapier
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 20
+      - Index: 17
+        Item: Destruction_Axe
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 20
+      - Index: 18
+        Item: Devil_Claw
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 20
+      - Index: 19
+        Item: Execution_Great_Sword
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 20
+      - Index: 20
+        Item: Devil_Guardian_Sword
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 20                          
+      - Index: 21
+        Item: Darkness_Foxtail_Model
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 20
+
+  - Name: barter_g_e_Other
+    Items:
+      - Index: 0
+        Item: GoodnEvil_Helm_Hammer
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 50
+          - Index: 1
+            Item: Fate_Fragment
+            Amount: 50
+      - Index: 1
+        Item: Injustice_Weapon_Hammer
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Sin_Fragment
+            Amount: 50
+      - Index: 2
+        Item: Justice_Weapon_Hammer
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Fate_Fragment
+            Amount: 50
+##==========================================================================================================
+## Shop ep18
+##==========================================================================================================
+
+  - Name: barter_Helm_of_Faith
+    Items:
+      - Index: 0
+        Item: Viva_Adul_Hat_WL1
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 1
+        Item: Viva_Adul_Hat_WL2
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 2
+        Item: Viva_Adul_Hat_SR1
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 3
+        Item: Viva_Adul_Hat_SR2
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 4
+        Item: Viva_Adul_Hat_AB1
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 5
+        Item: Viva_Adul_Hat_AB2
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 6
+        Item: Viva_Adul_Hat_SC1
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 7
+        Item: Viva_Adul_Hat_SC2
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 8
+        Item: Viva_Adul_Hat_RA1
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 9
+        Item: Viva_Adul_Hat_RA2
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 10
+        Item: Viva_Adul_Hat_LG1
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 11
+        Item: Viva_Adul_Hat_LG2
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 12
+        Item: Viva_Adul_Hat_GC1
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 13
+        Item: Viva_Adul_Hat_GC2
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 14
+        Item: Viva_Adul_Hat_SO1
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 15
+        Item: Viva_Adul_Hat_SO2
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 16
+        Item: Viva_Adul_Hat_RK1
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 17
+        Item: Viva_Adul_Hat_RK2
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 18
+        Item: Viva_Adul_Hat_WM1
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 19
+        Item: Viva_Adul_Hat_WM2
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 20
+        Item: Viva_Adul_Hat_NC1
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 21
+        Item: Viva_Adul_Hat_NC2
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 22
+        Item: Viva_Adul_Hat_GN1
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 23
+        Item: Viva_Adul_Hat_GN2
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 24
+        Item: Viva_Adul_Hat_KO1
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 25
+        Item: Viva_Adul_Hat_KO2
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 26
+        Item: Viva_Adul_Hat_RL1
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 27
+        Item: Viva_Adul_Hat_RL2
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 28
+        Item: Viva_Adul_Hat_SP1
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 29
+        Item: Viva_Adul_Hat_SP2
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 30
+        Item: Viva_Adul_Hat_SJ1
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 31
+        Item: Viva_Adul_Hat_SJ2
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 32
+        Item: Viva_Adul_Hat_SU1
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 33
+        Item: Viva_Adul_Hat_SU2
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+  - Name: barter_Gray_Wolf
+    Items:
+      - Index: 0
+        Item: Gray_W_Suits
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 1
+        Item: Gray_W_Robe
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 2
+        Item: Gray_W_Muffler
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 3
+        Item: Gray_W_Manteau
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 4
+        Item: Gray_W_Boots
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 5
+        Item: Gray_W_Shoes
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 6
+        Item: Gray_W_Pendant
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 7
+        Item: Gray_W_Earing
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 8
+        Item: Gray_W_Ring
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 9
+        Item: Gray_W_Necklace
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+  - Name: barter_Adulter
+    Items:
+      - Index: 0
+        Item: Adulter_F_Lance
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 1
+        Item: Adulter_F_T_Sword
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 2
+        Item: Adulter_F_G_Sword
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 3
+        Item: Adulter_F_G_Spear
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 4
+        Item: Adulter_F_Axe
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 5
+        Item: Adulter_F_Mace
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 6
+        Item: Adulter_F_Lapier
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 7
+        Item: Adulter_F_Hall
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 8
+        Item: Adulter_F_Cakram
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 9
+        Item: Adulter_F_Katar
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 10
+        Item: Adulter_F_Dagger
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 11
+        Item: Adulter_F_C_Bow
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 12
+        Item: Adulter_F_T_Staff
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 13
+        Item: Adulter_F_Rod
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 14
+        Item: Adulter_F_M_Book
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 15
+        Item: Adulter_F_P_Book
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 16
+        Item: Adulter_F_Bible
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 17
+        Item: Adulter_F_Wand
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 18
+        Item: Adulter_F_Knuckle
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 19
+        Item: Adulter_F_Claw
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 20
+        Item: Adulter_F_Ballista
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 21
+        Item: Adulter_F_A_Bow
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 22
+        Item: Adulter_F_C_Rope
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 23
+        Item: Adulter_F_Ribbon
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 24
+        Item: Adulter_F_Violin
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 25
+        Item: Adulter_F_Harp
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 26
+        Item: Adulter_F_Humma
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 27
+        Item: Adulter_F_C_Humma
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 28
+        Item: Adulter_F_Revolver
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 29
+        Item: Adulter_F_Rifle
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 30
+        Item: Adulter_F_Shotgun
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 31
+        Item: Adulter_F_Gatling
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 32
+        Item: Adulter_F_Launcher
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 33
+        Item: Adulter_F_Moon_B
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 34
+        Item: Adulter_F_Star_B
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 35
+        Item: Adulter_F_S_Stick
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 36
+        Item: Adulter_F_D_Wand
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 37
+        Item: Adulter_F_F_Wand
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 38
+        Item: Adulter_F_F_Wand
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 20
+      - Index: 39
+        Item: Pontifex_Courage
+        Zeny: 1000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 1
+      - Index: 40
+        Item: Pontifex_Wisdom
+        Zeny: 1000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 1
+  - Name: barter_Vivatus
+    Items:
+      - Index: 0
+        Item: Vivatus_F_Lance
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_Lance
+            Amount: 1
+            Refine: 9
+      - Index: 1
+        Item: Vivatus_F_T_Sword
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_T_Sword
+            Amount: 1
+            Refine: 9
+      - Index: 2
+        Item: Vivatus_F_G_Sword
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_G_Sword
+            Amount: 1
+            Refine: 9
+      - Index: 3
+        Item: Vivatus_F_G_Spear
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_G_Spear
+            Amount: 1
+            Refine: 9
+      - Index: 4
+        Item: Vivatus_F_Axe
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_Axe
+            Amount: 1
+            Refine: 9
+      - Index: 5
+        Item: Vivatus_F_Mace
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_Mace
+            Amount: 1
+            Refine: 9
+      - Index: 6
+        Item: Vivatus_F_Lapier
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_Lapier
+            Amount: 1
+            Refine: 9
+      - Index: 7
+        Item: Vivatus_F_Hall
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_Hall
+            Amount: 1
+            Refine: 9
+      - Index: 8
+        Item: Vivatus_F_Cakram
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_Cakram
+            Amount: 1
+            Refine: 9
+      - Index: 9
+        Item: Vivatus_F_Katar
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_Katar
+            Amount: 1
+            Refine: 9
+      - Index: 10
+        Item: Vivatus_F_Dagger
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_Dagger
+            Amount: 1
+            Refine: 9
+      - Index: 11
+        Item: Vivatus_F_C_Bow
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_C_Bow
+            Amount: 1
+            Refine: 9
+      - Index: 12
+        Item: Vivatus_F_T_Staff
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_T_Staff
+            Amount: 1
+            Refine: 9
+      - Index: 13
+        Item: Vivatus_F_Rod
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_Rod
+            Amount: 1
+            Refine: 9
+      - Index: 14
+        Item: Vivatus_F_M_Book
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_M_Book
+            Amount: 1
+            Refine: 9
+      - Index: 15
+        Item: Vivatus_F_P_Book
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_P_Book
+            Amount: 1
+            Refine: 9
+      - Index: 16
+        Item: Vivatus_F_Bible
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_Bible
+            Amount: 1
+            Refine: 9
+      - Index: 17
+        Item: Vivatus_F_Wand
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_Wand
+            Amount: 1
+            Refine: 9
+      - Index: 18
+        Item: Vivatus_F_Knuckle
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_Knuckle
+            Amount: 1
+            Refine: 9
+      - Index: 19
+        Item: Vivatus_F_Claw
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_Claw
+            Amount: 1
+            Refine: 9
+      - Index: 20
+        Item: Vivatus_F_Ballista
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_Ballista
+            Amount: 1
+            Refine: 9
+      - Index: 21
+        Item: Vivatus_F_A_Bow
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_A_Bow
+            Amount: 1
+            Refine: 9
+      - Index: 22
+        Item: Vivatus_F_C_Rope
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_C_Rope
+            Amount: 1
+            Refine: 9
+      - Index: 23
+        Item: Vivatus_F_Ribbon
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_Ribbon
+            Amount: 1
+            Refine: 9
+      - Index: 24
+        Item: Vivatus_F_Violin
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_Violin
+            Amount: 1
+            Refine: 9
+      - Index: 25
+        Item: Vivatus_F_Harp
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_Harp
+            Amount: 1
+            Refine: 9
+      - Index: 26
+        Item: Vivatus_F_Humma
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_Humma
+            Amount: 1
+            Refine: 9
+      - Index: 27
+        Item: Vivatus_F_C_Humma
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_C_Humma
+            Amount: 1
+            Refine: 9
+      - Index: 28
+        Item: Vivatus_F_Revolver
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_Revolver
+            Amount: 1
+            Refine: 9
+      - Index: 29
+        Item: Vivatus_F_Rifle
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_Rifle
+            Amount: 1
+            Refine: 9
+      - Index: 30
+        Item: Vivatus_F_Shotgun
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_Shotgun
+            Amount: 1
+            Refine: 9
+      - Index: 31
+        Item: Vivatus_F_Gatling
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_Gatling
+            Amount: 1
+            Refine: 9
+      - Index: 32
+        Item: Vivatus_F_Launcher
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_Launcher
+            Amount: 1
+            Refine: 9
+      - Index: 33
+        Item: Vivatus_F_Moon_B
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_Moon_B
+            Amount: 1
+            Refine: 9
+      - Index: 34
+        Item: Vivatus_F_Star_B
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_Star_B
+            Amount: 1
+            Refine: 9
+      - Index: 35
+        Item: Vivatus_F_S_Stick
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_S_Stick
+            Amount: 1
+            Refine: 9
+      - Index: 36
+        Item: Vivatus_F_D_Wand
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_D_Wand
+            Amount: 1
+            Refine: 9
+      - Index: 37
+        Item: Vivatus_F_F_Wand
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_F_Wand
+            Amount: 1
+            Refine: 9
+      - Index: 38
+        Item: Vivatus_F_F_model
+        Zeny: 100000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Index: 1
+            Item: Adulter_F_F_model
+            Amount: 1
+            Refine: 9
+      - Index: 39
+        Item: Pontifex_Tenacity
+        Zeny: 1000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 2
+      - Index: 40
+        Item: Pontifex_Belief
+        Zeny: 1000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 2
+  - Name: barter_Vivatus_Other
+    Items:
+      - Index: 0
+        Item: Helm_Of_Faith_Hammer
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+      - Index: 1
+        Item: Vivatus_Weapon_Hammer
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep18_Amethyst_Fragment
+            Amount: 100
+##==========================================================================================================
+## Shop Clocktower Weapon
+##==========================================================================================================
+  - Name: barter_Clocktower_Solid
+    Items:
+      - Index: 0
+        Item: Solid_Claymore
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: ClockTower_Lead
+            Amount: 125
+          - Index: 1
+            Item: ClockTower_Gear
+            Amount: 10
+          - Index: 2
+            Item: Fourth_Bh_Sword
+            Amount: 1
+      - Index: 1
+        Item: Solid_Staff
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: ClockTower_Lead
+            Amount: 125
+          - Index: 1
+            Item: ClockTower_Gear
+            Amount: 10
+          - Index: 2
+            Item: Fourth_Bh_Staff
+            Amount: 1
+      - Index: 2
+        Item: Solid_Manual
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: ClockTower_Lead
+            Amount: 125
+          - Index: 1
+            Item: ClockTower_Gear
+            Amount: 10
+          - Index: 2
+            Item: Fourth_1h_Book
+            Amount: 1
+      - Index: 3
+        Item: Solid_Spear
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: ClockTower_Lead
+            Amount: 125
+          - Index: 1
+            Item: ClockTower_Gear
+            Amount: 10
+          - Index: 2
+            Item: Fourth_1h_Spear
+            Amount: 1
+      - Index: 4
+        Item: Solid_Wand
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: ClockTower_Lead
+            Amount: 125
+          - Index: 1
+            Item: ClockTower_Gear
+            Amount: 10
+          - Index: 2
+            Item: Fourth_1h_Wand
+            Amount: 1
+      - Index: 5
+        Item: Solid_Dagger
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: ClockTower_Lead
+            Amount: 125
+          - Index: 1
+            Item: ClockTower_Gear
+            Amount: 10
+          - Index: 2
+            Item: Fourth_1h_Nindo
+            Amount: 1
+      - Index: 6
+        Item: Solid_Edge
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: ClockTower_Lead
+            Amount: 125
+          - Index: 1
+            Item: ClockTower_Gear
+            Amount: 10
+          - Index: 2
+            Item: Fourth_1h_Edge
+            Amount: 1
+      - Index: 7
+        Item: Solid_Rod
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: ClockTower_Lead
+            Amount: 125
+          - Index: 1
+            Item: ClockTower_Gear
+            Amount: 10
+          - Index: 2
+            Item: Fourth_1h_Rod
+            Amount: 1
+  - Name: barter_Clocktower_Precision
+    Items:
+      - Index: 0
+        Item: Precision_Lute
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: ClockTower_Lead
+            Amount: 125
+          - Index: 1
+            Item: ClockTower_Gear
+            Amount: 10
+          - Index: 2
+            Item: Fourth_Bh_Lute
+            Amount: 1
+      - Index: 1
+        Item: Precision_Whip
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: ClockTower_Lead
+            Amount: 125
+          - Index: 1
+            Item: ClockTower_Gear
+            Amount: 10
+          - Index: 2
+            Item: Fourth_1h_Whip
+            Amount: 1
+      - Index: 2
+        Item: Precision_Fist
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: ClockTower_Lead
+            Amount: 125
+          - Index: 1
+            Item: ClockTower_Gear
+            Amount: 10
+          - Index: 2
+            Item: Fourth_1h_Knuckle
+            Amount: 1
+      - Index: 3
+        Item: Precision_Bow
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: ClockTower_Lead
+            Amount: 125
+          - Index: 1
+            Item: ClockTower_Gear
+            Amount: 10
+          - Index: 2
+            Item: Fourth_Bh_Bow
+            Amount: 1
+      - Index: 4
+        Item: Precision_Pistol
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: ClockTower_Lead
+            Amount: 125
+          - Index: 1
+            Item: ClockTower_Gear
+            Amount: 10
+          - Index: 2
+            Item: Fourth_Revolver
+            Amount: 1
+      - Index: 5
+        Item: Precision_Rifle
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: ClockTower_Lead
+            Amount: 125
+          - Index: 1
+            Item: ClockTower_Gear
+            Amount: 10
+          - Index: 2
+            Item: Fourth_Rifle
+            Amount: 1
+      - Index: 6
+        Item: Precision_Shotgun
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: ClockTower_Lead
+            Amount: 125
+          - Index: 1
+            Item: ClockTower_Gear
+            Amount: 10
+          - Index: 2
+            Item: Fourth_Shotgun
+            Amount: 1
+      - Index: 7
+        Item: Precision_Gatling
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: ClockTower_Lead
+            Amount: 125
+          - Index: 1
+            Item: ClockTower_Gear
+            Amount: 10
+          - Index: 2
+            Item: Fourth_Gatling
+            Amount: 1
+      - Index: 8
+        Item: Precision_Grenade
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: ClockTower_Lead
+            Amount: 125
+          - Index: 1
+            Item: ClockTower_Gear
+            Amount: 10
+          - Index: 2
+            Item: Fourth_Grenade
+            Amount: 1
+      - Index: 9
+        Item: Precision_Fuuma
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: ClockTower_Lead
+            Amount: 125
+          - Index: 1
+            Item: ClockTower_Gear
+            Amount: 10
+          - Index: 2
+            Item: Fourth_Bh_Fuuma
+            Amount: 1
+  - Name: barter_Clocktower_Wicked
+    Items:
+      - Index: 0
+        Item: Wicked_Katar
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: ClockTower_Lead
+            Amount: 125
+          - Index: 1
+            Item: ClockTower_Gear
+            Amount: 10
+          - Index: 2
+            Item: Fourth_Bh_Katar
+            Amount: 1
+      - Index: 1
+        Item: Wicked_Cross
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: ClockTower_Lead
+            Amount: 125
+          - Index: 1
+            Item: ClockTower_Gear
+            Amount: 10
+          - Index: 2
+            Item: Fourth_1h_Mace
+            Amount: 1
+      - Index: 2
+        Item: Wicked_Dagger
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: ClockTower_Lead
+            Amount: 125
+          - Index: 1
+            Item: ClockTower_Gear
+            Amount: 10
+          - Index: 2
+            Item: Fourth_1h_Dagger
+            Amount: 1
+      - Index: 3
+        Item: Wicked_Blade
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: ClockTower_Lead
+            Amount: 125
+          - Index: 1
+            Item: ClockTower_Gear
+            Amount: 10
+          - Index: 2
+            Item: Fourth_1h_Sword
+            Amount: 1
+      - Index: 4
+        Item: Wicked_Axe
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: ClockTower_Lead
+            Amount: 125
+          - Index: 1
+            Item: ClockTower_Gear
+            Amount: 10
+          - Index: 2
+            Item: Fourth_Bh_Axe
+            Amount: 1
+      - Index: 5
+        Item: Wicked_Book
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: ClockTower_Lead
+            Amount: 125
+          - Index: 1
+            Item: ClockTower_Gear
+            Amount: 10
+          - Index: 2
+            Item: Fourth_1h_Manual
+            Amount: 1
+      - Index: 6
+        Item: Wicked_Plant
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: ClockTower_Lead
+            Amount: 125
+          - Index: 1
+            Item: ClockTower_Gear
+            Amount: 10
+          - Index: 2
+            Item: Fourth_1h_Plant
+            Amount: 1
+      - Index: 7
+        Item: Wicked_Edge
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: ClockTower_Lead
+            Amount: 125
+          - Index: 1
+            Item: ClockTower_Gear
+            Amount: 10
+          - Index: 2
+            Item: Fourth_1h_Nindo2
+            Amount: 1
+  - Name: barter_Clocktower_Other
+    Items:
+      - Index: 0
+        Item: Clock_Tower_W_Hammer
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: ClockTower_Lead
+            Amount: 200
+          - Index: 1
+            Item: ClockTower_Gear
+            Amount: 30
+      - Index: 1
+        Item: ClockTower_Gear
+        Zeny: 1000
+        RequiredItems:
+          - Index: 0
+            Item: ClockTower_Lead
+            Amount: 15
+##==========================================================================================================
+## Shop ep19-ep20
+##==========================================================================================================
+  - Name: barter_Snowflower
+    Items:
+      - Index: 0
+        Item: Snowflower_Armor
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep19_Snow_Flower
+            Amount: 10
+      - Index: 1
+        Item: Snowflower_Robe
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep19_Snow_Flower
+            Amount: 10
+      - Index: 2
+        Item: Snowflower_Manteau
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep19_Snow_Flower
+            Amount: 10
+      - Index: 3
+        Item: Snowflower_Muffler
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep19_Snow_Flower
+            Amount: 10
+      - Index: 4
+        Item: Snowflower_Boots
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep19_Snow_Flower
+            Amount: 10
+      - Index: 5
+        Item: Snowflower_Shoes
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep19_Snow_Flower
+            Amount: 10
+      - Index: 6
+        Item: Snowflower_Ring
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep19_Snow_Flower
+            Amount: 10
+      - Index: 7
+        Item: Snowflower_Pendant
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep19_Snow_Flower
+            Amount: 10
+      - Index: 8
+        Item: Snowflower_Earring
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep19_Snow_Flower
+            Amount: 10
+      - Index: 9
+        Item: Snowflower_Necklace
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep19_Snow_Flower
+            Amount: 10
+  - Name: barter_EP19_Other
+    Items:
+      - Index: 0
+        Item: EP19_DGW_Refine
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep20_Cat_Whiskers
+            Amount: 100
+      - Index: 1
+        Item: EP20_DGA_Refine
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep20_Cat_Whiskers
+            Amount: 100
+  - Name: barter_issgard_crown
+    Items:
+      - Index: 0
+        Item: Glacier_Helm_1
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep19_Snow_Flower
+            Amount: 100
+      - Index: 1
+        Item: Glacier_Helm_3
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep19_Snow_Flower
+            Amount: 100
+      - Index: 2
+        Item: Glacier_Helm_2
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep19_Snow_Flower
+            Amount: 100
+##==========================================================================================================
+## Shop ep21
+##==========================================================================================================
+  - Name: barter_Yorscalp_Crown
+    Items:
+      - Index: 0
+        Item: Yorscalp_P_Circlet
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: aegis_103523
+            Amount: 5
+          - Index: 1
+            Item: Yorscalp_Spirit
+            Amount: 100
+          - Index: 2
+            Item: Yorscalp_Symbol
+            Amount: 30
+      - Index: 1
+        Item: Yorscalp_M_Circlet
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: aegis_103523
+            Amount: 5
+          - Index: 1
+            Item: Yorscalp_Spirit
+            Amount: 100
+          - Index: 2
+            Item: Yorscalp_Symbol
+            Amount: 30
+  - Name: barter_Yorscalp_Armor
+    Items:
+      - Index: 0
+        Item: Yorscalp_Armor
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Gaebolg_Armor
+            Amount: 1
+            Refine: 9
+          - Index: 1
+            Item: Ep21_Wigner_Ticket
+            Amount: 200
+          - Index: 2
+            Item: Yorscalp_Serpent
+            Amount: 10
+          - Index: 3
+            Item: Yorscalp_Symbol
+            Amount: 50
+          - Index: 4
+            Item: Yorscalp_Spirit
+            Amount: 200
+      - Index: 1
+        Item: Yorscalp_Robe
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Gaebolg_Robe
+            Amount: 1
+            Refine: 9
+          - Index: 1
+            Item: Ep21_Wigner_Ticket
+            Amount: 200
+          - Index: 2
+            Item: Yorscalp_Serpent
+            Amount: 10
+          - Index: 3
+            Item: Yorscalp_Symbol
+            Amount: 50
+          - Index: 4
+            Item: Yorscalp_Spirit
+            Amount: 200
+      - Index: 2
+        Item: Yorscalp_Manteau
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Gaebolg_Manteau
+            Amount: 1
+            Refine: 9
+          - Index: 1
+            Item: Ep21_Wigner_Ticket
+            Amount: 200
+          - Index: 2
+            Item: Yorscalp_Serpent
+            Amount: 10
+          - Index: 3
+            Item: Yorscalp_Symbol
+            Amount: 50
+          - Index: 4
+            Item: Yorscalp_Spirit
+            Amount: 200
+      - Index: 3
+        Item: Yorscalp_Muffler
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Gaebolg_Muffler
+            Amount: 1
+            Refine: 9
+          - Index: 1
+            Item: Ep21_Wigner_Ticket
+            Amount: 200
+          - Index: 2
+            Item: Yorscalp_Serpent
+            Amount: 10
+          - Index: 3
+            Item: Yorscalp_Symbol
+            Amount: 50
+          - Index: 4
+            Item: Yorscalp_Spirit
+            Amount: 200
+      - Index: 4
+        Item: Yorscalp_Boots
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Gaebolg_Boots
+            Amount: 1
+            Refine: 9
+          - Index: 1
+            Item: Ep21_Wigner_Ticket
+            Amount: 200
+          - Index: 2
+            Item: Yorscalp_Serpent
+            Amount: 10
+          - Index: 3
+            Item: Yorscalp_Symbol
+            Amount: 50
+          - Index: 4
+            Item: Yorscalp_Spirit
+            Amount: 200
+      - Index: 5
+        Item: Yorscalp_Shoes
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Gaebolg_Shoes
+            Amount: 1
+            Refine: 9
+          - Index: 1
+            Item: Ep21_Wigner_Ticket
+            Amount: 200
+          - Index: 2
+            Item: Yorscalp_Serpent
+            Amount: 10
+          - Index: 3
+            Item: Yorscalp_Symbol
+            Amount: 50
+          - Index: 4
+            Item: Yorscalp_Spirit
+            Amount: 200
+      - Index: 6
+        Item: Yorscalp_Earring
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Gaebolg_Earring
+            Amount: 1
+          - Index: 1
+            Item: Ep21_Wigner_Ticket
+            Amount: 200
+          - Index: 2
+            Item: Yorscalp_Serpent
+            Amount: 10
+          - Index: 3
+            Item: Yorscalp_Symbol
+            Amount: 50
+          - Index: 4
+            Item: Yorscalp_Spirit
+            Amount: 200
+      - Index: 7
+        Item: Yorscalp_Necklace
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Gaebolg_Necklace
+            Amount: 1
+          - Index: 1
+            Item: Ep21_Wigner_Ticket
+            Amount: 200
+          - Index: 2
+            Item: Yorscalp_Serpent
+            Amount: 10
+          - Index: 3
+            Item: Yorscalp_Symbol
+            Amount: 50
+          - Index: 4
+            Item: Yorscalp_Spirit
+            Amount: 200
+      - Index: 8
+        Item: Yorscalp_Ring
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Gaebolg_Ring
+            Amount: 1
+          - Index: 1
+            Item: Ep21_Wigner_Ticket
+            Amount: 200
+          - Index: 2
+            Item: Yorscalp_Serpent
+            Amount: 10
+          - Index: 3
+            Item: Yorscalp_Symbol
+            Amount: 50
+          - Index: 4
+            Item: Yorscalp_Spirit
+            Amount: 200
+      - Index: 9
+        Item: Yorscalp_Glove
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Gaebolg_Glove
+            Amount: 1
+          - Index: 1
+            Item: Ep21_Wigner_Ticket
+            Amount: 200
+          - Index: 2
+            Item: Yorscalp_Serpent
+            Amount: 10
+          - Index: 3
+            Item: Yorscalp_Symbol
+            Amount: 50
+          - Index: 4
+            Item: Yorscalp_Spirit
+            Amount: 200
+  - Name: barter_Card_Fragment
+    Items:
+      - Index: 0
+        Item: aegis_300585
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: aegis_1001837
+            Amount: 30
+      - Index: 1
+        Item: aegis_300586
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: aegis_1001838
+            Amount: 30
+      - Index: 2
+        Item: aegis_300587
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: aegis_1001839
+            Amount: 30
+      - Index: 3
+        Item: aegis_300588
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: aegis_1001840
+            Amount: 30
+      - Index: 4
+        Item: aegis_300589
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: aegis_1001841
+            Amount: 30
+      - Index: 5
+        Item: aegis_300590
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: aegis_1001842
+            Amount: 30
+      - Index: 6
+        Item: aegis_300591
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: aegis_1001843
+            Amount: 30
+      - Index: 7
+        Item: aegis_300592
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: aegis_1001844
+            Amount: 30
+      - Index: 8
+        Item: aegis_300593
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: aegis_1001845
+            Amount: 30
+      - Index: 9
+        Item: aegis_300594
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: aegis_1001846
+            Amount: 30
+      - Index: 10
+        Item: aegis_300595
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: aegis_1001847
+            Amount: 30
+      - Index: 11
+        Item: aegis_300596
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: aegis_1001848
+            Amount: 30
+      - Index: 12
+        Item: aegis_300597
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: aegis_1001849
+            Amount: 30
+      - Index: 13
+        Item: aegis_300598
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: aegis_1001850
+            Amount: 30
+      - Index: 14
+        Item: aegis_300599
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: aegis_1001851
+            Amount: 30
+      - Index: 15
+        Item: aegis_300600
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: aegis_1001852
+            Amount: 30
+      - Index: 16
+        Item: aegis_300601
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: aegis_1001853
+            Amount: 30
+      - Index: 17
+        Item: aegis_300602
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: aegis_1001854
+            Amount: 30
+  - Name: barter_EP21_Other
+    Items:
+      - Index: 0
+        Item: Yorscalp_Refin_Hammer
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep21_Wigner_Ticket
+            Amount: 200
+      - Index: 1
+        Item: Yor_Card_P_Box
+        Zeny: 10000
+        RequiredItems:
+          - Index: 0
+            Item: Ep21_Wigner_Ticket
+            Amount: 10
+##==========================================================================================================
+## Shop OCP
+##==========================================================================================================
+
+  - Name: barter_OCP_Jro
+    Items:
+      - Index: 0
+        Item: OCP_Jro_Upper
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Flower_V
+            Amount: 100
+      - Index: 1
+        Item: OCP_Jro_MID_LOW
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Flower_V
+            Amount: 100
+      - Index: 2
+        Item: OCP_Jro_Armor
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Flower_V
+            Amount: 100
+      - Index: 3
+        Item: OCP_Jro_Accessory
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Flower_V
+            Amount: 100
+      - Index: 4
+        Item: OCP_TH
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Flower_V
+            Amount: 200
+      - Index: 5
+        Item: OCP_TW
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ancient_Flower_V
+            Amount: 100
+          - Index: 1
+            Item: Flower_V
+            Amount: 200
+      - Index: 6
+        Item: OCP_US
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ancient_Flower_V
+            Amount: 200
+          - Index: 1
+            Item: Flower_V
+            Amount: 300
+      - Index: 7
+        Item: OCP_Jro_Weapons
+        Zeny: 1000000
+        RequiredItems:
+          - Index: 0
+            Item: Ancient_Flower_V
+            Amount: 300
+          - Index: 1
+            Item: Flower_V
+            Amount: 500
+      - Index: 8
+        Item: OCP_Jro_Enchant
+        Zeny: 10000
+        RequiredItems:
+          - Index: 0
+            Item: Flower_V
+            Amount: 10
+##==========================================================================================================
+## Shop OSAD
+##==========================================================================================================
+
+  - Name: barter_OS_AD
+    Items:
+      - Index: 0
+        Item: Burning_Knuckle_AD
+        Zeny: 10000000
+        RequiredItems:
+          - Index: 0
+            Item: Burning_Knuckle_OS
+            Amount: 1
+      - Index: 1
+        Item: Cannon_Rapier_AD
+        Zeny: 10000000
+        RequiredItems:
+          - Index: 0
+            Item: Cannon_Rapier_OS
+            Amount: 1
+      - Index: 2
+        Item: Saphir_Hall_AD
+        Zeny: 10000000
+        RequiredItems:
+          - Index: 0
+            Item: Saphir_Hall_OS
+            Amount: 1
+      - Index: 3
+        Item: Ultio_Spes_AD
+        Zeny: 10000000
+        RequiredItems:
+          - Index: 0
+            Item: Ultio_Spes_OS
+            Amount: 1
+      - Index: 4
+        Item: Virtual_Bow_AD
+        Zeny: 10000000
+        RequiredItems:
+          - Index: 0
+            Item: Virtual_Bow_OS
+            Amount: 1
+      - Index: 5
+        Item: MH_P89_AD
+        Zeny: 10000000
+        RequiredItems:
+          - Index: 0
+            Item: MH_P89_OS
+            Amount: 1
+      - Index: 6
+        Item: AC_B44_AD
+        Zeny: 10000000
+        RequiredItems:
+          - Index: 0
+            Item: AC_B44_OS
+            Amount: 1
+      - Index: 7
+        Item: Beam_Claymore_AD
+        Zeny: 10000000
+        RequiredItems:
+          - Index: 0
+            Item: Beam_Claymore_OS
+            Amount: 1
+      - Index: 8
+        Item: Rutilus_Stick_AD
+        Zeny: 10000000
+        RequiredItems:
+          - Index: 0
+            Item: Rutilus_Stick_OS
+            Amount: 1
+      - Index: 9
+        Item: ElectricFox_AD
+        Zeny: 10000000
+        RequiredItems:
+          - Index: 0
+            Item: ElectricFox_AD
+            Amount: 1
+      - Index: 10
+        Item: Meuchler_AD
+        Zeny: 10000000
+        RequiredItems:
+          - Index: 0
+            Item: Meuchler_OS
+            Amount: 1
+      - Index: 11
+        Item: Blasti_AD
+        Zeny: 10000000
+        RequiredItems:
+          - Index: 0
+            Item: Blasti_OS
+            Amount: 1
+      - Index: 12
+        Item: HR_S55_AD
+        Zeny: 10000000
+        RequiredItems:
+          - Index: 0
+            Item: HR_S55_OS
+            Amount: 1
+      - Index: 13
+        Item: Kuroiro_AD
+        Zeny: 10000000
+        RequiredItems:
+          - Index: 0
+            Item: Kuroiro_OS
+            Amount: 1
+      - Index: 14
+        Item: Circuit_Board_AD
+        Zeny: 10000000
+        RequiredItems:
+          - Index: 0
+            Item: Circuit_Board_OS
+            Amount: 1
+      - Index: 15
+        Item: Boost_Lance_AD
+        Zeny: 10000000
+        RequiredItems:
+          - Index: 0
+            Item: Boost_Lance_OS
+            Amount: 1
+##==========================================================================================================
+## Shop OSAD
+##==========================================================================================================
+  - Name: barter_refine_Sriruz_1
+    Items:
+      - Index: 0
+        Item: Ethernium
+        Zeny: 10000
+        RequiredItems:
+          - Index: 0
+            Item: Etel_Dust
+          - Index: 1
+            Item: Elunium
+      - Index: 1
+        Item: Etherdeocon
+        Zeny: 10000
+        RequiredItems:
+          - Index: 0
+            Item: Etel_Dust
+          - Index: 1
+            Item: Oridecon
+      - Index: 2
+        Item: Etel_Bradium
+        Zeny: 50000
+        RequiredItems:
+          - Index: 0
+            Item: Etel_Dust
+            Amount: 3
+          - Index: 1
+            Item: Bradium
+      - Index: 3
+        Item: Etel_Carnium
+        Zeny: 50000
+        RequiredItems:
+          - Index: 0
+            Item: Etel_Dust
+            Amount: 3
+          - Index: 1
+            Item: Carnium
+      - Index: 4
+        Item: Enriched_Ethernium
+        Zeny: 20000
+        RequiredItems:
+          - Index: 0
+            Item: Etel_Dust
+            Amount: 2
+          - Index: 1
+            Item: Enriched_Elunium
+      - Index: 5
+        Item: Enriched_Etherdeocon
+        Zeny: 20000
+        RequiredItems:
+          - Index: 0
+            Item: Etel_Dust
+            Amount: 2
+          - Index: 1
+            Item: Enriched_Oridecon
+      - Index: 6
+        Item: HD_Ethernium
+        Zeny: 50000
+        RequiredItems:
+          - Index: 0
+            Item: Etel_Dust
+            Amount: 3
+          - Index: 1
+            Item: HD_Elunium
+      - Index: 7
+        Item: HD_Etherdeocon
+        Zeny: 50000
+        RequiredItems:
+          - Index: 0
+            Item: Etel_Dust
+            Amount: 3
+          - Index: 1
+            Item: HD_Oridecon
+      - Index: 8
+        Item: HD_Etel_Bradium
+        Zeny: 50000
+        RequiredItems:
+          - Index: 0
+            Item: Etel_Dust
+            Amount: 3
+          - Index: 1
+            Item: HD_Bradium
+      - Index: 9
+        Item: HD_Etel_Carnium
+        Zeny: 50000
+        RequiredItems:
+          - Index: 0
+            Item: Etel_Dust
+            Amount: 3
+          - Index: 1
+            Item: HD_Carnium
+      - Index: 10
+        Item: Shadowdecon
+        RequiredItems:
+          - Index: 0
+            Item: Shadowdecon_Ore
+            Amount: 20
+      - Index: 11
+        Item: Zelunium
+        RequiredItems:
+          - Index: 0
+            Item: Zelunium_Ore
+            Amount: 20
+      - Index: 12
+        Item: Blacksmith_Blessing
+        RequiredItems:
+          - Index: 0
+            Item: Shadowdecon
+            Amount: 10
+      - Index: 13
+        Item: Blacksmith_Blessing
+        RequiredItems:
+          - Index: 0
+            Item: Zelunium
+            Amount: 10
+##==========================================================================================================
+## Shop Package
+##==========================================================================================================
+  - Name: Package_item_1
+    Items:
+      - Index: 0
+        Item: Arrow_Container
+        RequiredItems:
+          - Index: 0
+            Item: Arrow
+            Amount: 500
+      - Index: 1
+        Item: Iron_Arrow_Container
+        RequiredItems:
+          - Index: 0
+            Item: Iron_Arrow
+            Amount: 500
+      - Index: 2
+        Item: Steel_Arrow_Container
+        RequiredItems:
+          - Index: 0
+            Item: Steel_Arrow
+            Amount: 500
+      - Index: 3
+        Item: Ori_Arrow_Container
+        RequiredItems:
+          - Index: 0
+            Item: Oridecon_Arrow
+            Amount: 500
+      - Index: 4
+        Item: Fire_Arrow_Container
+        RequiredItems:
+          - Index: 0
+            Item: Fire_Arrow
+            Amount: 500
+      - Index: 5
+        Item: Silver_Arrow_Container
+        RequiredItems:
+          - Index: 0
+            Item: Silver_Arrow
+            Amount: 500
+      - Index: 6
+        Item: Wind_Arrow_Container
+        RequiredItems:
+          - Index: 0
+            Item: Arrow_Of_Wind
+            Amount: 500
+      - Index: 7
+        Item: Stone_Arrow_Container
+        RequiredItems:
+          - Index: 0
+            Item: Stone_Arrow
+            Amount: 500
+      - Index: 8
+        Item: Crystal_Arrow_Container
+        RequiredItems:
+          - Index: 0
+            Item: Crystal_Arrow
+            Amount: 500
+      - Index: 9
+        Item: Shadow_Arrow_Container
+        RequiredItems:
+          - Index: 0
+            Item: Arrow_Of_Shadow
+            Amount: 500
+      - Index: 10
+        Item: Imma_Arrow_Container
+        RequiredItems:
+          - Index: 0
+            Item: Immatrial_Arrow
+            Amount: 500
+      - Index: 11
+        Item: Rusty_Arrow_Container
+        RequiredItems:
+          - Index: 0
+            Item: Rusty_Arrow
+            Amount: 500
+      - Index: 12
+        Item: Holy_Arrow_Quiver
+        RequiredItems:
+          - Index: 0
+            Item: Holy_Arrow
+            Amount: 500
+      - Index: 13
+        Item: Arrow_Of_Elf_Cntr
+        RequiredItems:
+          - Index: 0
+            Item: Arrow_Of_Elf
+            Amount: 500
+      - Index: 14
+        Item: Hunting_Arrow_Cntr
+        RequiredItems:
+          - Index: 0
+            Item: Hunting_Arrow
+            Amount: 500
+      - Index: 15
+        Item: Poi_Arrow_Container
+        RequiredItems:
+          - Index: 0
+            Item: Poison_Arrow
+            Amount: 500
+      - Index: 16
+        Item: Siege_Arrow_Quiver_A
+        RequiredItems:
+          - Index: 0
+            Item: Siege_Arrow_A
+            Amount: 500
+      - Index: 17
+        Item: Siege_Arrow_Quiver_S
+        RequiredItems:
+          - Index: 0
+            Item: Siege_Arrow_S
+            Amount: 500
+      - Index: 18
+        Item: Booby_Trap_Box
+        RequiredItems:
+          - Index: 0
+            Item: Booby_Trap
+            Amount: 500
+      - Index: 19
+        Item: Special_Alloy_Trap_Box
+        RequiredItems:
+          - Index: 0
+            Item: Special_Alloy_Trap
+            Amount: 500
+      - Index: 20
+        Item: Bullet_Case 
+        RequiredItems:
+          - Index: 0
+            Item: Bullet
+            Amount: 500
+      - Index: 21
+        Item: Bullet_Case_Silver_
+        RequiredItems:
+          - Index: 0
+            Item: Silver_Bullet_
+            Amount: 500
+      - Index: 22
+        Item: Bullet_Case_Flare
+        RequiredItems:
+          - Index: 0
+            Item: Flare_Bullet
+            Amount: 500
+      - Index: 23
+        Item: Bullet_Case_Lighting
+        RequiredItems:
+          - Index: 0
+            Item: Lighting_Bullet
+            Amount: 500
+      - Index: 24
+        Item: Bullet_Case_Ice
+        RequiredItems:
+          - Index: 0
+            Item: Ice_Bullet
+            Amount: 500
+      - Index: 25
+        Item: Bullet_Case_Poison
+        RequiredItems:
+          - Index: 0
+            Item: Poison_Bullet
+            Amount: 500
+      - Index: 26
+        Item: Bullet_Case_Blind
+        RequiredItems:
+          - Index: 0
+            Item: Blind_Bullet
+            Amount: 500
+      - Index: 27
+        Item: Bullet_Case_Blood_
+        RequiredItems:
+          - Index: 0
+            Item: Shell_Of_Blood_
+            Amount: 500
+      - Index: 28
+        Item: Bullet_Case_AP
+        RequiredItems:
+          - Index: 0
+            Item: AP_Ammo
+            Amount: 500
+      - Index: 29
+        Item: Bullet_Case_Blaze
+        RequiredItems:
+          - Index: 0
+            Item: Blaze_Bullet
+            Amount: 500
+      - Index: 30
+        Item: Bullet_Case_Fleeze
+        RequiredItems:
+          - Index: 0
+            Item: Freezing_Bullet
+            Amount: 500
+      - Index: 31
+        Item: Bullet_Case_Electric
+        RequiredItems:
+          - Index: 0
+            Item: Electric_Shock_Bullet
+            Amount: 500
+      - Index: 32
+        Item: Bullet_Case_Stone
+        RequiredItems:
+          - Index: 0
+            Item: Magical_Stone_Bullet
+            Amount: 500
+      - Index: 33
+        Item: Sanctified_Bullet_Case
+        RequiredItems:
+          - Index: 0
+            Item: Sanctified_Bullet
+            Amount: 500
+      - Index: 34
+        Item: Bullet_Case_Full
+        RequiredItems:
+          - Index: 0
+            Item: Full_Metal_Jacket
+            Amount: 500
+      - Index: 35
+        Item: Bullet_Case_Tail
+        RequiredItems:
+          - Index: 0
+            Item: Dragon_Tail_Missile
+            Amount: 500
+      - Index: 36
+        Item: Bullet_Case_Mine
+        RequiredItems:
+          - Index: 0
+            Item: Shooting_Mine
+            Amount: 500
+      - Index: 37
+        Item: Nw_Grenade_Box
+        RequiredItems:
+          - Index: 0
+            Item: Nw_Grenade
+            Amount: 500
+      - Index: 38
+        Item: Kunai_Scroll
+        RequiredItems:
+          - Index: 0
+            Item: Kunai
+            Amount: 500
+      - Index: 39
+        Item: Kunai_Scroll_Nothing
+        RequiredItems:
+          - Index: 0
+            Item: Kunai_Of_Nothing
+            Amount: 500
+      - Index: 40
+        Item: Kunai_Scroll_Shadow
+        RequiredItems:
+          - Index: 0
+            Item: Kunai_Of_Shadow
+            Amount: 500
+      - Index: 41
+        Item: Kunai_Scroll_Hamaya
+        RequiredItems:
+          - Index: 0
+            Item: Kunai_Of_Hamaya
+            Amount: 500
+      - Index: 42
+        Item: Kunai_Scroll_Of_Flame
+        RequiredItems:
+          - Index: 0
+            Item: Kunai_Of_Fierce_Flame
+            Amount: 500
+      - Index: 43
+        Item: Kunai_Scroll_Of_Wind
+        RequiredItems:
+          - Index: 0
+            Item: Kunai_Of_Furious_Wind
+            Amount: 500
+      - Index: 44
+        Item: Kunai_Scroll_Of_Icicle
+        RequiredItems:
+          - Index: 0
+            Item: Kunai_Of_Icicle
+            Amount: 500
+      - Index: 45
+        Item: Kunai_Scroll_Of_Soil
+        RequiredItems:
+          - Index: 0
+            Item: Kunai_Of_Black_Soil
+            Amount: 500
+      - Index: 46
+        Item: Kunai_Scroll_Of_Poison
+        RequiredItems:
+          - Index: 0
+            Item: Kunai_Of_Deadly_Poison
+            Amount: 500
+      - Index: 47
+        Item: Kunai_Scroll_Explosive
+        RequiredItems:
+          - Index: 0
+            Item: Explosive_Kunai
+            Amount: 500
+      - Index: 48
+        Item: Charm_Fire_Bundle
+        RequiredItems:
+          - Index: 0
+            Item: Charm_Fire
+            Amount: 500
+      - Index: 49
+        Item: Charm_Ice_Bundle
+        RequiredItems:
+          - Index: 0
+            Item: Charm_Ice
+            Amount: 500
+      - Index: 50
+        Item: Charm_Wind_Bundle
+        RequiredItems:
+          - Index: 0
+            Item: Charm_Wind
+            Amount: 500
+      - Index: 51
+        Item: Charm_Earth_Bundle
+        RequiredItems:
+          - Index: 0
+            Item: Charm_Earth
+            Amount: 500
+      - Index: 52
+        Item: Flame_Stone_Bundle
+        RequiredItems:
+          - Index: 0
+            Item: Flame_Stone
+            Amount: 500
+      - Index: 53
+        Item: Ice_Stone_Bundle
+        RequiredItems:
+          - Index: 0
+            Item: Ice_Stone
+            Amount: 500
+      - Index: 54
+        Item: Wind_Stone_Bundle
+        RequiredItems:
+          - Index: 0
+            Item: Wind_Stone
+            Amount: 500
+      - Index: 55
+        Item: Shadow_Orb_Bundle
+        RequiredItems:
+          - Index: 0
+            Item: Shadow_Orb
+            Amount: 500
+      - Index: 56
+        Item: SS_Charm_Box
+        RequiredItems:
+          - Index: 0
+            Item: SS_Charm
+            Amount: 500
+      - Index: 57
+        Item: SS_Charm_F_Box
+        RequiredItems:
+          - Index: 0
+            Item: SS_Charm_F
+            Amount: 500
+      - Index: 58
+        Item: SS_Charm_W_Box
+        RequiredItems:
+          - Index: 0
+            Item: SS_Charm_W
+            Amount: 500
+      - Index: 59
+        Item: SS_Charm_G_Box
+        RequiredItems:
+          - Index: 0
+            Item: SS_Charm_G
+            Amount: 500
+      - Index: 60
+        Item: SS_Charm_L_Box
+        RequiredItems:
+          - Index: 0
+            Item: SS_Charm_L
+            Amount: 500
+      - Index: 61
+        Item: Cannon_Ball_Box
+        RequiredItems:
+          - Index: 0
+            Item: Cannon_Ball
+            Amount: 500
+      - Index: 62
+        Item: Iron_Cannon_Ball_Box
+        RequiredItems:
+          - Index: 0
+            Item: Iron_Cannon_Ball
+            Amount: 500
+      - Index: 63
+        Item: Soul_Cannon_Ball_Box
+        RequiredItems:
+          - Index: 0
+            Item: Soul_Cannon_Ball
+            Amount: 500
+      - Index: 64
+        Item: Dark_Cannon_Ball_Box
+        RequiredItems:
+          - Index: 0
+            Item: Dark_Cannon_Ball
+            Amount: 500
+      - Index: 65
+        Item: Holy_Cannon_Ball_Box
+        RequiredItems:
+          - Index: 0
+            Item: Holy_Cannon_Ball
+            Amount: 500
+      - Index: 66
+        Item: Cannon_Box_6
+        RequiredItems:
+          - Index: 0
+            Item: Liquid_Condensed_Bullet
+            Amount: 500
+      - Index: 67
+        Item: Cannon_Box_Ice
+        RequiredItems:
+          - Index: 0
+            Item: Ice_Cannon_Ball
+            Amount: 500
+      - Index: 68
+        Item: Cannon_Box_Lightning
+        RequiredItems:
+          - Index: 0
+            Item: Lightning_Cannon_Ball
+            Amount: 500
+      - Index: 69
+        Item: Cannon_Box_Stone
+        RequiredItems:
+          - Index: 0
+            Item: Stone_Cannon_Ball
+            Amount: 500
+      - Index: 70
+        Item: Cannon_Box_Flare
+        RequiredItems:
+          - Index: 0
+            Item: Flare_Cannon_Ball
+            Amount: 500
+      - Index: 71
+        Item: Cannon_Box_Poisoning
+        RequiredItems:
+          - Index: 0
+            Item: Poisoning_Cannon_Ball
+            Amount: 500
+      - Index: 72
+        Item: Vulcan_Bullet_Magazine
+        RequiredItems:
+          - Index: 0
+            Item: Vulcan_Bullet
+            Amount: 1000
+      - Index: 73
+        Item: Magic_Gear_Fuel_Box
+        RequiredItems:
+          - Index: 0
+            Item: Magic_Gear_Fuel
+            Amount: 500
+      - Index: 74
+        Item: RepairA_Box
+        RequiredItems:
+          - Index: 0
+            Item: RepairA
+            Amount: 500
+      - Index: 75
+        Item: RepairB_Box
+        RequiredItems:
+          - Index: 0
+            Item: RepairB
+            Amount: 500
+      - Index: 76
+        Item: RepairC_Box
+        RequiredItems:
+          - Index: 0
+            Item: RepairC
+            Amount: 500
+      - Index: 77
+        Item: Soa_Charm_Bundle
+        RequiredItems:
+          - Index: 0
+            Item: Soa_Charm
+            Amount: 500
+      - Index: 78
+        Item: Gemstone_Blue
+        RequiredItems:
+          - Index: 0
+            Item: Blue_Gemstone
+            Amount: 500
+      - Index: 79
+        Item: Gemstone_YL
+        RequiredItems:
+          - Index: 0
+            Item: Yellow_Gemstone
+            Amount: 500
+      - Index: 80
+        Item: Gemstone_Red
+        RequiredItems:
+          - Index: 0
+            Item: Red_Gemstone
+            Amount: 500
+##==========================================================================================================
+## Shop Package
+##==========================================================================================================
+  - Name: Ball_LV
+    Items:
+      - Index: 2
+        Item: Ball_LV2
+        RequiredItems:
+          - Index: 0
+            Item: Ball_LV1
+            Amount: 1
+          - Index: 1
+            Item: Jellopy
+            Amount: 1000
+          - Index: 2
+            Item: Feather
+            Amount: 1000
+          - Index: 3
+            Item: Fluff
+            Amount: 1000
+      - Index: 3
+        Item: Ball_LV3
+        RequiredItems:
+          - Index: 0
+            Item: Ball_LV2
+            Amount: 1
+          - Index: 1
+            Item: Sticky_Webfoot
+            Amount: 1000
+          - Index: 2
+            Item: Grasshopper's_Leg
+            Amount: 1000
+          - Index: 3
+            Item: Scorpion's_Tail
+            Amount: 1000
+      - Index: 4
+        Item: Ball_LV4
+        RequiredItems:
+          - Index: 0
+            Item: Ball_LV3
+            Amount: 1
+          - Index: 1
+            Item: Solid_Shell
+            Amount: 1000
+          - Index: 2
+            Item: Pointed_Scale
+            Amount: 1000
+          - Index: 3
+            Item: Animal's_Skin
+            Amount: 1000
+      - Index: 5
+        Item: Ball_LV5
+        RequiredItems:
+          - Index: 0
+            Item: Ball_LV4
+            Amount: 1
+          - Index: 1
+            Item: Scale_Of_Snakes
+            Amount: 1000
+          - Index: 2
+            Item: Skel_Bone
+            Amount: 1000
+          - Index: 3
+            Item: Mushroom_Spore
+            Amount: 1000
+      - Index: 6
+        Item: Ball_LV6
+        RequiredItems:
+          - Index: 0
+            Item: Ball_LV5
+            Amount: 1
+          - Index: 1
+            Item: Yoyo_Tail
+            Amount: 1000
+          - Index: 2
+            Item: Snail's_Shell
+            Amount: 1000
+          - Index: 3
+            Item: Chrysalis
+            Amount: 1000
+      - Index: 7
+        Item: Ball_LV7
+        RequiredItems:
+          - Index: 0
+            Item: Ball_LV6
+            Amount: 1
+          - Index: 1
+            Item: Sticky_Mucus
+            Amount: 1000
+          - Index: 2
+            Item: Worm_Peelings
+            Amount: 1000
+          - Index: 3
+            Item: Garlet
+            Amount: 1000
+      - Index: 8
+        Item: Ball_LV8
+        RequiredItems:
+          - Index: 0
+            Item: Ball_LV7
+            Amount: 1
+          - Index: 1
+            Item: Rat_Tail
+            Amount: 1000
+          - Index: 2
+            Item: Cactus_Needle
+            Amount: 1000
+          - Index: 3
+            Item: Orcish_Voucher
+            Amount: 1000
+      - Index: 9
+        Item: Ball_LV9
+        RequiredItems:
+          - Index: 0
+            Item: Ball_LV8
+            Amount: 1
+          - Index: 1
+            Item: Tooth_Of_Bat
+            Amount: 1000
+          - Index: 2
+            Item: Cyfar
+            Amount: 1000
+          - Index: 3
+            Item: Scell
+            Amount: 1000
+      - Index: 10
+        Item: Ball_LV10
+        RequiredItems:
+          - Index: 0
+            Item: Ball_LV9
+            Amount: 1
+          - Index: 1
+            Item: Token_of_OrcGeneral
+            Amount: 100
+          - Index: 2
+            Item: Rojerta_Piece
+            Amount: 100
+          - Index: 3
+            Item: Broken_Pharaoh_Symbol
+            Amount: 100

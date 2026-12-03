@@ -1,0 +1,497 @@
+//============================================================
+// Frenzy Challenge: ศูนย์จัดการคะแนนและระบบรางวัลประจำสัปดาห์ (เวอร์ชันเลขอ้างอิงไอดีผู้เล่น)
+// รองรับการรับคะแนนจากทุกแมพ และระบบแจกรางวัล Idempotent ทุก 30 นาที
+// * นับคะแนนผ่านเลขไอดีผู้เล่น (Account ID)
+// * ดึงชื่อตัวละครล่าสุดที่ทำคะแนนมาแสดงในตารางอันดับอัตโนมัติ (ผู้เล่นทั่วไปเห็นเฉพาะชื่อตัวละคร)
+// * แสดงเลข Account ID เฉพาะ GM เลเวล 99 เท่านั้น
+// * ส่งของรางวัล Rodex ให้ตัวละครที่เก็บคะแนนล่าสุดของไอดีนั้นๆ
+//============================================================
+-	script	Frenzy_Score_Center	-1,{
+end;
+
+OnInit:
+	// ตรวจสอบสถานะเวลาเมื่อเปิดเซิร์ฟเวอร์
+	// ช่วงปิดรับคะแนน: วันอาทิตย์ 23:59น. ถึง วันจันทร์ 11:59น. (เปิดรอบใหม่ 12:00น.)
+	.@day = gettime(4);
+	.@hour = gettime(3);
+	if ((.@day == 0 && .@hour == 23 && gettime(2) >= 59) || (.@day == 1 && .@hour < 12)) {
+		$Frenzy_Score_Closed = 1;
+	} else {
+		$Frenzy_Score_Closed = 0;
+	}
+	end;
+
+// ==========================================
+// 1. รับคะแนนสังหารมอนสเตอร์ทั่วไป (นับตาม Account ID + บันทึกตัวละครล่าสุด)
+// ==========================================
+OnAddMobScore:
+	if (!playerattached()) end;
+
+	// ตรวจสอบสถานะการปิดรับคะแนน ($Frenzy_Score_Closed = 1 คือปิดรับคะแนน)
+	if ($Frenzy_Score_Closed) {
+		dispbottom "[Frenzy Challenge] ระบบปิดรับคะแนนชั่วคราวเพื่อสรุปผล เปิดรับคะแนนรอบใหม่วันจันทร์ 12:00น.";
+		end;
+	}
+
+	#Frenzy_MobScore++;
+	#Frenzy_LastMobCharID = getcharid(0);     // บันทึก char_id สำหรับส่งของรางวัล
+	#Frenzy_LastMobCharName$ = strcharinfo(0); // บันทึกชื่อตัวละครล่าสุดสำหรับแสดงผลในอันดับ
+	dispbottom sprintf("[Frenzy Challenge] คุณได้รับคะแนนสังหารมอนสเตอร์ +1 [รวมไอดีนี้: %d แต้ม]", #Frenzy_MobScore);
+	end;
+
+// ==========================================
+// 2. รับคะแนนสังหารบอสประจำดันเจี้ยน (นับตาม Account ID + บันทึกตัวละครล่าสุด)
+// ==========================================
+OnAddBossScore:
+	if (!playerattached()) end;
+
+	// ตรวจสอบสถานะการปิดรับคะแนน ($Frenzy_Score_Closed = 1 คือปิดรับคะแนน)
+	if ($Frenzy_Score_Closed) {
+		dispbottom "[Frenzy Challenge] ระบบปิดรับคะแนนชั่วคราวเพื่อสรุปผล เปิดรับคะแนนรอบใหม่วันจันทร์ 12:00น.";
+		end;
+	}
+
+	#Frenzy_BossScore++;
+	#Frenzy_LastBossCharID = getcharid(0);     // บันทึก char_id สำหรับส่งของรางวัล
+	#Frenzy_LastBossCharName$ = strcharinfo(0); // บันทึกชื่อตัวละครล่าสุดสำหรับแสดงผลในอันดับ
+	dispbottom sprintf("[Frenzy Challenge] คุณสังหารบอสระดับสูงสำเร็จ! ได้รับคะแนน +1 [รวมไอดีนี้: %d แต้ม]", #Frenzy_BossScore);
+	end;
+
+// ==========================================
+// 3. ปิดรับคะแนนประจำสัปดาห์ (วันอาทิตย์ 23:59น.)
+// ==========================================
+OnClock2359:
+	if (gettime(4) != 0) end; // ทำงานเฉพาะคืนวันอาทิตย์
+	$Frenzy_Score_Closed = 1;  // ล็อกปิดการรับคะแนนทันที
+	announce "[Frenzy Challenge] : ปิดการเก็บคะแนนประจำสัปดาห์แล้ว! ระบบจะเริ่มส่งของรางวัลตั้งแต่เวลา 00:30น. และเปิดรอบใหม่วันจันทร์ 12:00น.", bc_all, "0xFFFF00";
+	end;
+
+// ==========================================
+// 4. เปิดรับคะแนนรอบสัปดาห์ใหม่ (วันจันทร์ 12:00น.)
+// ==========================================
+OnClock1200:
+	if (gettime(4) != 1) end; // ทำงานเฉพาะเที่ยงวันจันทร์
+	$Frenzy_Score_Closed = 0;  // ปลดล็อกเปิดรับคะแนนรอบสัปดาห์ใหม่
+	announce "[Frenzy Challenge] : เปิดการสะสมคะแนนกิจกรรม Frenzy Challenge ประจำสัปดาห์ใหม่แล้ว!", bc_all, "0x00FF00";
+	end;
+
+// ==========================================
+// 5. รอบการแจกรางวัลและรีเซ็ตคะแนน (วันจันทร์ ทุก 30 นาที ตั้งแต่ 00:30 ถึง 11:30น.)
+// ==========================================
+OnClock0030:
+OnClock0100:
+OnClock0130:
+OnClock0200:
+OnClock0230:
+OnClock0300:
+OnClock0330:
+OnClock0400:
+OnClock0430:
+OnClock0500:
+OnClock0530:
+OnClock0600:
+OnClock0630:
+OnClock0700:
+OnClock0730:
+OnClock0800:
+OnClock0830:
+OnClock0900:
+OnClock0930:
+OnClock1000:
+OnClock1030:
+OnClock1100:
+OnClock1130:
+	if (gettime(4) != 1) end; // ทำงานเฉพาะวันจันทร์
+	goto OnWeeklyRewardProcess;
+
+// กระบวนการแจกรางวัลและรีเซ็ตคะแนน (Idempotent Process)
+OnWeeklyRewardProcess:
+	// ตรวจสอบว่ามีคะแนนหลงเหลือที่ต้องแจกหรือไม่ในตาราง acc_reg_num
+	.@total_scores = 0;
+	query_sql("SELECT COUNT(*) FROM `acc_reg_num` WHERE `key` IN ('#Frenzy_MobScore', '#Frenzy_BossScore') AND CAST(`value` AS SIGNED) > 0", .@total_scores);
+
+	// หากไม่มีคะแนนในระบบ (เท่ากับ 0) แสดงว่าแจกรางวัลและรีเซ็ตไปเรียบร้อยแล้ว ให้สิ้นสุดการทำงานทันที
+	if (.@total_scores == 0) {
+		end;
+	}
+
+	announce "[Frenzy Challenge] : กำลังทำการส่งมอบของรางวัลและรีเซ็ตคะแนนกิจกรรมประจำสัปดาห์!", bc_all, "0x00FF00";
+
+	// ------------------------------------------
+	// 5.1 ส่งรางวัลอันดับบอส (Top 3) ทางจดหมาย Rodex
+	// ส่งให้ตัวละครที่เก็บคะแนนบอสล่าสุดของไอดีนั้นๆ (ถ้าไม่พบจึงส่งตัวล่าสุดที่ล็อกอิน)
+	// ------------------------------------------
+	.@boss_count = query_sql("SELECT r.`account_id` FROM `acc_reg_num` r WHERE r.`key` = '#Frenzy_BossScore' AND CAST(r.`value` AS SIGNED) > 0 ORDER BY CAST(r.`value` AS SIGNED) DESC LIMIT 3", .@boss_aid);
+
+	for (.@i = 0; .@i < .@boss_count; .@i++) {
+		deletearray .@target_cid;
+		// 1. ค้นหาตัวละครที่เก็บคะแนนบอสล่าสุด
+		query_sql("SELECT CAST(r.`value` AS SIGNED) FROM `acc_reg_num` r INNER JOIN `char` c ON CAST(r.`value` AS SIGNED) = c.`char_id` WHERE r.`account_id` = " + .@boss_aid[.@i] + " AND r.`key` = '#Frenzy_LastBossCharID'", .@target_cid);
+
+		// 2. สำรอง: หากตัวละครเดิมถูกลบ ให้ส่งให้ตัวละครที่เข้าเกมล่าสุด
+		if (getarraysize(.@target_cid) == 0 || .@target_cid[0] <= 0) {
+			query_sql("SELECT `char_id` FROM `char` WHERE `account_id` = " + .@boss_aid[.@i] + " ORDER BY `last_login` DESC LIMIT 1", .@target_cid);
+		}
+
+		if (getarraysize(.@target_cid) == 0) continue;
+		.@send_cid = .@target_cid[0];
+
+		deletearray .@items;
+		deletearray .@amounts;
+
+		if (.@i == 0) {
+			setarray .@items[0], 3000150, 3000024;
+			setarray .@amounts[0], 10, 3;
+			mail .@send_cid, "Frenzy Challenge", "[Frenzy] รางวัลล่าบอส อันดับ 1", "ยินดีด้วย! ไอดีของคุณได้รับรางวัลอันดับ 1 ล่าบอสประจำสัปดาห์", 0, .@items, .@amounts;
+		} else if (.@i == 1) {
+			setarray .@items[0], 3000150, 3000024;
+			setarray .@amounts[0], 5, 2;
+			mail .@send_cid, "Frenzy Challenge", "[Frenzy] รางวัลล่าบอส อันดับ 2", "ยินดีด้วย! ไอดีของคุณได้รับรางวัลอันดับ 2 ล่าบอสประจำสัปดาห์", 0, .@items, .@amounts;
+		} else if (.@i == 2) {
+			setarray .@items[0], 3000150, 3000024;
+			setarray .@amounts[0], 1, 1;
+			mail .@send_cid, "Frenzy Challenge", "[Frenzy] รางวัลล่าบอส อันดับ 3", "ยินดีด้วย! ไอดีของคุณได้รับรางวัลอันดับ 3 ล่าบอสประจำสัปดาห์", 0, .@items, .@amounts;
+		}
+	}
+
+	// ------------------------------------------
+	// 5.2 ส่งรางวัลอันดับมอนสเตอร์ (Top 10) ทางจดหมาย Rodex
+	// ส่งให้ตัวละครที่เก็บคะแนนมอนสเตอร์ล่าสุดของไอดีนั้นๆ (ถ้าไม่พบจึงส่งตัวล่าสุดที่ล็อกอิน)
+	// ------------------------------------------
+	.@mob_count = query_sql("SELECT r.`account_id` FROM `acc_reg_num` r WHERE r.`key` = '#Frenzy_MobScore' AND CAST(r.`value` AS SIGNED) > 0 ORDER BY CAST(r.`value` AS SIGNED) DESC LIMIT 10", .@mob_aid);
+
+	for (.@i = 0; .@i < .@mob_count; .@i++) {
+		deletearray .@target_cid;
+		// 1. ค้นหาตัวละครที่เก็บคะแนนมอนสเตอร์ล่าสุด
+		query_sql("SELECT CAST(r.`value` AS SIGNED) FROM `acc_reg_num` r INNER JOIN `char` c ON CAST(r.`value` AS SIGNED) = c.`char_id` WHERE r.`account_id` = " + .@mob_aid[.@i] + " AND r.`key` = '#Frenzy_LastMobCharID'", .@target_cid);
+
+		// 2. สำรอง: หากตัวละครเดิมถูกลบ ให้ส่งให้ตัวละครที่เข้าเกมล่าสุด
+		if (getarraysize(.@target_cid) == 0 || .@target_cid[0] <= 0) {
+			query_sql("SELECT `char_id` FROM `char` WHERE `account_id` = " + .@mob_aid[.@i] + " ORDER BY `last_login` DESC LIMIT 1", .@target_cid);
+		}
+
+		if (getarraysize(.@target_cid) == 0) continue;
+		.@send_cid = .@target_cid[0];
+
+		deletearray .@items;
+		deletearray .@amounts;
+
+		switch(.@i) {
+			case 0:
+				setarray .@items[0], 3000149;
+				setarray .@amounts[0], 100;
+				mail .@send_cid, "Frenzy Challenge", "[Frenzy] รางวัลล่ามอนสเตอร์ อันดับ 1", "ยินดีด้วย! ไอดีของคุณได้รับรางวัลอันดับ 1 ล่ามอนสเตอร์ประจำสัปดาห์", 0, .@items, .@amounts;
+				break;
+			case 1:
+				setarray .@items[0], 3000149;
+				setarray .@amounts[0], 70;
+				mail .@send_cid, "Frenzy Challenge", "[Frenzy] รางวัลล่ามอนสเตอร์ อันดับ 2", "ยินดีด้วย! ไอดีของคุณได้รับรางวัลอันดับ 2 ล่ามอนสเตอร์ประจำสัปดาห์", 0, .@items, .@amounts;
+				break;
+			case 2:
+				setarray .@items[0], 3000149;
+				setarray .@amounts[0], 40;
+				mail .@send_cid, "Frenzy Challenge", "[Frenzy] รางวัลล่ามอนสเตอร์ อันดับ 3", "ยินดีด้วย! ไอดีของคุณได้รับรางวัลอันดับ 3 ล่ามอนสเตอร์ประจำสัปดาห์", 0, .@items, .@amounts;
+				break;
+			default:
+				setarray .@items[0], 3000149;
+				setarray .@amounts[0], 10;
+				mail .@send_cid, "Frenzy Challenge", sprintf("[Frenzy] รางวัลล่ามอนสเตอร์ อันดับ %d", .@i + 1), sprintf("ยินดีด้วย! ไอดีของคุณได้รับรางวัลอันดับ %d ล่ามอนสเตอร์ประจำสัปดาห์", .@i + 1), 0, .@items, .@amounts;
+				break;
+		}
+	}
+
+	// ------------------------------------------
+	// 5.3 รีเซ็ตข้อมูลคะแนนและชื่อตัวละครล่าสุดในฐานข้อมูล
+	// ------------------------------------------
+	query_sql("DELETE FROM `acc_reg_num` WHERE `key` IN ('#Frenzy_MobScore', '#Frenzy_BossScore', '#Frenzy_LastMobCharID', '#Frenzy_LastBossCharID')");
+	query_sql("DELETE FROM `acc_reg_str` WHERE `key` IN ('#Frenzy_LastMobCharName$', '#Frenzy_LastBossCharName$')");
+
+	announce "[Frenzy Challenge] : ส่งมอบของรางวัลและรีเซ็ตคะแนนกิจกรรมประจำสัปดาห์เรียบร้อยแล้ว!", bc_all, "0x00FF00";
+
+	// ------------------------------------------
+	// 5.4 ล้างค่าตัวแปรในหน่วยความจำของผู้เล่นออนไลน์
+	// ------------------------------------------
+	addrid(0);
+	#Frenzy_MobScore = 0;
+	#Frenzy_BossScore = 0;
+	#Frenzy_LastMobCharID = 0;
+	#Frenzy_LastBossCharID = 0;
+	#Frenzy_LastMobCharName$ = "";
+	#Frenzy_LastBossCharName$ = "";
+	end;
+
+// ==========================================
+// 6. เมนูคำสั่งสำหรับ GM
+// ==========================================
+OnForceCloseScore:
+	$Frenzy_Score_Closed = 1;
+	announce "[Frenzy Challenge] : [GM] สั่งปิดการเก็บคะแนนชั่วคราว!", bc_all, "0xFF0000";
+	end;
+
+OnForceOpenScore:
+	$Frenzy_Score_Closed = 0;
+	announce "[Frenzy Challenge] : [GM] สั่งเปิดการเก็บคะแนนรอบกิจกรรม!", bc_all, "0x00FF00";
+	end;
+
+OnResetMobScore:
+	query_sql("DELETE FROM `acc_reg_num` WHERE `key` IN ('#Frenzy_MobScore', '#Frenzy_LastMobCharID')");
+	query_sql("DELETE FROM `acc_reg_str` WHERE `key` IN ('#Frenzy_LastMobCharName$')");
+	announce "[Frenzy Challenge] : [GM] ได้ทำการรีเซ็ตคะแนนมอนสเตอร์ทั้งหมดเรียบร้อยแล้ว!", bc_all, "0xFF0000";
+	addrid(0);
+	#Frenzy_MobScore = 0;
+	#Frenzy_LastMobCharID = 0;
+	#Frenzy_LastMobCharName$ = "";
+	end;
+
+OnResetBossScore:
+	query_sql("DELETE FROM `acc_reg_num` WHERE `key` IN ('#Frenzy_BossScore', '#Frenzy_LastBossCharID')");
+	query_sql("DELETE FROM `acc_reg_str` WHERE `key` IN ('#Frenzy_LastBossCharName$')");
+	announce "[Frenzy Challenge] : [GM] ได้ทำการรีเซ็ตคะแนนบอสทั้งหมดเรียบร้อยแล้ว!", bc_all, "0xFF0000";
+	addrid(0);
+	#Frenzy_BossScore = 0;
+	#Frenzy_LastBossCharID = 0;
+	#Frenzy_LastBossCharName$ = "";
+	end;
+
+OnResetAllScore:
+	query_sql("DELETE FROM `acc_reg_num` WHERE `key` IN ('#Frenzy_MobScore', '#Frenzy_BossScore', '#Frenzy_LastMobCharID', '#Frenzy_LastBossCharID')");
+	query_sql("DELETE FROM `acc_reg_str` WHERE `key` IN ('#Frenzy_LastMobCharName$', '#Frenzy_LastBossCharName$')");
+	announce "[Frenzy Challenge] : [GM] ได้ทำการรีเซ็ตคะแนนทั้งหมดเรียบร้อยแล้ว!", bc_all, "0xFF0000";
+	addrid(0);
+	#Frenzy_MobScore = 0;
+	#Frenzy_BossScore = 0;
+	#Frenzy_LastMobCharID = 0;
+	#Frenzy_LastBossCharID = 0;
+	#Frenzy_LastMobCharName$ = "";
+	#Frenzy_LastBossCharName$ = "";
+	end;
+
+OnForceReward:
+	announce "[Frenzy Challenge] : [GM] สั่งให้ทำการแจกรางวัลและรีเซ็ตคะแนนทันที!", bc_all, "0xFF0000";
+	goto OnWeeklyRewardProcess;
+}
+
+//============================================================
+// Frenzy Challenge: NPC ตรวจสอบอันดับและของรางวัล
+//============================================================
+1@ch1a,80,127,7	script	Frenzy Challenge#Center	10669,{
+
+	.@is_gm = (getgmlevel() >= 99);
+
+	// ========================================================
+	// ดึงข้อมูลบอสตามแมพประจำวัน (วันอาทิตย์ = 0 ถึง วันเสาร์ = 6)
+	// ========================================================
+	.@day = gettime(4);
+	.@today_map$ = $Frenzy_DailyMap$[.@day];
+	if (.@today_map$ == "") .@today_map$ = "hero_in1"; // ค่าสำรองเผื่อยังไม่โหลดวาร์ป
+
+	// ดึงตัวแปรสถานะบอสของแมพประจำวันนี้โดยอัตโนมัติ (hero_in1 หรือ hero_in2)
+	.@boss_state        = getd("$Frenzy_" + .@today_map$ + "_BossState");
+	.@last_killer$      = getd("$Frenzy_" + .@today_map$ + "_LastKiller$");
+	.@last_kill_time$   = getd("$Frenzy_" + .@today_map$ + "_LastKillTime$");
+	.@boss_reset_event$ = "Frenzy_" + .@today_map$ + "_control::OnResetBossSystem";
+
+	mes "[ Frenzy Challenge ]";
+	
+	// แสดงสถานะบอสตามแมพของวันนี้
+	if (.@boss_state == 2) {
+		mes "สถานะบอสประจำวัน : ^FF0000บอสถูกพิชิต^000000";
+		if (.@last_killer$ != "") {
+			mes sprintf("ผู้พิชิตล่าสุด : ^0000FF%s^000000", .@last_killer$);
+			mes sprintf("เวลาที่พิชิต : ^888888%s^000000", .@last_kill_time$);
+		}
+	} else if (.@boss_state == 1) {
+		mes "สถานะบอสประจำวัน : ^FF8800บอสกำลังปรากฏตัวในแมพ!^000000";
+	} else {
+		mes "สถานะบอสประจำวัน : ^00FF00รอสะสมยอดเรียกบอส^000000";
+	}
+
+	mes "สถานะการเก็บคะแนน : " + ($Frenzy_Score_Closed ? "^FF0000ปิดรับคะแนนชั่วคราว^000000" : "^00FF00กำลังเปิดรับคะแนน^000000");
+
+	mes "----------------------------------";
+	mes "กำจัดเหล่ามอนสเตอร์ติดเชื้อ Frenzy";
+	mes "สะสมคะแนนเพื่อชิงรางวัลประจำสัปดาห์";
+	mes "^888888เปิดรับคะแนน : วันจันทร์ 12:00น.^000000";
+	mes "^888888ปิดรับคะแนน  : วันอาทิตย์ 23:59น.^000000";
+	mes "^888888แจกของรางวัล : วันจันทร์ 00:30น.^000000";
+	
+	next;
+
+	// ตรวจสอบระดับ GM เพื่อเพิ่มตัวเลือก
+	.@gm_menu$ = "";
+	if (.@is_gm) {
+		.@gm_menu$ = ":^FF0000[GM] จัดการระบบและคะแนน^000000";
+	}
+
+	switch(select(
+		"1. อันดับกำจัดมอนสเตอร์ Frenzy",
+		"2. อันดับกำจัดบอส Frenzy",
+		"3. ตรวจสอบคะแนนของฉัน",
+		"4. ดูรายการของรางวัลกำจัดบอส Frenzy",
+		"5. ดูรายการของรางวัลกำจัดมอนสเตอร์ Frenzy" + .@gm_menu$
+	)) {
+
+		// ==========================================
+		// 1. แสดงอันดับ Top 10 มอนสเตอร์ทั่วไป
+		// ==========================================
+		case 1:
+			.@count = query_sql("SELECT r.`account_id`, IFNULL(c.`name`, IFNULL(NULLIF(s.`value`, ''), '')) AS `char_name`, CAST(r.`value` AS SIGNED) AS `score` FROM `acc_reg_num` r LEFT JOIN `acc_reg_num` lc ON lc.`account_id` = r.`account_id` AND lc.`key` = '#Frenzy_LastMobCharID' LEFT JOIN `char` c ON c.`char_id` = CAST(lc.`value` AS SIGNED) LEFT JOIN `acc_reg_str` s ON s.`account_id` = r.`account_id` AND s.`key` = '#Frenzy_LastMobCharName$' WHERE r.`key` = '#Frenzy_MobScore' AND CAST(r.`value` AS SIGNED) > 0 ORDER BY `score` DESC LIMIT 10", .@aid, .@name$, .@score);
+
+			mes "[ 10 อันดับการสังหารมอนสเตอร์ Frenzy ]";
+			if (.@count == 0) {
+				mes "^888888ยังไม่มีข้อมูลอันดับในขณะนี้^000000";
+			} else {
+				for (.@i = 0; .@i < .@count; .@i++) {
+					// ถ้าเป็น GM เลเวล 99 จะมี [ID: xxxxx] ต่อท้าย
+					.@id_info$ = (.@is_gm) ? sprintf(" ^777777[ID: %d]^000000", .@aid[.@i]) : "";
+
+					// ถ้ามีชื่อตัวละคร ให้แสดงชื่อตัวละคร
+					if (.@name$[.@i] != "") {
+						mes sprintf("%d. ^008800%s^000000%s : %d แต้ม", .@i + 1, .@name$[.@i], .@id_info$, .@score[.@i]);
+					} else {
+						// กรณีไม่มีชื่อตัวละคร (สำหรับผู้เล่นทั่วไปจะแสดงเป็น "ผู้เล่นอันดับที่ X")
+						if (.@is_gm) {
+							mes sprintf("%d. ^008800[ID: %d]^000000 : %d แต้ม", .@i + 1, .@aid[.@i], .@score[.@i]);
+						} else {
+							mes sprintf("%d. ^008800ผู้เล่นอันดับที่ %d^000000 : %d แต้ม", .@i + 1, .@i + 1, .@score[.@i]);
+						}
+					}
+				}
+			}
+			close;
+
+		// ==========================================
+		// 2. แสดงอันดับ Top 3 บอสใหญ่
+		// ==========================================
+		case 2:
+			.@count = query_sql("SELECT r.`account_id`, IFNULL(c.`name`, IFNULL(NULLIF(s.`value`, ''), '')) AS `char_name`, CAST(r.`value` AS SIGNED) AS `score` FROM `acc_reg_num` r LEFT JOIN `acc_reg_num` lc ON lc.`account_id` = r.`account_id` AND lc.`key` = '#Frenzy_LastBossCharID' LEFT JOIN `char` c ON c.`char_id` = CAST(lc.`value` AS SIGNED) LEFT JOIN `acc_reg_str` s ON s.`account_id` = r.`account_id` AND s.`key` = '#Frenzy_LastBossCharName$' WHERE r.`key` = '#Frenzy_BossScore' AND CAST(r.`value` AS SIGNED) > 0 ORDER BY `score` DESC LIMIT 3", .@aid, .@name$, .@score);
+
+			mes "[ 3 อันดับการสังหารบอส Frenzy ]";
+			if (.@count == 0) {
+				mes "^888888ยังไม่มีข้อมูลอันดับในขณะนี้^000000";
+			} else {
+				for (.@i = 0; .@i < .@count; .@i++) {
+					.@id_info$ = (.@is_gm) ? sprintf(" ^777777[ID: %d]^000000", .@aid[.@i]) : "";
+
+					if (.@name$[.@i] != "") {
+						mes sprintf("%d. ^0000FF%s^000000%s : %d แต้ม", .@i + 1, .@name$[.@i], .@id_info$, .@score[.@i]);
+					} else {
+						if (.@is_gm) {
+							mes sprintf("%d. ^0000FF[ID: %d]^000000 : %d แต้ม", .@i + 1, .@aid[.@i], .@score[.@i]);
+						} else {
+							mes sprintf("%d. ^0000FFผู้เล่นอันดับที่ %d^000000 : %d แต้ม", .@i + 1, .@i + 1, .@score[.@i]);
+						}
+					}
+				}
+			}
+			close;
+
+		// ==========================================
+		// 3. ตรวจสอบคะแนนส่วนตัว
+		// ==========================================
+		case 3:
+			mes "[ คะแนนของฉัน ]";
+			if (.@is_gm) {
+				mes sprintf("เลขไอดีผู้เล่น (Account ID) : ^777777%d^000000", getcharid(3));
+			}
+			mes sprintf("ตัวละครปัจจุบัน : ^008800%s^000000", strcharinfo(0));
+			mes "----------------------------------";
+			mes sprintf("ตัวละครเก็บแต้มบอสล่าสุด : ^0000FF%s^000000", (#Frenzy_LastBossCharName$ != "" ? #Frenzy_LastBossCharName$ : "^777777(ยังไม่มีข้อมูล)^000000"));
+			mes sprintf("คะแนนกำจัดบอส Frenzy : ^0000FF%d^000000 แต้ม", #Frenzy_BossScore);
+			mes " ";
+			mes sprintf("ตัวละครเก็บแต้มมอนสเตอร์ล่าสุด : ^008800%s^000000", (#Frenzy_LastMobCharName$ != "" ? #Frenzy_LastMobCharName$ : "^777777(ยังไม่มีข้อมูล)^000000"));
+			mes sprintf("คะแนนกำจัดมอนสเตอร์ Frenzy : ^008800%d^000000 แต้ม", #Frenzy_MobScore);
+			close;
+
+		// ==========================================
+		// 4. รายการของรางวัลกำจัดบอส
+		// ==========================================
+		case 4:
+			mes "^0000FF[ รางวัลล่าบอส อันดับ 1 - 3 ]^000000";
+			mes "• อันดับ 1";
+			mes " [10] <ITEM>Collection Boss<INFO>3000150</INFO></ITEM>^000000";
+			mes " [03] <ITEM>Cash Coin 1K<INFO>3000024</INFO></ITEM>^000000";
+			mes "• อันดับ 2";
+			mes " [05] <ITEM>Collection Boss<INFO>3000150</INFO></ITEM>^000000";
+			mes " [02] <ITEM>Cash Coin 1K<INFO>3000024</INFO></ITEM>^000000";
+			mes "• อันดับ 3";
+			mes " [01] <ITEM>Collection Boss<INFO>3000150</INFO></ITEM>^000000";
+			mes " [01] <ITEM>Cash Coin 1K<INFO>3000024</INFO></ITEM>^000000";
+			close;
+
+		// ==========================================
+		// 5. รายการของรางวัลกำจัดมอนสเตอร์
+		// ==========================================
+		case 5:
+			mes "^008800[ รางวัลล่ามอนสเตอร์ อันดับ 1 - 10 ]^000000";
+			mes "• อันดับ 1";
+			mes " [100] <ITEM>Frenzy Orb<INFO>3000149</INFO></ITEM>^000000";
+			mes "• อันดับ 2";
+			mes " [070] <ITEM>Frenzy Orb<INFO>3000149</INFO></ITEM>^000000";
+			mes "• อันดับ 3";
+			mes " [040] <ITEM>Frenzy Orb<INFO>3000149</INFO></ITEM>^000000";
+			mes "• อันดับ 4 - 10";
+			mes " [010] <ITEM>Frenzy Orb<INFO>3000149</INFO></ITEM>^000000";
+			close;
+
+		// ==========================================
+		// 6. เมนูสำหรับ GM
+		// ==========================================
+		case 6:
+			if (!.@is_gm) close;
+
+			mes "[ ^FF0000เมนูจัดการระบบสำหรับ GM^000000 ]";
+			mes "โปรดเลือกคำสั่งที่ต้องการ:";
+			next;
+
+			switch(select(
+				"1. บังคับปิดรับคะแนน (Set Closed)",
+				"2. บังคับเปิดรับคะแนน (Set Open)",
+				"3. รีเซ็ตระบบบอสประจำวัน",
+				"4. รีเซ็ตคะแนนมอนสเตอร์ทั้งหมด",
+				"5. รีเซ็ตคะแนนบอสทั้งหมด",
+				"6. รีเซ็ตคะแนนทั้งหมด",
+				"7. บังคับแจกรางวัลและรีเซ็ตทันที",
+				"8. ยกเลิก"
+			)) {
+				case 1:
+					donpcevent "Frenzy_Score_Center::OnForceCloseScore";
+					mes "สั่งบังคับปิดรับคะแนนเรียบร้อยแล้ว";
+					close;
+
+				case 2:
+					donpcevent "Frenzy_Score_Center::OnForceOpenScore";
+					mes "สั่งบังคับเปิดรับคะแนนเรียบร้อยแล้ว";
+					close;
+
+				case 3:
+					donpcevent .@boss_reset_event$;
+					mes "ส่งคำสั่งรีเซ็ตระบบบอสประจำวันเรียบร้อยแล้ว";
+					close;
+
+				case 4:
+					donpcevent "Frenzy_Score_Center::OnResetMobScore";
+					mes "ทำการรีเซ็ตคะแนนมอนสเตอร์ทั้งหมดเรียบร้อยแล้ว";
+					close;
+
+				case 5:
+					donpcevent "Frenzy_Score_Center::OnResetBossScore";
+					mes "ทำการรีเซ็ตคะแนนบอสทั้งหมดเรียบร้อยแล้ว";
+					close;
+
+				case 6:
+					donpcevent "Frenzy_Score_Center::OnResetAllScore";
+					mes "ทำการรีเซ็ตคะแนนทั้งหมดเรียบร้อยแล้ว";
+					close;
+
+				case 7:
+					donpcevent "Frenzy_Score_Center::OnForceReward";
+					mes "ส่งคำสั่งแจกรางวัลและรีเซ็ตคะแนนทันทีเรียบร้อยแล้ว";
+					close;
+
+				case 8:
+					close;
+			}
+			close;
+	}
+}

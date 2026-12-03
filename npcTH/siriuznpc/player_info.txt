@@ -1,0 +1,466 @@
+//==============================================================================
+// System: Player Info Commands (@pi1, @pi2, @pi3, @pi4, @pi5 / @pi)
+// Custom script command: getbonusarray(<bonus_constant>, <index>)
+//==============================================================================
+-	script	atcmd_statusinfo	-1,{
+
+OnInit:
+    // ผูกคำสั่งพิมพ์ในเกม
+    bindatcmd "pi", strnpcinfo(3)+"::OnAtcmdHelp";
+    bindatcmd "playerinfo", strnpcinfo(3)+"::OnAtcmdHelp";
+
+    bindatcmd "pi1", strnpcinfo(3)+"::OnAtcmdPhys";
+    bindatcmd "playerinfo1", strnpcinfo(3)+"::OnAtcmdPhys";
+
+    bindatcmd "pi2", strnpcinfo(3)+"::OnAtcmdMagic";
+    bindatcmd "playerinfo2", strnpcinfo(3)+"::OnAtcmdMagic";
+
+    bindatcmd "pi3", strnpcinfo(3)+"::OnAtcmdDef";
+    bindatcmd "playerinfo3", strnpcinfo(3)+"::OnAtcmdDef";
+
+    bindatcmd "pi4", strnpcinfo(3)+"::OnAtcmdCast";
+    bindatcmd "playerinfo4", strnpcinfo(3)+"::OnAtcmdCast";
+
+    bindatcmd "pi5", strnpcinfo(3)+"::OnAtcmdRate";
+    bindatcmd "playerinfo5", strnpcinfo(3)+"::OnAtcmdRate";
+
+    // ชื่อธาตุ (Element) - Index สุดท้ายคือ All
+    setarray .ele$[0], "Neutral (ไร้ธาตุ)", "Water (น้ำ)", "Earth (ดิน)", "Fire (ไฟ)", "Wind (ลม)", "Poison (พิษ)", "Holy (ศักดิ์สิทธิ์)", "Dark (มืด)", "Ghost (วิญญาณ)", "Undead (ผีดิบ)", "All (ทุกธาตุ)";
+
+    // ชื่อเผ่า (Race) - Index สุดท้ายคือ All
+    setarray .race$[0], "Demihuman (กึ่งมนุษย์)", "Undead (ผีดิบ)", "Brute (สัตว์)", "Plant (พืช)", "Insect (แมลง)", "Fish (ปลา)", "Demon (ปีศาจ)", "Formless (ไร้รูปร่าง)", "Angel (เทพ)", "Dragon (มังกร)", "Player-Human (มนุษย์)", "Player-Doram (โดรัม)", "All (ทุกเผ่า)";
+
+    // ชื่อประเภท (Class 0-6, 6=CLASS_ALL) - แก้ไขข้อความภาษาไทยได้ที่นี่
+    setarray .class$[0], "Normal (ทั่วไป)", "Boss (บอส)", "Guardian (ผู้เฝ้า)", "Unused", "Battlefield (สนามรบ)", "Event (กิจกรรม)", "All (ทุกประเภท)";
+
+    // ชื่อขนาด (Size) - Index สุดท้ายคือ All
+    setarray .size$[0], "Small (ขนาดเล็ก)", "Medium (ขนาดกลาง)", "Large (ขนาดใหญ่)", "All (ทุกขนาด)";
+    end;
+
+// =============================================================================
+// @pi / @playerinfo : คำแนะนำการใช้งานคำสั่ง
+// =============================================================================
+OnAtcmdHelp:
+    dispbottom "=== [ คำสั่งเช็คข้อมูลตัวละคร ] ===";
+    dispbottom "@pi1 / @playerinfo1 : 1. ข้อมูลการโจมตีสายกายภาพ";
+    dispbottom "@pi2 / @playerinfo2 : 2. ข้อมูลการโจมตีสายเวทมนตร์";
+    dispbottom "@pi3 / @playerinfo3 : 3. ข้อมูลการป้องกันและการต้านทาน";
+    dispbottom "@pi4 / @playerinfo4 : 4. ข้อมูลการร่าย";
+    dispbottom "@pi5 / @playerinfo5 : 5. ข้อมูลเรท";
+    end;
+
+// =============================================================================
+// @pi1 : 1. ข้อมูลการโจมตีสายกายภาพ
+// =============================================================================
+OnAtcmdPhys:
+    .@base_atk = readparam(bBaseAtk);
+    .@atk_rate = readparam(bAtkRate);
+    .@short_atk = readparam(bShortAtkRate);
+    .@long_atk = readparam(bLongAtkRate);
+    .@crit_atk = readparam(bCritAtkRate);
+    .@non_crit_atk = readparam(bNonCritAtkRate);
+    .@perfect_hit = readparam(bPerfectHitRate);
+    .@perfect_hit2 = readparam(bPerfectHitAddRate);
+
+    dispbottom "=== [ 1. ข้อมูลการโจมตีสายกายภาพ ] ===";
+    dispbottom "  • Base ATK : " + .@base_atk + " | ATK Rate : " + .@atk_rate + "%";
+    dispbottom "  • Damage ทางกายภาพระยะใกล้ : " + .@short_atk + "%";
+    dispbottom "  • Damage ทางกายภาพระยะไกล : " + .@long_atk + "%";
+    dispbottom "  • Critical Damage : " + .@crit_atk + "%";
+    dispbottom "  • Hit Damage : " + .@non_crit_atk + "%";
+    dispbottom "  • Perfect Hit ทับไม่ได้ : " + .@perfect_hit + "%";
+    dispbottom "  • Perfect Hit ทับได้ : " + .@perfect_hit2 + "%";
+
+
+	// --- โบนัสโจมตีกายภาพตามประเภท (bAddClass) ---
+    .@count = 0;
+    .@all_class_idx = 6;
+    .@all_class_v = getbonusarray(bAddClass, .@all_class_idx);
+    for ( .@i = 0; .@i < .@all_class_idx; .@i++ ) {
+        .@v = getbonusarray(bAddClass, .@i);
+        if ( .@i == 0 || .@i == 1 ) {
+            .@v = .@v + .@all_class_v;
+        }
+        if ( .@v != 0 ) {
+            if ( .@i == 3 ) continue; 
+
+            if ( .@count == 0 ) dispbottom "=== [ โบนัสโจมตีกายภาพต่อศัตรูประเภท ] ===";
+            dispbottom "  • " + .class$[.@i] + " : " + .@v + "%";
+            .@count++;
+        }
+    }
+
+    // --- โบนัสโจมตีกายภาพตามขนาด (bAddSize) ---
+    .@count = 0;
+    .@all_idx = getarraysize(.size$) - 1;
+    .@all_v = getbonusarray(bAddSize, .@all_idx);
+    for ( .@i = 0; .@i < .@all_idx; .@i++ ) {
+        .@v = getbonusarray(bAddSize, .@i) + .@all_v;
+        if ( .@v != 0 ) {
+            if ( .@count == 0 ) dispbottom "=== [ โบนัสโจมตีกายภาพต่อศัตรูขนาด ] ===";
+            dispbottom "  • " + .size$[.@i] + " : " + .@v + "%";
+            .@count++;
+        }
+    }
+
+    // --- โบนัสโจมตีกายภาพตามธาตุ (bAddEle) ---
+    .@count = 0;
+    .@all_idx = getarraysize(.ele$) - 1;
+    .@all_v = getbonusarray(bAddEle, .@all_idx);
+    for ( .@i = 0; .@i < .@all_idx; .@i++ ) {
+        .@v = getbonusarray(bAddEle, .@i) + .@all_v;
+        if ( .@v != 0 ) {
+            if ( .@count == 0 ) dispbottom "=== [ โบนัสโจมตีกายภาพต่อศัตรูธาตุ ] ===";
+            dispbottom "  • " + .ele$[.@i] + " : " + .@v + "%";
+            .@count++;
+        }
+    }
+
+    // --- โบนัสโจมตีกายภาพตามเผ่า (bAddRace) ---
+    .@count = 0;
+    .@all_idx = getarraysize(.race$) - 1;
+    .@all_v = getbonusarray(bAddRace, .@all_idx);
+    for ( .@i = 0; .@i < .@all_idx; .@i++ ) {
+        .@v = getbonusarray(bAddRace, .@i) + .@all_v;
+        if ( .@v != 0 ) {
+            if ( .@count == 0 ) dispbottom "=== [ โบนัสโจมตีกายภาพต่อศัตรูเผ่า ] ===";
+            dispbottom "  • " + .race$[.@i] + " : " + .@v + "%";
+            .@count++;
+        }
+    }
+
+    // --- เจาะเกราะกายภาพ DEF ตามประเภท (bIgnoreDefClassRate) ---
+    .@count = 0;
+    .@all_class_idx = 6;
+    .@all_class_v = getbonusarray(bIgnoreDefClassRate, .@all_class_idx);
+    for ( .@i = 0; .@i < .@all_class_idx; .@i++ ) {
+        .@v = getbonusarray(bIgnoreDefClassRate, .@i);
+        if ( .@i == 0 || .@i == 1 ) {
+            .@v = .@v + .@all_class_v;
+        }
+        if ( .@v != 0 ) {
+            if ( .@i == 3 ) continue;
+            if ( .@count == 0 ) dispbottom "=== [ เจาะเกราะ DEF ต่อศัตรูประเภท ] ===";
+            dispbottom "  • เจาะเกราะ " + .class$[.@i] + " : " + .@v + "%";
+            .@count++;
+        }
+    }
+	
+    // --- เจาะเกราะกายภาพ DEF ตามเผ่า (bIgnoreDefRaceRate) ---
+    .@count = 0;
+    .@all_idx = getarraysize(.race$) - 1;
+    .@all_v = getbonusarray(bIgnoreDefRaceRate, .@all_idx);
+    for ( .@i = 0; .@i < .@all_idx; .@i++ ) {
+        .@v = getbonusarray(bIgnoreDefRaceRate, .@i) + .@all_v;
+        if ( .@v != 0 ) {
+            if ( .@count == 0 ) dispbottom "=== [ เจาะเกราะ DEF ต่อศัตรูเผ่า ] ===";
+            dispbottom "  • เจาะเกราะ " + .race$[.@i] + " : " + .@v + "%";
+            .@count++;
+        }
+    }
+
+
+    // --- เจาะเกราะ RES ตามเผ่า (bIgnoreResRaceRate) ---
+    .@count = 0;
+    .@all_idx = getarraysize(.race$) - 1;
+    .@all_v = getbonusarray(bIgnoreResRaceRate, .@all_idx);
+    for ( .@i = 0; .@i < .@all_idx; .@i++ ) {
+        .@v = getbonusarray(bIgnoreResRaceRate, .@i) + .@all_v;
+        if ( .@v != 0 ) {
+            if ( .@count == 0 ) dispbottom "=== [ เจาะเกราะ RES ต่อศัตรูเผ่า ] ===";
+            dispbottom "  • เจาะเกราะ RES " + .race$[.@i] + " : " + .@v + "%";
+            .@count++;
+        }
+    }
+    end;
+
+// =============================================================================
+// @pi2 : 2. ข้อมูลการโจมตีสายเวทมนตร์
+// =============================================================================
+OnAtcmdMagic:
+    .@matk = readparam(bMatk);
+    .@matk_rate = readparam(bMatkRate);
+
+    dispbottom "=== [ 2. ข้อมูลการโจมตีสายเวทมนตร์ ] ===";
+    dispbottom "  • Base MATK : " + .@matk + " | MATK Rate : " + .@matk_rate + "%";
+
+    // --- ความแรงเวทมนตร์แต่ละธาตุ (bMagicAtkEle) ---
+    .@count = 0;
+    .@all_idx = getarraysize(.ele$) - 1;
+    .@all_v = getbonusarray(bMagicAtkEle, .@all_idx);
+    for ( .@i = 0; .@i < .@all_idx; .@i++ ) {
+        .@v = getbonusarray(bMagicAtkEle, .@i) + .@all_v;
+        if ( .@v != 0 ) {
+            if ( .@count == 0 ) dispbottom "=== [ Damage ทางเวทมนตร์ธาตุ ] ===";
+            dispbottom "  • เวทมนตร์ธาตุ " + .ele$[.@i] + " : " + .@v + "%";
+            .@count++;
+        }
+    }
+	
+	// --- โบนัสเวทมนตร์ตามประเภท (bMagicAddClass) ---
+    .@count = 0;
+    .@all_class_idx = 6;
+    .@all_class_v = getbonusarray(bMagicAddClass, .@all_class_idx);
+    for ( .@i = 0; .@i < .@all_class_idx; .@i++ ) {
+        .@v = getbonusarray(bMagicAddClass, .@i);
+        if ( .@i == 0 || .@i == 1 ) {
+            .@v = .@v + .@all_class_v;
+        }
+        if ( .@v != 0 ) {
+            if ( .@i == 3 ) continue;
+            if ( .@count == 0 ) dispbottom "=== [ โบนัสโจมตีเวทมนตร์ต่อศัตรูประเภท ] ===";
+            dispbottom "  • " + .class$[.@i] + " : " + .@v + "%";
+            .@count++;
+        }
+    }
+
+    // --- โบนัสเวทมนตร์ตามขนาด (bMagicAddSize) ---
+    .@count = 0;
+    .@all_idx = getarraysize(.size$) - 1;
+    .@all_v = getbonusarray(bMagicAddSize, .@all_idx);
+    for ( .@i = 0; .@i < .@all_idx; .@i++ ) {
+        .@v = getbonusarray(bMagicAddSize, .@i) + .@all_v;
+        if ( .@v != 0 ) {
+            if ( .@count == 0 ) dispbottom "=== [ โบนัสโจมตีเวทมนตร์ต่อศัตรูขนาด ] ===";
+            dispbottom "  • " + .size$[.@i] + " : " + .@v + "%";
+            .@count++;
+        }
+    }
+
+    // --- โบนัสเวทมนตร์ตามธาตุเป้าหมาย (bMagicAddEle) ---
+    .@count = 0;
+    .@all_idx = getarraysize(.ele$) - 1;
+    .@all_v = getbonusarray(bMagicAddEle, .@all_idx);
+    for ( .@i = 0; .@i < .@all_idx; .@i++ ) {
+        .@v = getbonusarray(bMagicAddEle, .@i) + .@all_v;
+        if ( .@v != 0 ) {
+            if ( .@count == 0 ) dispbottom "=== [ โบนัสโจมตีเวทมนตร์ต่อศัตรูธาตุ ] ===";
+            dispbottom "  • " + .ele$[.@i] + " : " + .@v + "%";
+            .@count++;
+        }
+    }
+
+    // --- โบนัสเวทมนตร์ตามเผ่า (bMagicAddRace) ---
+    .@count = 0;
+    .@all_idx = getarraysize(.race$) - 1;
+    .@all_v = getbonusarray(bMagicAddRace, .@all_idx);
+    for ( .@i = 0; .@i < .@all_idx; .@i++ ) {
+        .@v = getbonusarray(bMagicAddRace, .@i) + .@all_v;
+        if ( .@v != 0 ) {
+            if ( .@count == 0 ) dispbottom "=== [ โบนัสโจมตีเวทมนตร์ต่อศัตรูเผ่า ] ===";
+            dispbottom "  • " + .race$[.@i] + " : " + .@v + "%";
+            .@count++;
+        }
+    }
+	
+	// --- เจาะเกราะ MDEF ตามประเภท (bIgnoreMdefClassRate) ---
+    .@count = 0;
+    .@all_class_idx = 6;
+    .@all_class_v = getbonusarray(bIgnoreMdefClassRate, .@all_class_idx);
+    for ( .@i = 0; .@i < .@all_class_idx; .@i++ ) {
+        .@v = getbonusarray(bIgnoreMdefClassRate, .@i);
+        if ( .@i == 0 || .@i == 1 ) {
+            .@v = .@v + .@all_class_v;
+        }
+        if ( .@v != 0 ) {
+            if ( .@i == 3 ) continue;
+            if ( .@count == 0 ) dispbottom "=== [ เจาะเกราะ MDEF ต่อศัตรูประเภท ] ===";
+            dispbottom "  • เจาะเกราะ MDEF " + .class$[.@i] + " : " + .@v + "%";
+            .@count++;
+        }
+    }
+
+    // --- เจาะเกราะ MDEF ตามเผ่า (bIgnoreMdefRaceRate) ---
+    .@count = 0;
+    .@all_idx = getarraysize(.race$) - 1;
+    .@all_v = getbonusarray(bIgnoreMdefRaceRate, .@all_idx);
+    for ( .@i = 0; .@i < .@all_idx; .@i++ ) {
+        .@v = getbonusarray(bIgnoreMdefRaceRate, .@i) + .@all_v;
+        if ( .@v != 0 ) {
+            if ( .@count == 0 ) dispbottom "=== [ เจาะเกราะ MDEF ต่อศัตรูเผ่า ] ===";
+            dispbottom "  • เจาะเกราะ MDEF " + .race$[.@i] + " : " + .@v + "%";
+            .@count++;
+        }
+    }
+
+    // --- เจาะเกราะ MRES ตามเผ่า (bIgnoreMResRaceRate) ---
+    .@count = 0;
+    .@all_idx = getarraysize(.race$) - 1;
+    .@all_v = getbonusarray(bIgnoreMResRaceRate, .@all_idx);
+    for ( .@i = 0; .@i < .@all_idx; .@i++ ) {
+        .@v = getbonusarray(bIgnoreMResRaceRate, .@i) + .@all_v;
+        if ( .@v != 0 ) {
+            if ( .@count == 0 ) dispbottom "=== [ เจาะเกราะ MRES ต่อศัตรูเผ่า ] ===";
+            dispbottom "  • เจาะเกราะ MRES " + .race$[.@i] + " : " + .@v + "%";
+            .@count++;
+        }
+    }
+    end;
+
+// =============================================================================
+// @pi3 : 3. ข้อมูลการป้องกันและการต้านทาน
+// =============================================================================
+OnAtcmdDef:
+    .@maxhprate = readparam(bMaxHPrate);
+    .@maxsprate = readparam(bMaxSPrate);
+    .@near_def = readparam(bNearAtkDef);
+    .@long_def = readparam(bLongAtkDef);
+
+    dispbottom "=== [ 3. ข้อมูลการป้องกันและการต้านทาน ] ===";
+    dispbottom "  • MaxHP Bonus : " + (.@maxhprate - 100) + "% | MaxSP Bonus : " + (.@maxsprate - 100) + "%";
+    dispbottom "  • ลดการโจมตีกายภาพระยะประชิด : " + .@near_def + "%";
+    dispbottom "  • ลดการโจมตีกายภาพระยะไกล : " + .@long_def + "%";
+
+    // --- ลดความเสียหายกายภาพตามธาตุ (bSubEle) ---
+    .@count = 0;
+    .@all_idx = getarraysize(.ele$) - 1;
+    .@all_v = getbonusarray(bSubEle, .@all_idx);
+    for ( .@i = 0; .@i < .@all_idx; .@i++ ) {
+        .@v = getbonusarray(bSubEle, .@i) + .@all_v;
+        if ( .@v != 0 ) {
+            if ( .@count == 0 ) dispbottom "=== [ ลดความเสียหายต่อการโจมตีเวทมนตร์ธาตุ ] ===";
+            dispbottom "  • ธาตุ " + .ele$[.@i] + " : " + .@v + "%";
+            .@count++;
+        }
+    }
+
+	// --- ลดความเสียหายตามประเภท (bSubClass) ---
+    .@count = 0;
+    .@all_class_idx = 6;
+    .@all_class_v = getbonusarray(bSubClass, .@all_class_idx);
+    for ( .@i = 0; .@i < .@all_class_idx; .@i++ ) {
+        .@v = getbonusarray(bSubClass, .@i);
+        if ( .@i == 0 || .@i == 1 ) {
+            .@v = .@v + .@all_class_v;
+        }
+        if ( .@v != 0 ) {
+            if ( .@i == 3 ) continue;
+            if ( .@count == 0 ) dispbottom "=== [ ป้องกันความเสียหายต่อศัตรูประเภท ] ===";
+            dispbottom "  • ประเภท " + .class$[.@i] + " : " + .@v + "%";
+            .@count++;
+        }
+    }
+
+    // --- ลดความเสียหายตามขนาด (bSubSize) ---
+    .@count = 0;
+    .@all_idx = getarraysize(.size$) - 1;
+    .@all_v = getbonusarray(bSubSize, .@all_idx);
+    for ( .@i = 0; .@i < .@all_idx; .@i++ ) {
+        .@v = getbonusarray(bSubSize, .@i) + .@all_v;
+        if ( .@v != 0 ) {
+            if ( .@count == 0 ) dispbottom "=== [ ป้องกันความเสียหายต่อศัตรูขนาด ] ===";
+            dispbottom "  • ขนาด " + .size$[.@i] + " : " + .@v + "%";
+            .@count++;
+        }
+    }
+
+    // --- ลดความเสียหายเวทมนตร์ตามธาตุ (bMagicSubDefEle) ---
+    .@count = 0;
+    .@all_idx = getarraysize(.ele$) - 1;
+    .@all_v = getbonusarray(bMagicSubDefEle, .@all_idx);
+    for ( .@i = 0; .@i < .@all_idx; .@i++ ) {
+        .@v = getbonusarray(bMagicSubDefEle, .@i) + .@all_v;
+        if ( .@v != 0 ) {
+            if ( .@count == 0 ) dispbottom "=== [ ป้องกันความเสียหายต่อศัตรูธาตุ ] ===";
+            dispbottom "  • เวทมนตร์ธาตุ " + .ele$[.@i] + " : " + .@v + "%";
+            .@count++;
+        }
+    }
+	
+    // --- ลดความเสียหายตามเผ่า (bSubRace) ---
+    .@count = 0;
+    .@all_idx = getarraysize(.race$) - 1;
+    .@all_v = getbonusarray(bSubRace, .@all_idx);
+    for ( .@i = 0; .@i < .@all_idx; .@i++ ) {
+        .@v = getbonusarray(bSubRace, .@i) + .@all_v;
+        if ( .@v != 0 ) {
+            if ( .@count == 0 ) dispbottom "=== [ ป้องกันความเสียหายต่อศัตรูเผ่า ] ===";
+            dispbottom "  • เผ่า " + .race$[.@i] + " : " + .@v + "%";
+            .@count++;
+        }
+    }
+    end;
+
+// =============================================================================
+// @pi4 : 4. ข้อมูลการร่าย
+// =============================================================================
+OnAtcmdCast:
+    .@vct_rate = readparam(bVariableCastrate);
+    .@vct_ms = readparam(bVariableCast);
+    .@fct_rate = readparam(bFixedCastrate);
+    .@fct_ms = readparam(bFixedCast);
+    .@acd = readparam(bDelayRate);
+
+    dispbottom "=== [ 4. ข้อมูลการร่าย ] ===";
+    dispbottom "  • ลดร่ายแบบแปรผัน (VCT) : " + .@vct_rate + "% / " + .@vct_ms + " ms";
+    dispbottom "  • ลดร่ายแบบคงที่ (FCT) : " + .@fct_rate + "% / " + .@fct_ms + " ms";
+    dispbottom "  • ลดคูลดาวน์หลังร่ายสกิล (ACD) : " + .@acd + "%";
+    end;
+
+// =============================================================================
+// @pi5 : 5. ข้อมูลเรท
+// =============================================================================
+OnAtcmdRate:
+    dispbottom "=== [ 5. ข้อมูลเรท ] ===";
+
+    // --- โบนัส EXP ตามเผ่า (bExpAddRace) ---
+    .@count = 0;
+    .@all_idx = getarraysize(.race$) - 1;
+    .@all_v = getbonusarray(bExpAddRace, .@all_idx);
+    for ( .@i = 0; .@i < .@all_idx; .@i++ ) {
+        .@v = getbonusarray(bExpAddRace, .@i) + .@all_v;
+        if ( .@v != 0 ) {
+            if ( .@count == 0 ) dispbottom "=== [ โบนัส EXP ต่อศัตรูเผ่า ] ===";
+            dispbottom "  • EXP เผ่า " + .race$[.@i] + " : " + .@v + "%";
+            .@count++;
+        }
+    }
+
+	// --- โบนัส EXP ตามประเภท (bExpAddClass) ---
+    .@count = 0;
+    .@all_class_idx = 6;
+    .@all_class_v = getbonusarray(bExpAddClass, .@all_class_idx);
+    for ( .@i = 0; .@i < .@all_class_idx; .@i++ ) {
+        .@v = getbonusarray(bExpAddClass, .@i);
+        if ( .@i == 0 || .@i == 1 ) {
+            .@v = .@v + .@all_class_v;
+        }
+        if ( .@v != 0 ) {
+            if ( .@i == 3 ) continue;
+            if ( .@count == 0 ) dispbottom "=== [ โบนัส EXP ต่อศัตรูประเภท ] ===";
+            dispbottom "  • EXP ประเภท " + .class$[.@i] + " : " + .@v + "%";
+            .@count++;
+        }
+    }
+
+    // --- โบนัส Drop Rate ตามเผ่า (bDropAddRace) ---
+    .@count = 0;
+    .@all_idx = getarraysize(.race$) - 1;
+    .@all_v = getbonusarray(bDropAddRace, .@all_idx);
+    for ( .@i = 0; .@i < .@all_idx; .@i++ ) {
+        .@v = getbonusarray(bDropAddRace, .@i) + .@all_v;
+        if ( .@v != 0 ) {
+            if ( .@count == 0 ) dispbottom "=== [ โบนัส Drop ต่อศัตรูเเผ่า ] ===";
+            dispbottom "  • Drop เผ่า " + .race$[.@i] + " : " + .@v + "%";
+            .@count++;
+        }
+    }
+
+	// --- โบนัส Drop Rate ตามประเภท (bDropAddClass) ---
+    .@count = 0;
+    .@all_class_idx = 6;
+    .@all_class_v = getbonusarray(bDropAddClass, .@all_class_idx);
+    for ( .@i = 0; .@i < .@all_class_idx; .@i++ ) {
+        .@v = getbonusarray(bDropAddClass, .@i);
+        if ( .@i == 0 || .@i == 1 ) {
+            .@v = .@v + .@all_class_v;
+        }
+        if ( .@v != 0 ) {
+            if ( .@i == 3 ) continue;
+            if ( .@count == 0 ) dispbottom "=== [ โบนัส Drop ต่อศัตรูประเภท ] ===";
+            dispbottom "  • Drop ประเภท " + .class$[.@i] + " : " + .@v + "%";
+            .@count++;
+        }
+    }
+    end;
+}

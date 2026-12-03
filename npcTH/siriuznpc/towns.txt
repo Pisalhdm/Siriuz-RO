@@ -1,0 +1,46 @@
+//===== rAthena Script =======================================
+//= Town Monster Spawn Script
+//===== By: ==================================================
+//= Euphy
+//===== Current Version: =====================================
+//= 1.0
+//===== Compatible With: =====================================
+//= rAthena Project
+//===== Description: =========================================
+//= Spawns monsters in towns.
+//===== Additional Comments: =================================
+//= 1.0 First version, Renewal spawns.
+//= 1.1 Removed Dummy monsters.
+//============================================================
+
+//==================================================
+// Prontera, Training Dummy Area (removed)
+//==================================================
+//prt_mk,162,130	monster	Neutral 	21067,1,5000
+
+prt_mk,158,120	monster	Small 	21064,1,5000
+prt_mk,162,120	monster	Medium 	21065,1,5000
+prt_mk,166,120	monster	Large 	21066,1,5000
+
+//prt_mk,152,125	monster	Dragon 	21068,1,5000
+//prt_mk,156,125	monster	Brutec 	21069,1,5000
+//prt_mk,160,125	monster	Human 	21070,1,5000
+//prt_mk,164,125	monster	Insect 	21071,1,5000
+//prt_mk,168,125	monster	Fish 	21072,1,5000
+//prt_mk,172,125	monster	Demon 	21073,1,5000
+//
+//prt_mk,152,115	monster	Plant 	21074,1,5000
+//prt_mk,156,115	monster	Angel 	21075,1,5000
+//prt_mk,160,115	monster	Undead 	21076,1,5000
+//prt_mk,164,115	monster	Neutral 	21077,1,5000
+//prt_mk,168,115	monster	Water 	21078,1,5000
+//prt_mk,172,115	monster	Earth 	21079,1,5000
+//
+//prt_mk,152,105	monster	Fire 	21080,1,5000
+//prt_mk,156,105	monster	Wind 	21081,1,5000
+//prt_mk,160,105	monster	Poison 	21082,1,5000
+//prt_mk,164,105	monster	Holy 	21083,1,5000
+//prt_mk,168,105	monster	Dark 	21084,1,5000
+//prt_mk,172,105	monster	Ghost 	21085,1,5000
+//
+//prt_mk,162,110	monster	Undead 	21086,1,5000

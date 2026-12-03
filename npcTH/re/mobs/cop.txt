@@ -1,0 +1,384 @@
+//============================================================
+// OCP F1 MVPLV1 - LV150
+//============================================================
+vis_h01,0,0	boss_monster	Orc Hero	1087,1,5000,0,0
+vis_h01,0,0	boss_monster	Maya	1147,1,5000,00,0
+vis_h01,0,0	boss_monster	Orc Lord	1190,1,5000,00,0
+vis_h01,0,0	boss_monster	Golden Thief Bug	1086,1,5000,00,0
+vis_h01,0,0	boss_monster	Eddga	1115,1,5000,00,0
+vis_h01,0,0	boss_monster	Osiris	1038,1,5000,00,0
+vis_h01,0,0	boss_monster	Amon Ra	1511,1,5000,00,0
+vis_h01,0,0	boss_monster	Phreeoni	1159,1,5000,00,0
+vis_h01,0,0	boss_monster	Dracula	1389,1,5000,00,0
+vis_h01,0,0	boss_monster	Doppelganger	1046,1,5000,00,0
+vis_h01,0,0	boss_monster	Mistress	1059,1,5000,00,0
+vis_h01,0,0	boss_monster	Moonlight Flower	1150,1,5000,00,0
+vis_h01,0,0	boss_monster	Lady Tanee	1688,1,5000,00,0
+vis_h01,0,0	boss_monster	Baphomet	1039,1,5000,00,0
+vis_h01,0,0	boss_monster	Pharaoh	1157,1,5000,00,0
+vis_h01,0,0	boss_monster	Entweihen Crothen	1957,1,5000,00,0
+vis_h01,0,0	boss_monster	Drake	1112,1,5000,0,0
+vis_h01,0,0	boss_monster	Stormy Knight	1251,1,5000,00,0
+vis_h01,0,0	boss_monster	Boitata	2068,1,5000,0,0
+vis_h01,0,0	boss_monster	Lord of the Dead	1373,1,5000,00,0
+vis_h01,0,0	boss_monster	Leak	2156,1,5000,0,0
+vis_h01,0,0	boss_monster	Giant Octopus	2194,1,5000,00,0
+vis_h01,0,0	boss_monster	Dark Lord	1272,1,5000,00,0
+vis_h01,0,0	boss_monster	White Lady	1630,1,5000,00,0
+vis_h01,0,0	boss_monster	Gopinich	1885,1,5000,00,0
+vis_h01,0,0	boss_monster	Hatii	1252,1,5000,00,0
+vis_h01,0,0	boss_monster	Ktullanux	1779,1,5000,00,0
+vis_h01,0,0	boss_monster	Thanatos Phantom	1708,1,5000,00,0
+vis_h01,0,0	boss_monster	Samurai Specter	1492,1,5000,00,0
+vis_h01,0,0	boss_monster	RSX0806	1623,1,5000,00,0
+vis_h01,0,0	boss_monster	Dark Coelacanth	2187,1,5000,00,0
+vis_h01,0,0	boss_monster	Weird Coelacanth	2188,1,5000,00,0
+vis_h01,0,0	boss_monster	Lich Lord	3658,1,5000,00,0
+vis_h01,0,0	boss_monster	Morocc Necromancer	3000,1,5000,00,0
+vis_h01,0,0	boss_monster	Eddga	3426,1,5000,00,0
+vis_h01,0,0	boss_monster	Osiris	3427,1,5000,00,0
+vis_h01,0,0	boss_monster	Evil Snake Lord	1418,1,5000,00,0
+vis_h01,0,0	boss_monster	Phreeoni	3428,1,5000,00,0
+vis_h01,0,0	boss_monster	Orc Hero	3429,1,5000,00,0
+vis_h01,0,0	boss_monster	Tao Gunka	3430,1,5000,00,0
+vis_h01,0,0	boss_monster	Turtle General	1312,1,5000,00,0
+vis_h01,0,0	boss_monster	Tao Gunka	1583,1,5000,00,0
+vis_h01,0,0	boss_monster	Heart Hunter Ebel	3628,1,5000,00,0
+vis_h01,0,0	boss_monster	Venomous Chimera	3633,1,5000,00,0
+vis_h01,0,0	boss_monster	Atroce	1785,1,5000,00,0
+vis_h01,0,0	boss_monster	Bijou	3450,1,5000,00,0
+vis_h01,0,0	boss_monster	Miguel	20346,1,5000,00,0
+vis_h01,0,0	boss_monster	Nidhoggur Shadow	2022,1,5000,00,0
+vis_h01,0,0	boss_monster	Angry Moonlight	3758,1,5000,00,0
+vis_h01,0,0	boss_monster	EL A17T	20340,1,5000,00,0
+vis_h01,0,0	boss_monster	Child	3621,1,5000,00,0
+vis_h01,0,0	boss_monster	Kraken	2202,1,5000,00,0
+vis_h01,0,0	boss_monster	Kiel D01	1734,1,5000,00,0
+vis_h01,0,0	boss_monster	Vesper	1685,1,5000,00,0
+vis_h01,0,0	boss_monster	Detardeurus	1719,1,5000,0,0
+vis_h01,0,0	boss_monster	Awaken Ktullanux	3796,1,5000,0,0
+vis_h01,0,0	boss_monster	Red Pepper	20620,1,5000,0,0
+vis_h01,0,0	boss_monster	Fallen Bishop	1871,1,5000,0,0
+vis_h01,0,0	boss_monster	Pitaya Boss	20659,1,5000,0,0
+vis_h01,0,0	boss_monster	Gloom Under Night	1768,1,5000,0,0
+vis_h01,0,0	boss_monster	Illusion Dracula	3757,1,5000,0,0
+vis_h01,0,0	boss_monster	Sweety	20642,1,5000,0,0
+vis_h01,0,0	boss_monster	Queen Scaraba	2087,1,5000,0,0
+vis_h01,0,0	boss_monster	Gold Queen Scaraba	2165,1,5000,0,0
+vis_h01,0,0	boss_monster	Grand Pere	3073,1,5000,0,0
+vis_h01,0,0	boss_monster	Egnigem Cenia	1658,1,5000,0,0
+vis_h01,0,0	boss_monster	Valkyrie Randgris	1751,1,5000,0,0
+vis_h01,0,0	boss_monster	Angry Student Pyuriel	2249,1,5000,0,0
+vis_h01,0,0	boss_monster	General Daehyun	2253,1,5000,0,0
+vis_h01,0,0	boss_monster	Dead Guardian Kades	2255,1,5000,0,0
+vis_h01,0,0	boss_monster	Amon Ra Nightmare	2362,1,5000,0,0
+vis_h01,0,0	boss_monster	Charleston3	3124,1,5000,0,0
+vis_h01,0,0	boss_monster	Silva Papilla	20667,1,5000,0,0
+vis_h01,0,0	boss_monster	Ifrit	1832,1,5000,0,0
+vis_h01,0,0	boss_monster	Gioia	2251,1,5000,0,0
+vis_h01,0,0	boss_monster	Beelzebub	1874,1,5000,0,0
+vis_h01,0,0	boss_monster	Corrupted Soul	2475,1,5000,0,0
+vis_h01,0,0	boss_monster	Amdarais	2476,1,5000,0,0
+vis_h01,0,0	boss_monster	Crazy Ferlock	3188,1,5000,0,0
+vis_h01,0,0	boss_monster	Naght Sieger	1956,1,5000,0,0
+vis_h01,0,0	boss_monster	Lost Dragon	2131,1,5000,0,0
+vis_h01,0,0	boss_monster	Jitterbug1	3108,1,5000,0,0
+
+
+//============================================================
+// OCP F2 MVPLV151 - LV200
+//============================================================
+vis_h02,0,0	boss_monster	Wounded Morocc	1917,1,5000,0,0
+vis_h02,0,0	boss_monster	Buwaya	2319,1,5000,0,0
+vis_h02,0,0	boss_monster	Evil Fanatics	2942,1,5000,0,0
+vis_h02,0,0	boss_monster	Nightmare Baphomet	2483,1,5000,0,0
+vis_h02,0,0	boss_monster	Mutant Coelacanth	2189,1,5000,0,0
+vis_h02,0,0	boss_monster	Violent Coelacanth	2190,1,5000,0,0
+vis_h02,0,0	boss_monster	Faceworm Queen	2529,1,5000,0,0
+vis_h02,0,0	boss_monster	Red Faceworm Queen	2532,1,5000,0,0
+vis_h02,0,0	boss_monster	Green Faceworm Queen	2533,1,5000,0,0
+vis_h02,0,0	boss_monster	Blue Faceworm Queen	2534,1,5000,0,0
+vis_h02,0,0	boss_monster	Yellow Faceworm Queen	2535,1,5000,0,0
+vis_h02,0,0	boss_monster	Spider Chariot	3741,1,5000,0,0
+vis_h02,0,0	boss_monster	Reaper Yanku	3029,1,5000,0,0
+vis_h02,0,0	boss_monster	Lord Knight Seyren	1646,1,5000,0,0
+vis_h02,0,0	boss_monster	Assassin Cross Eremes	1647,1,5000,0,0
+vis_h02,0,0	boss_monster	Whitesmith Howard	1648,1,5000,0,0
+vis_h02,0,0	boss_monster	High Priest Margaretha	1649,1,5000,0,0
+vis_h02,0,0	boss_monster	Sniper Cecil	1650,1,5000,0,0
+vis_h02,0,0	boss_monster	High Wizard Kathryne	1651,1,5000,0,0
+vis_h02,0,0	boss_monster	Paladin Randel	2235,1,5000,0,0
+vis_h02,0,0	boss_monster	Creator Flamel	2236,1,5000,0,0
+vis_h02,0,0	boss_monster	Professor Celia	2237,1,5000,0,0
+vis_h02,0,0	boss_monster	Champion Chen	2238,1,5000,0,0
+vis_h02,0,0	boss_monster	Stalker Gertie	2239,1,5000,0,0
+vis_h02,0,0	boss_monster	Clown Alphoccio	2240,1,5000,0,0
+vis_h02,0,0	boss_monster	Gypsy Trentini	2241,1,5000,0,0
+vis_h02,0,0	boss_monster	Geffen Fenrir	2564,1,5000,0,0
+vis_h02,0,0	boss_monster	Celine Kimi	2996,1,5000,0,0
+vis_h02,0,0	boss_monster	Stefan.J.E.Wolf	3473,1,5000,0,0
+vis_h02,0,0	boss_monster	Lich Lord	3659,1,5000,0,0
+vis_h02,0,0	boss_monster	Shining Teddy Bear	20260,1,5000,0,0
+vis_h02,0,0	boss_monster	T_W_O	3254,1,5000,0,0
+vis_h02,0,0	boss_monster	Ominous Turtle General	3804,1,5000,0,0
+vis_h02,0,0	boss_monster	Ancient Tao Gunka	20273,1,5000,0,0
+vis_h02,0,0	boss_monster	Ancient Wootan Defender	20277,1,5000,0,0
+vis_h02,0,0	boss_monster	Time Holder	3074,1,5000,0,0
+vis_h02,0,0	boss_monster	R48 85 Bestia	20381,1,5000,0,0
+vis_h02,0,0	boss_monster	Despair God Morroc	3097,1,5000,0,0
+vis_h02,0,0	boss_monster	Silent Maya	21395,1,5000,0,0
+vis_h02,0,0	boss_monster	Amdarais	3150,1,5000,0,0
+vis_h02,0,0	boss_monster	Corrupted Soul	3151,1,5000,0,0
+vis_h02,0,0	boss_monster	Genetic Flamel	3241,1,5000,0,0
+vis_h02,0,0	boss_monster	Minstrel Alphoccio	3245,1,5000,0,0
+vis_h02,0,0	boss_monster	Wanderer Trentini	3246,1,5000,0,0
+vis_h02,0,0	boss_monster	Arch Bishop Margaretha	3221,1,5000,0,0
+vis_h02,0,0	boss_monster	Mechanic Howard	3223,1,5000,0,0
+vis_h02,0,0	boss_monster	Warlock Kathryne	3224,1,5000,0,0
+vis_h02,0,0	boss_monster	Royal Guard Randel	3240,1,5000,0,0
+vis_h02,0,0	boss_monster	Sorcerer Celia	3242,1,5000,0,0
+vis_h02,0,0	boss_monster	Sura Chen	3243,1,5000,0,0
+vis_h02,0,0	boss_monster	Shadow Chaser Gertie	3244,1,5000,0,0
+vis_h02,0,0	boss_monster	Rigid Muspellskoll	20419,1,5000,0,0
+vis_h02,0,0	boss_monster	Guillotine Cross Eremes	3220,1,5000,0,0
+vis_h02,0,0	boss_monster	Ranger Cecil	3222,1,5000,0,0
+vis_h02,0,0	boss_monster	Rune Knight Seyren	3225,1,5000,0,0
+vis_h02,0,0	boss_monster	Corrupted Dark Lord	20422,1,5000,0,0
+vis_h02,0,0	boss_monster	Corrupted Spider Queen	20421,1,5000,0,0
+vis_h02,0,0	boss_monster	Prime Corruption Root	20575,1,5000,0,0
+vis_h02,0,0	boss_monster	Gran Papilia	20668,1,5000,0,0
+vis_h02,0,0	boss_monster	Boss Meow	20648,1,5000,0,0
+vis_h02,0,0	boss_monster	Senior Red Pepper	20621,1,5000,0,0
+vis_h02,0,0	boss_monster	Sarah Irene	3190,1,5000,0,0
+vis_h02,0,0	boss_monster	Unknown Swordsman	20536,1,5000,0,0
+vis_h02,0,0	boss_monster	Prime Corruption Root	20575,1,5000,0,0
+vis_h02,0,0	boss_monster	Phantom of Himmelmez	20572,1,5000,0,0
+vis_h02,0,0	boss_monster	Phantom of Amdarais	20573,1,5000,0,0
+vis_h02,0,0	boss_monster	Jewel Ungoliant	20601,1,5000,0,0
+
+
+//============================================================
+// OCP F3 LV200 - LV300
+//============================================================
+vis_h03,0,0	boss_monster	Abysmal Witch	20843,1,5000,0,0
+vis_h03,0,0	boss_monster	Goblin King	20118,1,5000,0,0
+vis_h03,0,0	boss_monster	Valkyrie Reginleif	20610,1,5000,0,0
+vis_h03,0,0	boss_monster	Valkyrie Ingrid	20611,1,5000,0,0
+vis_h03,0,0	boss_monster	Bone Detardeurus	20618,1,5000,0,0
+vis_h03,0,0	boss_monster	Broken Thanatos	20785,1,5000,0,0
+vis_h03,0,0	boss_monster	Abysmal Kraken	20811,1,5000,0,0
+vis_h03,0,0	boss_monster	Midnight Fenrir	20872,1,5000,0,0
+vis_h03,0,0	boss_monster	Unidentified Creature	20891,1,5000,0,0
+vis_h03,0,0	boss_monster	The One	20928,1,5000,0,0
+vis_h03,0,0	boss_monster	Bestia	20934,1,5000,0,0
+vis_h03,0,0	boss_monster	Death Witch	20943,1,5000,0,0
+vis_h03,0,0	boss_monster	Burning Fang	21301,1,5000,0,0
+vis_h03,0,0	boss_monster	Aquila	21531,1,5000,0,0
+vis_h03,0,0	boss_monster	Simulation Juncea	21533,1,5000,0,0
+vis_h03,0,0	boss_monster	Ultra Limacina	21537,1,5000,0,0
+vis_h03,0,0	boss_monster	Mistress of Prairie	21555,1,5000,0,0
+vis_h03,0,0	boss_monster	Ditardeurs of Fire	21563,1,5000,0,0
+vis_h03,0,0	boss_monster	Ktullanux of Iceberg	21571,1,5000,0,0
+vis_h03,0,0	boss_monster	Lord of Death	21579,1,5000,0,0
+vis_h03,0,0	boss_monster	Temple Valkyrie Randgris	21927,1,5000,0,0
+vis_h03,0,0	boss_monster	Enhanced Venomous Chimera	21935,1,5000,0,0
+vis_h03,0,0	boss_monster	Soul Gloom Under Night	21943,1,5000,0,0
+vis_h03,0,0	boss_monster	Gaia Pol	21950,1,5000,0,0
+vis_h03,0,0	boss_monster	Renire	21955,1,5000,0,0
+vis_h03,0,0	boss_monster	Rgan Chief Cleaner	21980,1,5000,0,0
+vis_h03,0,0	boss_monster	Fallen Angel Slug	21982,1,5000,0,0
+vis_h03,0,0	boss_monster	Snowstorm Angel	21996,1,5000,0,0
+vis_h03,0,0	boss_monster	Nightmare Piamette	22394,1,5000,0,0
+vis_h03,0,0	boss_monster	Guide of Dead	22404,1,5000,0,0
+vis_h03,0,0	boss_monster	Yortus Arbiter	22421,1,5000,0,0
+vis_h03,0,0	boss_monster	Yortus Bailiff	22422,1,5000,0,0
+vis_h03,0,0	boss_monster	Peska	22438,1,5000,0,0
+vis_h03,0,0	boss_monster	Viewing Monster	22494,1,5000,0,0
+vis_h03,0,0	boss_monster	Glutton	22495,1,5000,0,0
+
+//============================================================
+// OCP F4 All 
+//============================================================
+vis_h04,0,0	boss_monster	Glutton	22495,1,5000,0,0
+vis_h04,0,0	boss_monster	Orc Hero	1087,1,5000,0,0
+vis_h04,0,0	boss_monster	Maya	1147,1,5000,00,0
+vis_h04,0,0	boss_monster	Orc Lord	1190,1,5000,00,0
+vis_h04,0,0	boss_monster	Golden Thief Bug	1086,1,5000,00,0
+vis_h04,0,0	boss_monster	Eddga	1115,1,5000,00,0
+vis_h04,0,0	boss_monster	Osiris	1038,1,5000,00,0
+vis_h04,0,0	boss_monster	Amon Ra	1511,1,5000,00,0
+vis_h04,0,0	boss_monster	Phreeoni	1159,1,5000,00,0
+vis_h04,0,0	boss_monster	Dracula	1389,1,5000,00,0
+vis_h04,0,0	boss_monster	Doppelganger	1046,1,5000,00,0
+vis_h04,0,0	boss_monster	Mistress	1059,1,5000,00,0
+vis_h04,0,0	boss_monster	Moonlight Flower	1150,1,5000,00,0
+vis_h04,0,0	boss_monster	Lady Tanee	1688,1,5000,00,0
+vis_h04,0,0	boss_monster	Baphomet	1039,1,5000,00,0
+vis_h04,0,0	boss_monster	Pharaoh	1157,1,5000,00,0
+vis_h04,0,0	boss_monster	Entweihen Crothen	1957,1,5000,00,0
+vis_h04,0,0	boss_monster	Drake	1112,1,5000,0,0
+vis_h04,0,0	boss_monster	Stormy Knight	1251,1,5000,00,0
+vis_h04,0,0	boss_monster	Boitata	2068,1,5000,0,0
+vis_h04,0,0	boss_monster	Lord of the Dead	1373,1,5000,00,0
+vis_h04,0,0	boss_monster	Leak	2156,1,5000,0,0
+vis_h04,0,0	boss_monster	Giant Octopus	2194,1,5000,00,0
+vis_h04,0,0	boss_monster	Dark Lord	1272,1,5000,00,0
+vis_h04,0,0	boss_monster	White Lady	1630,1,5000,00,0
+vis_h04,0,0	boss_monster	Gopinich	1885,1,5000,00,0
+vis_h04,0,0	boss_monster	Hatii	1252,1,5000,00,0
+vis_h04,0,0	boss_monster	Ktullanux	1779,1,5000,00,0
+vis_h04,0,0	boss_monster	Thanatos Phantom	1708,1,5000,00,0
+vis_h04,0,0	boss_monster	Samurai Specter	1492,1,5000,00,0
+vis_h04,0,0	boss_monster	RSX0806	1623,1,5000,00,0
+vis_h04,0,0	boss_monster	Dark Coelacanth	2187,1,5000,00,0
+vis_h04,0,0	boss_monster	Weird Coelacanth	2188,1,5000,00,0
+vis_h04,0,0	boss_monster	Lich Lord	3658,1,5000,00,0
+vis_h04,0,0	boss_monster	Morocc Necromancer	3000,1,5000,00,0
+vis_h04,0,0	boss_monster	Eddga	3426,1,5000,00,0
+vis_h04,0,0	boss_monster	Osiris	3427,1,5000,00,0
+vis_h04,0,0	boss_monster	Evil Snake Lord	1418,1,5000,00,0
+vis_h04,0,0	boss_monster	Phreeoni	3428,1,5000,00,0
+vis_h04,0,0	boss_monster	Orc Hero	3429,1,5000,00,0
+vis_h04,0,0	boss_monster	Tao Gunka	3430,1,5000,00,0
+vis_h04,0,0	boss_monster	Turtle General	1312,1,5000,00,0
+vis_h04,0,0	boss_monster	Tao Gunka	1583,1,5000,00,0
+vis_h04,0,0	boss_monster	Heart Hunter Ebel	3628,1,5000,00,0
+vis_h04,0,0	boss_monster	Venomous Chimera	3633,1,5000,00,0
+vis_h04,0,0	boss_monster	Atroce	1785,1,5000,00,0
+vis_h04,0,0	boss_monster	Bijou	3450,1,5000,00,0
+vis_h04,0,0	boss_monster	Miguel	20346,1,5000,00,0
+vis_h04,0,0	boss_monster	Nidhoggur Shadow	2022,1,5000,00,0
+vis_h04,0,0	boss_monster	Angry Moonlight	3758,1,5000,00,0
+vis_h04,0,0	boss_monster	EL A17T	20340,1,5000,00,0
+vis_h04,0,0	boss_monster	Child	3621,1,5000,00,0
+vis_h04,0,0	boss_monster	Kraken	2202,1,5000,00,0
+vis_h04,0,0	boss_monster	Kiel D01	1734,1,5000,00,0
+vis_h04,0,0	boss_monster	Vesper	1685,1,5000,00,0
+vis_h04,0,0	boss_monster	Detardeurus	1719,1,5000,0,0
+vis_h04,0,0	boss_monster	Awaken Ktullanux	3796,1,5000,0,0
+vis_h04,0,0	boss_monster	Red Pepper	20620,1,5000,0,0
+vis_h04,0,0	boss_monster	Fallen Bishop	1871,1,5000,0,0
+vis_h04,0,0	boss_monster	Pitaya Boss	20659,1,5000,0,0
+vis_h04,0,0	boss_monster	Gloom Under Night	1768,1,5000,0,0
+vis_h04,0,0	boss_monster	Illusion Dracula	3757,1,5000,0,0
+vis_h04,0,0	boss_monster	Sweety	20642,1,5000,0,0
+vis_h04,0,0	boss_monster	Queen Scaraba	2087,1,5000,0,0
+vis_h04,0,0	boss_monster	Gold Queen Scaraba	2165,1,5000,0,0
+vis_h04,0,0	boss_monster	Grand Pere	3073,1,5000,0,0
+vis_h04,0,0	boss_monster	Egnigem Cenia	1658,1,5000,0,0
+vis_h04,0,0	boss_monster	Valkyrie Randgris	1751,1,5000,0,0
+vis_h04,0,0	boss_monster	Angry Student Pyuriel	2249,1,5000,0,0
+vis_h04,0,0	boss_monster	General Daehyun	2253,1,5000,0,0
+vis_h04,0,0	boss_monster	Dead Guardian Kades	2255,1,5000,0,0
+vis_h04,0,0	boss_monster	Amon Ra Nightmare	2362,1,5000,0,0
+vis_h04,0,0	boss_monster	Charleston3	3124,1,5000,0,0
+vis_h04,0,0	boss_monster	Silva Papilla	20667,1,5000,0,0
+vis_h04,0,0	boss_monster	Ifrit	1832,1,5000,0,0
+vis_h04,0,0	boss_monster	Gioia	2251,1,5000,0,0
+vis_h04,0,0	boss_monster	Beelzebub	1874,1,5000,0,0
+vis_h04,0,0	boss_monster	Corrupted Soul	2475,1,5000,0,0
+vis_h04,0,0	boss_monster	Amdarais	2476,1,5000,0,0
+vis_h04,0,0	boss_monster	Crazy Ferlock	3188,1,5000,0,0
+vis_h04,0,0	boss_monster	Naght Sieger	1956,1,5000,0,0
+vis_h04,0,0	boss_monster	Lost Dragon	2131,1,5000,0,0
+vis_h04,0,0	boss_monster	Jitterbug1	3108,1,5000,0,0
+vis_h04,0,0	boss_monster	Wounded Morocc	1917,1,5000,0,0
+vis_h04,0,0	boss_monster	Buwaya	2319,1,5000,0,0
+vis_h04,0,0	boss_monster	Evil Fanatics	2942,1,5000,0,0
+vis_h04,0,0	boss_monster	Nightmare Baphomet	2483,1,5000,0,0
+vis_h04,0,0	boss_monster	Mutant Coelacanth	2189,1,5000,0,0
+vis_h04,0,0	boss_monster	Violent Coelacanth	2190,1,5000,0,0
+vis_h04,0,0	boss_monster	Faceworm Queen	2529,1,5000,0,0
+vis_h04,0,0	boss_monster	Red Faceworm Queen	2532,1,5000,0,0
+vis_h04,0,0	boss_monster	Green Faceworm Queen	2533,1,5000,0,0
+vis_h04,0,0	boss_monster	Blue Faceworm Queen	2534,1,5000,0,0
+vis_h04,0,0	boss_monster	Yellow Faceworm Queen	2535,1,5000,0,0
+vis_h04,0,0	boss_monster	Spider Chariot	3741,1,5000,0,0
+vis_h04,0,0	boss_monster	Reaper Yanku	3029,1,5000,0,0
+vis_h04,0,0	boss_monster	Lord Knight Seyren	1646,1,5000,0,0
+vis_h04,0,0	boss_monster	Assassin Cross Eremes	1647,1,5000,0,0
+vis_h04,0,0	boss_monster	Whitesmith Howard	1648,1,5000,0,0
+vis_h04,0,0	boss_monster	High Priest Margaretha	1649,1,5000,0,0
+vis_h04,0,0	boss_monster	Sniper Cecil	1650,1,5000,0,0
+vis_h04,0,0	boss_monster	High Wizard Kathryne	1651,1,5000,0,0
+vis_h04,0,0	boss_monster	Paladin Randel	2235,1,5000,0,0
+vis_h04,0,0	boss_monster	Creator Flamel	2236,1,5000,0,0
+vis_h04,0,0	boss_monster	Professor Celia	2237,1,5000,0,0
+vis_h04,0,0	boss_monster	Champion Chen	2238,1,5000,0,0
+vis_h04,0,0	boss_monster	Stalker Gertie	2239,1,5000,0,0
+vis_h04,0,0	boss_monster	Clown Alphoccio	2240,1,5000,0,0
+vis_h04,0,0	boss_monster	Gypsy Trentini	2241,1,5000,0,0
+vis_h04,0,0	boss_monster	Geffen Fenrir	2564,1,5000,0,0
+vis_h04,0,0	boss_monster	Celine Kimi	2996,1,5000,0,0
+vis_h04,0,0	boss_monster	Stefan.J.E.Wolf	3473,1,5000,0,0
+vis_h04,0,0	boss_monster	Lich Lord	3659,1,5000,0,0
+vis_h04,0,0	boss_monster	Shining Teddy Bear	20260,1,5000,0,0
+vis_h04,0,0	boss_monster	T_W_O	3254,1,5000,0,0
+vis_h04,0,0	boss_monster	Ominous Turtle General	3804,1,5000,0,0
+vis_h04,0,0	boss_monster	Ancient Tao Gunka	20273,1,5000,0,0
+vis_h04,0,0	boss_monster	Ancient Wootan Defender	20277,1,5000,0,0
+vis_h04,0,0	boss_monster	Time Holder	3074,1,5000,0,0
+vis_h04,0,0	boss_monster	R48 85 Bestia	20381,1,5000,0,0
+vis_h04,0,0	boss_monster	Despair God Morroc	3097,1,5000,0,0
+vis_h04,0,0	boss_monster	Silent Maya	21395,1,5000,0,0
+vis_h04,0,0	boss_monster	Amdarais	3150,1,5000,0,0
+vis_h04,0,0	boss_monster	Corrupted Soul	3151,1,5000,0,0
+vis_h04,0,0	boss_monster	Genetic Flamel	3241,1,5000,0,0
+vis_h04,0,0	boss_monster	Minstrel Alphoccio	3245,1,5000,0,0
+vis_h04,0,0	boss_monster	Wanderer Trentini	3246,1,5000,0,0
+vis_h04,0,0	boss_monster	Arch Bishop Margaretha	3221,1,5000,0,0
+vis_h04,0,0	boss_monster	Mechanic Howard	3223,1,5000,0,0
+vis_h04,0,0	boss_monster	Warlock Kathryne	3224,1,5000,0,0
+vis_h04,0,0	boss_monster	Royal Guard Randel	3240,1,5000,0,0
+vis_h04,0,0	boss_monster	Sorcerer Celia	3242,1,5000,0,0
+vis_h04,0,0	boss_monster	Sura Chen	3243,1,5000,0,0
+vis_h04,0,0	boss_monster	Shadow Chaser Gertie	3244,1,5000,0,0
+vis_h04,0,0	boss_monster	Rigid Muspellskoll	20419,1,5000,0,0
+vis_h04,0,0	boss_monster	Guillotine Cross Eremes	3220,1,5000,0,0
+vis_h04,0,0	boss_monster	Ranger Cecil	3222,1,5000,0,0
+vis_h04,0,0	boss_monster	Rune Knight Seyren	3225,1,5000,0,0
+vis_h04,0,0	boss_monster	Corrupted Dark Lord	20422,1,5000,0,0
+vis_h04,0,0	boss_monster	Corrupted Spider Queen	20421,1,5000,0,0
+vis_h04,0,0	boss_monster	Phantom of Amdarais	20573,1,5000,0,0
+vis_h04,0,0	boss_monster	Prime Corruption Root	20575,1,5000,0,0
+vis_h04,0,0	boss_monster	Phantom of Himmelmez	20572,1,5000,0,0
+vis_h04,0,0	boss_monster	Gran Papilia	20668,1,5000,0,0
+vis_h04,0,0	boss_monster	Boss Meow	20648,1,5000,0,0
+vis_h04,0,0	boss_monster	Senior Red Pepper	20621,1,5000,0,0
+vis_h04,0,0	boss_monster	Sarah Irene	3190,1,5000,0,0
+vis_h04,0,0	boss_monster	Unknown Swordsman	20536,1,5000,0,0
+vis_h04,0,0	boss_monster	Goblin King	20118,1,5000,0,0
+vis_h04,0,0	boss_monster	Valkyrie Reginleif	20610,1,5000,0,0
+vis_h04,0,0	boss_monster	Valkyrie Ingrid	20611,1,5000,0,0
+vis_h04,0,0	boss_monster	Bone Detardeurus	20618,1,5000,0,0
+vis_h04,0,0	boss_monster	Broken Thanatos	20785,1,5000,0,0
+vis_h04,0,0	boss_monster	Abysmal Kraken	20811,1,5000,0,0
+vis_h04,0,0	boss_monster	Midnight Fenrir	20872,1,5000,0,0
+vis_h04,0,0	boss_monster	Unidentified Creature	20891,1,5000,0,0
+vis_h04,0,0	boss_monster	The One	20928,1,5000,0,0
+vis_h04,0,0	boss_monster	Bestia	20934,1,5000,0,0
+vis_h04,0,0	boss_monster	Death Witch	20943,1,5000,0,0
+vis_h04,0,0	boss_monster	Burning Fang	21301,1,5000,0,0
+vis_h04,0,0	boss_monster	Aquila	21531,1,5000,0,0
+vis_h04,0,0	boss_monster	Simulation Juncea	21533,1,5000,0,0
+vis_h04,0,0	boss_monster	Ultra Limacina	21537,1,5000,0,0
+vis_h04,0,0	boss_monster	Mistress of Prairie	21555,1,5000,0,0
+vis_h04,0,0	boss_monster	Ditardeurs of Fire	21563,1,5000,0,0
+vis_h04,0,0	boss_monster	Ktullanux of Iceberg	21571,1,5000,0,0
+vis_h04,0,0	boss_monster	Lord of Death	21579,1,5000,0,0
+vis_h04,0,0	boss_monster	Temple Valkyrie Randgris	21927,1,5000,0,0
+vis_h04,0,0	boss_monster	Enhanced Venomous Chimera	21935,1,5000,0,0
+vis_h04,0,0	boss_monster	Soul Gloom Under Night	21943,1,5000,0,0
+vis_h04,0,0	boss_monster	Gaia Pol	21950,1,5000,0,0
+vis_h04,0,0	boss_monster	Renire	21955,1,5000,0,0
+vis_h04,0,0	boss_monster	Rgan Chief Cleaner	21980,1,5000,0,0
+vis_h04,0,0	boss_monster	Fallen Angel Slug	21982,1,5000,0,0
+vis_h04,0,0	boss_monster	Snowstorm Angel	21996,1,5000,0,0
+vis_h04,0,0	boss_monster	Nightmare Piamette	22394,1,5000,0,0
+vis_h04,0,0	boss_monster	Guide of Dead	22404,1,5000,0,0
+vis_h04,0,0	boss_monster	Yortus Arbiter	22421,1,5000,0,0
+vis_h04,0,0	boss_monster	Yortus Bailiff	22422,1,5000,0,0
+vis_h04,0,0	boss_monster	Peska	22438,1,5000,0,0
+vis_h04,0,0	boss_monster	Viewing Monster	22494,1,5000,0,0
+
+

@@ -1,0 +1,93 @@
+//===== rAthena Script =======================================
+//= Healer
+//===== By: ==================================================
+//= Euphy
+//===== Current Version: =====================================
+//= 1.1
+//===== Compatible With: =====================================
+//= rAthena Project
+//===== Description: =========================================
+//= Basic healer script.
+//===== Additional Comments: =================================
+//= 1.0 Initial script.
+//= 1.1 Aligned coordinates with @go.
+//============================================================
+
+-	script	BUFF	-1,{
+	.@Delay = 2;	
+
+	if (@HD > gettimetick(2)){
+		message strcharinfo(0), "1000" + callfunc("F_InsertComma",.@Delay) + " 10.";
+		end;
+	}
+
+	sc_end SC_STONE;
+	sc_end SC_FREEZE;
+	sc_end SC_STUN;
+	sc_end SC_SLEEP;
+	sc_end SC_POISON;
+	sc_end SC_CURSE;
+	sc_end SC_SILENCE;
+	sc_end SC_CONFUSION;
+	sc_end SC_BLIND;
+	sc_end SC_BLEEDING;
+	sc_end SC_DPOISON;
+	
+	sc_end SC_QUAGMIRE;
+	sc_end SC_AETERNA;
+	sc_end SC_HALLUCINATION;
+	sc_end SC_SLOWDOWN;
+	sc_end SC_BERSERK;
+	sc_end SC_CHANGEUNDEAD;
+	sc_end SC_DECREASEAGI;
+	sc_end SC_ORCISH;
+	sc_end SC_SKE;
+	sc_end SC_SWOO;
+	sc_end SC_SKA;
+	
+	sc_end SC_STRIPWEAPON;
+	sc_end SC_STRIPSHIELD;
+	sc_end SC_STRIPARMOR;
+	sc_end SC_STRIPHELM;
+	
+	specialeffect2 EF_HEAL2;
+	specialeffect2 EF_INCAGILITY;
+	specialeffect2 EF_BLESSING;
+	
+	percentheal 100,100;
+	
+	sc_start SC_STRFood,1800000,5;
+	sc_start SC_AGIFood,1800000,5;
+	sc_start SC_VITFood,1800000,5;
+	sc_start SC_INTFood,1800000,5;
+	sc_start SC_DEXFood,1800000,5;
+	sc_start SC_LUKFood,1800000,5;
+	sc_start SC_BLESSING,1800000,5;
+	sc_start SC_INCREASEAGI,1800000,10;
+	sc_start SC_MAGNIFICAT,1800000,5;
+	sc_start SC_GLORIA,1800000,5;
+	
+	atcommand "@identifyall";
+	
+	OnTimer0010:
+		showscript "Buff", getnpcid(0);
+		initnpctimer;
+		end;
+
+	while ( getbrokenid(1)){
+		atcommand "@repairall";
+		}
+	
+	if (.@Delay)
+		@HD = gettimetick(2) + .@Delay;
+	end;
+OnInit:
+    waitingroom "        ºÑ¿",0; 
+    end;
+}
+
+// Duplicates
+//============================================================
+prt_mk,159,149,5	duplicate(BUFF)	BUFF#prtmk1	3527
+prt_mk,206,166,3	duplicate(BUFF)	BUFF#prtmk2	3527
+prt_mk,267,166,3	duplicate(BUFF)	BUFF#prtmk3	3527

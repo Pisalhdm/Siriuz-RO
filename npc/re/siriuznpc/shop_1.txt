@@ -1,0 +1,999 @@
+//===== rAthena Script ======================================= 
+//= Enchant Grade
+//===== Changelogs: ==========================================
+//= 1.0 First Version. [JohnnyPlayy]
+//= 1.1 Fixed small issues. [Lemongrass]
+//= 1.2 Added translation. [Asheraf]
+//= 1.3 Added paramarket NPC and warps. [Balfear]
+//= 1.4 Translated paramarket NPC. [Lemongrass]
+//============================================================
+// Weapon/Armor Grade
+//============================================================
+prt_mk,206,160,4	script	Enchant Grade#prtmk1	795,{
+	mes "[ช่างเกรด]";
+	next;
+	
+	switch( select( "เกรดอุปกรณ์ ", "แลกวัตถุดิบเกรด", "ร้านค้าอัญมณี" ) ){
+		case 1:
+			mes "[ช่างเกรด]";
+			mes "เกรดอุปกรณ์";
+			close2;
+			enchantgradeui();
+			break;	
+
+		case 2:
+			mes "[ช่างเกรด]";
+			mes "แลกวัตถุดิบเกรด";
+			close2;
+			callshop "EnchantGradeExchange";
+			break;	
+
+		case 3:
+			mes "[ช่างเกรด]";
+			mes "ร้านค้าอัญมณี";
+			close2;
+			callshop "EnchantShop_1",1;
+			break;
+	}
+	end;
+OnInit:
+    delwaitingroom; 
+    waitingroom "     ช่างเกรด",0; 
+}
+-	shop	EnchantShop_1	-1,720:50000,728:50000,719:50000,1000321:50000
+//============================================================
+// Weapon/Armor Refiners
+//============================================================
+prt_mk,211,160,3	script	Refine#prtmk1	21444,{
+	mes "[ช่างตีบวก]";
+	next;
+
+	switch( select( "ตีบวกอุปกรณ์","แลกวัตถุดิบตีบวก","ร้านค้าตีบวก","แลกวัตถุ Enhancement" ) ){
+		case 1:
+			mes "[ช่างตีบวก]";
+			mes "แลก Etel";
+			close2;
+			refineui();
+			break;
+			
+		case 2:
+			mes "[ช่างตีบวก]";
+			mes "แลกวัตถุดิบตีบวก";
+			close2;
+			callshop "barter_refine_Sriruz_1",1;
+			break;
+			
+		case 3:
+			mes "[ช่างตีบวก]";
+			mes "ร้านค้าตีบวก";
+			close2;
+			callshop "RefineShop_1",1;
+			break;
+			
+		case 4:
+			mes "[ช่างตีบวก]";
+			mes "แลก Enhancement";
+			switch(select("Enhancement Stone:Enhancement Stone:Enhancement Stone")) {
+				case 1:
+					close2;
+					callshop "barter_rgsr_in_1",1;
+					break;		
+					
+				case 2:
+					close2;
+					callshop "barter_rgsr_in_2",1;
+					break;
+			
+				case 3:
+					close2;
+					callshop "barter_rgsr_in_3",1;
+					break;		
+			}
+			break;	
+	}
+	end;
+OnInit:
+    delwaitingroom; 
+    waitingroom "     ช่างตีบวก",0; 
+}	
+-	shop	RefineShop_1	-1,1000322:1000,985:10000,984:10000,6223:20000,6224:20000,16814:500000,16816:500000,16875:1000000,16873:1000000,16871:2000000,16869:2000000,6584:10000000,6585:10000000
+//============================================================
+// Card remover
+//============================================================
+prt_mk,201,160,4	script	Card remover#prtmk1	791,{
+	set .zenycost,1000000;    // ราคาเริ่มต้น
+	set .percardcost,500000;  // ราคาต่อจำนวนการ์ด
+	// ตัดตัวแปร .faildestroy ออกเพราะเราจะไม่ใช้ระบบทำลายของแล้ว
+
+	disable_items;
+	mes "[ช่างถอดการ์ด]";
+	next;
+	switch(select("ถอดการ์ด:ร้านค้าอัญมณี")) {
+	case 1:
+		mes "[ช่างถอดการ์ด]";
+		mes "เลือกอุปกรณ์ของคุณ";
+		next;
+
+		setarray .@pos_name$, "Head Top", "Armor", "Left Hand", "Right Hand", "Garment", "Shoes", "Accessory Left", "Accessory Right", "Head Mid", "Head Low";
+		setarray .@indices, EQI_HEAD_TOP, EQI_ARMOR, EQI_HAND_L, EQI_HAND_R, EQI_GARMENT, EQI_SHOES, EQI_ACC_L, EQI_ACC_R, EQI_HEAD_MID, EQI_HEAD_LOW;
+		set .@menu$, "";
+		
+		for( set .@i,1; .@i <= 10; set .@i,.@i+1 ) {
+			if( getequipisequiped(.@indices[.@i]) ) {
+				set .@c_count, getequipcardcnt(.@indices[.@i]);
+				if (.@c_count > 0) {
+					set .@menu$, .@menu$ + "^0000FF[" + .@pos_name$[.@i] + "]^000000^FF0000(" + .@c_count + " Card)^000000 " + getequipname(.@indices[.@i]);
+				} else {
+					set .@menu$, .@menu$ + "^0000FF[" + .@pos_name$[.@i] + "]^000000^D6C4E8(No Cards)^000000 " + getequipname(.@indices[.@i]);
+				}
+			}
+			set .@menu$, .@menu$ + ":";
+		}
+		
+		set .@part, .@indices[ select(.@menu$) ];
+		if(!getequipisequiped(.@part) || getequipcardcnt(.@part) == 0) {
+			mes "[ช่างถอดการ์ด]";
+			mes "อุปกรณ์ชิ้นนี้ไม่มีการ์ด";
+			close;
+		}
+
+		set .@cardcount,getequipcardcnt(.@part);
+		set .@total_zeny, .zenycost + (.@cardcount * .percardcost);
+		
+		if (!checkweight(1202,(.@cardcount+1))) { 
+			mes "^3355FFกระเป๋าคุณเต็ม^000000";
+			close;
+		}
+
+		mes "[ช่างถอดการ์ด]";
+		mes "ค่าช่างถอดการ์ดจำนวน ^FF0000" + .@cardcount + " card^000000";
+		mes "- ^3b50ce" + .@total_zeny + "^000000 Zeny";
+		// ใส่ Item Link ให้กับ Star Crumb (ID: 1000) และ Yellow Gemstone (ID: 715)
+		mes "- ^3b50ce<<ITEM>Star Crumb<INFO>1000</INFO></ITEM>>^000000 : 1";
+		mes "- ^3b50ce<<ITEM>Yellow Gemstone<INFO>715</INFO></ITEM>>^000000 : 1";
+		next;
+
+
+		if(select("ถอดการ์ด:ไม่ต้องการ") == 2) {
+			mes "[ช่างถอดการ์ด]";
+			mes "...";
+			close;
+		}
+
+		if((Zeny < .@total_zeny) || (countitem(1000) < 1) || (countitem(715) < 1)) {
+			mes "[ช่างถอดการ์ด]";
+			mes "คุณมีเงินหรือวัตถุดิบไม่เพียงพอ";
+			close;
+		}
+
+		mes "[ช่างถอดการ์ด]";
+		mes "ฉันจะเริ่มแล้ว โปรดรอสักครู่...";
+		
+		set Zeny, Zeny - .@total_zeny;
+		delitem 1000,1; // Star_Crumb
+		delitem 715,1; // Yellow_Gemstone
+		
+		// โอกาสล้มเหลว (10% คือ < 10) แต่ของไม่พัง
+		if(rand(100) < 40) {
+			next;
+			mes "[ช่างถอดการ์ด]";
+			mes "แย่จัง! ฉันช่างถอดการ์ดไม่สำเร็จ";
+			specialeffect2 155;
+			close;
+		}
+
+		next;
+		successremovecards .@part;
+		mes "[ช่างถอดการ์ด]";
+		mes "เย้! ฉันช่างถอดการ์ดสำเร็จเรียบร้อย";
+		specialeffect2 154;
+		close;
+
+	case 2:
+		mes "[ช่างถอดการ์ด]";
+		mes "ร้านค้าอัญมณี";
+		close2;
+		callshop "Card_remover",1;
+		end;  
+	}
+
+OnInit:
+    waitingroom "   ช่างถอดการ์ด",0; 
+}
+
+-	shop	Card_remover	-1,1000:20000,715:20000
+//============================================================
+// Enchant Episode 17.2 
+//============================================================
+prt_mk,206,181,4	script	EP17 Enchant#prtmk1	22166,{
+	if (checkweight(1201,3) == 0) {
+		mes "^ff0000ดูเหมือนว่าชนิดหรือน้ำหนักของไอเทมที่คุณมีจะมากเกินไป กรุณาจัดการช่องเก็บของของคุณด้วย^000000";
+		close;
+	}
+	disable_items;
+	mes "[Lisa]";
+	mes "ยินดีต้อนรับ ยินดีต้อนรับ~";
+	next;
+	switch( select( "สอบถามข้อมูลอุปกรณ์", "เสริมพลัง Automatic Engine Wing", "เสริมพลัง Automatic Armor", "เสริมพลัง Automatic Leg", "เสริมพลัง Automatic Accessories(R)", "เสริมพลัง Automatic Accessories(L)" ) ) {
+	case 1:
+		mes "[Lisa]";
+		mes "หากคุณนำอุปกรณ์ Automatic และโมดูลเสริมพลังมา เราสามารถออฟชั่นโมดูลที่เหมาะสมลงบนอุปกรณ์ให้ได้ค่ะ";
+		next;
+		mes "[Lisa]";
+		mes "ขั้นตอนนี้ทำตามโมดูลที่ระบุไว้ ดังนั้นอุปกรณ์จะไม่ถูกทำลาย อย่างไรก็ตาม จำนวนการอัปเกรดอาจแตกต่างกันไปขึ้นอยู่กับโมดูลนั้นๆ ค่ะ";
+		next;
+		mes "[Lisa]";
+		mes "ถ้าอย่างนั้น โปรดแวะมาใหม่เมื่อต้องการความช่วยเหลือนะคะ~";
+		close;
+	case 2:
+		.@part = EQI_GARMENT;
+		setarray .@equip_required[0],480020,480021;
+		break;
+	case 3:
+		.@part = EQI_ARMOR;
+		setarray .@equip_required[0],450127,450128;
+		break;
+	case 4:
+		.@part = EQI_SHOES;
+		setarray .@equip_required[0],470022,470023;
+		break;
+	case 5:
+		.@part = EQI_ACC_R;
+		setarray .@equip_required[0],490024,490026;
+		break;
+	case 6:
+		.@part = EQI_ACC_L;
+		setarray .@equip_required[0],490025,490027;
+		break;
+	}
+	.@equip_id = getequipid(.@part);
+	.@equip_name$ = getequipname(.@part);
+	.@refine = getequiprefinerycnt(.@part);
+	for ( .@i = 0; .@i < 4; ++.@i )
+		.@card[.@i] = getequipcardid(.@part,.@i);
+
+	mes "[Lisa]";
+	mes "หากคุณนำอุปกรณ์ Automatic และโมดูลเสริมพลังมา เราสามารถออฟชั่นโมดูลที่เหมาะสมลงบนอุปกรณ์ให้ได้ค่ะ";
+	next;
+	mes "[Lisa]";
+	mes strcharinfo(0) + " คะ";
+	mes "กรุณาเลือกระดับของโมดูลที่คุณต้องการใช้งานค่ะ";
+	next;
+	switch( select( "ยกเลิก", "ระดับ Normal", "ระดับ Rare", "ระดับ Unique", "ระดับ Legendary", "ระดับ Epic 1", "ระดับ Epic 2", "ระดับ Epic 3" ) ) {
+	case 1:
+		mes "[Lisa]";
+		mes "จบการสนทนา";
+		close;
+	case 2:
+		setarray .@module_etc[0],1000105,1000106,1000107,1000108,1000109,1000110,1000111,1000112;
+		break;
+	case 3:
+		setarray .@module_etc[0],1000113,1000114,1000115,1000116,1000117,1000118,1000119,1000120,1000121,1000122,1000123,1000124,1000125,1000126,1000127;
+		break;
+	case 4:
+		setarray .@module_etc[0],1000128,1000129,1000130,1000131,1000132,1000133,1000134,1000135,1000136,1000137,1000138,1000139,1000140,1000141,1000142,1000143,1000207,1000208;
+		break;
+	case 5:
+		setarray .@module_etc[0],1000144,1000145,1000146,1000147,1000148,1000149;
+		break;
+	case 6:
+		setarray .@module_etc[0],1000152,1000153,1000154,1000155,1000156,1000157,1000158,1000159,1000160,1000161,1000162,1000163,1000164,1000165,1000166,1000167,1000168;
+		break;
+	case 7:
+		setarray .@module_etc[0],1000169,1000170,1000171,1000172,1000173,1000174,1000175,1000176,1000177,1000178,1000179,1000180,1000181,1000182,1000183,1000184,1000185;
+		break;
+	case 8:
+		setarray .@module_etc[0],1000186,1000187,1000188,1000189,1000190,1000191,1000192,1000193,1000194,1000195,1000196,1000197,1000198,1000199,1000200,1000201,1000202;
+		break;
+	}
+	.@size = getarraysize(.@module_etc);
+	.@menu$ = "ยกเลิก:";
+
+	// Build the menu according to all the modules with the given grade in inventory
+	for ( .@i = 0; .@i < .@size; ++.@i ) {
+		if (countitem(.@module_etc[.@i]) < 1)
+			.@menu$ += "^808080(จำนวนโมดูล 0)^000000" + ":";
+		else {
+			.@item_name$ = getitemname(.@module_etc[.@i]);
+			.@item_name$ = replacestr(.@item_name$, "Automatic Modification Module(", "");
+			.@item_name$ = replacestr(.@item_name$, ")", "");
+			.@menu$ += .@item_name$ + ":";
+		}
+	}
+	.@s = select(.@menu$) - 2;
+	if (.@s == -1) {
+		mes "[Lisa]";
+		mes "จบการสนทนา";
+		close;
+	}
+	.@module_id = .@module_etc[.@s];
+
+	if (countitem(.@module_id) < 1) {
+		mes "[Lisa]";
+		mes "คุณต้องมีโมดูลในกระเป๋าที่ตรงกับประสิทธิภาพที่ต้องการเพื่อดำเนินการเสริมพลังค่ะ";
+		close;
+	}
+	if (.@equip_required[0] != .@equip_id && .@equip_required[1] != .@equip_id) {
+		mes "[Lisa]";
+		mes "กรุณาตรวจสอบให้แน่ใจว่าคุณได้สวมใส่อุปกรณ์ Automatic ที่ถูกต้องซึ่งคุณต้องการจะเสริมพลังแล้วค่ะ";
+		close;
+	}
+	if (.@card[1] > 0) {
+		mes "[Lisa]";
+		mes "อุปกรณ์ Automatic ชิ้นนี้มีความสามารถเต็มขีดจำกัดแล้วค่ะ";
+		mes "กรุณาลองกับอุปกรณ์ Automatic ชิ้นอื่นนะคะ";
+		close;
+	}
+	if (.@module_id < 1000105 || .@module_id == 1000150 || .@module_id == 1000151 || (.@module_id >= 1000203 && .@module_id != 1000207 && .@module_id != 1000208)) {
+		mes "[Lisa]";
+		mes "เกิดข้อผิดพลาดที่ไม่รู้จักขึ้นค่ะ";
+		close;
+	}
+
+	// Each part has a list of allowed module and a maximum allowed number of the same module
+	switch( .@part ) {
+	case EQI_GARMENT:
+		setarray .@module_etc_data[0],1000105,3,1000106,3,1000125,2,1000126,2,1000127,2,1000135,1,1000142,1,1000208,1;
+		break;
+	case EQI_ARMOR:
+		setarray .@module_etc_data[0],1000105,3,1000106,3,1000122,2,1000123,2,1000124,2,1000128,1,1000129,1,1000130,1,1000131,1,1000132,1,1000133,1,1000207,1,1000140,1;
+		.@size = getarraysize(.@module_etc_data);
+
+		// Epic enchants. Max 2 epic enchants of the same enchant allowed
+		for (.@i = 1000152; .@i < 1000203; .@i++) {
+			setarray .@module_etc_data[.@size], .@i, 2;
+			.@size += 2;
+		}
+		break;
+	case EQI_SHOES:
+		setarray .@module_etc_data[0],
+			1000105,3,1000106,3,1000119,2,1000120,2,1000121,2,1000134,1,1000141,1,
+			1000144,1,1000145,1,1000146,1,1000147,1,1000148,1,1000149,1;	// Legendary enchants (must be unique on EQI_SHOES)
+		break;
+	case EQI_ACC_L:
+	case EQI_ACC_R:
+		setarray .@module_etc_data[0],1000107,3,1000108,3,1000109,3,1000110,3,1000111,3,1000112,3,1000113,2,1000114,2,1000115,1,1000116,1,1000117,1,1000118,1,1000136,1,1000137,1,1000138,1,1000139,1,1000143,1;
+		break;
+	}
+
+	.@data_index = inarray(.@module_etc_data, .@module_id);
+
+	if (.@data_index == -1) {
+		mes "[Lisa]";
+		mes "คุณไม่สามารถออฟชั่นโมดูลนี้ลงในอุปกรณ์ Automatic ชิ้นนี้ได้ค่ะ";
+		close;
+	}
+	// Max number of the selected module allowed
+	.@max_module = .@module_etc_data[.@data_index+1];
+	
+	// Bind the module etc to the specific enchant
+	for ( .@i = 1000105; .@i < 1000203; ++.@i ) {
+		if (.@i == 1000150 || .@i == 1000151)
+			continue;
+		.@auto_module[.@i] = 310082 + .@size_auto_module;
+		.@size_auto_module++;
+	}
+	.@auto_module[1000207] = 310178;
+	.@auto_module[1000208] = 310179;
+
+	// Check the count of the corresponding enchant in card slots
+	.@enchant_id = .@auto_module[.@module_id];
+	if (.@enchant_id == 0) {
+		mes "[Lisa]";
+		mes "เกิดข้อผิดพลาดที่ไม่รู้จักขึ้นค่ะ";
+		close;
+	}
+	if (countinarray(.@card[0], .@enchant_id) >= .@max_module) {
+		mes "[Lisa]";
+		mes "อุปกรณ์ Automatic ชิ้นนี้ได้รับการเสริมพลังจากโมดูลนี้จนสูงสุดแล้วค่ะ";
+		mes "กรุณาลองโมดูลอื่นนะคะ";
+		close;
+	}
+	mes "[Lisa]";
+	mes "คุณแน่ใจหรือไม่ว่าต้องการเสริมพลัง ^FF0000" + .@equip_name$ + "^000000 ด้วย ^0000CD" + getitemname(.@module_id) + "^000000? ขั้นตอนนี้ไม่สามารถย้อนกลับได้นะคะ";
+	next;
+	if (select( "เดี๋ยว... อย่าเพิ่ง", "ฉันแน่ใจ ทำเลย" ) == 1) {
+		mes "[Lisa]";
+		mes "จบการสนทนา";
+		close;
+	}
+	delitem .@module_id,1;
+
+	if (callfunc("F_IsEquipIDHack", .@part, .@equip_id) || callfunc("F_IsEquipRefineHack", .@part, .@refine) || callfunc("F_IsEquipCardHack", .@part, .@card[0], .@card[1], .@card[2], .@card[3]))
+		end;
+
+	for ( .@i = 3; .@i > 0; .@i--) {
+		if (.@card[.@i] == 0) {
+			.@card[.@i] = .@enchant_id;
+			break;
+		}
+	}
+	delequip .@part;
+	getitem2 .@equip_id,1,1,.@refine,0,.@card[0],.@card[1],.@card[2],.@card[3];
+	mes "[Lisa]";
+	mes "ว้าววว~ ฉันสัมผัสได้ถึงพลังจากอุปกรณ์ Automatic ของคุณแล้วค่ะ~!";
+	close;
+OnInit:
+    delwaitingroom; 
+    waitingroom "EP17 Enchant",0; 
+    end;
+}
+//============================================================
+// Main NPC :: safety_Ref_NPC
+//============================================================
+prt_mk,216,160,3	script	Refine Master#prtmk1	3294,{
+	disable_items;
+	setarray .@cert_weapon[0],
+		6864,	// Guarantee_Weapon_19Up
+		6875,	// Guarantee_Weapon_18Up
+		6874,	// Guarantee_Weapon_17Up
+		6873,	// Guarantee_Weapon_16Up
+		6872,	// Guarantee_Weapon_15Up
+		6871,	// Guarantee_Weapon_14Up
+		6870,	// Guarantee_Weapon_13Up
+		6584,	// Guarantee_Weapon_12Up
+		6238,	// Guarantee_Weapon_11Up
+		6228,	// Guarantee_Weapon_9Up
+		6229,	// Guarantee_Weapon_8Up
+		6230,	// Guarantee_Weapon_7Up
+		6231,	// Guarantee_Weapon_6Up
+		6456;	// Guarantee_Weapon_5Up
+	setarray .@cert_armor[0],
+		6865,	// Guarantee_Armor_19Up
+		6881,	// Guarantee_Armor_18Up
+		6880,	// Guarantee_Armor_17Up
+		6879,	// Guarantee_Armor_16Up
+		6878,	// Guarantee_Armor_15Up
+		6877,	// Guarantee_Armor_14Up
+		6876,	// Guarantee_Armor_13Up
+		6585,	// Guarantee_Armor_12Up
+		6239,	// Guarantee_Armor_11Up
+		6232,	// Guarantee_Armor_9Up
+		6233,	// Guarantee_Armor_8Up
+		6234,	// Guarantee_Armor_7Up
+		6235,	// Guarantee_Armor_6Up
+		6457;	// Guarantee_Armor_5Up
+	setarray .@cert_level[0],19,18,17,16,15,14,13,12,11,9,8,7,6,5;
+	.@size_cert = getarraysize(.@cert_weapon);
+
+	for ( .@i = 0; .@i < .@size_cert; ++.@i ) {
+		if (countitem(.@cert_weapon[.@i]) > 0 || countitem(.@cert_armor[.@i]) > 0) {
+			.@check = 1;
+			break;
+		}
+	}
+
+	if (.@check == 0) {
+		mes "[Refine Master]";
+		mes "สวัสดี!";
+		mes "มีอะไรให้ช่วยไหม?";
+		mes "ข้าคือผู้เชี่ยวชาญด้าน";
+		mes "การตีบวกไอเทมโดยเฉพาะ";
+		mes "แต่ตอนนี้ข้าไม่ได้เปิดรับงานทั่วไปแล้วล่ะ";
+		next;
+		switch(select("ขอตัวลาล่ะ:หืม... ชักจะสงสัยแล้วสิ")) {
+		case 1:
+			mes "[Refine Master]";
+			mes "โชคดีนะ นักผจญภัย";
+			close;
+		case 2:
+			mes "[Refine Master]";
+			mes "จริงๆ แล้ว บางครั้งข้าก็รับตีบวกให้เฉพาะนักผจญภัยที่มี ^006400Refine Ticket^000000 (ใบตีบวก) มาด้วยเท่านั้นน่ะ...";
+			mes "บ๊ายบาย~!";
+			close;
+		}
+	}
+	emotion ET_SURPRISE;
+	mes "[Refine Master]";
+	mes "ยินดีต้อนรับ!";
+	mes "ข้าสามารถตีบวกไอเทมให้เจ้าได้ ^006400ตามระดับเลเวลของใบตีบวก^000000 ที่เจ้ามีเลยนะ";
+	mes "ไม่ต้องกังวลไป! งานของข้าไม่มีคำว่าพลาด ไอเทมไม่มีวันแตกแน่นอน";
+	next;
+	if(select("เดี๋ยวข้ากลับมาใหม่:ตีบวกไอเทมด้วย Ticket") == 1) {
+		mes "[Refine Master]";
+		mes "ตกลง";
+		mes "แล้วแวะมาใหม่นะ";
+		close;
+	}
+	mes "[Refine Master]";
+	mes "เจ้าต้องการจะตีบวกอุปกรณ์ชิ้นไหนล่ะ?";
+	next;
+	setarray .@position$[1],"หมวกส่วนบน","เสื้อเกราะ","มือซ้าย","มือขวา","ผ้าคลุม","รองเท้า","เครื่องประดับ 1","เครื่องประดับ 2","หมวกส่วนกลาง","หมวกส่วนล่าง";
+	setarray .@indices[1], EQI_HEAD_TOP, EQI_ARMOR, EQI_HAND_L, EQI_HAND_R, EQI_GARMENT, EQI_SHOES, EQI_ACC_L, EQI_ACC_R, EQI_HEAD_MID, EQI_HEAD_LOW;
+	for ( .@i = 1; .@i <= 10; ++.@i )
+		.@menu$ += (getequipisequiped(.@indices[.@i]) ? getequipname(.@indices[.@i]) + " [^0000FFสวมใส่^000000]" : .@position$[.@i] + " [^D6C4E8ไม่สวมใส่^000000]") + ":";
+
+	.@part = .@indices[ select(.@menu$) ];
+	if (!getequipisequiped(.@part)) {
+		mes "[Refine Master]";
+		mes "เจ้าต้องสวมใส่อุปกรณ์ที่ต้องการจะตีบวกก่อนนะ";
+		close;
+	}
+	if (!getequipisenableref(.@part)) {
+		emotion ET_OTL;
+		mes "[Refine Master]";
+		mes "โอ้ ข้าขอโทษด้วย";
+		mes "ไอเทมชิ้นนี้ไม่สามารถตีบวกได้";
+		close;
+	}
+	.@refineitemid = getequipid(.@part);
+	.@refinerycnt = getequiprefinerycnt(.@part);
+	setarray .@card[0], getequipcardid(.@part,0), getequipcardid(.@part,1), getequipcardid(.@part,2), getequipcardid(.@part,3);
+	.@itemtype = getiteminfo( .@refineitemid, ITEMINFO_TYPE );
+	if( .@itemtype == IT_WEAPON ){
+		switch( getequipweaponlv( .@part ) ){
+			case 1: case 2: case 3: case 4:
+				copyarray .@tickets[0], .@cert_weapon[0], .@size_cert;
+				.@type$ = "อาวุธ (Weapon)";
+				break;
+			default:
+				close;
+		}
+	}else if( .@itemtype == IT_ARMOR ){
+		switch( getequiparmorlv( .@part ) ){
+			case 1:
+				copyarray .@tickets[0], .@cert_armor[0], .@size_cert;
+				.@type$ = "ชุดป้องกัน (Armor)";
+				break;
+			default:
+				close;
+		}
+	}else{
+		close;
+	}
+	.@check = 0;
+	for ( .@i = 0; .@i < .@size_cert; ++.@i ) {
+		if (countitem(.@tickets[.@i]) > 0) {
+			.@check = 1;
+			break;
+		}
+	}
+	if (.@check == 0) {
+		emotion ET_THINK;
+		mes "[Refine Master]";
+		mes "ถ้าเจ้าต้องการจะตีบวก ^006400"+.@type$+"^000000 ชิ้นนี้ล่ะก็ รบกวนไปหา ^006400ใบตีบวก (Refine Ticket)^000000 ที่ตรงประเภทมาด้วยนะ";
+		mes "แล้วเจอกันใหม่!";
+		close;
+	}
+	mes "[Refine Master]";
+	mes "โปรดเลือก ^006400"+.@type$+" Refine Ticket^000000 ที่เจ้าต้องการใช้งาน";
+	next;
+	.@menu$ = "";
+	for ( .@i = 0; .@i < .@size_cert; ++.@i )
+		.@menu$ += getitemname(.@tickets[.@i]) + ":";
+	.@select = select(.@menu$)-1;
+	.@ticket_lv = .@cert_level[.@select];
+	.@ticket_id = .@tickets[.@select];
+
+	if (countitem(.@ticket_id) == 0) {
+		emotion ET_QUESTION;
+		mes "[Refine Master]";
+		mes "ไม่มี "+getitemname(.@ticket_id)+" ในตัวเจ้านี่นา เจ้าเก็บไว้ในคลังหรือเปล่า?";
+		mes "ลองตรวจสอบดูอีกรอบนะ";
+		mes "แล้วเจอกันใหม่!";
+		close;
+	}
+	if (getequiprefinerycnt(.@part) >= .@ticket_lv) {
+		emotion ET_PROFUSELY_SWEAT;
+		mes "[Refine Master]";
+		mes "^8B4513ไอเทมชิ้นนี้มีระดับการตีบวกสูงกว่าหรือเท่ากับใบการันตีแล้ว^000000";
+		mes "โปรดนำไอเทมที่มีระดับต่ำกว่าเลเวลของใบตีบวกมาใช้แทนนะ";
+		close;
+	}
+	mes "[Refine Master]";
+	mes "ข้ากำลังจะตีบวก ^006400"+getequipname(.@part)+"^8B4513 เป็นระดับ +"+.@ticket_lv+"^000000 โดยใช้ ^006400"+getitemname(.@ticket_id)+"^000000 นะ";
+	mes "จะให้ข้าเริ่มเลยไหม?";
+	next;
+	if(select("ไม่ล่ะ:ตกลง เริ่มเลย") == 1) {
+		emotion ET_THINK;
+		mes "[Refine Master]";
+		mes "โอ้ เจ้าเปลี่ยนใจซะแล้ว";
+		mes "ตกลง";
+		mes "ไว้เจ้ากลับมาใหม่เมื่อพร้อมนะ";
+		close;
+	}
+	mes "[Refine Master]";
+	mes "เยี่ยม";
+	mes "ตามที่เจ้าปรารถนา!";
+	mes "ข้ามีวิธีตีบวกที่เป็นเอกลักษณ์เฉพาะตัว...";
+	mes ".......คา บูมมม!";
+	specialeffect EF_SUI_EXPLOSION;
+	if (countitem(.@ticket_id) < 1) {
+		next;
+		mes "เกิดข้อผิดพลาด!";
+		mes "โปรดแจ้งปัญหานี้แก่ทีมงาน";
+		close;
+	}
+	delitem .@ticket_id,1;
+
+	// anti-hack
+	if (callfunc("F_IsEquipIDHack", .@part, .@refineitemid) ||
+		callfunc("F_IsEquipRefineHack", .@part, .@refinerycnt) || callfunc("F_IsEquipCardHack", .@part, .@card[0], .@card[1], .@card[2], .@card[3])) {
+		mes "[Refine Master]";
+		emotion ET_FRET;
+		mes "เดี๋ยวสิ...";
+		mes "คิดว่าข้ากินหญ้าหรือไง?!";
+		mes "เจ้าสลับไอเทมตอนข้าเผลอเรอะ! ออกไปจากที่นี่เลยนะ!";
+		close;
+	}
+	successrefitem .@part, .@ticket_lv - getequiprefinerycnt(.@part);
+	next;
+	emotion ET_DELIGHT;
+	mes "[Refine Master]";
+	mes "เรียบร้อยแล้ว นี่ไงล่ะ~";
+	mes "ยินดีด้วยนะท่าน ^0000FF"+strcharinfo(0)+"^000000!";
+	mes "ยินดีกับ "+.@type$+" ที่ส่องสว่างของเจ้าด้วย";
+	mes "มันดูยอดเยี่ยมมาก!";
+	mes "ลาก่อน~!";
+	close;
+OnInit:
+    delwaitingroom; 
+    waitingroom " การันตีบวกอุปกรณ์",0; 
+    end;
+}
+//==========================================================================================================
+//เรียกร้าน Enchant Costom
+//==========================================================================================================
+prt_mk,201,181,4	script	Costom Enchant#prtmk1	22166,{
+	mes "[Costom]";
+	next;
+
+	// สร้างตัวเลือก 3 หน้า
+	switch(select("Costom Shop:Enchant Costom Helm:Enchant Costom Garment:Close")) {
+		case 1:
+			mes "[Costom Shop]";
+			mes " ";
+			close2;
+			callshop "Costom_1",1;
+			break;
+
+		case 2:
+			mes "[Enchant Costom Helm]";
+			mes " ";
+			close2;
+			item_enchant 37; // ใส่ ID Enchant ของหน้า 2
+			break;
+
+		case 3:
+			mes "[Enchant Costom Garment]";
+			mes " ";
+			close2;
+			item_enchant 38; // ใส่ ID Enchant ของหน้า 3
+			break;
+
+		case 4:
+			mes "[Close]";
+			close;
+	}
+	end;
+OnInit:
+    delwaitingroom; 
+    waitingroom "Costom Enchant",0;
+}
+
+-	shop	Costom_1	-1,25924:10000,1000995:10000,440003:100000,440006:100000,440007:100000,440009:100000,20575:100000,20595:100000,20615:100000,20616:100000
+//==========================================================================================================
+//เรียกร้าน Enchant Good and Evil
+//==========================================================================================================
+prt_mk,221,181,4	script	Good&Evil Enchant#prtmk2	22166,{
+	mes "[Good&Evil Enchants]";
+	next;
+
+	switch(select("Enchant Good and Evil Crown:Enchant Evil Weapon:Enchant Good Weapon")) {
+		case 1:
+			mes "[Good&Evil Enchants]";
+			mes "Good and Evil Crown";
+			close2;
+			item_enchant 67; // ใส่ ID Enchant ของหน้า 1
+			break;
+
+		case 2:
+			mes "[Good&Evil Enchant]";
+			mes "Evil Weapon";
+			close2;
+			item_enchant 66; // ใส่ ID Enchant ของหน้า 2
+			break;
+
+		case 3:
+			mes "[Good&Evil Enchant]";
+			mes "Good Weapon";
+			close2;
+			item_enchant 65; // ใส่ ID Enchant ของหน้า 3
+			break;
+
+	}
+	end;
+OnInit:
+    delwaitingroom; 
+    waitingroom "Good & Evil Enchant",0;
+}
+//==========================================================================================================
+//เรียกร้าน Enchant EP18
+//==========================================================================================================
+
+prt_mk,216,181,4	script	EP18 Enchant#prtmk1	22166,{
+	mes "[EP18 Enchant]";
+	next;
+
+	switch(select("Enchant Helm of Faith:Enchant Gray Wolf ")) {
+		case 1:
+			mes "[EP18 Enchant]";
+			mes "Helm of Faith Enchants";
+			close2;
+			item_enchant 25;
+			break;
+		case 2:
+			mes "[EP18 Enchant]";
+			mes "Gray Wolf Enchant";
+			switch(select("Enchant Gray Wolf Armor:Enchant Gray Wolf Garment :Enchant Gray Wolf Footgear:Enchant Gray Wolf Accessory R:Enchant Gray Wolf Accessory L")) {
+				case 1:
+					mes "Gray Wolf Armor Enchants";
+					close2;
+					item_enchant 1;
+					break;
+
+				case 2:
+					mes "Gray Wolf Garment Enchants";
+					close2;
+					item_enchant 2;
+					break;
+			
+				case 3:
+					mes "Gray Wolf Footgear Enchants";
+					close2;
+					item_enchant 3;
+					break;	
+
+				case 4:
+					mes "Gray Wolf Accessory";
+					mes "(Right) Enchants";			
+					close2;
+					item_enchant 4;	
+					break;			
+
+				case 5:
+					mes "Gray Wolf Accessory";
+					mes "(Left) Enchants";
+					close2;
+					item_enchant 5;
+					break;	
+
+			}
+	}
+	end;
+OnInit:
+    delwaitingroom; 
+    waitingroom "EP18 Enchant",0;
+}
+//==========================================================================================================
+//เรียกร้าน Enchant EP19-EP20
+//==========================================================================================================
+
+prt_mk,226,181,4	script	EP19 EP20 Enchant#prtmk1	22166,{
+	mes "[Juncea]";
+	next;
+
+	switch(select("Enchant Snowflower:Enchant Isgardian Crown:Enchant Glacier:Enchant Dim Glacier")) {
+		case 1:
+			mes "[Juncea]";
+			mes "Snowflower";
+			switch(select("Enchant Snowflower Armor:Enchant Snowflower Robe:Enchant Snowflower Shoes:Enchant Snowflower Accessory R:Enchant Snowflower Accessory L")) {
+				case 1:
+					mes "Snowflower Armor Enchant";
+					close2;
+					item_enchant 26;
+					break;
+					
+				case 2:
+					mes "Snowflower Robe Enchant";
+					close2;
+					item_enchant 27;
+					break;
+					
+				case 3:
+					mes "Snowflower Shoes Enchant";
+					close2;
+					item_enchant 28;
+					break;
+
+				case 4:
+					mes "Snowflower Accessory";
+					mes "(Right) Enchant";	
+					close2;
+					item_enchant 29;
+					break;
+					
+				case 5:
+					close2;
+					mes "Snowflower Accessory";
+					mes "(Left) Enchant";	
+					item_enchant 30;
+					break;
+			}
+			break;			
+		case 2:
+			mes "[Juncea]";
+			mes "Isgardian Crown Enchant";
+			close2;
+			item_enchant 98;
+			break;
+
+		case 3:
+			mes "[Juncea]";
+			mes "Glacier";
+			switch(select("Enchant Glacier Weapon:Enchant Glacier Armor:Enchant Glacier Manteau:Enchant Glacier Shoes:Enchant Glacier Shield:Enchant Glacier Accessory Right:Enchant Glacier Accessory Left")) {
+				case 1:
+					mes "Glacier Weapon Enchant";
+					close2;
+					item_enchant 31;
+					break;		
+					
+				case 2:
+					mes "Glacier Armor Enchant";
+					close2;
+					item_enchant 89;
+					break;
+			
+				case 3:
+					mes "Glacier Manteau Enchant";
+					close2;
+					item_enchant 90;
+					break;	
+
+				case 4:		
+					mes "Glacier Shoes Enchant";
+					close2;
+					item_enchant 91;	
+					break;			
+
+				case 5:
+					mes "Glacier Shield Enchant";
+					close2;
+					item_enchant 92;
+					break;			
+					
+				case 6:
+					mes "Glacier Accessory";
+					mes "(Right) Enchant";	
+					close2;
+					item_enchant 93;
+					break;	
+					
+				case 7:
+					mes "Glacier Accessory";
+					mes "(Left) Enchant";
+					close2;
+					item_enchant 94;
+					break;	
+			}
+			break;			
+		case 4:
+			mes "[Juncea]";
+			mes "Dim Glacier";
+			switch(select("Enchant Dim Glacier Weapon:Enchant Dim Glacier Armor:Enchant Dim Glacier Manteau:Enchant Dim Glacier Shoes")) {
+				case 1:
+					mes "Dim Glacier Weapon Enchant";
+					close2;
+					item_enchant 47;
+					break;		
+					
+				case 2:
+					mes "Dim Glacier Armor Enchant";
+					close2;
+					item_enchant 95;
+					break;
+			
+				case 3:
+					mes "Dim Glacier Accessory";
+					mes "(Right) Enchant";	
+					close2;
+					item_enchant 96;
+					break;	
+
+				case 4:
+					mes "Dim Glacier Accessory";
+					mes "(Left) Enchant";				
+					close2;
+					item_enchant 97;	
+					break;			
+			}
+			break;			
+	}
+	end;
+OnInit:
+    delwaitingroom; 
+    waitingroom "EP19 & EP20 Enchant",0;
+}
+//==========================================================================================================
+//เรียกร้าน ep21
+//==========================================================================================================
+prt_mk,236,181,4	script	EP21 Enchant#prtmk2	22166,{
+	mes "[Galaxia]";
+	next;
+
+	switch(select("Enchant Gaebolg:Enchant Yorscalp")) {
+		case 1:
+			mes "[Galaxia]";
+			mes "Gaebolg";
+			switch(select("Enchant Gaebolg Armor:Enchant Gaebolg Garment:Enchant Gaebolg Shoes:Enchant Gaebolg Accessory ")) {
+				case 1:
+					mes "Gaebolg Armor Enchant";
+					close2;
+					item_enchant 143;
+					break;
+				case 2:
+					mes "Gaebolg Garment Enchant";
+					close2;
+					item_enchant 144;
+					break;
+				case 3:
+					mes "Gaebolg Shoes Enchant";
+					close2;
+					item_enchant 145;
+					break;
+				case 4:
+					mes "Gaebolg Accessory Enchant";
+					close2;
+					item_enchant 146;
+					break;
+			}
+			break;
+		case 2:
+			mes "[Galaxia]";
+			mes "Yorscalp";
+			switch(select("Enchant Yorscalp Crown:Enchant Yorscalp Armor:Enchant Gaebolg Garment:Enchant Gaebolg Shoes:Enchant Gaebolg Accessory ")) {
+				case 1:
+					mes "Gaebolg Crown Enchant";
+					close2;
+					item_enchant 156;
+					break;
+				case 2:
+					mes "Gaebolg Armor Enchant";
+					close2;
+					item_enchant 152;
+					break;
+				case 3:
+					mes "Gaebolg Garment Enchant";
+					close2;
+					item_enchant 153;
+					break;
+				case 4:
+					mes "Gaebolg Shoes Enchant";
+					close2;
+					item_enchant 154;
+					break;	
+				case 5:
+					mes "Gaebolg Accessory Enchant";
+					close2;
+					item_enchant 155;
+					break;	
+			}
+			break;
+	}
+	end;
+OnInit:
+    delwaitingroom; 
+    waitingroom "EP21 Enchant",0;
+}
+//==========================================================================================================
+//เรียกร้าน Clocktower Weapon Enchants
+//==========================================================================================================
+
+prt_mk,231,181,4	script	Clocktower Enchant#prtmk1	22166,{
+	mes "[Time Holder]";
+	next;
+
+	switch(select("Enchant Clocktower Weapon")) {
+		case 1:
+			mes "[Time Holder]";
+			mes "Weapon Enchant";
+			close2;
+			item_enchant 24; // ใส่ ID Enchant ของหน้า 1
+			break;
+
+	}
+	end;
+OnInit:
+    delwaitingroom; 
+    waitingroom "Clocktower Enchant",0;
+}

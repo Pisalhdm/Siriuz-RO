@@ -1,0 +1,42 @@
+prt_mk,147,154,3	script	Reset	2937,{
+    mes "[Reset]";
+	mes "รีเซ็ตสแตก (Zeny 10,000)";
+	mes "รีเซ็ตสกิล (Zeny 10,000)";
+	mes "รีเซ็ตทั้งคู่ (Zeny 20,000)";
+    next;
+
+    switch(select("- รีเซ็ตสแตก (Zeny 10,000):- รีเซ็ตสกิล (Zeny 10,000):- รีเซ็ตทั้งคู่ (Zeny 20,000)")) {
+        
+        case 1: // Reset Status
+            if (Zeny < 10000) goto L_NoZeny;
+            set Zeny, Zeny - 10000;
+            resetstatus;
+            goto L_Success;
+
+        case 2: // Reset Skill
+            if (Zeny < 10000) goto L_NoZeny;
+            set Zeny, Zeny - 10000;
+            resetskill;
+            goto L_Success;
+
+        case 3: // Reset All
+            if (Zeny < 20000) goto L_NoZeny;
+            set Zeny, Zeny - 20000;
+            resetstatus;
+            resetskill;
+            goto L_Success;
+    }
+
+L_NoZeny:
+    mes "คุณมีเงินไม่เพียงพอ";
+    close;
+
+L_Success:
+    specialeffect2 EF_ANGELUS;
+    mes "[รีเซ็ตเรียบร้อย]";
+    close;
+OnInit:
+    delwaitingroom; 
+    waitingroom "       รีเซ็ต",0;
+	end;
+}

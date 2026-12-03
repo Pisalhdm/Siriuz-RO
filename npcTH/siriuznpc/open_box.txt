@@ -1,0 +1,259 @@
+// ==============================================================================
+// NPC ระบบเปิดไอเทมอัตโนมัติ (Auto Item/Box Opener) - มีระบบแบ่งหน้า (Pagination)
+// ==============================================================================
+
+jro_kuma,154,71,5	script	ช่างเปิดกล่องฉับไว	10434,{
+
+    if (@is_auto_opening) {
+        dispbottom "[ระบบเปิดไอเทม] คุณกำลังเปิดไอเทมอยู่ กรุณารอสักครู่...";
+        end;
+    }
+
+    // --------------------------------------------------------------------------
+    // 0. ดึงขนาดกระเป๋าจริงของตัวละครจาก Database (100 - 200 ช่อง)
+    // --------------------------------------------------------------------------
+    .@max_bag_slots = 100;
+    query_sql("SELECT `inventory_slots` FROM `char` WHERE `char_id` = " + getcharid(0), .@max_bag_slots);
+    if (.@max_bag_slots < 100)
+        .@max_bag_slots = 100;
+
+    // --------------------------------------------------------------------------
+    // 1. ตรวจสอบเงื่อนไขเบื้องต้น (น้ำหนัก และ ช่องกระเป๋า)
+    // --------------------------------------------------------------------------
+    if (Weight >= (MaxWeight * .max_weight_percent / 100)) {
+        mes "[ช่างเปิดกล่อง]";
+        mes "^FF0000ขณะนี้น้ำหนักในตัวของคุณเกิน " + .max_weight_percent + "% แล้ว!^000000";
+        mes "กรุณานำไอเทมไปเก็บในคลังก่อน จึงจะสามารถเปิดไอเทมได้";
+        close;
+    }
+
+    getinventorylist;
+    .@free_slots = .@max_bag_slots - @inventorylist_count;
+    if (.@free_slots < .min_free_slots) {
+        mes "[ช่างเปิดกล่อง]";
+        mes "^FF0000ช่องเก็บของในกระเป๋าของคุณ";
+        mes "เหลือน้อยกว่า " + .min_free_slots + " ช่อง^000000";
+        mes "ปัจจุบันมีของในตัว ^0055FF" + @inventorylist_count + " / " + .@max_bag_slots + "^000000 ช่อง";
+        mes "ว่าง ^0055FF" + .@free_slots + "^000000 ช่อง";
+        mes "กรุณาเคลียร์ช่องว่างในกระเป๋าก่อนนะ";
+        close;
+    }
+
+    // --------------------------------------------------------------------------
+    // 2. ตรวจสอบเฉพาะ ID กล่องที่กำหนดไว้ (.allowed_box_ids) ที่มีอยู่ในกระเป๋า
+    // --------------------------------------------------------------------------
+    .@usable_count = 0;
+    deletearray .@item_ids[0], getarraysize(.@item_ids);
+    deletearray .@item_amounts[0], getarraysize(.@item_amounts);
+
+    for (.@i = 0; .@i < getarraysize(.allowed_box_ids); .@i++) {
+        .@id = .allowed_box_ids[.@i];
+        .@count = countitem(.@id);
+        
+        if (.@count > 0) {
+            .@item_ids[.@usable_count] = .@id;
+            .@item_amounts[.@usable_count] = .@count;
+            .@usable_count++;
+        }
+    }
+
+    if (.@usable_count == 0) {
+        mes "[ช่างเปิดกล่อง]";
+        mes "ไม่พบกล่องสุ่มหรือไอเทมที่รองรับในกระเป๋าของคุณเลยนะ";
+        close;
+    }
+
+    // --------------------------------------------------------------------------
+    // 3. ระบบแสดงเมนูแบบแบ่งหน้า (Pagination: 5 กล่องต่อหน้า)
+    // --------------------------------------------------------------------------
+    .@total_pages = (.@usable_count + .items_per_page - 1) / .items_per_page;
+    .@page = 0;
+
+    while (true) {
+        .@start_idx = .@page * .items_per_page;
+        .@end_idx = .@start_idx + .items_per_page;
+        if (.@end_idx > .@usable_count)
+            .@end_idx = .@usable_count;
+
+        deletearray .@menu_options$[0], getarraysize(.@menu_options$);
+        deletearray .@menu_action[0], getarraysize(.@menu_action);
+        deletearray .@menu_target_idx[0], getarraysize(.@menu_target_idx);
+        .@opt_count = 0;
+
+        // แสดงรายการกล่องในหน้านี้ (สูงสุด 5 ชิ้น)
+        for (.@i = .@start_idx; .@i < .@end_idx; .@i++) {
+            .@menu_options$[.@opt_count] = getitemname(.@item_ids[.@i]) + " ^777777[มี " + .@item_amounts[.@i] + " ชิ้น]^000000";
+            .@menu_action[.@opt_count] = 1; // 1 = เลือกกล่อง
+            .@menu_target_idx[.@opt_count] = .@i;
+            .@opt_count++;
+        }
+
+        // ปุ่มหน้าก่อนหน้า (ถ้าไม่ใช่หน้าแรก)
+        if (.@page > 0) {
+            .@menu_options$[.@opt_count] = "^0055FF<< หน้าก่อนหน้า^000000";
+            .@menu_action[.@opt_count] = 2; // 2 = ย้อนกลับ
+            .@opt_count++;
+        }
+
+        // ปุ่มหน้าถัดไป (ถ้ายังไม่ถึงหน้าสุดท้าย)
+        if (.@page < .@total_pages - 1) {
+            .@menu_options$[.@opt_count] = "^0055FFหน้าถัดไป >>^000000";
+            .@menu_action[.@opt_count] = 3; // 3 = หน้าถัดไป
+            .@opt_count++;
+        }
+
+        // ปุ่มยกเลิก
+        .@menu_options$[.@opt_count] = "^FF0000ยกเลิก^000000";
+        .@menu_action[.@opt_count] = 4; // 4 = ยกเลิก
+        .@opt_count++;
+
+        mes "[ช่างเปิดกล่อง]";
+        mes "เลือกกล่องที่คุณต้องการเปิด (^0055FFหน้า " + (.@page + 1) + " / " + .@total_pages + "^000000)";
+        next;
+
+        .@selected = select(implode(.@menu_options$, ":"));
+        .@chosen = .@selected - 1;
+
+        if (.@menu_action[.@chosen] == 1) {
+            // เลือกกล่องสำเร็จ ออกจากลูปเมนู
+            .@target_index = .@menu_target_idx[.@chosen];
+            .@target_id = .@item_ids[.@target_index];
+            .@max_have = .@item_amounts[.@target_index];
+            break;
+        } else if (.@menu_action[.@chosen] == 2) {
+            // ย้อนกลับไปหน้าก่อน
+            .@page--;
+        } else if (.@menu_action[.@chosen] == 3) {
+            // ไปหน้าถัดไป
+            .@page++;
+        } else {
+            // กดยกเลิก
+            mes "[ช่างเปิดกล่อง]";
+            mes "ไว้โอกาสหน้าแวะมาใหม่นะ!";
+            close;
+        }
+    }
+
+    // --------------------------------------------------------------------------
+    // 4. หน้าต่างระบุจำนวนที่ต้องการเปิด
+    // --------------------------------------------------------------------------
+    mes "[ช่างเปิดกล่อง]";
+    mes "ไอเทมที่เลือก ^0055FF" + getitemname(.@target_id) + "^000000";
+    mes "จำนวนในตัวของคุณ ^008800" + .@max_have + "^000000 ชิ้น";
+    mes "ความจุช่องกระเป๋า ^0055FF" + @inventorylist_count + " / " + .@max_bag_slots + "";
+    mes "^777777- ใส่ 0 เพื่อยกเลิก^000000";
+    mes "^777777- เปิดได้สูงสุดครั้งละ " + .max_open_limit + " ชิ้น^000000";
+    mes "^777777- ใส่เกินจำนวนที่มี จะเปิดให้สูงสุดเท่าที่มี^000000";
+    next;
+
+    input .@input_amount;
+
+    if (.@input_amount <= 0) {
+        mes "[ช่างเปิดกล่อง]";
+        mes "ยกเลิกการเปิดไอเทมเรียบร้อยแล้ว";
+        close;
+    }
+
+    // --- ส่วนที่เพิ่ม: ถ้าใส่เกิน 100 ชิ้น ให้ปรับเป็น 100 ชิ้นทันที ---
+    if (.@input_amount > .max_open_limit) {
+        dispbottom "[ระบบเปิดไอเทม] ใส่เกินจำนวนที่กำหนด ระบบปรับเป็นจำนวนสูงสุดครั้งละ " + .max_open_limit + " ชิ้น";
+        .@input_amount = .max_open_limit;
+    }
+
+    .@current_have = countitem(.@target_id);
+    if (.@input_amount > .@current_have) {
+        dispbottom "[ระบบเปิดไอเทม] ใส่เกินจำนวนที่มีในตัว ปรับเป็นจำนวนสูงสุด: " + .@current_have + " ชิ้น";
+        .@input_amount = .@current_have;
+    }
+
+    mes "[ช่างเปิดกล่อง]";
+    mes "เริ่มทำการเปิด ^0055FF" + getitemname(.@target_id) + "^000000 จำนวน ^008800" + .@input_amount + "^000000 ชิ้น";
+    mes "ระบบจะแจ้งเตือนความคืบหน้า";
+    mes "ผ่านทางหน้าต่างแชท";
+    close2;
+
+    // --------------------------------------------------------------------------
+    // 5. ดำเนินการเปิดไอเทมแบบวนลูป (Loop Opening)
+    // --------------------------------------------------------------------------
+    @is_auto_opening = 1;
+    if (.lock_movement)
+        setpcblock PCBLOCK_MOVE | PCBLOCK_COMMANDS, true;
+
+    .@opened = 0;
+    .@stop_reason$ = "";
+
+    dispbottom "[ระบบเปิดไอเทม] เริ่มเปิด " + getitemname(.@target_id) + " จำนวน " + .@input_amount + " ชิ้น";
+
+    for (.@i = 0; .@i < .@input_amount; .@i++) {
+        
+        // 5.1 ตรวจสอบว่ายังมีไอเทมในตัวหรือไม่
+        if (countitem(.@target_id) < 1) {
+            .@stop_reason$ = "ไอเทมในกระเป๋าหมดแล้ว";
+            break;
+        }
+
+        // 5.2 ตรวจสอบน้ำหนักเกิน 90%
+        if (Weight >= (MaxWeight * .max_weight_percent / 100)) {
+            .@stop_reason$ = "น้ำหนักตัวละครเกิน " + .max_weight_percent + "% แล้ว";
+            break;
+        }
+
+        // 5.3 ตรวจสอบช่องว่างในกระเป๋าต่ำกว่า 10 ช่อง
+        getinventorylist;
+        .@cur_free = .@max_bag_slots - @inventorylist_count;
+        if (.@cur_free < .min_free_slots) {
+            .@stop_reason$ = "ช่องว่างในกระเป๋าเหลือน้อยกว่า " + .min_free_slots + " ช่อง (มีของ " + @inventorylist_count + "/" + .@max_bag_slots + " ช่อง)";
+            break;
+        }
+
+        // 5.4 ลบไอเทม 1 ชิ้น และรันคำสั่งเปิดใช้งาน
+        delitem .@target_id, 1;
+        consumeitem .@target_id;
+        .@opened++;
+
+        if (.@opened % 5 == 0)
+            specialeffect2 207;
+
+        if (.@opened % 20 == 0)
+            dispbottom "[ระบบเปิดไอเทม] เปิดแล้ว " + .@opened + " / " + .@input_amount + " ชิ้น ช่องว่างคงเหลือ " + (.@max_bag_slots - @inventorylist_count) + " ช่อง";
+
+        sleep2 .open_delay;
+    }
+
+    // --------------------------------------------------------------------------
+    // 6. จบการทำงานและคืนค่าสถานะ
+    // --------------------------------------------------------------------------
+    if (.lock_movement)
+        setpcblock PCBLOCK_MOVE | PCBLOCK_COMMANDS, false;
+    @is_auto_opening = 0;
+
+    dispbottom "--------------------------------------------------------";
+    dispbottom "[ระบบเปิดไอเทม] ดำเนินการเสร็จสิ้น เปิดสำเร็จทั้งหมด " + .@opened + " / " + .@input_amount + " ชิ้น";
+    if (.@stop_reason$ != "") {
+        dispbottom "[ระบบเปิดไอเทม] ^FF0000หยุดทำงานเนื่องจาก " + .@stop_reason$ + "^000000";
+    }
+    dispbottom "--------------------------------------------------------";
+    specialeffect2 208;
+    end;
+
+// ------------------------------------------------------------------------------
+// การตั้งค่าระบบ และ รายการ ID กล่องที่อนุญาตให้เปิดได้ (Whitelist)
+// ------------------------------------------------------------------------------
+OnInit:
+    .open_delay = 1;            // ความเร็วในการเปิด (ms)
+    .max_open_limit = 200;      // จำกัดจำนวนเปิดสูงสุด
+    .max_weight_percent = 80;   // น้ำหนักสูงสุด 80%
+    .min_free_slots = 15;       // ช่องว่างขั้นต่ำ 15 ช่อง
+    .items_per_page = 5;        // จำนวนกล่องที่จะแสดงต่อ 1 หน้า (5 กล่อง)
+    .lock_movement = 1;         // ล็อคการเดินชั่วคราวขณะเปิด
+
+    // --------------------------------------------------------------------------
+    // รายการ ID กล่องที่อนุญาตให้เปิดได้ (ใส่ ID เพิ่มต่อท้ายได้ตามต้องการ)
+    // --------------------------------------------------------------------------
+    setarray .allowed_box_ids[0],
+        102716,102717,102624,103537,12246,616,102564,102565,102568,102948,102555,102547,
+        3000001,3000002,3000003,3000004,3000006,3000007,3000008,3000011,3000019,3000020,3000040,3000041,3000070,3000071,3000072,
+        3000191,3000192,3000193,3000194,3000195,3000196;
+
+    end;
+}

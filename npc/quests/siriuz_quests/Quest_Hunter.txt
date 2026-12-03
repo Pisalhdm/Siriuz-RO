@@ -1,0 +1,238 @@
+// ======================================================
+// Quest Manager: Nifflheim Hunt (With Level Range)
+// ======================================================
+
+prt_mk,179,125,4	script	Quest Manager#prt_mk1	857,{
+
+    // --- [ ส่วนการตั้งค่าเควส - ปรับแต่งได้ที่นี่ที่เดียว ] ---
+    .q_name$ = "Nifflheim Dungeon f1"; // ชื่อเรียกเควส
+    .min_lv = 200;                  // เลเวลขั้นต่ำที่รับได้
+    .max_lv = 275;                  // เลเวลสูงสุดที่รับได้
+    .cd_sec = 72000;                // คูลดาวน์ (วินาที) | 72000 = 20 ชม.
+    
+    // ตั้งค่ามอนสเตอร์: { ID มอนสเตอร์, จำนวนที่ต้องฆ่า, ชื่อที่จะแสดง }
+    setarray .m_id[0], 20939, 20937, 20935; 
+    setarray .m_qty[0], 1000, 1000, 1000;
+    setarray .m_name$[0], "Lude Gal", "Brutal Murderer", "Gan Ceann";
+
+    // ตั้งค่าของรางวัล: { ItemID, จำนวน }
+    setarray .r_id[0], 3000006, 25503; 
+    setarray .r_qty[0], 1, 100;
+    .r_base_exp = 500000000;
+    .r_job_exp = 200000000;
+    // --------------------------------------------------
+
+    mes "[Quest Manager]";
+    
+    // ตรวจสอบเลเวล (BaseLevel)
+    if (BaseLevel < .min_lv || BaseLevel > .max_lv) {
+        mes "I'm sorry, but this quest is for travelers";
+        mes "between levels ^FF0000" + .min_lv + " - " + .max_lv + "^000000 only.";
+        mes "Current Level: ^0000FF" + BaseLevel + "^000000";
+        close;
+    }
+
+    // 1. Check Cooldown
+    if (q_cd_Nifflheim_d1 > gettimetick(2)) {
+        .@left = q_cd_Nifflheim_d1 - gettimetick(2);
+        mes "Next hunt available in:";
+        mes "^FF0000" + (.@left / 3600) + " hours " + ((.@left % 3600) / 60) + " mins.^000000";
+        close;
+    }
+
+    // 2. Check Completion ///////////////////////////////////////////////// เปลี่ยน ID Cooldown Quest จุดที่ 1/2
+    .@complete_count = 0;
+    for(.@i=0; .@i < getarraysize(.m_id); .@i++) {
+        if (getd("nif_kill_"+(.@i+1)) >= .m_qty[.@i]) .@complete_count++;
+    }
+
+    if (nif_active == 1 && .@complete_count == getarraysize(.m_id)) {
+        mes "Quest: ^00FF00Completed!^000000";
+        next;
+        for(.@i=0; .@i < getarraysize(.r_id); .@i++) { getitem .r_id[.@i], .r_qty[.@i]; }
+        getexp .r_base_exp, .r_job_exp;
+        for(.@i=0; .@i < getarraysize(.m_id); .@i++) { setd "nif_kill_"+(.@i+1), 0; }
+        nif_active = 0;
+        q_cd_Nifflheim_d1 = gettimetick(2) + .cd_sec; ////////////////////////// เปลี่ยน ID Cooldown Quest จุดที่ 2/2
+        specialeffect2 EF_ANGELUS;
+        mes "You received your rewards. Come back tomorrow!";
+        close;
+    }
+
+    // 3. Show Status
+    if (nif_active == 1) {
+        mes "Status: ^FF0000Hunting...^000000";
+        for(.@i=0; .@i < getarraysize(.m_id); .@i++) {
+            mes "- " + .m_name$[.@i] + ": " + getd("nif_kill_"+(.@i+1)) + "/" + .m_qty[.@i];
+        }
+        close;
+    }
+
+    // 4. Accept New Quest
+    mes "New Quest: ^0000FF" + .q_name$ + "^000000";
+    mes "--- [ Target ] ---";
+    for(.@i=0; .@i < getarraysize(.m_id); .@i++) {
+        mes "- Kill " + .m_name$[.@i] + " (^FF0000" + .m_qty[.@i] + "^000000)";
+    }
+    
+    // --- เพิ่มส่วนแสดงของรางวัลที่นี่ ---
+    mes " ";
+    mes "--- [ Rewards ] ---";
+    for(.@i=0; .@i < getarraysize(.r_id); .@i++) {
+        mes "- " + getitemname(.r_id[.@i]) + " (^FF8C00" + .r_qty[.@i] + " ea^000000)";
+    }
+    if (.r_base_exp > 0) mes "- Base EXP: ^FF8C00" + .r_base_exp + "^000000";
+    if (.r_job_exp > 0) mes "- Job EXP: ^FF8C00" + .r_job_exp + "^000000";
+    // ----------------------------
+
+    next;
+    if (select("Accept:Cancel") == 2) close;
+    
+    rud_active = 1; // อย่าลืมเปลี่ยนชื่อตัวแปรตามไฟล์ที่ 2 นะครับ
+    mes "Good luck!";
+    close;
+
+OnInit:
+    delwaitingroom; 
+    waitingroom "Nifflheim Dungeon f1",0,"::onstart",1;///////////////////////////////////////////////// ชื่อป้าย NPC
+    end;
+
+OnNPCKillEvent:
+    if (nif_active != 1) end;
+    for(.@i=0; .@i < getarraysize(.m_id); .@i++) {
+        if (killedrid == .m_id[.@i]) {
+            .@var$ = "nif_kill_" + (.@i+1);
+            if (getd(.@var$) < .m_qty[.@i]) {
+                setd .@var$, getd(.@var$) + 1;
+                dispbottom "Quest: " + .m_name$[.@i] + " (" + getd(.@var$) + "/" + .m_qty[.@i] + ")";
+                .@complete_check = 0;
+                for(.@j=0; .@j < getarraysize(.m_id); .@j++) {
+                    if (getd("nif_kill_"+(.@j+1)) >= .m_qty[.@j]) .@complete_check++;
+                }
+                if (.@complete_check == getarraysize(.m_id)) dispbottom "Quest: Hunt Completed! Return to NPC.";
+            }
+            break;
+        }
+    }
+    end;
+}
+
+// ======================================================
+// Quest Manager: Rudus Dungeon (With Level Range)
+// ======================================================
+
+prt_mk,186,125,4	script	Quest Manager#prt_mk2	857,{
+
+    // --- [ ส่วนการตั้งค่าเควส - ปรับแต่งได้ที่นี่ที่เดียว ] ---
+    .q_name$ = "^0000FF Rudus Dungeon f4 ^000000"; // ชื่อเรียกเควส
+    .min_lv = 200;                  // เลเวลขั้นต่ำที่รับได้
+    .max_lv = 275;                  // เลเวลสูงสุดที่รับได้
+    .cd_sec = 72000;                // คูลดาวน์ (วินาที) | 72000 = 20 ชม.
+    
+    // ตั้งค่ามอนสเตอร์: { ID มอนสเตอร์, จำนวนที่ต้องฆ่า, ชื่อที่จะแสดง }
+    setarray .m_id[0], 20931, 20932, 20930; 
+    setarray .m_qty[0], 1000, 1000, 1000;
+    setarray .m_name$[0], "Plagarion", "Deadre", "Dolorian";
+
+    // ตั้งค่าของรางวัล: { ItemID, จำนวน }
+    setarray .r_id[0], 3000006, 25503; 
+    setarray .r_qty[0], 1, 100;
+    .r_base_exp = 500000000;
+    .r_job_exp = 200000000;
+    // --------------------------------------------------
+
+    mes "[Quest Manager]";
+    
+    // ตรวจสอบเลเวล (BaseLevel)
+    if (BaseLevel < .min_lv || BaseLevel > .max_lv) {
+        mes "I'm sorry, but this quest is for travelers";
+        mes "between levels ^FF0000" + .min_lv + " - " + .max_lv + "^000000 only.";
+        mes "Current Level: ^0000FF" + BaseLevel + "^000000";
+        close;
+    }
+
+    // 1. Check Cooldown ///////////////////////////////////////////////// เปลี่ยน ID Cooldown Quest จุดที่ 1/2
+    if (q_cd_Rudus_f4 > gettimetick(2)) {
+        .@left = q_cd_Rudus_f4 - gettimetick(2);
+        mes "Next hunt available in:";
+        mes "^FF0000" + (.@left / 3600) + " hours " + ((.@left % 3600) / 60) + " mins.^000000";
+        close;
+    }
+
+    // 2. Check Completion
+    .@complete_count = 0;
+    for(.@i=0; .@i < getarraysize(.m_id); .@i++) {
+        if (getd("nif_kill_"+(.@i+1)) >= .m_qty[.@i]) .@complete_count++;
+    }
+
+    if (nif_active == 1 && .@complete_count == getarraysize(.m_id)) {
+        mes "Quest: ^00FF00Completed!^000000";
+        next;
+        for(.@i=0; .@i < getarraysize(.r_id); .@i++) { getitem .r_id[.@i], .r_qty[.@i]; }
+        getexp .r_base_exp, .r_job_exp;
+        for(.@i=0; .@i < getarraysize(.m_id); .@i++) { setd "nif_kill_"+(.@i+1), 0; }
+        nif_active = 0;
+        q_cd_Rudus_f4 = gettimetick(2) + .cd_sec; ////////////////////////// เปลี่ยน ID Cooldown Quest จุดที่ 2/2
+        specialeffect2 EF_ANGELUS;
+        mes "You received your rewards. Come back tomorrow!";
+        close;
+    }
+
+    // 3. Show Status
+    if (nif_active == 1) {
+        mes "Status: ^FF0000Hunting...^000000";
+        for(.@i=0; .@i < getarraysize(.m_id); .@i++) {
+            mes "- " + .m_name$[.@i] + ": " + getd("nif_kill_"+(.@i+1)) + "/" + .m_qty[.@i];
+        }
+        close;
+    }
+
+    // 4. Accept New Quest
+    mes "New Quest: ^0000FF" + .q_name$ + "^000000";
+    mes "--- [ Target ] ---";
+    for(.@i=0; .@i < getarraysize(.m_id); .@i++) {
+        mes "- Kill " + .m_name$[.@i] + " (^FF0000" + .m_qty[.@i] + "^000000)";
+    }
+    
+    // --- เพิ่มส่วนแสดงของรางวัลที่นี่ ---
+    mes " ";
+    mes "--- [ Rewards ] ---";
+    for(.@i=0; .@i < getarraysize(.r_id); .@i++) {
+        mes "- " + getitemname(.r_id[.@i]) + " (^FF8C00" + .r_qty[.@i] + " ea^000000)";
+    }
+    if (.r_base_exp > 0) mes "- Base EXP: ^FF8C00" + .r_base_exp + "^000000";
+    if (.r_job_exp > 0) mes "- Job EXP: ^FF8C00" + .r_job_exp + "^000000";
+    // ----------------------------
+
+    next;
+    if (select("Accept:Cancel") == 2) close;
+    
+    rud_active = 1; // อย่าลืมเปลี่ยนชื่อตัวแปรตามไฟล์ที่ 2 นะครับ
+    mes "Good luck!";
+    close;
+
+
+OnInit:
+    delwaitingroom; 
+    waitingroom "Rudus Dungeon f4",0,"::onstart",1;///////////////////////////////////////////////// ชื่อป้าย NPC
+    end;
+
+OnNPCKillEvent:
+    if (nif_active != 1) end;
+    for(.@i=0; .@i < getarraysize(.m_id); .@i++) {
+        if (killedrid == .m_id[.@i]) {
+            .@var$ = "nif_kill_" + (.@i+1);
+            if (getd(.@var$) < .m_qty[.@i]) {
+                setd .@var$, getd(.@var$) + 1;
+                dispbottom "Quest: " + .m_name$[.@i] + " (" + getd(.@var$) + "/" + .m_qty[.@i] + ")";
+                .@complete_check = 0;
+                for(.@j=0; .@j < getarraysize(.m_id); .@j++) {
+                    if (getd("nif_kill_"+(.@j+1)) >= .m_qty[.@j]) .@complete_check++;
+                }
+                if (.@complete_check == getarraysize(.m_id)) dispbottom "Quest: Hunt Completed! Return to NPC.";
+            }
+            break;
+        }
+    }
+    end;
+}

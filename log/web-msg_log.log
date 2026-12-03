@@ -1,0 +1,846 @@
+(03/23/2026 18:13:47) [ Debug ] : Web server not running, sleeping 1 second.
+(03/23/2026 18:23:45) [ Debug ] : Web server not running, sleeping 1 second.
+(03/23/2026 18:49:38) [ Debug ] : Web server not running, sleeping 1 second.
+(03/23/2026 18:52:52) [ Debug ] : Web server not running, sleeping 1 second.
+(03/23/2026 18:56:00) [ Debug ] : Web server not running, sleeping 1 second.
+(03/23/2026 19:00:43) [ Debug ] : Web server not running, sleeping 1 second.
+(03/23/2026 19:03:02) [ Debug ] : Web server not running, sleeping 1 second.
+(03/23/2026 19:10:06) [ Debug ] : Web server not running, sleeping 1 second.
+(03/23/2026 19:11:54) [ Debug ] : Web server not running, sleeping 1 second.
+(03/23/2026 19:16:38) [ Debug ] : Web server not running, sleeping 1 second.
+(03/23/2026 19:31:31) [ Debug ] : Web server not running, sleeping 1 second.
+(03/23/2026 19:33:33) [ Debug ] : Web server not running, sleeping 1 second.
+(03/23/2026 22:40:09) [ Debug ] : Web server not running, sleeping 1 second.
+(03/23/2026 22:48:34) [ Debug ] : Web server not running, sleeping 1 second.
+(03/23/2026 22:49:50) [ Debug ] : Web server not running, sleeping 1 second.
+(03/23/2026 22:51:44) [ Debug ] : Web server not running, sleeping 1 second.
+(03/23/2026 22:57:26) [ Debug ] : Web server not running, sleeping 1 second.
+(03/23/2026 23:04:14) [ Debug ] : Web server not running, sleeping 1 second.
+(03/23/2026 23:11:34) [ Debug ] : Web server not running, sleeping 1 second.
+(03/24/2026 17:48:01) [ Debug ] : Web server not running, sleeping 1 second.
+(03/24/2026 19:28:08) [ Debug ] : Web server not running, sleeping 1 second.
+(03/25/2026 17:57:02) [ Debug ] : Web server not running, sleeping 1 second.
+(03/26/2026 17:58:10) [ Debug ] : Web server not running, sleeping 1 second.
+(03/26/2026 18:39:24) [ Debug ] : Web server not running, sleeping 1 second.
+(03/27/2026 17:58:03) [ Debug ] : Web server not running, sleeping 1 second.
+(03/27/2026 20:38:57) [ Debug ] : Web server not running, sleeping 1 second.
+(03/28/2026 17:36:58) [ Debug ] : Web server not running, sleeping 1 second.
+(03/28/2026 17:57:18) [ Debug ] : Web server not running, sleeping 1 second.
+(03/28/2026 19:22:18) [ Debug ] : Web server not running, sleeping 1 second.
+(03/29/2026 09:49:39) [ Debug ] : Web server not running, sleeping 1 second.
+(03/29/2026 09:52:08) [ Debug ] : Web server not running, sleeping 1 second.
+(03/29/2026 13:38:08) [ Debug ] : Web server not running, sleeping 1 second.
+(03/29/2026 13:41:50) [ Debug ] : Web server not running, sleeping 1 second.
+(03/29/2026 13:44:14) [ Debug ] : Web server not running, sleeping 1 second.
+(03/29/2026 13:45:33) [ Debug ] : Web server not running, sleeping 1 second.
+(03/29/2026 13:47:55) [ Debug ] : Web server not running, sleeping 1 second.
+(03/29/2026 14:22:06) [ Debug ] : Web server not running, sleeping 1 second.
+(03/29/2026 14:22:36) [ Debug ] : Web server not running, sleeping 1 second.
+(03/29/2026 15:14:19) [ Debug ] : Web server not running, sleeping 1 second.
+(03/29/2026 15:18:18) [ Debug ] : Web server not running, sleeping 1 second.
+(03/29/2026 15:27:06) [ Debug ] : Web server not running, sleeping 1 second.
+(03/29/2026 15:29:56) [ Debug ] : Web server not running, sleeping 1 second.
+(03/29/2026 16:06:53) [ Debug ] : Web server not running, sleeping 1 second.
+(03/29/2026 16:19:07) [ Debug ] : Web server not running, sleeping 1 second.
+(03/29/2026 17:30:20) [ Debug ] : Web server not running, sleeping 1 second.
+(03/29/2026 18:39:04) [ Debug ] : Web server not running, sleeping 1 second.
+(03/29/2026 20:36:08) [ Debug ] : Web server not running, sleeping 1 second.
+(03/29/2026 20:39:22) [ Debug ] : Web server not running, sleeping 1 second.
+(03/29/2026 22:24:18) [ Debug ] : Web server not running, sleeping 1 second.
+(03/29/2026 23:20:39) [ Debug ] : Web server not running, sleeping 1 second.
+(03/29/2026 23:32:10) [ Debug ] : Web server not running, sleeping 1 second.
+(03/30/2026 17:52:55) [ Debug ] : Web server not running, sleeping 1 second.
+(03/30/2026 20:37:43) [ Debug ] : Web server not running, sleeping 1 second.
+(03/30/2026 20:39:14) [ Debug ] : Web server not running, sleeping 1 second.
+(03/30/2026 20:54:37) [ Debug ] : Web server not running, sleeping 1 second.
+(03/31/2026 17:32:43) [ Debug ] : Web server not running, sleeping 1 second.
+(03/31/2026 17:34:29) [ Debug ] : Web server not running, sleeping 1 second.
+(04/01/2026 17:54:22) [ Debug ] : Web server not running, sleeping 1 second.
+(04/03/2026 18:16:29) [ Debug ] : Web server not running, sleeping 1 second.
+(04/03/2026 18:25:17) [ Debug ] : Web server not running, sleeping 1 second.
+(04/03/2026 19:24:17) [ Debug ] : Web server not running, sleeping 1 second.
+(04/03/2026 19:45:18) [ Debug ] : Web server not running, sleeping 1 second.
+(04/03/2026 19:46:30) [ Debug ] : Web server not running, sleeping 1 second.
+(04/04/2026 17:35:23) [ Debug ] : Web server not running, sleeping 1 second.
+(04/04/2026 21:38:52) [ Debug ] : Web server not running, sleeping 1 second.
+(04/04/2026 21:43:32) [ Debug ] : Web server not running, sleeping 1 second.
+(04/05/2026 06:51:20) [ Debug ] : Web server not running, sleeping 1 second.
+(04/05/2026 06:59:24) [ Debug ] : Web server not running, sleeping 1 second.
+(04/05/2026 07:06:29) [ Debug ] : Web server not running, sleeping 1 second.
+(04/05/2026 07:22:00) [ Debug ] : Web server not running, sleeping 1 second.
+(04/06/2026 17:52:50) [ Debug ] : Web server not running, sleeping 1 second.
+(04/07/2026 17:50:28) [ Debug ] : Web server not running, sleeping 1 second.
+(04/08/2026 17:17:19) [ Debug ] : Web server not running, sleeping 1 second.
+(04/09/2026 17:18:51) [ Debug ] : Web server not running, sleeping 1 second.
+(04/10/2026 15:29:01) [ Debug ] : Web server not running, sleeping 1 second.
+(04/15/2026 20:16:32) [ Debug ] : Web server not running, sleeping 1 second.
+(04/15/2026 20:18:17) [ Debug ] : Web server not running, sleeping 1 second.
+(04/16/2026 06:23:49) [ Debug ] : Web server not running, sleeping 1 second.
+(04/16/2026 06:24:48) [ Debug ] : Web server not running, sleeping 1 second.
+(04/16/2026 08:42:07) [ Debug ] : Web server not running, sleeping 1 second.
+(04/16/2026 12:09:24) [ Debug ] : Web server not running, sleeping 1 second.
+(04/16/2026 12:10:41) [ Debug ] : Web server not running, sleeping 1 second.
+(04/17/2026 00:11:50) [ Debug ] : Web server not running, sleeping 1 second.
+(04/17/2026 18:45:11) [ Debug ] : Web server not running, sleeping 1 second.
+(04/18/2026 19:24:05) [ Debug ] : Web server not running, sleeping 1 second.
+(04/18/2026 19:30:37) [ Debug ] : Web server not running, sleeping 1 second.
+(04/18/2026 19:35:58) [ Debug ] : Web server not running, sleeping 1 second.
+(04/18/2026 19:38:45) [ Debug ] : Web server not running, sleeping 1 second.
+(04/19/2026 11:04:39) [ Debug ] : Web server not running, sleeping 1 second.
+(04/20/2026 18:00:54) [ Debug ] : Web server not running, sleeping 1 second.
+(04/20/2026 18:03:24) [ Debug ] : Web server not running, sleeping 1 second.
+(04/21/2026 17:57:45) [ Debug ] : Web server not running, sleeping 1 second.
+(04/22/2026 17:37:00) [ Debug ] : Web server not running, sleeping 1 second.
+(04/23/2026 17:37:36) [ Debug ] : Web server not running, sleeping 1 second.
+(04/24/2026 17:51:54) [ Debug ] : Web server not running, sleeping 1 second.
+(04/25/2026 17:39:06) [ Debug ] : Web server not running, sleeping 1 second.
+(04/26/2026 09:14:32) [ Debug ] : Web server not running, sleeping 1 second.
+(04/27/2026 17:44:59) [ SQL Error ] : Can't connect to MySQL server on '127.0.0.1' (10061)
+(04/27/2026 17:44:59) [ Error ] : Couldn't connect with uname='root',host='127.0.0.1',port='3307',database='rathena_main'
+(04/27/2026 17:44:59) [ Debug ] : at D:\RO ruby\Siriuz-ro\RO_20250716\Server\src\web\web.cpp:310
+(04/27/2026 17:45:12) [ Debug ] : Web server not running, sleeping 1 second.
+(04/27/2026 22:13:30) [ Debug ] : Web server not running, sleeping 1 second.
+(04/27/2026 22:21:06) [ Debug ] : Web server not running, sleeping 1 second.
+(04/27/2026 22:22:47) [ Debug ] : Web server not running, sleeping 1 second.
+(04/28/2026 20:25:34) [ Debug ] : Web server not running, sleeping 1 second.
+(04/28/2026 20:37:40) [ Debug ] : Web server not running, sleeping 1 second.
+(04/28/2026 20:40:27) [ Debug ] : Web server not running, sleeping 1 second.
+(04/28/2026 20:47:55) [ Debug ] : Web server not running, sleeping 1 second.
+(04/28/2026 20:49:18) [ Debug ] : Web server not running, sleeping 1 second.
+(04/28/2026 20:54:44) [ Debug ] : Web server not running, sleeping 1 second.
+(04/28/2026 20:59:11) [ Debug ] : Web server not running, sleeping 1 second.
+(04/28/2026 21:03:58) [ Debug ] : Web server not running, sleeping 1 second.
+(04/28/2026 21:16:26) [ Debug ] : Web server not running, sleeping 1 second.
+(04/28/2026 21:24:21) [ Debug ] : Web server not running, sleeping 1 second.
+(04/28/2026 21:27:47) [ Debug ] : Web server not running, sleeping 1 second.
+(04/28/2026 23:57:54) [ SQL Error ] : Can't connect to MySQL server on '127.0.0.1' (10061)
+(04/28/2026 23:57:54) [ Error ] : Couldn't connect with uname='root',host='127.0.0.1',port='3307',database='rathena_main'
+(04/28/2026 23:57:54) [ Debug ] : at D:\RO ruby\Siriuz-ro\RO_20250716\Server Siriuz-Ro\src\web\web.cpp:310
+(04/28/2026 23:59:20) [ Debug ] : Web server not running, sleeping 1 second.
+(04/29/2026 00:01:50) [ Debug ] : Web server not running, sleeping 1 second.
+(04/29/2026 09:48:44) [ Debug ] : Web server not running, sleeping 1 second.
+(04/29/2026 10:11:16) [ Debug ] : Web server not running, sleeping 1 second.
+(04/29/2026 10:39:39) [ Debug ] : Web server not running, sleeping 1 second.
+(04/29/2026 11:04:06) [ Debug ] : Web server not running, sleeping 1 second.
+(04/29/2026 11:21:36) [ Debug ] : Web server not running, sleeping 1 second.
+(04/29/2026 11:43:32) [ Debug ] : Web server not running, sleeping 1 second.
+(04/29/2026 11:51:17) [ Debug ] : Web server not running, sleeping 1 second.
+(04/29/2026 11:58:54) [ Debug ] : Web server not running, sleeping 1 second.
+(04/29/2026 12:10:45) [ Debug ] : Web server not running, sleeping 1 second.
+(04/29/2026 12:32:10) [ Debug ] : Web server not running, sleeping 1 second.
+(04/29/2026 13:51:29) [ Debug ] : Web server not running, sleeping 1 second.
+(04/29/2026 14:43:35) [ Debug ] : Web server not running, sleeping 1 second.
+(04/29/2026 16:51:25) [ Debug ] : Web server not running, sleeping 1 second.
+(04/30/2026 09:22:05) [ Debug ] : Web server not running, sleeping 1 second.
+(04/30/2026 12:21:44) [ Debug ] : Web server not running, sleeping 1 second.
+(04/30/2026 13:33:04) [ Debug ] : Web server not running, sleeping 1 second.
+(04/30/2026 15:44:35) [ Debug ] : Web server not running, sleeping 1 second.
+(05/05/2026 14:33:51) [ Debug ] : Web server not running, sleeping 1 second.
+(05/05/2026 14:58:32) [ Debug ] : Web server not running, sleeping 1 second.
+(05/05/2026 15:05:28) [ Debug ] : Web server not running, sleeping 1 second.
+(05/05/2026 15:18:49) [ Debug ] : Web server not running, sleeping 1 second.
+(05/05/2026 16:22:00) [ Debug ] : Web server not running, sleeping 1 second.
+(05/05/2026 16:48:41) [ Debug ] : Web server not running, sleeping 1 second.
+(05/05/2026 17:40:34) [ Debug ] : Web server not running, sleeping 1 second.
+(05/05/2026 19:38:34) [ Debug ] : Web server not running, sleeping 1 second.
+(05/05/2026 21:45:03) [ Debug ] : Web server not running, sleeping 1 second.
+(05/05/2026 21:47:09) [ Debug ] : Web server not running, sleeping 1 second.
+(05/06/2026 13:12:18) [ Debug ] : Web server not running, sleeping 1 second.
+(05/06/2026 16:06:40) [ Debug ] : Web server not running, sleeping 1 second.
+(05/06/2026 16:44:10) [ Debug ] : Web server not running, sleeping 1 second.
+(05/06/2026 16:55:07) [ Debug ] : Web server not running, sleeping 1 second.
+(05/06/2026 17:55:37) [ Debug ] : Web server not running, sleeping 1 second.
+(05/06/2026 17:56:38) [ Debug ] : Web server not running, sleeping 1 second.
+(05/06/2026 22:09:10) [ Debug ] : Web server not running, sleeping 1 second.
+(05/07/2026 09:55:40) [ Debug ] : Web server not running, sleeping 1 second.
+(05/07/2026 12:26:52) [ Debug ] : Web server not running, sleeping 1 second.
+(05/07/2026 12:38:21) [ Debug ] : Web server not running, sleeping 1 second.
+(05/07/2026 12:38:46) [ Debug ] : Web server not running, sleeping 1 second.
+(05/08/2026 09:46:32) [ Debug ] : Web server not running, sleeping 1 second.
+(05/08/2026 10:51:48) [ Debug ] : Web server not running, sleeping 1 second.
+(05/08/2026 13:02:46) [ Debug ] : Web server not running, sleeping 1 second.
+(05/08/2026 16:11:26) [ Debug ] : Web server not running, sleeping 1 second.
+(05/08/2026 19:07:27) [ Debug ] : Web server not running, sleeping 1 second.
+(05/09/2026 15:19:33) [ Debug ] : Web server not running, sleeping 1 second.
+(05/09/2026 16:20:29) [ Debug ] : Web server not running, sleeping 1 second.
+(05/10/2026 02:40:18) [ Debug ] : Web server not running, sleeping 1 second.
+(05/10/2026 13:03:26) [ Debug ] : Web server not running, sleeping 1 second.
+(05/10/2026 13:13:38) [ Debug ] : Web server not running, sleeping 1 second.
+(05/10/2026 17:44:16) [ Debug ] : Web server not running, sleeping 1 second.
+(05/10/2026 19:08:18) [ Debug ] : Web server not running, sleeping 1 second.
+(05/10/2026 19:11:38) [ Debug ] : Web server not running, sleeping 1 second.
+(05/10/2026 19:14:34) [ Debug ] : Web server not running, sleeping 1 second.
+(05/10/2026 19:52:07) [ Debug ] : Web server not running, sleeping 1 second.
+(05/10/2026 20:35:26) [ Debug ] : Web server not running, sleeping 1 second.
+(05/10/2026 21:16:12) [ Debug ] : Web server not running, sleeping 1 second.
+(05/10/2026 21:41:53) [ Debug ] : Web server not running, sleeping 1 second.
+(05/10/2026 22:07:04) [ Debug ] : Web server not running, sleeping 1 second.
+(05/10/2026 22:27:08) [ Debug ] : Web server not running, sleeping 1 second.
+(05/10/2026 22:44:18) [ Debug ] : Web server not running, sleeping 1 second.
+(05/11/2026 07:59:53) [ Debug ] : Web server not running, sleeping 1 second.
+(05/11/2026 08:40:02) [ Debug ] : Web server not running, sleeping 1 second.
+(05/11/2026 08:53:24) [ Debug ] : Web server not running, sleeping 1 second.
+(05/11/2026 10:34:31) [ Debug ] : Web server not running, sleeping 1 second.
+(05/11/2026 10:49:57) [ Debug ] : Web server not running, sleeping 1 second.
+(05/11/2026 11:57:21) [ Debug ] : Web server not running, sleeping 1 second.
+(05/11/2026 13:32:20) [ Debug ] : Web server not running, sleeping 1 second.
+(05/11/2026 13:42:30) [ Debug ] : Web server not running, sleeping 1 second.
+(05/11/2026 14:42:23) [ Debug ] : Web server not running, sleeping 1 second.
+(05/11/2026 15:31:20) [ Debug ] : Web server not running, sleeping 1 second.
+(05/11/2026 16:26:55) [ Debug ] : Web server not running, sleeping 1 second.
+(05/11/2026 16:27:52) [ Debug ] : Web server not running, sleeping 1 second.
+(05/11/2026 16:45:28) [ Debug ] : Web server not running, sleeping 1 second.
+(05/11/2026 16:53:07) [ Debug ] : Web server not running, sleeping 1 second.
+(05/11/2026 18:00:57) [ Debug ] : Web server not running, sleeping 1 second.
+(05/11/2026 19:02:42) [ Debug ] : Web server not running, sleeping 1 second.
+(05/11/2026 19:04:09) [ Debug ] : Web server not running, sleeping 1 second.
+(05/12/2026 17:54:26) [ Debug ] : Web server not running, sleeping 1 second.
+(05/12/2026 19:19:46) [ Debug ] : Web server not running, sleeping 1 second.
+(05/12/2026 19:21:52) [ Debug ] : Web server not running, sleeping 1 second.
+(05/12/2026 21:15:03) [ Debug ] : Web server not running, sleeping 1 second.
+(05/12/2026 21:31:54) [ Debug ] : Web server not running, sleeping 1 second.
+(05/13/2026 08:15:10) [ Debug ] : Web server not running, sleeping 1 second.
+(05/13/2026 12:36:30) [ Debug ] : Web server not running, sleeping 1 second.
+(05/13/2026 14:55:19) [ Debug ] : Web server not running, sleeping 1 second.
+(05/13/2026 17:34:44) [ SQL Error ] : Can't connect to MySQL server on '127.0.0.1' (10061)
+(05/13/2026 17:34:44) [ Error ] : Couldn't connect with uname='root',host='127.0.0.1',port='3306',database='rathena_main'
+(05/13/2026 17:34:44) [ Debug ] : at C:\Users\0656 067\Downloads\RO_20250716\Server Siriuz-Ro\src\web\web.cpp:310
+(05/13/2026 17:34:58) [ Debug ] : Web server not running, sleeping 1 second.
+(05/13/2026 17:35:14) [ Debug ] : Web server not running, sleeping 1 second.
+(05/14/2026 19:02:30) [ Debug ] : Web server not running, sleeping 1 second.
+(05/14/2026 19:03:12) [ Debug ] : Web server not running, sleeping 1 second.
+(05/14/2026 19:58:04) [ Debug ] : Web server not running, sleeping 1 second.
+(05/15/2026 13:50:45) [ Debug ] : Web server not running, sleeping 1 second.
+(05/15/2026 14:22:10) [ Debug ] : Web server not running, sleeping 1 second.
+(05/15/2026 14:25:26) [ Debug ] : Web server not running, sleeping 1 second.
+(05/15/2026 14:29:00) [ Debug ] : Web server not running, sleeping 1 second.
+(05/15/2026 14:45:27) [ Debug ] : Web server not running, sleeping 1 second.
+(05/15/2026 15:19:39) [ Debug ] : Web server not running, sleeping 1 second.
+(05/15/2026 15:24:48) [ Debug ] : Web server not running, sleeping 1 second.
+(05/15/2026 15:25:27) [ Debug ] : Web server not running, sleeping 1 second.
+(05/15/2026 15:25:48) [ Debug ] : Web server not running, sleeping 1 second.
+(05/15/2026 20:57:25) [ Debug ] : Web server not running, sleeping 1 second.
+(05/15/2026 21:22:38) [ Debug ] : Web server not running, sleeping 1 second.
+(05/15/2026 21:42:31) [ Debug ] : Web server not running, sleeping 1 second.
+(05/15/2026 21:45:44) [ Debug ] : Web server not running, sleeping 1 second.
+(05/15/2026 21:48:23) [ Debug ] : Web server not running, sleeping 1 second.
+(05/15/2026 21:49:44) [ Debug ] : Web server not running, sleeping 1 second.
+(05/15/2026 21:50:35) [ Debug ] : Web server not running, sleeping 1 second.
+(05/16/2026 07:44:17) [ Debug ] : Web server not running, sleeping 1 second.
+(05/18/2026 07:48:42) [ Debug ] : Web server not running, sleeping 1 second.
+(05/18/2026 20:32:35) [ Debug ] : Web server not running, sleeping 1 second.
+(05/18/2026 20:33:19) [ Debug ] : Web server not running, sleeping 1 second.
+(05/18/2026 20:53:22) [ Debug ] : Web server not running, sleeping 1 second.
+(05/20/2026 23:01:59) [ Debug ] : Web server not running, sleeping 1 second.
+(05/22/2026 12:15:52) [ Debug ] : Web server not running, sleeping 1 second.
+(05/25/2026 08:00:18) [ Debug ] : Web server not running, sleeping 1 second.
+(05/25/2026 08:39:31) [ Debug ] : Web server not running, sleeping 1 second.
+(05/25/2026 17:32:58) [ Debug ] : Web server not running, sleeping 1 second.
+(05/26/2026 08:26:00) [ Debug ] : Web server not running, sleeping 1 second.
+(05/26/2026 11:59:41) [ Debug ] : Web server not running, sleeping 1 second.
+(05/26/2026 12:07:44) [ Debug ] : Web server not running, sleeping 1 second.
+(05/26/2026 12:44:12) [ Debug ] : Web server not running, sleeping 1 second.
+(05/27/2026 17:34:27) [ Debug ] : Web server not running, sleeping 1 second.
+(05/27/2026 20:46:24) [ Debug ] : Web server not running, sleeping 1 second.
+(05/28/2026 08:12:53) [ Debug ] : Web server not running, sleeping 1 second.
+(05/28/2026 09:36:41) [ Debug ] : Web server not running, sleeping 1 second.
+(05/28/2026 11:16:07) [ Debug ] : Web server not running, sleeping 1 second.
+(05/28/2026 15:07:38) [ Debug ] : Web server not running, sleeping 1 second.
+(05/30/2026 13:08:36) [ Debug ] : Web server not running, sleeping 1 second.
+(05/30/2026 16:57:41) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 19:27:34) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 19:28:48) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 19:29:55) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 19:32:39) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 19:34:04) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 19:34:32) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 19:36:25) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 19:38:25) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 19:44:24) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 19:45:55) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 19:53:18) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 19:53:36) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 19:56:19) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 19:57:08) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 19:57:52) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 20:02:25) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 20:06:10) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 20:07:25) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 20:09:59) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 20:10:20) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 20:11:18) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 20:31:33) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 20:34:58) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 20:41:01) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 20:44:57) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 20:47:08) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 20:49:01) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 20:52:15) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 20:55:16) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 20:56:52) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 20:58:57) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 20:59:19) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 20:59:48) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 21:01:21) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 21:03:58) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 21:08:26) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 21:35:16) [ Debug ] : Web server not running, sleeping 1 second.
+(06/04/2026 21:36:00) [ Debug ] : Web server not running, sleeping 1 second.
+(06/06/2026 15:47:38) [ Debug ] : Web server not running, sleeping 1 second.
+(06/06/2026 15:52:40) [ Debug ] : Web server not running, sleeping 1 second.
+(06/06/2026 15:56:00) [ Debug ] : Web server not running, sleeping 1 second.
+(06/08/2026 10:52:22) [ Debug ] : Web server not running, sleeping 1 second.
+(06/08/2026 10:54:03) [ Debug ] : Web server not running, sleeping 1 second.
+(06/08/2026 19:12:49) [ Debug ] : Web server not running, sleeping 1 second.
+(06/08/2026 19:28:13) [ Debug ] : Web server not running, sleeping 1 second.
+(06/10/2026 22:15:52) [ Debug ] : Web server not running, sleeping 1 second.
+(06/15/2026 00:02:12) [ Debug ] : Web server not running, sleeping 1 second.
+(06/16/2026 23:08:21) [ Debug ] : Web server not running, sleeping 1 second.
+(06/17/2026 07:59:28) [ Debug ] : Web server not running, sleeping 1 second.
+(06/18/2026 10:31:59) [ Debug ] : Web server not running, sleeping 1 second.
+(06/19/2026 14:53:21) [ Debug ] : Web server not running, sleeping 1 second.
+(06/20/2026 20:32:10) [ Debug ] : Web server not running, sleeping 1 second.
+(06/23/2026 07:53:16) [ Debug ] : Web server not running, sleeping 1 second.
+(06/28/2026 09:49:15) [ Debug ] : Web server not running, sleeping 1 second.
+(06/28/2026 09:55:14) [ Debug ] : Web server not running, sleeping 1 second.
+(06/30/2026 00:10:05) [ Debug ] : Web server not running, sleeping 1 second.
+(06/30/2026 00:22:20) [ Debug ] : Web server not running, sleeping 1 second.
+(06/30/2026 20:35:07) [ Debug ] : Web server not running, sleeping 1 second.
+(06/30/2026 20:36:32) [ Debug ] : Web server not running, sleeping 1 second.
+(06/30/2026 20:44:46) [ Debug ] : Web server not running, sleeping 1 second.
+(06/30/2026 23:41:06) [ Debug ] : Web server not running, sleeping 1 second.
+(07/01/2026 21:07:32) [ Debug ] : Web server not running, sleeping 1 second.
+(07/02/2026 21:29:10) [ Debug ] : Web server not running, sleeping 1 second.
+(07/02/2026 21:54:37) [ Debug ] : Web server not running, sleeping 1 second.
+(07/02/2026 21:56:40) [ Debug ] : Web server not running, sleeping 1 second.
+(07/02/2026 21:57:28) [ Debug ] : Web server not running, sleeping 1 second.
+(07/03/2026 10:02:04) [ Debug ] : Web server not running, sleeping 1 second.
+(07/03/2026 20:24:49) [ Debug ] : Web server not running, sleeping 1 second.
+(07/07/2026 12:08:43) [ Debug ] : Web server not running, sleeping 1 second.
+(07/13/2026 17:18:09) [ Debug ] : Web server not running, sleeping 1 second.
+(07/14/2026 17:17:44) [ Debug ] : Web server not running, sleeping 1 second.
+(07/15/2026 13:32:56) [ Debug ] : Web server not running, sleeping 1 second.
+(07/15/2026 13:51:46) [ Debug ] : Web server not running, sleeping 1 second.
+(07/15/2026 14:17:26) [ Debug ] : Web server not running, sleeping 1 second.
+(07/15/2026 14:42:03) [ Debug ] : Web server not running, sleeping 1 second.
+(07/15/2026 15:04:23) [ Debug ] : Web server not running, sleeping 1 second.
+(07/15/2026 15:45:09) [ Debug ] : Web server not running, sleeping 1 second.
+(07/17/2026 18:30:53) [ Debug ] : Web server not running, sleeping 1 second.
+(07/17/2026 18:31:15) [ Debug ] : Web server not running, sleeping 1 second.
+(07/17/2026 18:32:39) [ Debug ] : Web server not running, sleeping 1 second.
+(07/18/2026 09:31:03) [ Debug ] : Web server not running, sleeping 1 second.
+(07/18/2026 09:35:19) [ Debug ] : Web server not running, sleeping 1 second.
+(07/18/2026 10:31:09) [ Debug ] : Web server not running, sleeping 1 second.
+(07/19/2026 23:02:32) [ Debug ] : Web server not running, sleeping 1 second.
+(07/19/2026 23:03:07) [ Debug ] : Web server not running, sleeping 1 second.
+(07/20/2026 17:16:44) [ SQL Error ] : Can't connect to MySQL server on '127.0.0.1' (10061)
+(07/20/2026 17:16:44) [ Error ] : Couldn't connect with uname='root',host='127.0.0.1',port='3306',database='rathena_main'
+(07/20/2026 17:16:44) [ Debug ] : at C:\RO\Server\RO_20250716\Server Siriuz-Ro\src\web\web.cpp:310
+(07/20/2026 17:16:59) [ Debug ] : Web server not running, sleeping 1 second.
+(07/20/2026 17:17:29) [ Debug ] : Web server not running, sleeping 1 second.
+(07/30/2026 08:24:34) [ Debug ] : Web server not running, sleeping 1 second.
+(07/30/2026 09:26:48) [ Debug ] : Web server not running, sleeping 1 second.
+(07/30/2026 09:29:14) [ Debug ] : Web server not running, sleeping 1 second.
+(07/30/2026 09:44:19) [ Debug ] : Web server not running, sleeping 1 second.
+(07/31/2026 12:32:06) [ Debug ] : Web server not running, sleeping 1 second.
+(07/31/2026 12:58:20) [ Debug ] : Web server not running, sleeping 1 second.
+(07/31/2026 12:59:14) [ Debug ] : Web server not running, sleeping 1 second.
+(07/31/2026 12:59:42) [ Debug ] : Web server not running, sleeping 1 second.
+(07/31/2026 13:29:14) [ Debug ] : Web server not running, sleeping 1 second.
+(07/31/2026 16:52:28) [ Debug ] : Web server not running, sleeping 1 second.
+(08/01/2026 07:38:33) [ Debug ] : Web server not running, sleeping 1 second.
+(08/02/2026 22:46:02) [ Debug ] : Web server not running, sleeping 1 second.
+(08/03/2026 13:52:17) [ Debug ] : Web server not running, sleeping 1 second.
+(08/08/2026 18:14:19) [ Debug ] : Web server not running, sleeping 1 second.
+(08/08/2026 21:02:13) [ Debug ] : Web server not running, sleeping 1 second.
+(08/09/2026 09:40:29) [ Debug ] : Web server not running, sleeping 1 second.
+(08/09/2026 10:03:58) [ Debug ] : Web server not running, sleeping 1 second.
+(08/11/2026 09:11:39) [ Debug ] : Web server not running, sleeping 1 second.
+(08/14/2026 23:44:06) [ SQL Error ] : Can't connect to MySQL server on '127.0.0.1' (10061)
+(08/14/2026 23:44:06) [ Error ] : Couldn't connect with uname='root',host='127.0.0.1',port='3306',database='rathena_main'
+(08/14/2026 23:44:06) [ Debug ] : at C:\RO\Server\RO_20250716\Server Siriuz-Ro\src\web\web.cpp:310
+(08/14/2026 23:44:21) [ Debug ] : Web server not running, sleeping 1 second.
+(08/17/2026 12:05:14) [ Debug ] : Web server not running, sleeping 1 second.
+(08/17/2026 12:09:46) [ Debug ] : Web server not running, sleeping 1 second.
+(08/17/2026 12:23:35) [ Debug ] : Web server not running, sleeping 1 second.
+(08/17/2026 12:45:02) [ Debug ] : Web server not running, sleeping 1 second.
+(08/18/2026 12:53:37) [ Debug ] : Web server not running, sleeping 1 second.
+(08/18/2026 18:21:46) [ Debug ] : Web server not running, sleeping 1 second.
+(08/18/2026 18:22:14) [ Debug ] : Web server not running, sleeping 1 second.
+(08/18/2026 18:42:59) [ Debug ] : Web server not running, sleeping 1 second.
+(08/19/2026 10:43:03) [ Debug ] : Web server not running, sleeping 1 second.
+(08/19/2026 10:49:02) [ Debug ] : Web server not running, sleeping 1 second.
+(08/19/2026 10:57:06) [ Debug ] : Web server not running, sleeping 1 second.
+(08/19/2026 10:58:27) [ Debug ] : Web server not running, sleeping 1 second.
+(08/19/2026 11:15:29) [ Debug ] : Web server not running, sleeping 1 second.
+(08/19/2026 16:41:32) [ Debug ] : Web server not running, sleeping 1 second.
+(08/19/2026 19:14:32) [ Debug ] : Web server not running, sleeping 1 second.
+(08/20/2026 11:59:52) [ SQL Error ] : Can't connect to MySQL server on '127.0.0.1' (10061)
+(08/20/2026 11:59:52) [ Error ] : Couldn't connect with uname='root',host='127.0.0.1',port='3306',database='rathena_main'
+(08/20/2026 11:59:52) [ Debug ] : at C:\RO\Server\RO_20250716\Server Siriuz-Ro\src\web\web.cpp:310
+(08/20/2026 12:00:06) [ Debug ] : Web server not running, sleeping 1 second.
+(08/20/2026 12:08:08) [ Debug ] : Web server not running, sleeping 1 second.
+(08/20/2026 12:13:32) [ Debug ] : Web server not running, sleeping 1 second.
+(08/20/2026 12:42:29) [ Debug ] : Web server not running, sleeping 1 second.
+(08/21/2026 16:07:05) [ Debug ] : Web server not running, sleeping 1 second.
+(08/24/2026 08:19:11) [ Debug ] : Web server not running, sleeping 1 second.
+(08/24/2026 12:39:19) [ Debug ] : Web server not running, sleeping 1 second.
+(08/24/2026 14:24:51) [ Debug ] : Web server not running, sleeping 1 second.
+(08/25/2026 12:38:36) [ Debug ] : Web server not running, sleeping 1 second.
+(08/25/2026 13:00:41) [ Debug ] : Web server not running, sleeping 1 second.
+(08/25/2026 13:04:40) [ Debug ] : Web server not running, sleeping 1 second.
+(08/25/2026 13:06:35) [ Debug ] : Web server not running, sleeping 1 second.
+(08/25/2026 14:20:54) [ Debug ] : Web server not running, sleeping 1 second.
+(08/25/2026 14:22:35) [ Debug ] : Web server not running, sleeping 1 second.
+(08/25/2026 14:31:05) [ Debug ] : Web server not running, sleeping 1 second.
+(08/26/2026 10:37:56) [ Debug ] : Web server not running, sleeping 1 second.
+(08/26/2026 10:39:50) [ Debug ] : Web server not running, sleeping 1 second.
+(08/27/2026 08:05:01) [ Debug ] : Web server not running, sleeping 1 second.
+(08/29/2026 07:51:00) [ Debug ] : Web server not running, sleeping 1 second.
+(08/29/2026 07:53:01) [ Debug ] : Web server not running, sleeping 1 second.
+(08/30/2026 22:21:24) [ Debug ] : Web server not running, sleeping 1 second.
+(09/01/2026 08:51:17) [ Debug ] : Web server not running, sleeping 1 second.
+(09/02/2026 07:27:47) [ Debug ] : Web server not running, sleeping 1 second.
+(09/03/2026 15:21:48) [ Debug ] : Web server not running, sleeping 1 second.
+(09/03/2026 15:23:00) [ Debug ] : Web server not running, sleeping 1 second.
+(09/03/2026 17:30:08) [ Debug ] : Web server not running, sleeping 1 second.
+(09/03/2026 17:37:58) [ Debug ] : Web server not running, sleeping 1 second.
+(09/03/2026 17:38:34) [ Debug ] : Web server not running, sleeping 1 second.
+(09/03/2026 17:39:42) [ Debug ] : Web server not running, sleeping 1 second.
+(09/03/2026 17:50:38) [ Debug ] : Web server not running, sleeping 1 second.
+(09/03/2026 17:51:44) [ Debug ] : Web server not running, sleeping 1 second.
+(09/03/2026 17:52:30) [ Debug ] : Web server not running, sleeping 1 second.
+(09/03/2026 17:54:20) [ Debug ] : Web server not running, sleeping 1 second.
+(09/03/2026 17:54:54) [ Debug ] : Web server not running, sleeping 1 second.
+(09/03/2026 17:59:07) [ Debug ] : Web server not running, sleeping 1 second.
+(09/03/2026 18:00:15) [ Debug ] : Web server not running, sleeping 1 second.
+(09/03/2026 18:02:37) [ Debug ] : Web server not running, sleeping 1 second.
+(09/03/2026 18:02:56) [ Debug ] : Web server not running, sleeping 1 second.
+(09/03/2026 18:08:29) [ Debug ] : Web server not running, sleeping 1 second.
+(09/03/2026 18:09:06) [ Debug ] : Web server not running, sleeping 1 second.
+(09/04/2026 11:00:53) [ Debug ] : Web server not running, sleeping 1 second.
+(09/04/2026 11:05:56) [ Debug ] : Web server not running, sleeping 1 second.
+(09/04/2026 15:08:16) [ Debug ] : Web server not running, sleeping 1 second.
+(09/04/2026 22:22:24) [ Debug ] : Web server not running, sleeping 1 second.
+(09/06/2026 11:07:52) [ Debug ] : Web server not running, sleeping 1 second.
+(09/07/2026 08:00:42) [ Debug ] : Web server not running, sleeping 1 second.
+(09/09/2026 09:54:10) [ Debug ] : Web server not running, sleeping 1 second.
+(09/09/2026 12:22:48) [ Debug ] : Web server not running, sleeping 1 second.
+(09/12/2026 19:28:05) [ Debug ] : Web server not running, sleeping 1 second.
+(09/13/2026 12:35:26) [ Debug ] : Web server not running, sleeping 1 second.
+(09/13/2026 12:36:34) [ Debug ] : Web server not running, sleeping 1 second.
+(09/13/2026 12:38:01) [ Debug ] : Web server not running, sleeping 1 second.
+(09/13/2026 19:51:54) [ Debug ] : Web server not running, sleeping 1 second.
+(09/14/2026 17:00:53) [ SQL Error ] : Can't connect to MySQL server on '127.0.0.1' (10061)
+(09/14/2026 17:00:53) [ Error ] : Couldn't connect with uname='root',host='127.0.0.1',port='3306',database='rathena_main'
+(09/14/2026 17:00:53) [ Debug ] : at C:\RO\Server\RO_20250716\Server Siriuz-Ro\src\web\web.cpp:310
+(09/14/2026 17:01:13) [ Debug ] : Web server not running, sleeping 1 second.
+(09/17/2026 23:36:24) [ Debug ] : Web server not running, sleeping 1 second.
+(09/19/2026 07:20:00) [ Debug ] : Web server not running, sleeping 1 second.
+(09/19/2026 17:00:00) [ Debug ] : Web server not running, sleeping 1 second.
+(09/20/2026 13:41:06) [ Debug ] : Web server not running, sleeping 1 second.
+(09/20/2026 13:42:47) [ Debug ] : Web server not running, sleeping 1 second.
+(09/20/2026 13:46:24) [ Debug ] : Web server not running, sleeping 1 second.
+(09/20/2026 13:56:08) [ Debug ] : Web server not running, sleeping 1 second.
+(09/21/2026 11:44:20) [ Debug ] : Web server not running, sleeping 1 second.
+(09/21/2026 22:30:40) [ Debug ] : Web server not running, sleeping 1 second.
+(09/22/2026 21:14:57) [ Debug ] : Web server not running, sleeping 1 second.
+(09/23/2026 07:58:46) [ Debug ] : Web server not running, sleeping 1 second.
+(09/23/2026 11:10:30) [ Debug ] : Web server not running, sleeping 1 second.
+(09/23/2026 16:15:05) [ SQL Error ] : Can't connect to MySQL server on '127.0.0.1' (10061)
+(09/23/2026 16:15:05) [ Error ] : Couldn't connect with uname='root',host='127.0.0.1',port='3306',database='rathena_main'
+(09/23/2026 16:15:05) [ Debug ] : at C:\RO\Server\RO_20250716\Server Siriuz-Ro\src\web\web.cpp:310
+(09/23/2026 16:15:19) [ Debug ] : Web server not running, sleeping 1 second.
+(09/24/2026 07:47:01) [ Debug ] : Web server not running, sleeping 1 second.
+(09/24/2026 11:42:37) [ Debug ] : Web server not running, sleeping 1 second.
+(09/24/2026 11:59:34) [ Debug ] : Web server not running, sleeping 1 second.
+(09/24/2026 12:55:48) [ Debug ] : Web server not running, sleeping 1 second.
+(09/24/2026 16:33:19) [ Debug ] : Web server not running, sleeping 1 second.
+(09/24/2026 19:15:11) [ Debug ] : Web server not running, sleeping 1 second.
+(09/26/2026 20:25:49) [ Warning ] : Request with AID 2000038 and token 2c993119b279b378 unverified
+(09/26/2026 20:25:49) [ Warning ] : Request with AID 2000038 and token 2c993119b279b378 unverified
+(09/27/2026 08:05:33) [ Warning ] : Request with AID 2000031 and token 5f205384dd2886e6 unverified
+(09/27/2026 21:53:40) [ Warning ] : Request with AID 2000038 and token cba3d837697bdf6c unverified
+(09/29/2026 00:01:33) [ Warning ] : Request with AID 2000021 and token 3c3245ce27c59dd1 unverified
+(09/29/2026 10:52:23) [ Debug ] : Web server not running, sleeping 1 second.
+(09/29/2026 18:11:16) [ Warning ] : Request with AID 2000038 and token c221fcc88ea3212b unverified
+(09/29/2026 21:16:14) [ Debug ] : Web server not running, sleeping 1 second.
+(09/29/2026 21:46:56) [ Warning ] : Request with AID 2000000 and token e3c43b35d096b188 unverified
+(09/29/2026 21:47:02) [ Warning ] : Request with AID 2000000 and token e3c43b35d096b188 unverified
+(09/30/2026 07:49:33) [ Debug ] : Web server not running, sleeping 1 second.
+(09/30/2026 07:56:50) [ Debug ] : Web server not running, sleeping 1 second.
+(09/30/2026 08:08:28) [ Debug ] : Web server not running, sleeping 1 second.
+(09/30/2026 10:51:33) [ Debug ] : Web server not running, sleeping 1 second.
+(09/30/2026 15:22:13) [ Debug ] : Web server not running, sleeping 1 second.
+(09/30/2026 18:49:00) [ Debug ] : Web server not running, sleeping 1 second.
+(09/30/2026 21:05:24) [ Warning ] : Request with AID 2000000 and token c038add5927db170 unverified
+(10/01/2026 07:52:52) [ Debug ] : Web server not running, sleeping 1 second.
+(10/02/2026 13:17:54) [ Debug ] : Web server not running, sleeping 1 second.
+(10/02/2026 13:29:53) [ Warning ] : Request with AID 2000038 and token 1c36aec7fea413b4 unverified
+(10/02/2026 13:29:56) [ Warning ] : Request with AID 2000031 and token e878ec7c506a744c unverified
+(10/03/2026 12:37:12) [ Warning ] : Request with AID 2000038 and token e2af24095133b9ac unverified
+(10/04/2026 10:03:36) [ Debug ] : Web server not running, sleeping 1 second.
+(10/04/2026 15:04:37) [ Debug ] : Web server not running, sleeping 1 second.
+(10/04/2026 22:38:22) [ Debug ] : Web server not running, sleeping 1 second.
+(10/04/2026 22:39:35) [ Warning ] : Request with AID 2000030 and token 27e3e9321fdbced3 unverified
+(10/04/2026 22:55:21) [ Warning ] : Request with AID 2000042 and token a775250c93c477ed unverified
+(10/05/2026 13:14:50) [ Warning ] : Request with AID 2000000 and token 33262a73e7b5fce4 unverified
+(10/05/2026 13:22:20) [ Debug ] : Web server not running, sleeping 1 second.
+(10/05/2026 13:38:14) [ Warning ] : Request with AID 2000038 and token 24b91c1d58c0d44a unverified
+(10/05/2026 13:38:16) [ Warning ] : Request with AID 2000031 and token f91b1a6538c704f4 unverified
+(10/05/2026 22:33:45) [ Warning ] : Request with AID 2000013 and token 6a84d78dbdd84677 unverified
+(10/05/2026 23:01:07) [ Debug ] : Web server not running, sleeping 1 second.
+(10/06/2026 16:01:44) [ Debug ] : Web server not running, sleeping 1 second.
+(10/07/2026 07:31:07) [ Debug ] : Web server not running, sleeping 1 second.
+(10/07/2026 18:43:17) [ Warning ] : Request with AID 2000038 and token f2f8bd7fb2ee705a unverified
+(10/08/2026 07:19:35) [ Debug ] : Web server not running, sleeping 1 second.
+(10/09/2026 13:33:55) [ Debug ] : Web server not running, sleeping 1 second.
+(10/12/2026 07:48:27) [ Debug ] : Web server not running, sleeping 1 second.
+(10/13/2026 08:05:30) [ Warning ] : Request with AID 2000031 and token fce6c4c26a1c8feb unverified
+(10/14/2026 07:29:23) [ Debug ] : Web server not running, sleeping 1 second.
+(10/14/2026 23:55:57) [ Debug ] : Web server not running, sleeping 1 second.
+(10/15/2026 08:12:57) [ Warning ] : Request with AID 2000043 and token 31d064ef068776b0 unverified
+(10/15/2026 14:08:19) [ Warning ] : Request with AID 2000038 and token 770f77b717f48130 unverified
+(10/15/2026 14:08:21) [ Warning ] : Request with AID 2000031 and token b0d3d7a19bcb12a7 unverified
+(10/16/2026 07:57:53) [ Debug ] : Web server not running, sleeping 1 second.
+(10/16/2026 08:21:53) [ Debug ] : Web server not running, sleeping 1 second.
+(10/16/2026 11:51:04) [ Debug ] : Web server not running, sleeping 1 second.
+(10/16/2026 16:36:01) [ Debug ] : Web server not running, sleeping 1 second.
+(10/17/2026 13:44:01) [ Debug ] : Web server not running, sleeping 1 second.
+(10/17/2026 14:22:51) [ Warning ] : Request with AID 2000043 and token 0c0580aaa53b159b unverified
+(10/17/2026 14:22:52) [ Warning ] : Request with AID 2000045 and token 6ace8f407674958d unverified
+(10/17/2026 14:22:52) [ Warning ] : Request with AID 2000045 and token 6ace8f407674958d unverified
+(10/18/2026 10:39:18) [ Warning ] : Request with AID 2000000 and token 8b09a5d56b1ccbc2 unverified
+(10/18/2026 15:44:34) [ Warning ] : Request with AID 2000031 and token 4b08de610032d331 unverified
+(10/19/2026 10:55:52) [ Debug ] : Web server not running, sleeping 1 second.
+(10/19/2026 11:05:33) [ Debug ] : Web server not running, sleeping 1 second.
+(10/19/2026 11:24:28) [ Debug ] : Web server not running, sleeping 1 second.
+(10/19/2026 12:11:14) [ Debug ] : Web server not running, sleeping 1 second.
+(10/19/2026 12:58:02) [ Debug ] : Web server not running, sleeping 1 second.
+(10/19/2026 14:15:25) [ Debug ] : Web server not running, sleeping 1 second.
+(10/19/2026 14:38:53) [ Debug ] : Web server not running, sleeping 1 second.
+(10/19/2026 15:12:04) [ Debug ] : Web server not running, sleeping 1 second.
+(10/19/2026 15:32:58) [ Debug ] : Web server not running, sleeping 1 second.
+(10/19/2026 15:43:50) [ Debug ] : Web server not running, sleeping 1 second.
+(10/19/2026 15:46:50) [ Debug ] : Web server not running, sleeping 1 second.
+(10/19/2026 16:07:02) [ Debug ] : Web server not running, sleeping 1 second.
+(10/19/2026 21:29:05) [ Warning ] : Request with AID 2000031 and token 4ec44391c686f008 unverified
+(10/20/2026 09:01:04) [ Warning ] : Request with AID 2000043 and token 530d4c15adaf140f unverified
+(10/20/2026 11:10:12) [ Debug ] : Web server not running, sleeping 1 second.
+(10/20/2026 11:15:34) [ Debug ] : Web server not running, sleeping 1 second.
+(10/20/2026 11:19:02) [ Debug ] : Web server not running, sleeping 1 second.
+(10/20/2026 11:36:58) [ Warning ] : Request with AID 2000043 and token 1cb69619eec05217 unverified
+(10/20/2026 11:37:06) [ Warning ] : Request with AID 2000045 and token 8f45187514d5eee3 unverified
+(10/21/2026 07:32:26) [ Warning ] : Request with AID 2000043 and token f495f21c41f65204 unverified
+(10/22/2026 09:23:04) [ Debug ] : Web server not running, sleeping 1 second.
+(10/22/2026 09:26:08) [ Debug ] : Web server not running, sleeping 1 second.
+(10/22/2026 09:28:14) [ Debug ] : Web server not running, sleeping 1 second.
+(10/22/2026 18:37:28) [ Warning ] : Request with AID 2000031 and token b87ecc26c27513f9 unverified
+(10/23/2026 21:08:44) [ Warning ] : Request with AID 2000038 and token f712c9643e2cda10 unverified
+(10/23/2026 22:59:11) [ Debug ] : Web server not running, sleeping 1 second.
+(10/23/2026 23:02:17) [ Warning ] : Request with AID 2000044 and token e982f995c5cb9b45 unverified
+(10/23/2026 23:02:19) [ Warning ] : Request with AID 2000043 and token 8d5e524c3a6e5a0d unverified
+(10/23/2026 23:16:11) [ Warning ] : Request with AID 2000000 and token d32577b1b5d64668 unverified
+(10/24/2026 20:20:25) [ Debug ] : Web server not running, sleeping 1 second.
+(10/24/2026 20:20:25) [ Warning ] : Request with AID 2000044 and token 5b570277bc19fe8e unverified
+(10/24/2026 20:20:26) [ Warning ] : Request with AID 2000043 and token e0b5bafef475583a unverified
+(10/24/2026 20:20:27) [ Warning ] : Request with AID 2000039 and token 38c2e94c8fc1294d unverified
+(10/24/2026 20:22:05) [ Debug ] : Web server not running, sleeping 1 second.
+(10/24/2026 20:26:03) [ Warning ] : Request with AID 2000031 and token 64a4b55d3e03d0ba unverified
+(10/25/2026 13:33:16) [ Warning ] : Request with AID 2000045 and token a02e4dd642d8280b unverified
+(10/25/2026 21:56:43) [ Warning ] : Request with AID 2000000 and token 1176cd263c0e4c98 unverified
+(10/26/2026 12:30:29) [ SQL Error ] : DB error - Lost connection to MySQL server during query
+(10/26/2026 12:30:29) [ Debug ] : at C:\RO\Server\RO_20250716\Server Siriuz-Ro - Copy\src\web\charconfig_controller.cpp:46 - SELECT `data` FROM `char_configs` WHERE (`account_id` = ? AND `char_id` = ? AND `world_name` = ?) LIMIT 1
+(10/27/2026 00:00:07) [ Debug ] : Web server not running, sleeping 1 second.
+(10/27/2026 00:01:40) [ Debug ] : Web server not running, sleeping 1 second.
+(10/27/2026 00:05:57) [ Warning ] : Request with AID 2000021 and token b7ff1c411d1ea307 unverified
+(10/27/2026 00:55:59) [ Debug ] : Web server not running, sleeping 1 second.
+(10/27/2026 07:50:42) [ Debug ] : Web server not running, sleeping 1 second.
+(10/27/2026 07:53:44) [ Debug ] : Web server not running, sleeping 1 second.
+(10/27/2026 11:44:33) [ Debug ] : Web server not running, sleeping 1 second.
+(10/28/2026 17:30:57) [ Warning ] : Request with AID 2000000 and token 6375f3e5efb2e1c6 unverified
+(10/28/2026 21:19:35) [ Warning ] : Request with AID 2000038 and token 6456f0e25980557e unverified
+(10/28/2026 22:15:45) [ Warning ] : Request with AID 2000031 and token b0d176defe5f17a4 unverified
+(10/29/2026 23:08:35) [ Warning ] : Request with AID 2000031 and token fe3e05283ad3f8fe unverified
+(10/29/2026 23:10:40) [ Warning ] : Request with AID 2000031 and token fe3e05283ad3f8fe unverified
+(10/31/2026 07:48:52) [ Warning ] : Request with AID 2000044 and token 791032ede413807d unverified
+(11/01/2026 12:22:31) [ Warning ] : Request with AID 2000031 and token c73f31acce8b042e unverified
+(11/02/2026 10:11:20) [ Warning ] : Request with AID 2000045 and token f19a62515c17f3b7 unverified
+(11/02/2026 19:33:52) [ Warning ] : Request with AID 2000038 and token 8b3ad1e646d42c6c unverified
+(11/03/2026 19:44:41) [ Debug ] : Web server not running, sleeping 1 second.
+(11/03/2026 19:44:47) [ Warning ] : Request with AID 2000013 and token 72585efc972ff7ed unverified
+(11/03/2026 20:22:26) [ Debug ] : Web server not running, sleeping 1 second.
+(11/04/2026 10:52:19) [ Debug ] : Web server not running, sleeping 1 second.
+(11/04/2026 10:54:07) [ Debug ] : Web server not running, sleeping 1 second.
+(11/05/2026 09:54:23) [ Debug ] : Web server not running, sleeping 1 second.
+(11/05/2026 10:43:50) [ Debug ] : Web server not running, sleeping 1 second.
+(11/05/2026 10:46:41) [ Debug ] : Web server not running, sleeping 1 second.
+(11/05/2026 10:48:13) [ Debug ] : Web server not running, sleeping 1 second.
+(11/05/2026 10:50:52) [ Debug ] : Web server not running, sleeping 1 second.
+(11/05/2026 10:52:16) [ Debug ] : Web server not running, sleeping 1 second.
+(11/05/2026 10:52:23) [ Warning ] : Request with AID 2000000 and token e841ac6aafbefb01 unverified
+(11/05/2026 10:57:11) [ Debug ] : Web server not running, sleeping 1 second.
+(11/05/2026 11:03:49) [ Debug ] : Web server not running, sleeping 1 second.
+(11/05/2026 11:04:24) [ Debug ] : Web server not running, sleeping 1 second.
+(11/05/2026 11:27:46) [ Debug ] : Web server not running, sleeping 1 second.
+(11/05/2026 12:04:49) [ Debug ] : Web server not running, sleeping 1 second.
+(11/05/2026 12:59:48) [ Warning ] : Request with AID 2000031 and token 85e46b0f82b77fe8 unverified
+(11/05/2026 12:59:50) [ Warning ] : Request with AID 2000038 and token d44698c64822b5e1 unverified
+(11/05/2026 18:21:40) [ Debug ] : Web server not running, sleeping 1 second.
+(11/06/2026 18:26:41) [ Warning ] : Request with AID 2000000 and token b64c8d75946cb92b unverified
+(11/06/2026 18:33:34) [ Warning ] : Request with AID 2000000 and token b64c8d75946cb92b unverified
+(11/06/2026 18:39:16) [ Warning ] : Request with AID 2000000 and token f22ca541398766e4 unverified
+(11/06/2026 18:49:46) [ Warning ] : Request with AID 2000000 and token afc9753e60602c51 unverified
+(11/06/2026 18:59:56) [ SQL Error ] : DB error - You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1
+(11/06/2026 18:59:56) [ Debug ] : at C:\RO\Server\RO_20250716\Server Siriuz-Ro - Copy\src\web\charconfig_controller.cpp:46 - SELECT `data` FROM `char_configs` WHERE (`account_id` = ? AND `char_id` = ? AND `world_name` = ?) LIMIT 1
+(11/06/2026 19:10:15) [ Debug ] : Web server not running, sleeping 1 second.
+(11/07/2026 14:55:53) [ Warning ] : Request with AID 2000038 and token 294133e044a179e2 unverified
+(11/07/2026 19:31:02) [ Debug ] : Web server not running, sleeping 1 second.
+(11/07/2026 20:06:52) [ Debug ] : Web server not running, sleeping 1 second.
+(11/07/2026 20:08:34) [ Debug ] : Web server not running, sleeping 1 second.
+(11/07/2026 23:35:34) [ Warning ] : Request with AID 2000000 and token 45b9a81a2ec6e08d unverified
+(11/07/2026 23:36:45) [ Warning ] : Request with AID 2000000 and token 45b9a81a2ec6e08d unverified
+(11/07/2026 23:44:16) [ SQL Error ] : DB error - Lost connection to MySQL server during query
+(11/07/2026 23:44:16) [ Debug ] : at C:\RO\Server\RO_20250716\Server Siriuz-Ro - Copy (2)\src\web\charconfig_controller.cpp:46 - SELECT `data` FROM `char_configs` WHERE (`account_id` = ? AND `char_id` = ? AND `world_name` = ?) LIMIT 1
+(11/07/2026 23:51:40) [ Debug ] : Web server not running, sleeping 1 second.
+(11/08/2026 09:02:55) [ Warning ] : Request with AID 2000013 and token 6c5d6d933856d1da unverified
+(11/08/2026 10:22:19) [ Warning ] : Request with AID 2000000 and token 1557db00abbe1ef1 unverified
+(11/08/2026 10:25:26) [ Warning ] : Request with AID 2000000 and token f579d80b40bd1f30 unverified
+(11/08/2026 10:45:19) [ Warning ] : Request with AID 2000000 and token 1a6ae95943c1bba1 unverified
+(11/08/2026 14:11:49) [ Warning ] : Request with AID 2000000 and token 45418e553f99830e unverified
+(11/08/2026 14:20:50) [ Warning ] : Request with AID 2000000 and token 9b116492fc34d5ba unverified
+(11/08/2026 16:00:34) [ Warning ] : Request with AID 2000000 and token e28503c8a3664a6a unverified
+(11/08/2026 16:14:01) [ Warning ] : Request with AID 2000000 and token dbc4841428870d5e unverified
+(11/08/2026 16:21:34) [ Warning ] : Request with AID 2000000 and token 23c42411e16cb578 unverified
+(11/08/2026 17:31:11) [ Warning ] : Request with AID 2000000 and token 274f498661b55cbb unverified
+(11/08/2026 17:34:27) [ Warning ] : Request with AID 2000000 and token 5debd726cbbee2e8 unverified
+(11/08/2026 17:37:08) [ Warning ] : Request with AID 2000000 and token 987f54377ac5f9fb unverified
+(11/08/2026 18:25:29) [ Debug ] : Web server not running, sleeping 1 second.
+(11/08/2026 18:30:44) [ Debug ] : Web server not running, sleeping 1 second.
+(11/08/2026 18:44:04) [ Debug ] : Web server not running, sleeping 1 second.
+(11/09/2026 15:57:07) [ Debug ] : Web server not running, sleeping 1 second.
+(11/09/2026 16:01:54) [ Debug ] : Web server not running, sleeping 1 second.
+(11/09/2026 16:02:41) [ Debug ] : Web server not running, sleeping 1 second.
+(11/10/2026 17:59:56) [ Debug ] : Web server not running, sleeping 1 second.
+(11/10/2026 18:00:10) [ Warning ] : Request with AID 2000000 and token 9eff865635536652 unverified
+(11/10/2026 19:48:08) [ Warning ] : Request with AID 2000031 and token 9d1007c433559852 unverified
+(11/10/2026 20:13:42) [ Warning ] : Request with AID 2000045 and token 0d322fe17078f103 unverified
+(11/11/2026 11:47:53) [ Debug ] : Web server not running, sleeping 1 second.
+(11/11/2026 11:48:39) [ Debug ] : Web server not running, sleeping 1 second.
+(11/11/2026 14:39:56) [ Warning ] : Request with AID 2000044 and token 957eecfa15fa14d0 unverified
+(11/11/2026 14:39:59) [ Warning ] : Request with AID 2000043 and token 3bfc8f2110c2f843 unverified
+(11/11/2026 14:40:02) [ Warning ] : Request with AID 2000045 and token 15599e9718048d07 unverified
+(11/11/2026 14:40:04) [ Warning ] : Request with AID 2000047 and token 41ddd1c182227d8a unverified
+(11/11/2026 20:08:23) [ Warning ] : Request with AID 2000000 and token 7235b6f7998e9411 unverified
+(11/11/2026 20:35:41) [ Warning ] : Request with AID 2000038 and token 32948818402dafd7 unverified
+(11/12/2026 16:25:22) [ Debug ] : Web server not running, sleeping 1 second.
+(11/12/2026 16:28:51) [ Debug ] : Web server not running, sleeping 1 second.
+(11/12/2026 16:36:18) [ Debug ] : Web server not running, sleeping 1 second.
+(11/12/2026 16:56:36) [ Debug ] : Web server not running, sleeping 1 second.
+(11/13/2026 23:24:22) [ SQL Error ] : DB error - Lost connection to MySQL server during query
+(11/13/2026 23:24:22) [ Debug ] : at C:\RO\Server\RO_20250716\Server Siriuz-Ro\src\web\charconfig_controller.cpp:46 - SELECT `data` FROM `char_configs` WHERE (`account_id` = ? AND `char_id` = ? AND `world_name` = ?) LIMIT 1
+(11/14/2026 10:48:53) [ Debug ] : Web server not running, sleeping 1 second.
+(11/14/2026 10:57:08) [ Warning ] : Request with AID 2000000 and token 77e87e3cffb051b7 unverified
+(11/14/2026 10:57:09) [ Warning ] : Request with AID 2000013 and token 83878f806f7fe153 unverified
+(11/14/2026 13:19:30) [ Warning ] : Request with AID 2000044 and token d4b1f1738c2116a7 unverified
+(11/14/2026 13:20:29) [ Warning ] : Request with AID 2000043 and token d9fac3411cfdaeb8 unverified
+(11/15/2026 11:15:42) [ Warning ] : Request with AID 2000031 and token 096fcc032a297f12 unverified
+(11/15/2026 13:58:38) [ Warning ] : Request with AID 2000013 and token 879b296ef2d56be5 unverified
+(11/15/2026 15:02:52) [ Warning ] : Request with AID 2000021 and token 2a4c69c66ce310b9 unverified
+(11/15/2026 15:36:56) [ Warning ] : Request with AID 2000031 and token 4fc674c86f761f27 unverified
+(11/16/2026 20:40:26) [ Warning ] : Request with AID 2000000 and token 983643f388d72ab3 unverified
+(11/16/2026 21:04:52) [ Warning ] : Request with AID 2000000 and token 41829574804c225a unverified
+(11/17/2026 09:45:51) [ Warning ] : Request with AID 2000031 and token 3a50493f44cee1da unverified
+(11/17/2026 12:12:48) [ Debug ] : Web server not running, sleeping 1 second.
+(11/17/2026 12:33:08) [ Debug ] : Web server not running, sleeping 1 second.
+(11/17/2026 12:38:59) [ Debug ] : Web server not running, sleeping 1 second.
+(11/17/2026 12:50:37) [ Debug ] : Web server not running, sleeping 1 second.
+(11/17/2026 12:55:56) [ Debug ] : Web server not running, sleeping 1 second.
+(11/17/2026 12:55:57) [ Warning ] : Request with AID 2000000 and token 59824c1e005e37e9 unverified
+(11/17/2026 14:22:27) [ Debug ] : Web server not running, sleeping 1 second.
+(11/17/2026 14:23:34) [ Debug ] : Web server not running, sleeping 1 second.
+(11/17/2026 14:25:27) [ Debug ] : Web server not running, sleeping 1 second.
+(11/17/2026 14:26:51) [ Debug ] : Web server not running, sleeping 1 second.
+(11/17/2026 14:28:03) [ Debug ] : Web server not running, sleeping 1 second.
+(11/17/2026 14:34:33) [ Debug ] : Web server not running, sleeping 1 second.
+(11/17/2026 14:34:54) [ Debug ] : Web server not running, sleeping 1 second.
+(11/17/2026 14:35:34) [ Debug ] : Web server not running, sleeping 1 second.
+(11/17/2026 15:39:02) [ Warning ] : Request with AID 2000049 and token d1b5f59c7f883485 unverified
+(11/17/2026 15:39:02) [ Warning ] : Request with AID 2000049 and token d1b5f59c7f883485 unverified
+(11/17/2026 15:39:09) [ Warning ] : Request with AID 2000047 and token 4cb45c7529f3ae35 unverified
+(11/17/2026 15:39:11) [ Warning ] : Request with AID 2000043 and token be50947411c378c0 unverified
+(11/17/2026 15:39:11) [ Warning ] : Request with AID 2000043 and token be50947411c378c0 unverified
+(11/19/2026 16:30:55) [ Debug ] : Web server not running, sleeping 1 second.
+(11/19/2026 21:09:48) [ Warning ] : Request with AID 2000043 and token 461bb76d0d5b2fb8 unverified
+(11/19/2026 21:09:53) [ Warning ] : Request with AID 2000049 and token b22bfa668ca7a182 unverified
+(11/19/2026 21:09:54) [ Warning ] : Request with AID 2000044 and token f064b8fbf9597ef8 unverified
+(11/20/2026 20:39:26) [ Warning ] : Request with AID 2000049 and token 9f54a90a58cc1b3f unverified
+(11/21/2026 00:06:14) [ Warning ] : Request with AID 2000000 and token 269e1f9f828d93b6 unverified
+(11/21/2026 11:14:20) [ Warning ] : Request with AID 2000031 and token e95ab6ddd906af16 unverified
+(11/21/2026 13:11:46) [ Debug ] : Web server not running, sleeping 1 second.
+(11/21/2026 13:17:07) [ Debug ] : Web server not running, sleeping 1 second.
+(11/21/2026 13:56:45) [ Warning ] : Request with AID 2000045 and token e0edcb8631438e59 unverified
+(11/21/2026 16:43:47) [ Warning ] : Request with AID 2000013 and token c0dff1c6bc204add unverified
+(11/21/2026 20:25:24) [ Warning ] : Request with AID 2000000 and token 4c4229782f9f6104 unverified
+(11/21/2026 21:41:36) [ SQL Error ] : DB error - Lost connection to MySQL server during query
+(11/21/2026 21:41:36) [ Debug ] : at C:\RO\Server\RO_20250716\Server Siriuz-Ro\src\web\charconfig_controller.cpp:46 - SELECT `data` FROM `char_configs` WHERE (`account_id` = ? AND `char_id` = ? AND `world_name` = ?) LIMIT 1
+(11/21/2026 21:49:07) [ Debug ] : Web server not running, sleeping 1 second.
+(11/21/2026 21:50:03) [ Debug ] : Web server not running, sleeping 1 second.
+(11/22/2026 10:28:02) [ Debug ] : Web server not running, sleeping 1 second.
+(11/22/2026 10:32:54) [ Debug ] : Web server not running, sleeping 1 second.
+(11/23/2026 08:26:24) [ Debug ] : Web server not running, sleeping 1 second.
+(11/23/2026 12:09:14) [ SQL Error ] : DB error - Lost connection to MySQL server during query
+(11/23/2026 12:09:14) [ Debug ] : at C:\RO\Server\RO_20250716\Server Siriuz-Ro\src\web\auth.cpp:42 - SELECT `account_id` FROM `login` WHERE (`account_id` = ? AND `web_auth_token` = ? AND `web_auth_token_enabled` = '1')
+(11/23/2026 12:09:14) [ SQL Error ] : DB error - Lost connection to MySQL server during query
+(11/23/2026 12:09:14) [ Debug ] : at C:\RO\Server\RO_20250716\Server Siriuz-Ro\src\web\charconfig_controller.cpp:46 - SELECT `data` FROM `char_configs` WHERE (`account_id` = ? AND `char_id` = ? AND `world_name` = ?) LIMIT 1
+(11/23/2026 12:16:55) [ Debug ] : Web server not running, sleeping 1 second.
+(11/23/2026 12:40:06) [ Debug ] : Web server not running, sleeping 1 second.
+(11/23/2026 12:51:49) [ Debug ] : Web server not running, sleeping 1 second.
+(11/23/2026 12:57:27) [ Warning ] : Request with AID 2000031 and token 2cf30cac488c2eb7 unverified
+(11/23/2026 16:23:34) [ Warning ] : Request with AID 2000038 and token 02d6bfba254a69f0 unverified
+(11/23/2026 16:23:35) [ Warning ] : Request with AID 2000031 and token a5eaac12bc5aae11 unverified
+(11/24/2026 07:35:59) [ Debug ] : Web server not running, sleeping 1 second.
+(11/24/2026 09:39:26) [ Debug ] : Web server not running, sleeping 1 second.
+(11/25/2026 06:59:46) [ Debug ] : Web server not running, sleeping 1 second.
+(11/25/2026 08:44:09) [ Warning ] : Request with AID 2000043 and token 10b719a619b0b15d unverified
+(11/25/2026 08:44:11) [ Warning ] : Request with AID 2000047 and token 3f91efd9b3a913e6 unverified
+(11/25/2026 08:44:12) [ Warning ] : Request with AID 2000044 and token 464d7b3f7cdd072a unverified
+(11/25/2026 08:44:12) [ Warning ] : Request with AID 2000049 and token 2534ce83b69e8363 unverified
+(11/25/2026 11:16:05) [ Debug ] : Web server not running, sleeping 1 second.
+(11/25/2026 12:02:35) [ Debug ] : Web server not running, sleeping 1 second.
+(11/25/2026 12:41:29) [ Debug ] : Web server not running, sleeping 1 second.
+(11/25/2026 21:52:49) [ Warning ] : Request with AID 2000000 and token e95ecfd0d6116191 unverified
+(11/25/2026 21:52:49) [ Warning ] : Request with AID 2000013 and token a46d2ccdd1c9ff6d unverified
+(11/26/2026 18:37:42) [ Warning ] : Request with AID 2000038 and token 32cf8264bfbd0f20 unverified
+(11/27/2026 16:40:34) [ Debug ] : Web server not running, sleeping 1 second.
+(11/27/2026 21:48:36) [ Warning ] : Request with AID 2000043 and token ff44abf060d9231d unverified
+(11/27/2026 22:51:57) [ SQL Error ] : DB error - Lost connection to MySQL server during query
+(11/27/2026 22:51:57) [ Debug ] : at C:\RO\Server\RO_20250716\Server Siriuz-Ro\src\web\charconfig_controller.cpp:46 - SELECT `data` FROM `char_configs` WHERE (`account_id` = ? AND `char_id` = ? AND `world_name` = ?) LIMIT 1
+(11/27/2026 23:04:46) [ Debug ] : Web server not running, sleeping 1 second.
+(11/27/2026 23:05:38) [ Debug ] : Web server not running, sleeping 1 second.
+(11/27/2026 23:06:24) [ Debug ] : Web server not running, sleeping 1 second.
+(11/29/2026 08:05:40) [ Warning ] : Request with AID 2000031 and token 9256fff6b98ecd90 unverified
+(11/30/2026 12:22:52) [ Debug ] : Web server not running, sleeping 1 second.
+(11/30/2026 12:36:40) [ Debug ] : Web server not running, sleeping 1 second.
+(11/30/2026 12:37:24) [ Debug ] : Web server not running, sleeping 1 second.
+(11/30/2026 13:34:07) [ Debug ] : Web server not running, sleeping 1 second.
+(11/30/2026 13:51:33) [ Debug ] : Web server not running, sleeping 1 second.
+(11/30/2026 21:44:13) [ Warning ] : Request with AID 2000044 and token f23a4e9721d971f2 unverified
+(11/30/2026 21:44:15) [ Warning ] : Request with AID 2000043 and token 01600007b6086cd6 unverified
+(11/30/2026 21:44:16) [ Warning ] : Request with AID 2000049 and token 60f74d074e9f9408 unverified
+(11/30/2026 21:44:19) [ Warning ] : Request with AID 2000047 and token a6e59bc853d3892a unverified
+(11/30/2026 21:44:19) [ Warning ] : Request with AID 2000051 and token 0a8ae5c715a05bc3 unverified
+(11/30/2026 21:44:20) [ Warning ] : Request with AID 2000051 and token 0a8ae5c715a05bc3 unverified
+(12/01/2026 18:44:54) [ Warning ] : Request with AID 2000000 and token 37538621e273f17e unverified
+(12/01/2026 18:57:07) [ Warning ] : Request with AID 2000000 and token ddc6d59ab4fd81bb unverified
+(12/01/2026 19:11:42) [ Warning ] : Request with AID 2000000 and token ddc6d59ab4fd81bb unverified
+(12/01/2026 19:16:14) [ Warning ] : Request with AID 2000000 and token 4e3a89eb7bda1643 unverified
+(12/01/2026 19:26:10) [ Warning ] : Request with AID 2000000 and token 46e6aa1ebad920d5 unverified
+(12/01/2026 19:27:14) [ Warning ] : Request with AID 2000000 and token 46e6aa1ebad920d5 unverified
+(12/01/2026 19:30:14) [ Warning ] : Request with AID 2000000 and token 1ab5602f64078521 unverified
+(12/01/2026 19:30:32) [ Warning ] : Request with AID 2000000 and token 1ab5602f64078521 unverified
+(12/01/2026 19:32:22) [ Warning ] : Request with AID 2000000 and token 1ab5602f64078521 unverified
+(12/01/2026 19:36:11) [ Warning ] : Request with AID 2000000 and token 1ab5602f64078521 unverified
+(12/01/2026 19:36:44) [ Warning ] : Request with AID 2000000 and token 46fb0debf44dd39b unverified
+(12/01/2026 19:40:19) [ Warning ] : Request with AID 2000000 and token 3bd766ed0b77a536 unverified
+(12/01/2026 19:41:10) [ Warning ] : Request with AID 2000000 and token 3bd766ed0b77a536 unverified
+(12/01/2026 19:41:23) [ Warning ] : Request with AID 2000000 and token 3bd766ed0b77a536 unverified
+(12/01/2026 19:44:36) [ Warning ] : Request with AID 2000000 and token 874876a2a96789c8 unverified
+(12/01/2026 19:44:51) [ Warning ] : Request with AID 2000000 and token 874876a2a96789c8 unverified
+(12/01/2026 19:45:12) [ Warning ] : Request with AID 2000000 and token 874876a2a96789c8 unverified
+(12/01/2026 19:47:52) [ Warning ] : Request with AID 2000000 and token 55cf97d4e4f6bef6 unverified
+(12/01/2026 19:47:53) [ Warning ] : Request with AID 2000000 and token 55cf97d4e4f6bef6 unverified
+(12/01/2026 19:47:54) [ Warning ] : Request with AID 2000000 and token 55cf97d4e4f6bef6 unverified
+(12/01/2026 19:47:55) [ Warning ] : Request with AID 2000000 and token 55cf97d4e4f6bef6 unverified
+(12/01/2026 19:48:23) [ Warning ] : Request with AID 2000000 and token 55cf97d4e4f6bef6 unverified
+(12/01/2026 19:48:46) [ Warning ] : Request with AID 2000000 and token 55cf97d4e4f6bef6 unverified
+(12/01/2026 19:51:30) [ Warning ] : Request with AID 2000000 and token 525b5a92901b3201 unverified
+(12/01/2026 19:51:31) [ Warning ] : Request with AID 2000000 and token 525b5a92901b3201 unverified
+(12/01/2026 19:51:32) [ Warning ] : Request with AID 2000000 and token 525b5a92901b3201 unverified
+(12/01/2026 19:51:33) [ Warning ] : Request with AID 2000000 and token 525b5a92901b3201 unverified
+(12/01/2026 19:51:33) [ Warning ] : Request with AID 2000000 and token 525b5a92901b3201 unverified
+(12/01/2026 19:52:03) [ Warning ] : Request with AID 2000000 and token 525b5a92901b3201 unverified
+(12/01/2026 20:06:37) [ Warning ] : Request with AID 2000000 and token 4593d82008b86481 unverified
+(12/01/2026 20:08:14) [ Warning ] : Request with AID 2000000 and token 4593d82008b86481 unverified
+(12/01/2026 20:08:38) [ Warning ] : Request with AID 2000000 and token 4593d82008b86481 unverified
+(12/01/2026 20:11:24) [ Warning ] : Request with AID 2000000 and token 1c92e239d6db1895 unverified
+(12/01/2026 20:11:25) [ Warning ] : Request with AID 2000000 and token 1c92e239d6db1895 unverified
+(12/01/2026 20:11:28) [ Warning ] : Request with AID 2000000 and token 1c92e239d6db1895 unverified
+(12/01/2026 20:11:46) [ Warning ] : Request with AID 2000000 and token 1c92e239d6db1895 unverified
+(12/01/2026 20:23:05) [ Warning ] : Request with AID 2000000 and token a4053cdae127db21 unverified
+(12/01/2026 20:23:15) [ Warning ] : Request with AID 2000000 and token a4053cdae127db21 unverified
+(12/01/2026 20:23:17) [ Warning ] : Request with AID 2000000 and token a4053cdae127db21 unverified
+(12/01/2026 20:23:18) [ Warning ] : Request with AID 2000000 and token a4053cdae127db21 unverified
+(12/01/2026 20:23:19) [ Warning ] : Request with AID 2000000 and token a4053cdae127db21 unverified
+(12/01/2026 20:23:19) [ Warning ] : Request with AID 2000000 and token a4053cdae127db21 unverified
+(12/01/2026 20:23:30) [ Warning ] : Request with AID 2000000 and token a4053cdae127db21 unverified
+(12/01/2026 20:23:32) [ Warning ] : Request with AID 2000000 and token a4053cdae127db21 unverified
+(12/01/2026 20:23:32) [ Warning ] : Request with AID 2000000 and token a4053cdae127db21 unverified
+(12/01/2026 20:24:22) [ Warning ] : Request with AID 2000000 and token a4053cdae127db21 unverified
+(12/01/2026 20:24:23) [ Warning ] : Request with AID 2000000 and token a4053cdae127db21 unverified
+(12/01/2026 20:24:24) [ Warning ] : Request with AID 2000000 and token a4053cdae127db21 unverified
+(12/01/2026 20:24:25) [ Warning ] : Request with AID 2000000 and token a4053cdae127db21 unverified
+(12/01/2026 20:24:25) [ Warning ] : Request with AID 2000000 and token a4053cdae127db21 unverified
+(12/01/2026 20:24:57) [ Warning ] : Request with AID 2000000 and token a4053cdae127db21 unverified
+(12/01/2026 20:47:42) [ Warning ] : Request with AID 2000000 and token d390205bd7ecbd9f unverified
+(12/01/2026 21:30:13) [ Warning ] : Request with AID 2000000 and token 57ab85ad7e2fedd5 unverified
+(12/01/2026 21:39:11) [ Warning ] : Request with AID 2000000 and token 57ab85ad7e2fedd5 unverified
+(12/01/2026 21:39:12) [ Warning ] : Request with AID 2000000 and token 57ab85ad7e2fedd5 unverified
+(12/01/2026 21:47:59) [ Warning ] : Request with AID 2000000 and token 2cc1175e34574155 unverified
+(12/01/2026 21:56:46) [ Warning ] : Request with AID 2000000 and token 1bf2b8f7bab2cbec unverified
+(12/01/2026 22:00:36) [ Warning ] : Request with AID 2000000 and token 7167ca4a6ae65feb unverified
+(12/01/2026 22:10:55) [ Warning ] : Request with AID 2000000 and token ee636a857a9b2907 unverified
+(12/01/2026 22:10:55) [ Warning ] : Request with AID 2000000 and token ee636a857a9b2907 unverified
+(12/01/2026 22:12:57) [ Warning ] : Request with AID 2000049 and token ed21da54a0fd4a8d unverified
+(12/01/2026 22:13:37) [ Warning ] : Request with AID 2000050 and token 1cdc5632462cfc3a unverified
+(12/01/2026 22:32:24) [ Warning ] : Request with AID 2000000 and token fdfdb3c17759a3c5 unverified
+(12/01/2026 22:40:51) [ SQL Error ] : DB error - You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'J' at line 1
+(12/01/2026 22:40:51) [ Debug ] : at C:\RO\Server\RO_20250716\Server Siriuz-Ro\src\web\charconfig_controller.cpp:46 - SELECT `data` FROM `char_configs` WHERE (`account_id` = ? AND `char_id` = ? AND `world_name` = ?) LIMIT 1
+(12/01/2026 22:40:51) [ SQL Error ] : DB error - Lost connection to MySQL server during query
+(12/01/2026 22:40:51) [ Debug ] : at C:\RO\Server\RO_20250716\Server Siriuz-Ro\src\web\charconfig_controller.cpp:46 - SELECT `data` FROM `char_configs` WHERE (`account_id` = ? AND `char_id` = ? AND `world_name` = ?) LIMIT 1
+(12/01/2026 22:55:35) [ Debug ] : Web server not running, sleeping 1 second.
+(12/02/2026 11:48:49) [ SQL Error ] : DB error - Lost connection to MySQL server during query
+(12/02/2026 11:48:49) [ Debug ] : at C:\RO\Server\RO_20250716\Server Siriuz-Ro\src\web\charconfig_controller.cpp:46 - SELECT `data` FROM `char_configs` WHERE (`account_id` = ? AND `char_id` = ? AND `world_name` = ?) LIMIT 1
+(12/02/2026 12:04:08) [ Debug ] : Web server not running, sleeping 1 second.
+(12/02/2026 12:32:17) [ Warning ] : Request with AID 2000047 and token 4e7e697f3de90b98 unverified
+(12/02/2026 12:32:18) [ Warning ] : Request with AID 2000050 and token fac1779cc263c017 unverified
+(12/02/2026 12:32:19) [ Warning ] : Request with AID 2000051 and token e5e9249d76e3c6ba unverified
+(12/02/2026 12:32:19) [ Warning ] : Request with AID 2000051 and token e5e9249d76e3c6ba unverified
+(12/02/2026 12:32:20) [ Warning ] : Request with AID 2000052 and token 2cfeece05314cae1 unverified
+(12/02/2026 12:32:21) [ Warning ] : Request with AID 2000043 and token fb5e4b540e485aa6 unverified
+(12/02/2026 12:32:21) [ Warning ] : Request with AID 2000043 and token fb5e4b540e485aa6 unverified
+(12/02/2026 12:32:22) [ Warning ] : Request with AID 2000044 and token 5b574eb9089710ea unverified
+(12/02/2026 16:47:26) [ SQL Error ] : DB error - Lost connection to MySQL server during query
+(12/02/2026 16:47:26) [ Debug ] : at C:\RO\Server\RO_20250716\Server Siriuz-Ro\src\web\auth.cpp:42 - SELECT `account_id` FROM `login` WHERE (`account_id` = ? AND `web_auth_token` = ? AND `web_auth_token_enabled` = '1')
+(12/02/2026 16:47:26) [ SQL Error ] : DB error - Lost connection to MySQL server during query
+(12/02/2026 16:47:26) [ Debug ] : at C:\RO\Server\RO_20250716\Server Siriuz-Ro\src\web\auth.cpp:42 - SELECT `account_id` FROM `login` WHERE (`account_id` = ? AND `web_auth_token` = ? AND `web_auth_token_enabled` = '1')
+(12/02/2026 16:47:26) [ SQL Error ] : DB error - You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'u' at line 1
+(12/02/2026 16:47:26) [ Debug ] : at C:\RO\Server\RO_20250716\Server Siriuz-Ro\src\web\charconfig_controller.cpp:46 - SELECT `data` FROM `char_configs` WHERE (`account_id` = ? AND `char_id` = ? AND `world_name` = ?) LIMIT 1
+(12/02/2026 16:55:03) [ Debug ] : Web server not running, sleeping 1 second.
+(12/02/2026 17:22:50) [ Debug ] : Web server not running, sleeping 1 second.
+(12/02/2026 17:32:29) [ Debug ] : Web server not running, sleeping 1 second.
+(12/02/2026 19:04:16) [ Warning ] : Request with AID 2000000 and token 9d271ad542779dba unverified
+(12/02/2026 19:07:18) [ Warning ] : Request with AID 2000000 and token 9d271ad542779dba unverified
+(12/02/2026 19:07:28) [ Warning ] : Request with AID 2000000 and token 9d271ad542779dba unverified
+(12/02/2026 19:08:34) [ Warning ] : Request with AID 2000000 and token 9d271ad542779dba unverified
+(12/02/2026 19:09:36) [ Warning ] : Request with AID 2000000 and token 9d271ad542779dba unverified
+(12/02/2026 19:12:06) [ Warning ] : Request with AID 2000000 and token b6d0ffe9c8190b94 unverified
+(12/02/2026 19:14:10) [ Warning ] : Request with AID 2000000 and token 5e6f1d27fbf1d574 unverified
+(12/02/2026 19:17:30) [ Warning ] : Request with AID 2000000 and token ff10be4eded450dc unverified
+(12/02/2026 20:13:29) [ Warning ] : Request with AID 2000000 and token 5117a0a6fba4935c unverified
+(12/02/2026 20:17:45) [ Warning ] : Request with AID 2000000 and token e3ea7bc941e8ec44 unverified
+(12/02/2026 21:34:05) [ Warning ] : Request with AID 2000000 and token 9a32d12ae4a9aa76 unverified
+(12/02/2026 21:42:11) [ Warning ] : Request with AID 2000000 and token 2dc17a65527f8f16 unverified
+(12/02/2026 22:56:25) [ Warning ] : Request with AID 2000000 and token af5c8c49c6c9e708 unverified
+(12/02/2026 23:00:19) [ Warning ] : Request with AID 2000000 and token 5e5aa03d62761903 unverified
+(12/02/2026 23:04:24) [ Warning ] : Request with AID 2000000 and token 5299c64951be17b0 unverified
+(12/02/2026 23:16:04) [ Warning ] : Request with AID 2000000 and token 61a5795aebef9764 unverified
+(12/02/2026 23:18:57) [ Warning ] : Request with AID 2000000 and token 3d9f3cdb95a17715 unverified
+(12/02/2026 23:22:01) [ Warning ] : Request with AID 2000000 and token 46f88c9c29eda9f8 unverified
+(12/02/2026 23:29:31) [ Warning ] : Request with AID 2000000 and token 9fe751219be6decc unverified
+(12/02/2026 23:29:36) [ Warning ] : Request with AID 2000000 and token 9fe751219be6decc unverified
+(12/02/2026 23:29:46) [ Warning ] : Request with AID 2000000 and token 9fe751219be6decc unverified
+(12/02/2026 23:30:15) [ Warning ] : Request with AID 2000000 and token 9fe751219be6decc unverified
+(12/02/2026 23:39:28) [ Debug ] : Web server not running, sleeping 1 second.
+(12/02/2026 23:50:08) [ Debug ] : Web server not running, sleeping 1 second.
+(12/03/2026 16:55:56) [ Warning ] : Request with AID 2000038 and token dcedb7c29a19b287 unverified

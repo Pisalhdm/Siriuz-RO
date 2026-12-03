@@ -1,0 +1,415 @@
+// ======================================================
+// Central Quest Manager (Stable & High Performance)
+// ======================================================
+
+prt_mk,179,125,4	script	Quest Manager	10515,{                                                                                       /////
+
+    mes "สวัสดีนักเดินทาง ข้ามีภารกิจล่ามอนเตอร์หลายอย่างให้เลือก";
+    mes "วันนี้ท่านต้องการสำรวจพื้นที่ใด";
+    next;
+
+    .@s = select("- Nifflheim Dungeon F1:- Rudus Dungeon F4:- Abandoned Lab Amicitia F1:- Thanatos Tower 11:- Thanatos Tower 12:- Abyss Lake F4:- Snake God's Root F1&F2:- Snake God's Root F3:- Issgard Snake God F1&F2:- Issgard Pit F1:- Issgard Pit F2:- Cancel");
+
+    if (.@s == 1) callsub OnStartQuest, "nif_dun01";
+    if (.@s == 2) callsub OnStartQuest, "sp_rudus4";
+    if (.@s == 3) callsub OnStartQuest, "amicitia1";
+    if (.@s == 4) callsub OnStartQuest, "tha_t11";
+    if (.@s == 5) callsub OnStartQuest, "tha_t12";
+    if (.@s == 6) callsub OnStartQuest, "abyss_04";
+    if (.@s == 7) callsub OnStartQuest, "jor_root1_2";
+    if (.@s == 8) callsub OnStartQuest, "jor_root3";
+    if (.@s == 9) callsub OnStartQuest, "jor_dun1_2";
+    if (.@s == 10) callsub OnStartQuest, "jor_ab01";
+    if (.@s == 11) callsub OnStartQuest, "jor_ab02";
+    close;
+
+OnStartQuest:
+    .@q_key$ = getarg(0);
+
+    // ดึงค่า Config จาก OnInit                                                                                                             /////
+	if (BaseLevel < 200 || BaseLevel > 275) {
+        mes "ขออภัย แต่ภารกิจเหล่านี้มีไว้สำหรับนักเดินทาง";
+        mes "ที่มีเลเวล^FF0000 200 - 275 ^000000เท่านั้น";
+        mes "เลเวลตอนนี้ของท่านคือ ^0000FF" + BaseLevel + "^000000";
+        return; // ใช้ return เพื่อกลับไปหน้าเมนูหลัก หรือใช้ close เพื่อปิดเลย
+    }
+    if (.@q_key$ == "nif_dun01") {
+        .q_name$ = "Nifflheim Dungeon f1";
+        .var_p$ = "nif_dun01";
+        .cd_var$ = "q_cd_nif_dun01";
+        copyarray .m_id[0], .nif_id[0], 4;
+        copyarray .m_qty[0], .nif_qty[0], 4;
+        copyarray .m_name$[0], .nif_name$[0], 4;
+        .r_id = 25503;  // ID ไอเทมรางวัล
+        .r_qty = 100;   // จำนวน
+        .r_base_exp = 100000000; .r_job_exp = 40000000;
+    } 
+    else if (.@q_key$ == "sp_rudus4") {
+        .q_name$ = "Rudus Dungeon f4";
+        .var_p$ = "sp_rudus4";
+        .cd_var$ = "q_cd_sp_rudus4";
+        copyarray .m_id[0], .rud_id[0], 4;
+        copyarray .m_qty[0], .rud_qty[0], 4;
+        copyarray .m_name$[0], .rud_name$[0], 4;
+        .r_id = 25503;  // ID ไอเทมรางวัล
+        .r_qty = 100;   // จำนวน
+        .r_base_exp = 100000000; .r_job_exp = 40000000;
+    }
+    else if (.@q_key$ == "amicitia1") {
+        .q_name$ = "Abandoned Lab Amicitia f1";
+        .var_p$ = "amicitia1";
+        .cd_var$ = "q_cd_sp_amicitia1";
+        copyarray .m_id[0], .amicitia1_id[0], 4;
+        copyarray .m_qty[0], .amicitia1_qty[0], 4;
+        copyarray .m_name$[0], .amicitia1_name$[0], 4;
+        .r_id = 25503;  // ID ไอเทมรางวัล
+        .r_qty = 100;   // จำนวน
+        .r_base_exp = 120000000; .r_job_exp = 60000000;
+    }
+    else if (.@q_key$ == "tha_t11") {
+        .q_name$ = "Thanatos Tower 11";
+        .var_p$ = "tha_t11";
+        .cd_var$ = "q_cd_tha_t11";
+        copyarray .m_id[0], .tha_t11_id[0], 4;
+        copyarray .m_qty[0], .tha_t11_qty[0], 4;
+        copyarray .m_name$[0], .tha_t11_name$[0], 4;
+        .r_id = 25503;  // ID ไอเทมรางวัล
+        .r_qty = 100;   // จำนวน
+        .r_base_exp = 50000000; .r_job_exp = 20000000;
+    }
+    else if (.@q_key$ == "tha_t12") {
+        .q_name$ = "Thanatos Tower 12";
+        .var_p$ = "tha_t12";
+        .cd_var$ = "q_cd_tha_t12";
+        copyarray .m_id[0], .tha_t12_id[0], 4;
+        copyarray .m_qty[0], .tha_t12_qty[0], 4;
+        copyarray .m_name$[0], .tha_t12_name$[0], 4;
+        .r_id = 25503;  // ID ไอเทมรางวัล
+        .r_qty = 100;   // จำนวน
+        .r_base_exp = 50000000; .r_job_exp = 20000000;
+    }
+    else if (.@q_key$ == "abyss_04") {
+        .q_name$ = "Abyss Lake f4";
+        .var_p$ = "abyss_04";
+        .cd_var$ = "q_cd_abyss_04";
+        copyarray .m_id[0], .abyss_04_id[0], 4;
+        copyarray .m_qty[0], .abyss_04_qty[0], 4;
+        copyarray .m_name$[0], .abyss_04_name$[0], 4;
+        .r_id = 25503;  // ID ไอเทมรางวัล
+        .r_qty = 100;   // จำนวน
+        .r_base_exp = 50000000; .r_job_exp = 20000000;
+    }
+    else if (.@q_key$ == "jor_root1_2") {
+        .q_name$ = "Snake God's Root F1&F2";
+        .var_p$ = "jor_root1_2";
+        .cd_var$ = "q_cd_jor_root1_2";
+        copyarray .m_id[0], .jor_root1_2_id[0], 4;
+        copyarray .m_qty[0], .jor_root1_2_qty[0], 4;
+        copyarray .m_name$[0], .jor_root1_2_name$[0], 4;
+        .r_id = 25503;  // ID ไอเทมรางวัล
+        .r_qty = 100;   // จำนวน
+        .r_base_exp = 100000000; .r_job_exp = 60000000;
+    }
+    else if (.@q_key$ == "jor_root3") {
+        .q_name$ = "Snake God's Root F1&F2";
+        .var_p$ = "jor_root3";
+        .cd_var$ = "q_cd_jor_root3";
+        copyarray .m_id[0], .jor_root3_id[0], 2;
+        copyarray .m_qty[0], .jor_root3_qty[0], 2;
+        copyarray .m_name$[0], .jor_root3_name$[0], 2;
+        .r_id = 25503;  // ID ไอเทมรางวัล
+        .r_qty = 100;   // จำนวน
+        .r_base_exp = 240000000; .r_job_exp = 120000000;
+    }
+    else if (.@q_key$ == "jor_dun1_2") {
+        .q_name$ = "Warmth of the Snake God F1&F2";
+        .var_p$ = "jor_dun1_2";
+        .cd_var$ = "q_cd_jor_dun1_2";
+        copyarray .m_id[0], .jor_dun1_2_id[0], 4;
+        copyarray .m_qty[0], .jor_dun1_2_qty[0], 4;
+        copyarray .m_name$[0], .jor_dun1_2_name$[0], 4;
+        .r_id = 25503;  // ID ไอเทมรางวัล
+        .r_qty = 100;   // จำนวน
+        .r_base_exp = 50000000; .r_job_exp = 40000000;
+    }
+    else if (.@q_key$ == "jor_ab01") {
+        .q_name$ = "Abandoned Pit F1";
+        .var_p$ = "jor_ab01";
+        .cd_var$ = "q_cd_jor_ab01";
+        copyarray .m_id[0], .jor_ab01_id[0], 4;
+        copyarray .m_qty[0], .jor_ab01_qty[0], 4;
+        copyarray .m_name$[0], .jor_ab01_name$[0], 4;
+        .r_id = 25503;  // ID ไอเทมรางวัล
+        .r_qty = 100;   // จำนวน
+        .r_base_exp = 120000000; .r_job_exp = 60000000;
+    }
+    else if (.@q_key$ == "jor_ab02") {
+        .q_name$ = "Abandoned Pit F2";
+        .var_p$ = "jor_ab02";
+        .cd_var$ = "q_cd_jor_ab02";
+        copyarray .m_id[0], .jor_ab02_id[0], 4;
+        copyarray .m_qty[0], .jor_ab02_qty[0], 4;
+        copyarray .m_name$[0], .jor_ab02_name$[0], 4;
+        .r_id = 25503;  // ID ไอเทมรางวัล
+        .r_qty = 100;   // จำนวน
+        .r_base_exp = 240000000; .r_job_exp = 120000000;
+    }
+
+    if (getd(.cd_var$) > gettimetick(2)) {
+        .@left = getd(.cd_var$) - gettimetick(2);
+        mes "[" + .q_name$ + "]";
+        mes "ท่านสามารถรับภารกิจนี้ได้อีกครั้งในเวลา ^FF0000" + (.@left / 3600) + "ชั่วโมง " + ((.@left % 3600) / 60) + "นาที^000000";
+        return;
+    }
+
+    .@complete_count = 0;
+    for(.@i=0; .@i < getarraysize(.m_id); .@i++) {
+        if (getd(.var_p$+"_kill_"+(.@i+1)) >= .m_qty[.@i]) .@complete_count++;
+    }
+
+    if (getd(.var_p$+"_active") == 1 && .@complete_count == getarraysize(.m_id)) {
+        mes "^00FF00ภารกิจเสร็จสมบูรณ์^000000";
+        next;
+        getitem .r_id, .r_qty;
+        getexp .r_base_exp, .r_job_exp;
+        for(.@i=0; .@i < getarraysize(.m_id); .@i++) { setd .var_p$+"_kill_"+(.@i+1), 0; }
+        setd .var_p$+"_active", 0;
+        setd .cd_var$, gettimetick(2) + 72000;
+        specialeffect2 EF_ANGELUS;
+        mes "ข้าส่งมอบรางวัลให้ท่านเรียบร้อย แล้วพบกันใหม่พรุ่งนี้";
+        return;
+    }
+
+    if (getd(.var_p$+"_active") == 1) {
+        mes "ภารกิจของท่านคือล่ามอนเตอร์";
+        for(.@i=0; .@i < getarraysize(.m_id); .@i++) {
+		mes "- " + .m_name$[.@i] + ": [^FF0000" + getd(.var_p$+"_kill_"+(.@i+1)) + "/" + .m_qty[.@i]+ "^000000] ตัว";
+        }
+    } else {
+        mes "ภารกิจล่ามอนเตอร์ใน ^0000FF" + .q_name$ + "^000000";
+        mes "---------------- รายชื่่อมอนเตอร์ ----------------";
+        for(.@i=0; .@i < getarraysize(.m_id); .@i++) { 
+            mes "- " + .m_name$[.@i] + " [^FF0000" + .m_qty[.@i] + "^000000] ตัว"; 
+        }
+        mes "---------------------- รางวัล ---------------------";
+        mes "^3b50ce<<ITEM>" + getitemname(.r_id) + "<INFO>" + .r_id + "</INFO></ITEM>>^000000 ^0000FF" + .r_qty + "^000000 ชิ้น";
+        mes "Base EXP: ^0000FF" + F_InsertComma(.r_base_exp) + "^000000";
+        mes "Job EXP: ^0000FF" + F_InsertComma(.r_job_exp) + "^000000";
+        next;
+        if (select("รับภารกิจ:ยกเลิก") == 1) {
+            setd .var_p$+"_active", 1;
+            mes "ขอให้โชคดีนะ นักเดินทาง! ข้าจะรอการกลับมาของท่าน";
+        }
+    }
+    return;
+
+
+OnInit:
+    // โหลดข้อมูลเข้าตัวแปร NPC ไว้ล่วงหน้า (แก้ปัญหา Array ไม่นับเลข)                                                                                   /////
+    setarray .nif_id[0], 20938, 20939, 20937, 20935;
+    setarray .nif_qty[0], 100, 100, 100, 100;
+    setarray .nif_name$[0], "Ghost Cube", "Lude Gal", "Brutal Murderer", "Gan Ceann";
+
+    setarray .rud_id[0], 20931, 20932, 20930, 20929;
+    setarray .rud_qty[0], 100, 100, 100, 100;
+    setarray .rud_name$[0], "Plagarion", "Deadre", "Dolorian", "Giant Caput";
+	
+    setarray .amicitia1_id[0], 20924, 20925, 20926, 20927;
+    setarray .amicitia1_qty[0], 100, 100, 100, 100;
+    setarray .amicitia1_name$[0], "Amitera", "Litus", "Fillia", "Vanilaqus";
+
+    setarray .tha_t11_id[0], 20773, 20845, 20774, 20844;
+    setarray .tha_t11_qty[0], 100, 100, 100, 100;
+    setarray .tha_t11_name$[0], "Empathizer", "Smile Giver", "Happiness Giver", "Pray Giver";
+
+    setarray .tha_t12_id[0], 20776, 20778, 20775, 20777;
+    setarray .tha_t12_qty[0], 100, 100, 100, 100;
+    setarray .tha_t12_name$[0], "Horror of Thanatos", "Regret of Thanatos", "Anger of Thanatos", "Resentment of Thanatos";
+
+    setarray .abyss_04_id[0], 20614, 20615, 20616, 20617;
+    setarray .abyss_04_qty[0], 100, 100, 100, 100;
+    setarray .abyss_04_name$[0], "Black Acidus", "Silver Acidus", "Bone Ferus", "Bone Acidus";
+
+    setarray .jor_root1_2_id[0], 21985, 21986, 21987, 21988;
+    setarray .jor_root1_2_qty[0], 100, 100, 100, 100;
+    setarray .jor_root1_2_name$[0], "Superior Rgan Warlock", "Superior Rgan Healer", "Jormungandr Warlock", "Jormungandr Bishop";
+
+    setarray .jor_root3_id[0], 21970, 21990;
+    setarray .jor_root3_qty[0], 200, 200;
+    setarray .jor_root3_name$[0], "Melibe Slug", "Jormungandr Cleaner";
+
+    setarray .jor_dun1_2_id[0], 21526, 21527, 21528, 21529;
+    setarray .jor_dun1_2_qty[0], 125, 125, 125, 25;
+    setarray .jor_dun1_2_name$[0], "Primitive Rgan", "Lowest Rgan", "Junior Rgan", "Intermediate Rgan";
+
+    setarray .jor_ab01_id[0], 21540, 21541, 21538, 21543;
+    setarray .jor_ab01_qty[0], 100, 100, 100, 100;
+    setarray .jor_ab01_name$[0], "Cave Calmaring", "Cave Flower", "Discarded Primitive Rgan", "Hallucigenia Baby";
+
+    setarray .jor_ab02_id[0], 21544, 21542, 21539, 21545;
+    setarray .jor_ab02_qty[0], 100, 100, 100, 100;
+    setarray .jor_ab02_name$[0], "One Eye Dollocaris", "Hallucigenia", "Discarded Intermediate Rgan", "Two Eyes Dollocaris";
+
+    delwaitingroom; 
+    waitingroom "ภารกิจประจำวัน Lv200+",0;
+    end;
+
+OnNPCKillEvent:                                                                                                                           /////
+    // ระบบเช็คฆ่ามอนสเตอร์
+    if (getd("nif_dun01_active") == 1) {
+        for(.@i=0; .@i < 4; .@i++) {
+            if (killedrid == .nif_id[.@i]) {
+                .@v$ = "nif_dun01_kill_" + (.@i+1);
+                if (getd(.@v$) < .nif_qty[.@i]) {
+                    setd .@v$, getd(.@v$) + 1;
+                    dispbottom "Quest [" + .nif_name$[.@i] + "]: " + getd(.@v$) + "/" + .nif_qty[.@i];
+                    if (getd("nif_dun01_kill_1") >= .nif_qty[0] && getd("nif_dun01_kill_2") >= .nif_qty[1] && getd("nif_dun01_kill_3") >= .nif_qty[2] && getd("nif_dun01_kill_4") >= .nif_qty[3])
+                        dispbottom "Quest: Nifflheim Completed!";
+                }
+                end;
+            }
+        }
+    }
+    if (getd("sp_rudus4_active") == 1) {
+        for(.@i=0; .@i < 5; .@i++) {
+            if (killedrid == .rud_id[.@i]) {
+                .@v$ = "sp_rudus4_kill_" + (.@i+1);
+                if (getd(.@v$) < .rud_qty[.@i]) {
+                    setd .@v$, getd(.@v$) + 1;
+                    dispbottom "Quest [" + .rud_name$[.@i] + "]: " + getd(.@v$) + "/" + .rud_qty[.@i];
+                    if (getd("sp_rudus4_kill_1") >= .rud_qty[0] && getd("sp_rudus4_kill_2") >= .rud_qty[1] && getd("sp_rudus4_kill_3") >= .rud_qty[2] && getd("sp_rudus4_kill_4") >= .rud_qty[3])
+                        dispbottom "Quest: Rudus Completed!";
+                }
+                end;
+            }
+        }
+    }
+    if (getd("amicitia1_active") == 1) {
+        for(.@i=0; .@i < 5; .@i++) {
+            if (killedrid == .amicitia1_id[.@i]) {
+                .@v$ = "amicitia1_kill_" + (.@i+1);
+                if (getd(.@v$) < .amicitia1_qty[.@i]) {
+                    setd .@v$, getd(.@v$) + 1;
+                    dispbottom "Quest [" + .amicitia1_name$[.@i] + "]: " + getd(.@v$) + "/" + .amicitia1_qty[.@i];
+                    if (getd("amicitia1_kill_1") >= .amicitia1_qty[0] && getd("amicitia1_kill_2") >= .amicitia1_qty[1] && getd("amicitia1_kill_3") >= .amicitia1_qty[2] && getd("amicitia1_kill_4") >= .amicitia1_qty[3])
+                        dispbottom "Quest: Abandoned Lab Amicitia Completed!";
+                }
+                end;
+            }
+        }
+    }
+    if (getd("tha_t11_active") == 1) {
+        for(.@i=0; .@i < 5; .@i++) {
+            if (killedrid == .tha_t11_id[.@i]) {
+                .@v$ = "tha_t11_kill_" + (.@i+1);
+                if (getd(.@v$) < .tha_t11_qty[.@i]) {
+                    setd .@v$, getd(.@v$) + 1;
+                    dispbottom "Quest [" + .tha_t11_name$[.@i] + "]: " + getd(.@v$) + "/" + .tha_t11_qty[.@i];
+                    if (getd("tha_t11_kill_1") >= .tha_t11_qty[0] && getd("tha_t11_kill_2") >= .tha_t11_qty[1] && getd("tha_t11_kill_3") >= .tha_t11_qty[2] && getd("tha_t11_kill_4") >= .tha_t11_qty[3])
+                        dispbottom "Quest: Thanatos Tower 11 Completed!";
+                }
+                end;
+            }
+        }
+    }
+    if (getd("tha_t12_active") == 1) {
+        for(.@i=0; .@i < 5; .@i++) {
+            if (killedrid == .tha_t12_id[.@i]) {
+                .@v$ = "tha_t12_kill_" + (.@i+1);
+                if (getd(.@v$) < .tha_t12_qty[.@i]) {
+                    setd .@v$, getd(.@v$) + 1;
+                    dispbottom "Quest [" + .tha_t12_name$[.@i] + "]: " + getd(.@v$) + "/" + .tha_t12_qty[.@i];
+                    if (getd("tha_t12_kill_1") >= .tha_t12_qty[0] && getd("tha_t12_kill_2") >= .tha_t12_qty[1] && getd("tha_t12_kill_3") >= .tha_t12_qty[2] && getd("tha_t12_kill_4") >= .tha_t12_qty[3])
+                        dispbottom "Quest: Thanatos Tower 12 Completed!";
+                }
+                end;
+            }
+        }
+    }
+    if (getd("abyss_04_active") == 1) {
+        for(.@i=0; .@i < 5; .@i++) {
+            if (killedrid == .abyss_04_id[.@i]) {
+                .@v$ = "abyss_04_kill_" + (.@i+1);
+                if (getd(.@v$) < .abyss_04_qty[.@i]) {
+                    setd .@v$, getd(.@v$) + 1;
+                    dispbottom "Quest [" + .abyss_04_name$[.@i] + "]: " + getd(.@v$) + "/" + .abyss_04_qty[.@i];
+                    if (getd("abyss_04_kill_1") >= .abyss_04_qty[0] && getd("abyss_04_kill_2") >= .abyss_04_qty[1] && getd("abyss_04_kill_3") >= .abyss_04_qty[2] && getd("abyss_04_kill_4") >= .abyss_04_qty[3])
+                        dispbottom "Quest: Abyss Lake F4 Completed!";
+                }
+                end;
+            }
+        }
+    }
+    if (getd("jor_root1_2_active") == 1) {
+        for(.@i=0; .@i < 5; .@i++) {
+            if (killedrid == .jor_root1_2_id[.@i]) {
+                .@v$ = "jor_root1_2_kill_" + (.@i+1);
+                if (getd(.@v$) < .jor_root1_2_qty[.@i]) {
+                    setd .@v$, getd(.@v$) + 1;
+                    dispbottom "Quest [" + .jor_root1_2_name$[.@i] + "]: " + getd(.@v$) + "/" + .jor_root1_2_qty[.@i];
+                    if (getd("jor_root1_2_kill_1") >= .jor_root1_2_qty[0] && getd("jor_root1_2_kill_2") >= .jor_root1_2_qty[1] && getd("jor_root1_2_kill_3") >= .jor_root1_2_qty[2] && getd("jor_root1_2_kill_4") >= .jor_root1_2_qty[3])
+                        dispbottom "Quest: Snake God's Root F1&F2 Completed!";
+                }
+                end;
+            }
+        }
+    }
+    if (getd("jor_root3_active") == 1) {
+        for(.@i=0; .@i < 5; .@i++) {
+            if (killedrid == .jor_root3_id[.@i]) {
+                .@v$ = "jor_root3_kill_" + (.@i+1);
+                if (getd(.@v$) < .jor_root3_qty[.@i]) {
+                    setd .@v$, getd(.@v$) + 1;
+                    dispbottom "Quest [" + .jor_root3_name$[.@i] + "]: " + getd(.@v$) + "/" + .jor_root3_qty[.@i];
+                    if (getd("jor_root3_kill_1") >= .jor_root3_qty[0] && getd("jor_root3_kill_2") >= .jor_root3_qty[1])
+                        dispbottom "Quest: Snake God's Root F3 Completed!";
+                }
+                end;
+            }
+        }
+    }
+    if (getd("jor_dun1_2_active") == 1) {
+        for(.@i=0; .@i < 5; .@i++) {
+            if (killedrid == .jor_dun1_2_id[.@i]) {
+                .@v$ = "jor_dun1_2_kill_" + (.@i+1);
+                if (getd(.@v$) < .jor_dun1_2_qty[.@i]) {
+                    setd .@v$, getd(.@v$) + 1;
+                    dispbottom "Quest [" + .jor_dun1_2_name$[.@i] + "]: " + getd(.@v$) + "/" + .jor_dun1_2_qty[.@i];
+                    if (getd("jor_dun1_2_kill_1") >= .jor_dun1_2_qty[0] && getd("jor_dun1_2_kill_2") >= .jor_dun1_2_qty[1] && getd("jor_dun1_2_kill_3") >= .jor_dun1_2_qty[2] && getd("jor_dun1_2_kill_4") >= .jor_dun1_2_qty[3])
+                        dispbottom "Quest: Warmth of the Snake God F1&F2 Completed!";
+                }
+                end;
+            }
+        }
+    }
+    if (getd("jor_ab01_active") == 1) {
+        for(.@i=0; .@i < 5; .@i++) {
+            if (killedrid == .jor_ab01_id[.@i]) {
+                .@v$ = "jor_ab01_kill_" + (.@i+1);
+                if (getd(.@v$) < .jor_ab01_qty[.@i]) {
+                    setd .@v$, getd(.@v$) + 1;
+                    dispbottom "Quest [" + .jor_ab01_name$[.@i] + "]: " + getd(.@v$) + "/" + .jor_ab01_qty[.@i];
+                    if (getd("jor_ab01_kill_1") >= .jor_ab01_qty[0] && getd("jor_ab01_kill_2") >= .jor_ab01_qty[1] && getd("jor_ab01_kill_3") >= .jor_ab01_qty[2] && getd("jor_ab01_kill_4") >= .jor_ab01_qty[3])
+                        dispbottom "Quest: Abandoned Pit F1 Completed!";
+                }
+                end;
+            }
+        }
+    }
+    if (getd("jor_ab02_active") == 1) {
+        for(.@i=0; .@i < 5; .@i++) {
+            if (killedrid == .jor_ab02_id[.@i]) {
+                .@v$ = "jor_ab02_kill_" + (.@i+1);
+                if (getd(.@v$) < .jor_ab02_qty[.@i]) {
+                    setd .@v$, getd(.@v$) + 1;
+                    dispbottom "Quest [" + .jor_ab02_name$[.@i] + "]: " + getd(.@v$) + "/" + .jor_ab02_qty[.@i];
+                    if (getd("jor_ab02_kill_1") >= .jor_ab02_qty[0] && getd("jor_ab02_kill_2") >= .jor_ab02_qty[1] && getd("jor_ab02_kill_3") >= .jor_ab02_qty[2] && getd("jor_ab02_kill_4") >= .jor_ab02_qty[3])
+                        dispbottom "Quest: Abandoned Pit F2 Completed!";
+                }
+                end;
+            }
+        }
+    }
+
+    end;
+}

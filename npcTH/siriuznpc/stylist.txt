@@ -1,0 +1,180 @@
+1@exse,57,68,3	script	สไตลิสต์#custom_stylist	10458,{
+
+	// 1. Level Check (เลเวล 100 ขึ้นไปเท่านั้น)
+//	if (BaseLevel < 100) {
+//		mes "ขออภัย แต่เธอต้องมีเลเวลอย่างน้อย 100 ขึ้นไปจึงจะสามารถใช้บริการของฉันได้";
+//		close;
+//	}
+    cutin "ep19_friederike01.png",2;
+	mes "ยินดีต้อนรับ! ฉันคือสไตลิสต์ชื่อดัง";
+	mes "เธออยากให้ฉันช่วยแปลงโฉมใหม่ ให้เธอแบบไหนละ";
+	next;
+
+
+	set .@main_menu, select("แต่งทรงผม:แต่งตัว:");
+
+	if (.@main_menu == 1) {
+		
+		set .@s, select("เปลี่ยนทรงผม:เปลี่ยนสีผม:");
+		cutin "ep19_friederike02.png",2;
+		setarray .@Styles,
+			getbattleflag("max_cloth_color"),
+			getbattleflag("max_hair_style"),
+			getbattleflag("max_hair_color");
+		setarray .@Look,
+			LOOK_CLOTHES_COLOR, // อันนี้จริงๆ ไม่ได้ใช้ในเมนู 1 แล้ว แต่คงไว้ตามเดิม
+			LOOK_HAIR,
+			LOOK_HAIR_COLOR;
+
+		set .@Revert, getlook(.@Look[.@s]);
+		set .@Style, 1;
+
+		while(1) {
+			setlook .@Look[.@s], .@Style;
+			message strcharinfo(0), "Current style: #" + .@Style;
+			
+			set .@menu$, "ต่อไป ("+((.@Style!=.@Styles[.@s])?.@Style+1:1)+"):ย้อนกลับ ("+((.@Style!=1)?.@Style-1:.@Styles[.@s])+") :เลือกเลขที่:แบบเดิม ("+.@Revert+"):ยืนยัน";
+			
+			switch(select(.@menu$)) {
+				case 1: set .@Style, ((.@Style != .@Styles[.@s]) ? .@Style+1 : 1); break;
+				case 2: set .@Style, ((.@Style != 1) ? .@Style-1 : .@Styles[.@s]); break;
+				case 3: input .@Style, 0, .@Styles[.@s]; if (!.@Style) set .@Style, rand(1, .@Styles[.@s]); break;
+				case 4: set .@Style, .@Revert; setlook .@Look[.@s], .@Revert; break;
+				case 5: 
+				cutin "ep19_friederike03.png",2;
+				mes "อะร่า อะร่า ~ ~";
+				mes "ช่างดูดียิ้งนัก"; 
+				next;
+				cutin "",255;
+				close;
+			}
+		}
+	}
+
+
+	if (.@main_menu == 2) {
+        set .@dress_menu, select("เปลี่ยนรูปแบบชุด:เปลี่ยนสีชุด:");
+
+        if (.@dress_menu == 1) { // เมนู 1: เปลี่ยนรูปแบบชุด
+            set .@c, Class;
+
+            if (.@c != 4060 && .@c != 4252 && .@c != 4064 && .@c != 4253 && .@c != 4065 && .@c != 4254 && .@c != 4061 && .@c != 4255 && .@c != 4063 && .@c != 4256 && .@c != 4062 && .@c != 4257 && .@c != 4073 && .@c != 4258 && .@c != 4078 && .@c != 4259 && .@c != 4079 && .@c != 4260 && .@c != 4074 && .@c != 4261 && .@c != 4077 && .@c != 4262 && .@c != 4075 && .@c != 4263 && .@c != 4076 && .@c != 4264) {
+                mes "^FF0000[ ระบบเปลี่ยนรูปแบบชุด ]^000000";
+                mes "ขออภัย อาชีพของท่านไม่รองรับการเปลี่ยนชุดพิเศษในขณะนี้";
+                mes "ID Job ผู้เล่น: ^0000FF" + .@c + "^000000";
+                mes "กรุณาติดต่อทีมงานเพื่อตรวจสอบข้อมูล";
+				cutin "",255;
+                close;
+            }
+
+
+            next;
+
+            set .@selection, select("1. ชุดคลาส 3:2. ชุดคลาส 3 พิเศษ:3. ชุดคลาส 4");
+            set .@style, 0;
+
+            if (.@c == 4060 || .@c == 4252) {
+                if (.@selection == 1) set .@style, 4060;      
+                else if (.@selection == 2) set .@style, 4332; 
+                else if (.@selection == 3) set .@style, 4252; 
+            }
+            else if (.@c == 4064 || .@c == 4253) {
+                if (.@selection == 1) set .@style, 4064;      
+                else if (.@selection == 2) set .@style, 4333; 
+                else if (.@selection == 3) set .@style, 4253; 
+            }
+            else if (.@c == 4065 || .@c == 4254) {
+                if (.@selection == 1) set .@style, 4065;      
+                else if (.@selection == 2) set .@style, 4334; 
+                else if (.@selection == 3) set .@style, 4254; 
+            }
+            else if (.@c == 4061 || .@c == 4255) {
+                if (.@selection == 1) set .@style, 4061;      
+                else if (.@selection == 2) set .@style, 4335; 
+                else if (.@selection == 3) set .@style, 4255; 
+            }
+            else if (.@c == 4063 || .@c == 4256) {
+                if (.@selection == 1) set .@style, 4063;      
+                else if (.@selection == 2) set .@style, 4336; 
+                else if (.@selection == 3) set .@style, 4256; 
+            }
+            else if (.@c == 4062 || .@c == 4257) {
+                if (.@selection == 1) set .@style, 4062;      
+                else if (.@selection == 2) set .@style, 4337; 
+                else if (.@selection == 3) set .@style, 4257; 
+            }
+            else if (.@c == 4073 || .@c == 4258) {
+                if (.@selection == 1) set .@style, 4073;      
+                else if (.@selection == 2) set .@style, 4338; 
+                else if (.@selection == 3) set .@style, 4258; 
+            }
+            else if (.@c == 4078 || .@c == 4259) {
+                if (.@selection == 1) set .@style, 4078;      
+                else if (.@selection == 2) set .@style, 4339; 
+                else if (.@selection == 3) set .@style, 4259; 
+            }
+            else if (.@c == 4079 || .@c == 4260) {
+                if (.@selection == 1) set .@style, 4079;      
+                else if (.@selection == 2) set .@style, 4340; 
+                else if (.@selection == 3) set .@style, 4260; 
+            }
+            else if (.@c == 4074 || .@c == 4261) {
+                if (.@selection == 1) set .@style, 4074;      
+                else if (.@selection == 2) set .@style, 4341; 
+                else if (.@selection == 3) set .@style, 4261; 
+            }
+            else if (.@c == 4077 || .@c == 4262) {
+                if (.@selection == 1) set .@style, 4077;      
+                else if (.@selection == 2) set .@style, 4342; 
+                else if (.@selection == 3) set .@style, 4262; 
+            }
+            else if (.@c == 4075 || .@c == 4263) {
+                if (.@selection == 1) set .@style, 4075;      
+                else if (.@selection == 2) set .@style, 4343; 
+                else if (.@selection == 3) set .@style, 4263; 
+            }
+            else if (.@c == 4076 || .@c == 4264) {
+                if (.@selection == 1) set .@style, 4076;      
+                else if (.@selection == 2) set .@style, 4344; 
+                else if (.@selection == 3) set .@style, 4264; 
+            }
+
+            setlook LOOK_BODY2, .@style;
+            cutin "ep19_friederike03.png",2;
+            mes "อะร่า อะร่า ~ ~";
+            mes "สีชุดนี้ช่างเหมาะกับเธอจริงๆ"; 
+            next;
+            cutin "",255;
+            close;
+        }
+
+        if (.@dress_menu == 2) { // เมนู 2: เปลี่ยนสีชุด (ดึงระบบจากทรงผมมาประยุกต์)
+            cutin "ep19_friederike02.png",2;
+            set .@max_color, getbattleflag("max_cloth_color");
+            set .@Revert, getlook(LOOK_CLOTHES_COLOR);
+            set .@Style, 1;
+
+            while(1) {
+                setlook LOOK_CLOTHES_COLOR, .@Style;
+                message strcharinfo(0), "Current Cloth Color: #" + .@Style;
+                
+                set .@menu$, "ต่อไป ("+((.@Style!=.@max_color)?.@Style+1:1)+"):ย้อนกลับ ("+((.@Style!=1)?.@Style-1:.@max_color)+") :เลือกเลขที่:แบบเดิม ("+.@Revert+"):ยืนยัน";
+                
+                switch(select(.@menu$)) {
+                    case 1: set .@Style, ((.@Style != .@max_color) ? .@Style+1 : 1); break;
+                    case 2: set .@Style, ((.@Style != 1) ? .@Style-1 : .@max_color); break;
+                    case 3: input .@Style, 0, .@max_color; if (!.@Style) set .@Style, rand(1, .@max_color); break;
+                    case 4: set .@Style, .@Revert; setlook LOOK_CLOTHES_COLOR, .@Revert; break;
+                    case 5: 
+                    cutin "ep19_friederike03.png",2;
+                    mes "อะร่า อะร่า ~ ~";
+                    mes "สีชุดนี้ช่างเหมาะกับเธอจริงๆ"; 
+                    next;
+                    cutin "",255;
+                    close;
+                }
+            }
+        }
+	}
+	end;
+}

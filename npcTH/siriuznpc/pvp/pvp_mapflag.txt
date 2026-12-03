@@ -1,0 +1,18 @@
+//============================================================
+// mapflag PVP
+//============================================================
+//hero_in4	mapflag	skill_damage	all,1,-99,-75,-75,0
+hero_in4	mapflag	pvp
+hero_in4	mapflag	pvp_noguild
+hero_in4	mapflag	partylock
+hero_in4	mapflag	guildlock
+hero_in4	mapflag	nomemo
+hero_in4	mapflag	noteleport
+hero_in4	mapflag	nobranch
+hero_in4	mapflag	noexppenalty
+hero_in4	mapflag	noreturn
+hero_in4	mapflag	notrade
+hero_in4	mapflag	novending
+hero_in4	mapflag	pvp_nocalcrank
+hero_in4	mapflag	nowarpto
+hero_in4	mapflag	nowarp

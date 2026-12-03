@@ -1,0 +1,280 @@
+//1@exse,42,49,4	script	Costume Enchanter#prtmk1	22169,{
+-	script	costome_ef_Enchant	-1,{
+
+	disable_items;
+	if(.s_only_vip && !vip_status(VIP_STATUS_ACTIVE)){ mes "บริการนี้สำหรับสมาชิก VIP เท่านั้น"; close; }
+	if (BaseLevel < .s_level_min || BaseLevel > .s_level_max){ mes "เลเวลของคุณไม่ผ่านเกณฑ์ที่กำหนด"; close; }
+
+	mes "ข้าสามารถเอนชานเอฟเฟคให้คอสตูมของเจ้าได้";
+	next;
+	
+	switch(select("- เอนชานช่อง 4:- ล้างเอนชานช่อง 4:- ข้อมูลการเอนชาน")){
+		case 1: goto L_Enchant;
+		case 2: goto L_Remove;
+		case 3: goto L_item_enchant;
+	}
+
+L_Remove:
+	mes "โปรดเลือกคอสตูมที่ เจ้าจะล้างเอนชานเอฟเฟค";
+	next;
+	
+	// แก้ไขชื่อตัวแปรให้เป็น .@armor_menu_rm$ ให้ตรงกับ select() ด้านล่าง
+	.@armor_menu_rm$ = ""; 
+	for(.@i=0; .@i<getarraysize(.s_all_loc); .@i++) {
+		.@id = getequipid(.s_all_loc[.@i]);
+		
+		if (.s_all_loc[.@i] == EQI_COSTUME_HEAD_TOP) .@pos_name$ = "ส่วนบน";
+		else if (.s_all_loc[.@i] == EQI_COSTUME_HEAD_MID) .@pos_name$ = "ส่วนกลาง";
+		else if (.s_all_loc[.@i] == EQI_COSTUME_HEAD_LOW) .@pos_name$ = "ส่วนล่าง";
+		else if (.s_all_loc[.@i] == EQI_COSTUME_GARMENT) .@pos_name$ = "ผ้าคลุม";
+		else .@pos_name$ = .s_all_name$[.@i];
+
+		// เก็บข้อมูลลงใน .@armor_menu_rm$
+		.@armor_menu_rm$ = .@armor_menu_rm$ + .@pos_name$ + " [ " + (.@id > -1 ? "^0000FFใส่อยู่" : "^D6C4E8ว่าง") + "^000000 ]:";
+	}
+	
+	// ตอนนี้ select จะเรียกตัวแปรที่มีข้อมูลแล้ว
+	.@s_rm_selected = select(.@armor_menu_rm$) - 1;
+	.@target_loc = .s_all_loc[.@s_rm_selected]; 
+	.@target_rm = getequipid(.@target_loc);
+
+	if(.@target_rm < 0){ mes "^FF0000ไม่พบอุปกรณ์ในตำแหน่งนี้^000000"; close; }
+
+	// --- [ตรวจสอบ Enchant ช่อง 4 (Index 3)] ---
+	if (getequipcardid(.@target_loc, 3) == 0) {
+		mes "^FF0000คอสตูมชิ้นนี้ยังไม่ได้เอนชานเอฟเฟค^000000";
+		close;
+	}
+
+	if (countitem(.@target_rm) > 1) {
+		mes "^0000FF" + getitemname(.@target_rm) + "^000000";
+		mes "ของคุณในกระเป๋ามีมากกว่า 1 ชิ้น โปรดนำส่วนเกินไปเก็บในคลังก่อน";
+		close;
+	}
+	
+	next;
+	mes "เจ้าต้องการล้างเอนชานเอฟเฟคใช่หรือไม่";
+	mes "ค่าใช้จ่าย : ^0000FF"+callfunc("F_InsertComma", .s_zeny_remove)+"^000000 Zeny.";
+	if(select("ยกเลิก:ล้างเอนชาน") == 1) close;
+	if(Zeny < .s_zeny_remove){ mes "^FF0000เจ้ามีเงินไม่พอให้ล้างเอนชาน^000000"; close; }
+	
+	// --- [ดึงข้อมูลเดิมรวมถึง Grade] ---
+	.@refine = getequiprefinerycnt(.@target_loc);
+	.@c0 = getequipcardid(.@target_loc, 0); 
+	.@c1 = getequipcardid(.@target_loc, 1); 
+	.@c2 = getequipcardid(.@target_loc, 2); 
+	
+	getinventorylist;
+	.@grade = 0;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+		if (@inventorylist_id[.@i] == .@target_rm && @inventorylist_equip[.@i]) {
+			.@grade = (@inventorylist_enchantgrade[.@i] > 0) ? @inventorylist_enchantgrade[.@i] : @inventorylist_grade[.@i]; 
+			break;
+		}
+	}
+
+	for(.@i=0; .@i<5; .@i++){
+		.@r_id[.@i] = getequiprandomoption(.@target_loc,.@i,ROA_ID);
+		.@r_v[.@i] = getequiprandomoption(.@target_loc,.@i,ROA_VALUE);
+		.@r_p[.@i] = getequiprandomoption(.@target_loc,.@i,ROA_PARAM);
+	}
+	
+	// --- [หักเงิน ลบ และสร้างใหม่ (เคลียร์แค่ช่อง 4 (c3))] ---
+	set Zeny, Zeny - .s_zeny_remove;
+	delitem .@target_rm, 1;
+	
+	// คืนไอเทมแบบล้างช่อง 4 (ส่งค่า 0 ในตำแหน่ง c3) 
+	getitem4 .@target_rm, 1, 1, .@refine, 0, .@c0, .@c1, .@c2, 0, .@grade, .@r_id, .@r_v, .@r_p;
+	
+	specialeffect2 EF_REPAIRWEAPON;
+	mes "ล้างเอนชานเอฟเฟคเรียบร้อยแล้ว";
+	close;
+	
+L_Enchant:
+	mes "โปรดเลือกคอสตูมที่เจ้าจะเอนชานเอฟเฟค";
+	next;
+	
+	.@armor_menu_en$ = ""; 
+	for(.@i=0; .@i<getarraysize(.s_all_loc); .@i++) {
+		.@id = getequipid(.s_all_loc[.@i]);
+		
+		if (.s_all_loc[.@i] == EQI_COSTUME_HEAD_TOP) .@pos_name$ = "ส่วนบน";
+		else if (.s_all_loc[.@i] == EQI_COSTUME_HEAD_MID) .@pos_name$ = "ส่วนกลาง";
+		else if (.s_all_loc[.@i] == EQI_COSTUME_HEAD_LOW) .@pos_name$ = "ส่วนล่าง";
+		else if (.s_all_loc[.@i] == EQI_COSTUME_GARMENT) .@pos_name$ = "ผ้าคลุม";
+		else .@pos_name$ = .s_all_name$[.@i];
+
+		.@armor_menu_en$ = .@armor_menu_en$ + .@pos_name$ + " [ " + (.@id > -1 ? "^0000FFใส่อยู่" : "^D6C4E8ว่าง") + "^000000 ]:";
+	}
+
+	.@s_all_selected = select(.@armor_menu_en$) - 1;
+	.@target_loc = .s_all_loc[.@s_all_selected]; 
+	.@target_item = getequipid(.@target_loc);
+	
+	if(.@target_item < 0){ mes "^FF0000ไม่พบอุปกรณ์สำหรับเอนชาน^000000"; close; }
+
+	if (countitem(.@target_item) > 1) {
+		mes "^0000FF" + getitemname(.@target_item) + "^000000";
+		mes "อุปกรณ์เจ้าในกระเป๋ามีมากกว่า 1 ชิ้น โปรดนำส่วนเกินไปเก็บในคลังก่อน";
+		close;
+	}
+
+	if (getequipcardid(.@target_loc, 3) > 0) { 
+		mes "^FF0000คอสตูมชิ้นนี้มีเอนชานเอฟเฟคอยู่แล้ว^000000"; 
+		mes "หากต้องการเอนชานใหม่ โปรดล้างเอนชานก่อน";
+		close; 
+	}
+	
+	next;
+	mes "[ ^0000FFรายละเอียดค่าใช้จ่ายการเอนชานเอฟเฟค^000000 ]";
+	mes "- ^0000FFZeny^000000 : " + callfunc("F_InsertComma", .s_zeny_enchant);
+	for(.@i=0; .@i<getarraysize(.req_items); .@i+=2) {
+		.@item_id = .req_items[.@i];
+		.@item_amt = .req_items[.@i+1];
+		mes "^3b50ce<ITEM>"+getitemname(.@item_id)+"<INFO>"+.@item_id+"</INFO></ITEM>>^000000 : ^FF0000" + .@item_amt + "^000000 ชิ้น";
+	}
+	
+	if(select("ยกเลิก:ดำเนินการต่อ")==1) close;
+
+	if(Zeny < .s_zeny_enchant){ mes "^FF0000Zeny ไม่เพียงพอ^000000"; close; }
+	for(.@i=0; .@i<getarraysize(.req_items); .@i+=2) {
+		if(countitem(.req_items[.@i]) < .req_items[.@i+1]){ mes "^FF0000วัตถุดิบไม่เพียงพอ^000000"; close; }
+	}
+
+	// --- [เลือกหมวดหมู่เอนชาน] ---
+	next;
+	mes "โปรดเลือกหมวดหมู่ออฟชั่นที่ต้องการ";
+	.@cat = select("- Hat Effect (116 แบบ):- Footprint Effect (16 แบบ)");
+	
+	if (.@cat == 1) {
+		.@start_id = 3001001; .@end_id = 3001116;
+	} else {
+		.@start_id = 3001401; .@end_id = 3001416;
+	}
+	
+	.@total_items = .@end_id - .@start_id + 1;
+	.@page = 0;
+	.@items_per_page = 15; // แสดง 15 รายการต่อหน้าเพื่อป้องกันข้อจำกัดความยาวของ select()
+
+L_Select_Orb:
+	clear;
+	mes "[ ^0000FFรายการออฟชั่น หน้า " + (.@page + 1) + "^000000 ]";
+	mes "เจ้าสามารถคลิกที่ชื่อเอฟเฟค ดูรายละเอียดออฟชั่นได้";
+	mes "--------------------------------";
+
+	.@start_idx = .@page * .@items_per_page;
+	.@end_idx = .@start_idx + .@items_per_page;
+	if(.@end_idx > .@total_items) .@end_idx = .@total_items;
+
+	// แสดงข้อมูลไอเทมด้วย mes พร้อม <ITEM> tag
+	for(.@i = .@start_idx; .@i < .@end_idx; .@i++){
+		mes "- <ITEM>" + getitemname(.@start_id + .@i) + "<INFO>" + (.@start_id + .@i) + "</INFO></ITEM>";
+	}
+	
+	mes "--------------------------------";
+
+	// 1. ปุ่ม "หน้าก่อนหน้า" ไว้บรรทัดแรกสุดเสมอ
+	if(.@page > 0) .@menu$ = "^0000FF[ << หน้าก่อนหน้า ]^000000:";
+	else .@menu$ = "^999999[ << ไม่มีหน้าก่อนหน้า ]^000000:"; // ใช้ข้อความสีเทาเพื่อให้ Index ไม่ขยับ
+
+	// 2. เมนูเลือกไอเทม (ตรงกลาง)
+	for(.@i = .@start_idx; .@i < .@end_idx; .@i++){
+		.@menu$ = .@menu$ + getitemname(.@start_id + .@i) + ":";
+	}
+	
+	// 3. ปุ่ม "หน้าถัดไป" ไว้บรรทัดล่างสุด
+	if(.@end_idx < .@total_items) .@menu$ = .@menu$ + "^0000FF[ หน้าถัดไป >> ]^000000";
+	else .@menu$ = .@menu$ + "^999999[ หน้าสุดท้ายแล้ว >> ]^000000";
+
+	.@choice = select(.@menu$);
+	
+	.@count_current_page = .@end_idx - .@start_idx;
+	
+	// ตรวจสอบการกดปุ่มเปลี่ยนหน้า
+	if(.@choice == 1) { 
+		if(.@page > 0) .@page--; 
+		goto L_Select_Orb; 
+	}
+	if(.@choice == .@count_current_page + 2) { 
+		if(.@end_idx < .@total_items) .@page++; 
+		goto L_Select_Orb; 
+	}
+	
+	// หักลบ 2 เพราะตัวเลือกไอเทมเริ่มต้นที่ Index 2 (ต่อจากปุ่มหน้าก่อนหน้า)
+	.@selected_orb_id = .@start_id + .@start_idx + (.@choice - 2);
+
+	close2;
+
+	// --- [รักษา Grade และ Option ของเดิมไว้] ---
+	.@refine = getequiprefinerycnt(.@target_loc);
+	.@c0 = getequipcardid(.@target_loc, 0); 
+	.@c1 = getequipcardid(.@target_loc, 1);
+	.@c2 = getequipcardid(.@target_loc, 2); 
+	.@c3 = .@selected_orb_id; // กำหนดค่าในช่อง 4
+
+	getinventorylist;
+	.@grade = 0;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+		if (@inventorylist_id[.@i] == .@target_item && @inventorylist_equip[.@i]) {
+			.@grade = (@inventorylist_enchantgrade[.@i] > 0) ? @inventorylist_enchantgrade[.@i] : @inventorylist_grade[.@i];
+			break;
+		}
+	}
+
+	for(.@i=0; .@i<5; .@i++){
+		.@r_id[.@i] = getequiprandomoption(.@target_loc, .@i, ROA_ID);
+		.@r_v[.@i] = getequiprandomoption(.@target_loc, .@i, ROA_VALUE);
+		.@r_p[.@i] = getequiprandomoption(.@target_loc, .@i, ROA_PARAM);
+	}
+
+	// หักวัตถุดิบ
+	set Zeny, Zeny - .s_zeny_enchant;
+	for(.@i=0; .@i<getarraysize(.req_items); .@i+=2)
+		delitem .req_items[.@i], .req_items[.@i+1];
+
+	if (rand(100) < .success_chanse){
+		delitem .@target_item, 1;
+		getitem4 .@target_item, 1, 1, .@refine, 0, .@c0, .@c1, .@c2, .@c3, .@grade, .@r_id, .@r_v, .@r_p;
+		specialeffect2 154; dispbottom "เอนชานเอฟเฟคสำเร็จ!";
+	} else {
+		specialeffect2 155;
+		if (rand(100) < .brack_chance){ delitem .@target_item, 1; dispbottom "เอนชานล้มเหลว อุปกรณ์แตกสลาย!"; }
+		else { dispbottom "เอนชานล้มเหลว หินออฟชั่นเสียหาย!"; }
+	}
+	end;
+
+L_item_enchant:
+	mes "[ ข้อมูลระบบ Costume Enchant ]";
+	mes "ระบบนี้เปิดให้คุณทำการเอนชานคอสตูม";
+	mes "ส่วนหัว บน, กลาง, ล่าง และผ้าคลุม";
+	mes " ";
+	mes "ตำแหน่งที่เอนชานได้: ^0000FFช่องที่ 4^000000";
+	mes "โดยสามารถเลือกออฟชั่นที่ต้องการได้เลย";
+	mes "แบ่งเป็น ^FF0000Hat Effect^000000 และ ^FF0000Footprint Effect^000000";
+	close;
+
+// --- Label สำหรับให้ตัวหลักเรียกใช้ ---
+OnL_Enchant: goto L_Enchant; end;
+OnL_Remove: goto L_Remove; end;
+OnL_ItemInfo: goto L_item_enchant; end;
+	
+OnInit:
+	// กำหนดตำแหน่งที่จะแสดงและค้นหา
+	setarray .s_all_loc, EQI_COSTUME_HEAD_TOP, EQI_COSTUME_HEAD_MID, EQI_COSTUME_HEAD_LOW, EQI_COSTUME_GARMENT;
+	setarray .s_all_name$, "คอสตูมส่วนบน", "คอสตูมส่วนกลาง", "คอสตูมส่วนล่าง", "คอสตูมผ้าคลุม";
+
+	.s_level_min = 0; .s_level_max = 300;
+	
+	// ค่าใช้จ่าย
+	.s_zeny_enchant = 10000;
+	.s_zeny_remove = 10000;
+	
+	// วัตถุดิบ (เปลี่ยน ID/จำนวน ได้ที่นี่)
+	setarray .req_items, 1000323,1;    // [Item_ID, จำนวน, Item_ID, จำนวน]
+
+	.success_chanse = 100;
+	.brack_chance = 0;
+	
+	//waitingroom "Costume Enchanter", 0;
+	end;
+}

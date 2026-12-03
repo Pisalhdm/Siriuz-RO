@@ -1,0 +1,1188 @@
+-	script	AutoBattleSystem	-1,{
+    OnAtcommand:
+        if (!attachrid(getcharid(3))) end;
+
+        // --- ตรวจสอบสิทธิ์การใช้คำสั่ง @ ---
+        // ถ้าผู้เล่นพิมพ์คำสั่งมาเอง (ผ่านช่องแชท) และ Level น้อยกว่า 99 ให้บล็อกทันที
+        if (.@atcmdname$ != "" && getgroupid() < 99) { 
+            dispbottom "[แจ้งเตือน] คำสั่งนี้สำหรับ GM เท่านั้น"; 
+            end; 
+        }
+
+        // เช็คแผนที่ห้ามใช้งาน
+        if (getmapflag(strcharinfo(3), mf_pvp) || getmapflag(strcharinfo(3), mf_gvg) || getmapflag(strcharinfo(3), mf_gvg_castle)) {
+            dispbottom "[แจ้งเตือน] ไม่สามารถใช้งานได้ในแผนที่ PVP/GVG"; 
+            end;
+        }
+
+        // --- สั่งปิดเฉพาะระบบ AI ทันทีที่เรียกเมนู ---
+        if (@auto_skill) {
+            @auto_skill = 0;
+            deltimer "AutoBattleSystem::OnAISystemTick";
+            deltimer "AutoBattleSystem::OnTeleTick";
+            dispbottom "[ปิดการใช้งาน] Auto-Skill";
+        }
+        
+        goto L_MainMenu;
+
+		
+    L_MainMenu:
+        // ตัวเลือกหน้าแรก: 1. ยกเลิก 2. เปิด/ปิด AI 3. ตั้งค่าหลัก
+        switch(select("1. ^777777ปิด^000000 :2. " + ((@auto_skill) ? "^FF0000ปิดระบบ AI^000000" : "^0000FFเปิดระบบ AI^000000") + ":3. ตั้งค่าระบบหลัก :4. ตั้งค่าเก็บไอเทม")) {
+            case 1: end;
+            case 2:
+                if (@auto_skill) {
+                    @auto_skill = 0;
+                    deltimer "AutoBattleSystem::OnAISystemTick";
+                    deltimer "AutoBattleSystem::OnTeleTick";
+                    dispbottom "[ปิดการใช้งาน] Auto-Skill";
+                } else {
+                    .@has_sk = 0; for(.@i=0; .@i<5; .@i++) { if(multi_skid[.@i] > 0) .@has_sk = 1; }
+                    if (!.@has_sk) { dispbottom "[แจ้งเตือน] กรุณาตั้งค่าสกิลอย่างน้อย 1 สกิล"; goto L_Settings; }
+                    
+                    @auto_skill = 1; @sk_index = 0;
+                    @current_battle_map$ = strcharinfo(3);
+                    dispbottom "[เปิดใช้งาน] Auto-Skill";
+                    
+                    doevent "AutoBattleSystem::OnAISystemTick";
+                    if (auto_tele) doevent "AutoBattleSystem::OnTeleTick";
+                }
+                end;
+            case 3:
+                goto L_ConfigMenu;
+            case 4: 
+                doevent "AutlootSystem::OnOpenMenu";
+				end;
+        }
+
+    L_ConfigMenu:
+        // --- ส่วนคำนวณจำนวนสกิล (นับค่า x/5) ---
+        .@sk_count = 0; .@bf_count = 0;
+        for (.@i = 0; .@i < 5; .@i++) {
+            if (multi_skid[.@i] > 0) .@sk_count++;
+            if (multi_buffid[.@i] > 0) .@bf_count++;
+        }
+
+        mes "[ เมนูหลักตั้งค่าระบบ ]";
+       
+        // แสดงจำนวนสกิลโจมตี และ บัพ
+        mes "^0000FF[" + .@sk_count + " / 5]^000000 สกิลโจมตีที่ตั้งไว้";
+        mes "^0000FF[" + .@bf_count + " / 5]^000000 สกิลบัพที่ตั้งไว้";
+
+        // ระบบวาร์ป (แสดงเวลาถ้าเปิดอยู่)
+        .@tele_info$ = (auto_tele) ? " ^0000FF(" + (auto_tledelay/1000) + " วินาที)^000000" : "";
+        mes ((auto_tele)?"^0000FF[เปิด]^000000":"^FF0000[ปิด]^000000") + " ระบบวาร์ป" + .@tele_info$;
+        
+        // ระบบกระเป๋าเต็ม
+        mes ((auto_weight_return)?"^0000FF[เปิด]^000000":"^FF0000[ปิด]^000000") + " ระบบกระเป๋าเต็ม";
+
+        .@v_status$ = (auto_vbuff) ? "^0000FF[เปิด]^000000" : "^FF0000[ปิด]^000000";
+        mes .@v_status$ + " ระบบยาบัพ";
+		
+        // ระบบปั๊มยา (แสดง % HP/SP)
+        .@pot_info$ = (auto_pot) ? " ^0000FF(HP:" + auto_hplimit + "%) (SP:" + auto_splimit + "%)^000000" : "";
+        mes ((auto_pot)?"^0000FF[เปิด]^000000":"^FF0000[ปิด]^000000") + " ระบบปั๊มยา" + .@pot_info$;
+
+
+        next;
+
+        switch(select("1. ^777777ปิด^000000 :2. ตั้งค่าสกิลโจมตี:3. ตั้งค่าสกิลบัพ:4. ตั้งค่าวาร์ป:5. ตั้งค่ายาบัพ:6. ตั้งค่าปั้มยา")) {
+            case 1: end;
+            case 2: goto L_Settings;
+            case 3: goto L_BuffSettings;
+            case 4: goto L_TeleSettings;
+            case 5: goto L_VirtualItemSettings;
+            case 6: goto L_PotSettings;
+        }
+
+
+    L_Settings:
+        mes "[ เมนูตั้งค่าสกิลโจมตี ]";
+        mes "ใช้ได้กับสกิลประเภทร่ายรอบตัว หรือสกิลประเภทร่ายลงพื้น";
+        mes "^FF0000ไม่สามารถใช้กับสกิลล็อกเป้าได้^000000";
+        mes "^FF0000และไม่สามารถใช้สกิลที่ยังไม่ได้เรียนได้^000000";
+		mes "--- สกิลโจมตีที่คุณสามารถใช้งานได้ ---";
+        .@has_skill = 0;
+        
+        // คุณสามารถเขียนเพิ่มบรรทัด if (getskilllv...) แบบนี้ไปได้เรื่อยๆ
+		if (getskilllv(6005) > 0) { mes "^0000FF 6005 ^000000:^990B0B Explosive Powder ^000000"; .@has_skill = 1; }
+        if (getskilllv(5502) > 0) { mes "^0000FF 5502 ^000000:^990B0B Sky Sun ^000000"; .@has_skill = 1; }
+        if (getskilllv(5501) > 0) { mes "^0000FF 5501 ^000000:^990B0B Midnight Fallen ^000000"; .@has_skill = 1; }
+        if (getskilllv(5495) > 0) { mes "^0000FF 5495 ^000000:^990B0B Dark Dragon - Nightmare ^000000"; .@has_skill = 1; }
+        if (getskilllv(5494) > 0) { mes "^0000FF 5494 ^000000:^990B0B Kunai - Nightmare ^000000"; .@has_skill = 1; }
+        if (getskilllv(5493) > 0) { mes "^0000FF 5493 ^000000:^990B0B Shadow - Nightmare ^000000"; .@has_skill = 1; }
+        if (getskilllv(5492) > 0) { mes "^0000FF 5492 ^000000:^990B0B Darkening Cannon ^000000"; .@has_skill = 1; }
+        if (getskilllv(5489) > 0) { mes "^0000FF 5489 ^000000:^990B0B Cold Blooded Cannon ^000000"; .@has_skill = 1; }
+        if (getskilllv(5487) > 0) { mes "^0000FF 5487 ^000000:^990B0B Kunai - Refraction ^000000"; .@has_skill = 1; }
+        if (getskilllv(5486) > 0) { mes "^0000FF 5486 ^000000:^990B0B Kunai - Rotation ^000000"; .@has_skill = 1; }
+        if (getskilllv(5485) > 0) { mes "^0000FF 5485 ^000000:^990B0B Kunai - Distortion ^000000"; .@has_skill = 1; }
+        if (getskilllv(5484) > 0) { mes "^0000FF 5484 ^000000:^990B0B Huuma Shuriken - Construct ^000000"; .@has_skill = 1; }
+        if (getskilllv(5483) > 0) { mes "^0000FF 5483 ^000000:^990B0B Huuma Shuriken - Grasp ^000000"; .@has_skill = 1; }
+        if (getskilllv(5481) > 0) { mes "^0000FF 5481 ^000000:^990B0B Shadow Dance ^000000"; .@has_skill = 1; }
+        if (getskilllv(5480) > 0) { mes "^0000FF 5480 ^000000:^990B0B Shadow Hunting ^000000"; .@has_skill = 1; }
+        if (getskilllv(5478) > 0) { mes "^0000FF 5478 ^000000:^990B0B Nightmare Erasion ^000000"; .@has_skill = 1; }
+        if (getskilllv(5476) > 0) { mes "^0000FF 5476 ^000000:^990B0B Melt Away ^000000"; .@has_skill = 1; }
+        if (getskilllv(5471) > 0) { mes "^0000FF 5471 ^000000:^990B0B Twinkling Galaxy ^000000"; .@has_skill = 1; }
+        if (getskilllv(5470) > 0) { mes "^0000FF 5470 ^000000:^990B0B Dawn Break ^000000"; .@has_skill = 1; }
+        if (getskilllv(5469) > 0) { mes "^0000FF 5469 ^000000:^990B0B Midnight Kick ^000000"; .@has_skill = 1; }
+        if (getskilllv(5468) > 0) { mes "^0000FF 5468 ^000000:^990B0B Rising Moon ^000000"; .@has_skill = 1; }
+        if (getskilllv(5459) > 0) { mes "^0000FF 5459 ^000000:^990B0B Ground Gravitation ^000000"; .@has_skill = 1; }
+        if (getskilllv(5458) > 0) { mes "^0000FF 5458 ^000000:^990B0B Hell's Drive ^000000"; .@has_skill = 1; }
+        if (getskilllv(5457) > 0) { mes "^0000FF 5457 ^000000:^990B0B Jack Frost Nova ^000000"; .@has_skill = 1; }
+        if (getskilllv(5455) > 0) { mes "^0000FF 5455 ^000000:^990B0B Meteor Storm Buster ^000000"; .@has_skill = 1; }
+        if (getskilllv(5445) > 0) { mes "^0000FF 5445 ^000000:^990B0B Hyunrok Breeze ^000000"; .@has_skill = 1; }
+        if (getskilllv(5437) > 0) { mes "^0000FF 5437 ^000000:^990B0B Hogogong Strike ^000000"; .@has_skill = 1; }
+        if (getskilllv(5436) > 0) { mes "^0000FF 5436 ^000000:^990B0B Howling of Chulho ^000000"; .@has_skill = 1; }
+        if (getskilllv(5429) > 0) { mes "^0000FF 5429 ^000000:^990B0B Talisman of Black Tortoise ^000000"; .@has_skill = 1; }
+        if (getskilllv(5427) > 0) { mes "^0000FF 5427 ^000000:^990B0B Talisman of White Tiger ^000000"; .@has_skill = 1; }
+        if (getskilllv(5425) > 0) { mes "^0000FF 5425 ^000000:^990B0B Exorcism of Malicious Soul ^000000"; .@has_skill = 1; }
+        if (getskilllv(5422) > 0) { mes "^0000FF 5422 ^000000:^990B0B Totem of Tutelary ^000000"; .@has_skill = 1; }
+        if (getskilllv(5415) > 0) { mes "^0000FF 5415 ^000000:^990B0B Mission Bombard ^000000"; .@has_skill = 1; }
+        if (getskilllv(5412) > 0) { mes "^0000FF 5412 ^000000:^990B0B Grenades Dropping ^000000"; .@has_skill = 1; }
+        if (getskilllv(5411) > 0) { mes "^0000FF 5411 ^000000:^990B0B Hasty Fire in the Hole ^000000"; .@has_skill = 1; }
+        if (getskilllv(5410) > 0) { mes "^0000FF 5410 ^000000:^990B0B Basic Grenade ^000000"; .@has_skill = 1; }
+        if (getskilllv(5409) > 0) { mes "^0000FF 5409 ^000000:^990B0B Wild Fire ^000000"; .@has_skill = 1; }
+        if (getskilllv(5405) > 0) { mes "^0000FF 5405 ^000000:^990B0B The Vigilante at Night ^000000"; .@has_skill = 1; }
+        if (getskilllv(5380) > 0) { mes "^0000FF 5380 ^000000:^990B0B Elemental Buster ^000000"; .@has_skill = 1; }
+        if (getskilllv(5373) > 0) { mes "^0000FF 5373 ^000000:^990B0B Terra Drive ^000000"; .@has_skill = 1; }
+        if (getskilllv(5372) > 0) { mes "^0000FF 5372 ^000000:^990B0B Conflagration ^000000"; .@has_skill = 1; }
+        if (getskilllv(5371) > 0) { mes "^0000FF 5371 ^000000:^990B0B Venom Swamp ^000000"; .@has_skill = 1; }
+        if (getskilllv(5370) > 0) { mes "^0000FF 5370 ^000000:^990B0B Lightning Land ^000000"; .@has_skill = 1; }
+        if (getskilllv(5369) > 0) { mes "^0000FF 5369 ^000000:^990B0B Diamond Storm ^000000"; .@has_skill = 1; }
+        if (getskilllv(5360) > 0) { mes "^0000FF 5360 ^000000:^990B0B Miner Rhapsody ^000000"; .@has_skill = 1; }
+        if (getskilllv(5358) > 0) { mes "^0000FF 5358 ^000000:^990B0B Geffenia Nocturne ^000000"; .@has_skill = 1; }
+        if (getskilllv(5335) > 0) { mes "^0000FF 5335 ^000000:^990B0B Flame Trap ^000000"; .@has_skill = 1; }
+        if (getskilllv(5333) > 0) { mes "^0000FF 5333 ^000000:^990B0B Swift Trap ^000000"; .@has_skill = 1; }
+        if (getskilllv(5332) > 0) { mes "^0000FF 5332 ^000000:^990B0B Solid Trap ^000000"; .@has_skill = 1; }
+        if (getskilllv(5331) > 0) { mes "^0000FF 5331 ^000000:^990B0B Deep Blind Trap ^000000"; .@has_skill = 1; }
+        if (getskilllv(5321) > 0) { mes "^0000FF 5321 ^000000:^990B0B Abyss Square ^000000"; .@has_skill = 1; }
+        if (getskilllv(5319) > 0) { mes "^0000FF 5319 ^000000:^990B0B Omega Abyss Strike ^000000"; .@has_skill = 1; }
+        if (getskilllv(5314) > 0) { mes "^0000FF 5314 ^000000:^990B0B Abyss Dagger ^000000"; .@has_skill = 1; }
+        if (getskilllv(5295) > 0) { mes "^0000FF 5295 ^000000:^990B0B Axe Stomp ^000000"; .@has_skill = 1; }
+        if (getskilllv(5292) > 0) { mes "^0000FF 5292 ^000000:^990B0B Impact Crater ^000000"; .@has_skill = 1; }
+        if (getskilllv(5286) > 0) { mes "^0000FF 5286 ^000000:^990B0B Dancing Knife ^000000"; .@has_skill = 1; }
+        if (getskilllv(5279) > 0) { mes "^0000FF 5279 ^000000:^990B0B Pneumaticus Procella ^000000"; .@has_skill = 1; }
+        if (getskilllv(5267) > 0) { mes "^0000FF 5267 ^000000:^990B0B Cross Rain ^000000"; .@has_skill = 1; }
+        if (getskilllv(5244) > 0) { mes "^0000FF 5244 ^000000:^990B0B Explosion Blaster ^000000"; .@has_skill = 1; }
+        if (getskilllv(5243) > 0) { mes "^0000FF 5243 ^000000:^990B0B Massive Flame Blaster ^000000"; .@has_skill = 1; }
+        if (getskilllv(5241) > 0) { mes "^0000FF 5241 ^000000:^990B0B Oleum Sanctum ^000000"; .@has_skill = 1; }
+        if (getskilllv(5237) > 0) { mes "^0000FF 5237 ^000000:^990B0B Frozen Slash ^000000"; .@has_skill = 1; }
+        if (getskilllv(5230) > 0) { mes "^0000FF 5230 ^000000:^990B0B Astral Strike ^000000"; .@has_skill = 1; }
+        if (getskilllv(5229) > 0) { mes "^0000FF 5229 ^000000:^990B0B Floral Flare Road ^000000"; .@has_skill = 1; }
+        if (getskilllv(5227) > 0) { mes "^0000FF 5227 ^000000:^990B0B Tornado Storm ^000000"; .@has_skill = 1; }
+        if (getskilllv(5225) > 0) { mes "^0000FF 5225 ^000000:^990B0B Crystal Impact ^000000"; .@has_skill = 1; }
+        if (getskilllv(5222) > 0) { mes "^0000FF 5222 ^000000:^990B0B All Bloom ^000000"; .@has_skill = 1; }
+        if (getskilllv(5221) > 0) { mes "^0000FF 5221 ^000000:^990B0B Stratum Tremor ^000000"; .@has_skill = 1; }
+        if (getskilllv(5218) > 0) { mes "^0000FF 5218 ^000000:^990B0B Violent Quake ^000000"; .@has_skill = 1; }
+        if (getskilllv(5217) > 0) { mes "^0000FF 5217 ^000000:^990B0B Mystery Illusion ^000000"; .@has_skill = 1; }
+        if (getskilllv(5216) > 0) { mes "^0000FF 5216 ^000000:^990B0B Rain of Crystal ^000000"; .@has_skill = 1; }
+        if (getskilllv(5215) > 0) { mes "^0000FF 5215 ^000000:^990B0B Destructive Hurricane ^000000"; .@has_skill = 1; }
+        if (getskilllv(5048) > 0) { mes "^0000FF 5048 ^000000:^990B0B Nyang Grass ^000000"; .@has_skill = 1; }
+        if (getskilllv(5045) > 0) { mes "^0000FF 5045 ^000000:^990B0B Power Of Flock ^000000"; .@has_skill = 1; }
+        if (getskilllv(5028) > 0) { mes "^0000FF 5028 ^000000:^990B0B Catnip Meteor ^000000"; .@has_skill = 1; }
+        if (getskilllv(5006) > 0) { mes "^0000FF 5006 ^000000:^990B0B Lava Flow ^000000"; .@has_skill = 1; }
+        if (getskilllv(5004) > 0) { mes "^0000FF 5004 ^000000:^990B0B Dragon Breath - WATER ^000000"; .@has_skill = 1; }
+        if (getskilllv(3020) > 0) { mes "^0000FF 3020 ^000000:^990B0B Cast Ninja Spell ^000000"; .@has_skill = 1; }
+        if (getskilllv(3008) > 0) { mes "^0000FF 3008 ^000000:^990B0B Rapid Throw ^000000"; .@has_skill = 1; }
+        if (getskilllv(3007) > 0) { mes "^0000FF 3007 ^000000:^990B0B Kunai Splash ^000000"; .@has_skill = 1; }
+        if (getskilllv(2579) > 0) { mes "^0000FF 2579 ^000000:^990B0B New Moon Kick ^000000"; .@has_skill = 1; }
+        if (getskilllv(2576) > 0) { mes "^0000FF 2576 ^000000:^990B0B Full Moon Kick ^000000"; .@has_skill = 1; }
+        if (getskilllv(2567) > 0) { mes "^0000FF 2567 ^000000:^990B0B Fire Rain ^000000"; .@has_skill = 1; }
+        if (getskilllv(2565) > 0) { mes "^0000FF 2565 ^000000:^990B0B Round Trip ^000000"; .@has_skill = 1; }
+        if (getskilllv(2561) > 0) { mes "^0000FF 2561 ^000000:^990B0B Fire Dance ^000000"; .@has_skill = 1; }
+        if (getskilllv(2555) > 0) { mes "^0000FF 2555 ^000000:^990B0B Binding Trap ^000000"; .@has_skill = 1; }
+        if (getskilllv(2517) > 0) { mes "^0000FF 2517 ^000000:^990B0B Lion Howling ^000000"; .@has_skill = 1; }
+        if (getskilllv(2483) > 0) { mes "^0000FF 2483 ^000000:^990B0B Crazy Weed ^000000"; .@has_skill = 1; }
+        if (getskilllv(2479) > 0) { mes "^0000FF 2479 ^000000:^990B0B Thorns Trap ^000000"; .@has_skill = 1; }
+        if (getskilllv(2476) > 0) { mes "^0000FF 2476 ^000000:^990B0B Cart Tornado Attack ^000000"; .@has_skill = 1; }
+        if (getskilllv(2450) > 0) { mes "^0000FF 2450 ^000000:^990B0B Killing Cloud ^000000"; .@has_skill = 1; }
+        if (getskilllv(2449) > 0) { mes "^0000FF 2449 ^000000:^990B0B Psychic Wave ^000000"; .@has_skill = 1; }
+        if (getskilllv(2447) > 0) { mes "^0000FF 2447 ^000000:^990B0B Diamond Dust ^000000"; .@has_skill = 1; }
+        if (getskilllv(2418) > 0) { mes "^0000FF 2418 ^000000:^990B0B Severe Rainstorm ^000000"; .@has_skill = 1; }
+        if (getskilllv(2332) > 0) { mes "^0000FF 2332 ^000000:^990B0B Rampage Blast ^000000"; .@has_skill = 1; }
+        if (getskilllv(2328) > 0) { mes "^0000FF 2328 ^000000:^990B0B Earth Shaker ^000000"; .@has_skill = 1; }
+        if (getskilllv(2327) > 0) { mes "^0000FF 2327 ^000000:^990B0B Sky Blow ^000000"; .@has_skill = 1; }
+        if (getskilllv(2320) > 0) { mes "^0000FF 2320 ^000000:^990B0B Moon Slasher ^000000"; .@has_skill = 1; }
+        if (getskilllv(2282) > 0) { mes "^0000FF 2282 ^000000:^990B0B FAW Magic Decoy ^000000"; .@has_skill = 1; }
+        if (getskilllv(2281) > 0) { mes "^0000FF 2281 ^000000:^990B0B FAW Silver Sniper ^000000"; .@has_skill = 1; }
+        if (getskilllv(2280) > 0) { mes "^0000FF 2280 ^000000:^990B0B Axe Tornado ^000000"; .@has_skill = 1; }
+        if (getskilllv(2259) > 0) { mes "^0000FF 2259 ^000000:^990B0B Flame Launcher ^000000"; .@has_skill = 1; }
+        if (getskilllv(2254) > 0) { mes "^0000FF 2254 ^000000:^990B0B Ice Bound Trap ^000000"; .@has_skill = 1; }
+        if (getskilllv(2253) > 0) { mes "^0000FF 2253 ^000000:^990B0B Firing Trap ^000000"; .@has_skill = 1; }
+        if (getskilllv(2252) > 0) { mes "^0000FF 2252 ^000000:^990B0B Verdure Trap ^000000"; .@has_skill = 1; }
+        if (getskilllv(2251) > 0) { mes "^0000FF 2251 ^000000:^990B0B Maize Trap ^000000"; .@has_skill = 1; }
+        if (getskilllv(2250) > 0) { mes "^0000FF 2250 ^000000:^990B0B Cobalt Trap ^000000"; .@has_skill = 1; }
+        if (getskilllv(2249) > 0) { mes "^0000FF 2249 ^000000:^990B0B Magenta Trap ^000000"; .@has_skill = 1; }
+        if (getskilllv(2246) > 0) { mes "^0000FF 2246 ^000000:^990B0B Keen Nose ^000000"; .@has_skill = 1; }
+        if (getskilllv(2239) > 0) { mes "^0000FF 2239 ^000000:^990B0B Bomb Cluster ^000000"; .@has_skill = 1; }
+        if (getskilllv(2238) > 0) { mes "^0000FF 2238 ^000000:^990B0B Electric Shock ^000000"; .@has_skill = 1; }
+        if (getskilllv(2237) > 0) { mes "^0000FF 2237 ^000000:^990B0B Detonator ^000000"; .@has_skill = 1; }
+        if (getskilllv(2216) > 0) { mes "^0000FF 2216 ^000000:^990B0B Earth Strain ^000000"; .@has_skill = 1; }
+        if (getskilllv(2213) > 0) { mes "^0000FF 2213 ^000000:^990B0B Comet ^000000"; .@has_skill = 1; }
+        if (getskilllv(2203) > 0) { mes "^0000FF 2203 ^000000:^990B0B Frost Misty ^000000"; .@has_skill = 1; }
+        if (getskilllv(2036) > 0) { mes "^0000FF 2036 ^000000:^990B0B Rolling Cutter ^000000"; .@has_skill = 1; }
+        if (getskilllv(2034) > 0) { mes "^0000FF 2034 ^000000:^990B0B Phantom Menace ^000000"; .@has_skill = 1; }
+        if (getskilllv(2008) > 0) { mes "^0000FF 2008 ^000000:^990B0B Dragon Breath ^000000"; .@has_skill = 1; }
+        if (getskilllv(2006) > 0) { mes "^0000FF 2006 ^000000:^990B0B Ignition Break ^000000"; .@has_skill = 1; }
+        if (getskilllv(2005) > 0) { mes "^0000FF 2005 ^000000:^990B0B Wind Cutter ^000000"; .@has_skill = 1; }
+        if (getskilllv(2002) > 0) { mes "^0000FF 2002 ^000000:^990B0B Sonic Wave ^000000"; .@has_skill = 1; }
+        if (getskilllv(541) > 0) { mes "^0000FF 0541 ^000000:^990B0B Lightning Jolt ^000000"; .@has_skill = 1; }
+        if (getskilllv(539) > 0) { mes "^0000FF 0539 ^000000:^990B0B Snow Flake Draft ^000000"; .@has_skill = 1; }
+        if (getskilllv(538) > 0) { mes "^0000FF 0538 ^000000:^990B0B Watery Evasion ^000000"; .@has_skill = 1; }
+        if (getskilllv(527) > 0) { mes "^0000FF 0527 ^000000:^990B0B Flip Tatami ^000000"; .@has_skill = 1; }
+        if (getskilllv(484) > 0) { mes "^0000FF 0484 ^000000:^990B0B Gravitational Field ^000000"; .@has_skill = 1; }
+        if (getskilllv(413) > 0) { mes "^0000FF 0413 ^000000:^990B0B Storm Kick ^000000"; .@has_skill = 1; }
+        if (getskilllv(406) > 0) { mes "^0000FF 0406 ^000000:^990B0B Meteor Assault ^000000"; .@has_skill = 1; }
+        if (getskilllv(362) > 0) { mes "^0000FF 0362 ^000000:^990B0B Basilica ^000000"; .@has_skill = 1; }
+        if (getskilllv(318) > 0) { mes "^0000FF 0318 ^000000:^990B0B Frost Joker ^000000"; .@has_skill = 1; }
+        if (getskilllv(254) > 0) { mes "^0000FF 0254 ^000000:^990B0B Grand Cross ^000000"; .@has_skill = 1; }
+        if (getskilllv(131) > 0) { mes "^0000FF 0131 ^000000:^990B0B Spring Trap ^000000"; .@has_skill = 1; }
+        if (getskilllv(130) > 0) { mes "^0000FF 0130 ^000000:^990B0B Detecting ^000000"; .@has_skill = 1; }
+        if (getskilllv(125) > 0) { mes "^0000FF 0125 ^000000:^990B0B Talkie Box ^000000"; .@has_skill = 1; }
+        if (getskilllv(123) > 0) { mes "^0000FF 0123 ^000000:^990B0B Claymore Trap ^000000"; .@has_skill = 1; }
+        if (getskilllv(122) > 0) { mes "^0000FF 0122 ^000000:^990B0B Blast Mine ^000000"; .@has_skill = 1; }
+        if (getskilllv(121) > 0) { mes "^0000FF 0121 ^000000:^990B0B Freezing Trap ^000000"; .@has_skill = 1; }
+        if (getskilllv(120) > 0) { mes "^0000FF 0120 ^000000:^990B0B Flasher ^000000"; .@has_skill = 1; }
+        if (getskilllv(119) > 0) { mes "^0000FF 0119 ^000000:^990B0B Sandman ^000000"; .@has_skill = 1; }
+        if (getskilllv(118) > 0) { mes "^0000FF 0118 ^000000:^990B0B Shockwave Trap ^000000"; .@has_skill = 1; }
+        if (getskilllv(117) > 0) { mes "^0000FF 0117 ^000000:^990B0B Ankle Snare ^000000"; .@has_skill = 1; }
+        if (getskilllv(116) > 0) { mes "^0000FF 0116 ^000000:^990B0B Land Mine ^000000"; .@has_skill = 1; }
+        if (getskilllv(115) > 0) { mes "^0000FF 0115 ^000000:^990B0B Skid Trap ^000000"; .@has_skill = 1; }
+        if (getskilllv(92) > 0) { mes "^0000FF 0092 ^000000:^990B0B Quagmire ^000000"; .@has_skill = 1; }
+        if (getskilllv(91) > 0) { mes "^0000FF 0091 ^000000:^990B0B Heaven's Drive ^000000"; .@has_skill = 1; }
+        if (getskilllv(89) > 0) { mes "^0000FF 0089 ^000000:^990B0B Storm Gust ^000000"; .@has_skill = 1; }
+        if (getskilllv(88) > 0) { mes "^0000FF 0088 ^000000:^990B0B Frost Nova ^000000"; .@has_skill = 1; }
+        if (getskilllv(87) > 0) { mes "^0000FF 0087 ^000000:^990B0B Ice Wall ^000000"; .@has_skill = 1; }
+        if (getskilllv(85) > 0) { mes "^0000FF 0085 ^000000:^990B0B Lord of Vermilion ^000000"; .@has_skill = 1; }
+        if (getskilllv(83) > 0) { mes "^0000FF 0083 ^000000:^990B0B Meteor Storm ^000000"; .@has_skill = 1; }
+        if (getskilllv(81) > 0) { mes "^0000FF 0081 ^000000:^990B0B Sightrasher ^000000"; .@has_skill = 1; }
+        if (getskilllv(80) > 0) { mes "^0000FF 0080 ^000000:^990B0B Fire Pillar ^000000"; .@has_skill = 1; }
+        if (getskilllv(79) > 0) { mes "^0000FF 0079 ^000000:^990B0B Magnus Exorcismus ^000000"; .@has_skill = 1; }
+        if (getskilllv(70) > 0) { mes "^0000FF 0070 ^000000:^990B0B Sanctuary ^000000"; .@has_skill = 1; }
+        if (getskilllv(47) > 0) { mes "^0000FF 0047 ^000000:^990B0B Arrow Shower ^000000"; .@has_skill = 1; }
+        if (getskilllv(32) > 0) { mes "^0000FF 0032 ^000000:^990B0B Signum Crucis ^000000"; .@has_skill = 1; }
+        if (getskilllv(21) > 0) { mes "^0000FF 0021 ^000000:^990B0B Thunder Storm ^000000"; .@has_skill = 1; }
+        if (getskilllv(18) > 0) { mes "^0000FF 0018 ^000000:^990B0B Fire Wall ^000000"; .@has_skill = 1; }
+        if (getskilllv(12) > 0) { mes "^0000FF 0012 ^000000:^990B0B Safety Wall ^000000"; .@has_skill = 1; }
+        if (getskilllv(7) > 0) { mes "^0000FF 0007 ^000000:^990B0B Magnum Break ^000000"; .@has_skill = 1; }
+
+
+        if (!.@has_skill) {
+            mes "^0000FFคุณยังไม่มีสกิลที่สามารถใช้งานได้^000000"; 
+        }
+        next;
+
+        .@menu$ = "< ^0000FFย้อนกลับ^000000 :";
+        for(.@i=0; .@i<5; .@i++) { 
+            .@sk_display$ = (multi_skid[.@i] ? "^0000FF["+multi_skid[.@i]+" Lv."+multi_sklv[.@i]+"]^000000 " : "^D6C4E8[ว่าง]^000000 ");
+            .@menu$ += .@sk_display$ + "สกิลที่ "+(.@i+1)+":"; 
+        }
+        .@menu$ += "^0000FF["+auto_skdelay+" ms]^000000 ตั้งค่าเวลาใช้สกิล";
+
+        .@s = select(.@menu$);
+
+        if (.@s == 1) goto L_ConfigMenu;
+        else if (.@s <= 6) {
+            .@idx = .@s - 2;
+            mes "ใส่ ID สกิลช่องที่ "+(.@idx+1)+"^777777 (ใส่ 0 เพื่อล้างช่องนี้)^000000";
+			mes "--- สกิลโจมตีที่คุณสามารถใช้งานได้ ---";
+			if (getskilllv(6005) > 0) { mes "^0000FF 6005 ^000000:^990B0B Explosive Powder ^000000"; }
+			if (getskilllv(5502) > 0) { mes "^0000FF 5502 ^000000:^990B0B Sky Sun ^000000"; }
+			if (getskilllv(5501) > 0) { mes "^0000FF 5501 ^000000:^990B0B Midnight Fallen ^000000"; }
+			if (getskilllv(5495) > 0) { mes "^0000FF 5495 ^000000:^990B0B Dark Dragon - Nightmare ^000000"; }
+			if (getskilllv(5494) > 0) { mes "^0000FF 5494 ^000000:^990B0B Kunai - Nightmare ^000000"; }
+			if (getskilllv(5493) > 0) { mes "^0000FF 5493 ^000000:^990B0B Shadow - Nightmare ^000000"; }
+			if (getskilllv(5492) > 0) { mes "^0000FF 5492 ^000000:^990B0B Darkening Cannon ^000000"; }
+			if (getskilllv(5489) > 0) { mes "^0000FF 5489 ^000000:^990B0B Cold Blooded Cannon ^000000"; }
+			if (getskilllv(5487) > 0) { mes "^0000FF 5487 ^000000:^990B0B Kunai - Refraction ^000000"; }
+			if (getskilllv(5486) > 0) { mes "^0000FF 5486 ^000000:^990B0B Kunai - Rotation ^000000"; }
+			if (getskilllv(5485) > 0) { mes "^0000FF 5485 ^000000:^990B0B Kunai - Distortion ^000000"; }
+			if (getskilllv(5484) > 0) { mes "^0000FF 5484 ^000000:^990B0B Huuma Shuriken - Construct ^000000"; }
+			if (getskilllv(5483) > 0) { mes "^0000FF 5483 ^000000:^990B0B Huuma Shuriken - Grasp ^000000"; }
+			if (getskilllv(5481) > 0) { mes "^0000FF 5481 ^000000:^990B0B Shadow Dance ^000000"; }
+			if (getskilllv(5480) > 0) { mes "^0000FF 5480 ^000000:^990B0B Shadow Hunting ^000000"; }
+			if (getskilllv(5478) > 0) { mes "^0000FF 5478 ^000000:^990B0B Nightmare Erasion ^000000"; }
+			if (getskilllv(5476) > 0) { mes "^0000FF 5476 ^000000:^990B0B Melt Away ^000000"; }
+			if (getskilllv(5471) > 0) { mes "^0000FF 5471 ^000000:^990B0B Twinkling Galaxy ^000000"; }
+			if (getskilllv(5470) > 0) { mes "^0000FF 5470 ^000000:^990B0B Dawn Break ^000000"; }
+			if (getskilllv(5469) > 0) { mes "^0000FF 5469 ^000000:^990B0B Midnight Kick ^000000"; }
+			if (getskilllv(5468) > 0) { mes "^0000FF 5468 ^000000:^990B0B Rising Moon ^000000"; }
+			if (getskilllv(5459) > 0) { mes "^0000FF 5459 ^000000:^990B0B Ground Gravitation ^000000"; }
+			if (getskilllv(5458) > 0) { mes "^0000FF 5458 ^000000:^990B0B Hell's Drive ^000000"; }
+			if (getskilllv(5457) > 0) { mes "^0000FF 5457 ^000000:^990B0B Jack Frost Nova ^000000"; }
+			if (getskilllv(5455) > 0) { mes "^0000FF 5455 ^000000:^990B0B Meteor Storm Buster ^000000"; }
+			if (getskilllv(5445) > 0) { mes "^0000FF 5445 ^000000:^990B0B Hyunrok Breeze ^000000"; }
+			if (getskilllv(5437) > 0) { mes "^0000FF 5437 ^000000:^990B0B Hogogong Strike ^000000"; }
+			if (getskilllv(5436) > 0) { mes "^0000FF 5436 ^000000:^990B0B Howling of Chulho ^000000"; }
+			if (getskilllv(5429) > 0) { mes "^0000FF 5429 ^000000:^990B0B Talisman of Black Tortoise ^000000"; }
+			if (getskilllv(5427) > 0) { mes "^0000FF 5427 ^000000:^990B0B Talisman of White Tiger ^000000"; }
+			if (getskilllv(5425) > 0) { mes "^0000FF 5425 ^000000:^990B0B Exorcism of Malicious Soul ^000000"; }
+			if (getskilllv(5422) > 0) { mes "^0000FF 5422 ^000000:^990B0B Totem of Tutelary ^000000"; }
+			if (getskilllv(5415) > 0) { mes "^0000FF 5415 ^000000:^990B0B Mission Bombard ^000000"; }
+			if (getskilllv(5412) > 0) { mes "^0000FF 5412 ^000000:^990B0B Grenades Dropping ^000000"; }
+			if (getskilllv(5411) > 0) { mes "^0000FF 5411 ^000000:^990B0B Hasty Fire in the Hole ^000000"; }
+			if (getskilllv(5410) > 0) { mes "^0000FF 5410 ^000000:^990B0B Basic Grenade ^000000"; }
+			if (getskilllv(5409) > 0) { mes "^0000FF 5409 ^000000:^990B0B Wild Fire ^000000"; }
+			if (getskilllv(5405) > 0) { mes "^0000FF 5405 ^000000:^990B0B The Vigilante at Night ^000000"; }
+			if (getskilllv(5380) > 0) { mes "^0000FF 5380 ^000000:^990B0B Elemental Buster ^000000"; }
+			if (getskilllv(5373) > 0) { mes "^0000FF 5373 ^000000:^990B0B Terra Drive ^000000"; }
+			if (getskilllv(5372) > 0) { mes "^0000FF 5372 ^000000:^990B0B Conflagration ^000000"; }
+			if (getskilllv(5371) > 0) { mes "^0000FF 5371 ^000000:^990B0B Venom Swamp ^000000"; }
+			if (getskilllv(5370) > 0) { mes "^0000FF 5370 ^000000:^990B0B Lightning Land ^000000"; }
+			if (getskilllv(5369) > 0) { mes "^0000FF 5369 ^000000:^990B0B Diamond Storm ^000000"; }
+			if (getskilllv(5360) > 0) { mes "^0000FF 5360 ^000000:^990B0B Miner Rhapsody ^000000"; }
+			if (getskilllv(5358) > 0) { mes "^0000FF 5358 ^000000:^990B0B Geffenia Nocturne ^000000"; }
+			if (getskilllv(5335) > 0) { mes "^0000FF 5335 ^000000:^990B0B Flame Trap ^000000"; }
+			if (getskilllv(5333) > 0) { mes "^0000FF 5333 ^000000:^990B0B Swift Trap ^000000"; }
+			if (getskilllv(5332) > 0) { mes "^0000FF 5332 ^000000:^990B0B Solid Trap ^000000"; }
+			if (getskilllv(5331) > 0) { mes "^0000FF 5331 ^000000:^990B0B Deep Blind Trap ^000000"; }
+			if (getskilllv(5321) > 0) { mes "^0000FF 5321 ^000000:^990B0B Abyss Square ^000000"; }
+			if (getskilllv(5319) > 0) { mes "^0000FF 5319 ^000000:^990B0B Omega Abyss Strike ^000000"; }
+			if (getskilllv(5314) > 0) { mes "^0000FF 5314 ^000000:^990B0B Abyss Dagger ^000000"; }
+			if (getskilllv(5295) > 0) { mes "^0000FF 5295 ^000000:^990B0B Axe Stomp ^000000"; }
+			if (getskilllv(5292) > 0) { mes "^0000FF 5292 ^000000:^990B0B Impact Crater ^000000"; }
+			if (getskilllv(5286) > 0) { mes "^0000FF 5286 ^000000:^990B0B Dancing Knife ^000000"; }
+			if (getskilllv(5279) > 0) { mes "^0000FF 5279 ^000000:^990B0B Pneumaticus Procella ^000000"; }
+			if (getskilllv(5267) > 0) { mes "^0000FF 5267 ^000000:^990B0B Cross Rain ^000000"; }
+			if (getskilllv(5244) > 0) { mes "^0000FF 5244 ^000000:^990B0B Explosion Blaster ^000000"; }
+			if (getskilllv(5243) > 0) { mes "^0000FF 5243 ^000000:^990B0B Massive Flame Blaster ^000000"; }
+			if (getskilllv(5241) > 0) { mes "^0000FF 5241 ^000000:^990B0B Oleum Sanctum ^000000"; }
+			if (getskilllv(5237) > 0) { mes "^0000FF 5237 ^000000:^990B0B Frozen Slash ^000000"; }
+			if (getskilllv(5230) > 0) { mes "^0000FF 5230 ^000000:^990B0B Astral Strike ^000000"; }
+			if (getskilllv(5229) > 0) { mes "^0000FF 5229 ^000000:^990B0B Floral Flare Road ^000000"; }
+			if (getskilllv(5227) > 0) { mes "^0000FF 5227 ^000000:^990B0B Tornado Storm ^000000"; }
+			if (getskilllv(5225) > 0) { mes "^0000FF 5225 ^000000:^990B0B Crystal Impact ^000000"; }
+			if (getskilllv(5222) > 0) { mes "^0000FF 5222 ^000000:^990B0B All Bloom ^000000"; }
+			if (getskilllv(5221) > 0) { mes "^0000FF 5221 ^000000:^990B0B Stratum Tremor ^000000"; }
+			if (getskilllv(5218) > 0) { mes "^0000FF 5218 ^000000:^990B0B Violent Quake ^000000"; }
+			if (getskilllv(5217) > 0) { mes "^0000FF 5217 ^000000:^990B0B Mystery Illusion ^000000"; }
+			if (getskilllv(5216) > 0) { mes "^0000FF 5216 ^000000:^990B0B Rain of Crystal ^000000"; }
+			if (getskilllv(5215) > 0) { mes "^0000FF 5215 ^000000:^990B0B Destructive Hurricane ^000000"; }
+			if (getskilllv(5048) > 0) { mes "^0000FF 5048 ^000000:^990B0B Nyang Grass ^000000"; }
+			if (getskilllv(5045) > 0) { mes "^0000FF 5045 ^000000:^990B0B Power Of Flock ^000000"; }
+			if (getskilllv(5028) > 0) { mes "^0000FF 5028 ^000000:^990B0B Catnip Meteor ^000000"; }
+			if (getskilllv(5006) > 0) { mes "^0000FF 5006 ^000000:^990B0B Lava Flow ^000000"; }
+			if (getskilllv(5004) > 0) { mes "^0000FF 5004 ^000000:^990B0B Dragon Breath - WATER ^000000"; }
+			if (getskilllv(3020) > 0) { mes "^0000FF 3020 ^000000:^990B0B Cast Ninja Spell ^000000"; }
+			if (getskilllv(3008) > 0) { mes "^0000FF 3008 ^000000:^990B0B Rapid Throw ^000000"; }
+			if (getskilllv(3007) > 0) { mes "^0000FF 3007 ^000000:^990B0B Kunai Splash ^000000"; }
+			if (getskilllv(2579) > 0) { mes "^0000FF 2579 ^000000:^990B0B New Moon Kick ^000000"; }
+			if (getskilllv(2576) > 0) { mes "^0000FF 2576 ^000000:^990B0B Full Moon Kick ^000000"; }
+			if (getskilllv(2567) > 0) { mes "^0000FF 2567 ^000000:^990B0B Fire Rain ^000000"; }
+			if (getskilllv(2565) > 0) { mes "^0000FF 2565 ^000000:^990B0B Round Trip ^000000"; }
+			if (getskilllv(2561) > 0) { mes "^0000FF 2561 ^000000:^990B0B Fire Dance ^000000"; }
+			if (getskilllv(2555) > 0) { mes "^0000FF 2555 ^000000:^990B0B Binding Trap ^000000"; }
+			if (getskilllv(2517) > 0) { mes "^0000FF 2517 ^000000:^990B0B Lion Howling ^000000"; }
+			if (getskilllv(2483) > 0) { mes "^0000FF 2483 ^000000:^990B0B Crazy Weed ^000000"; }
+			if (getskilllv(2479) > 0) { mes "^0000FF 2479 ^000000:^990B0B Thorns Trap ^000000"; }
+			if (getskilllv(2476) > 0) { mes "^0000FF 2476 ^000000:^990B0B Cart Tornado Attack ^000000"; }
+			if (getskilllv(2450) > 0) { mes "^0000FF 2450 ^000000:^990B0B Killing Cloud ^000000"; }
+			if (getskilllv(2449) > 0) { mes "^0000FF 2449 ^000000:^990B0B Psychic Wave ^000000"; }
+			if (getskilllv(2447) > 0) { mes "^0000FF 2447 ^000000:^990B0B Diamond Dust ^000000"; }
+			if (getskilllv(2418) > 0) { mes "^0000FF 2418 ^000000:^990B0B Severe Rainstorm ^000000"; }
+			if (getskilllv(2332) > 0) { mes "^0000FF 2332 ^000000:^990B0B Rampage Blast ^000000"; }
+			if (getskilllv(2328) > 0) { mes "^0000FF 2328 ^000000:^990B0B Earth Shaker ^000000"; }
+			if (getskilllv(2327) > 0) { mes "^0000FF 2327 ^000000:^990B0B Sky Blow ^000000"; }
+			if (getskilllv(2320) > 0) { mes "^0000FF 2320 ^000000:^990B0B Moon Slasher ^000000"; }
+			if (getskilllv(2282) > 0) { mes "^0000FF 2282 ^000000:^990B0B FAW Magic Decoy ^000000"; }
+			if (getskilllv(2281) > 0) { mes "^0000FF 2281 ^000000:^990B0B FAW Silver Sniper ^000000"; }
+			if (getskilllv(2280) > 0) { mes "^0000FF 2280 ^000000:^990B0B Axe Tornado ^000000"; }
+			if (getskilllv(2259) > 0) { mes "^0000FF 2259 ^000000:^990B0B Flame Launcher ^000000"; }
+			if (getskilllv(2254) > 0) { mes "^0000FF 2254 ^000000:^990B0B Ice Bound Trap ^000000"; }
+			if (getskilllv(2253) > 0) { mes "^0000FF 2253 ^000000:^990B0B Firing Trap ^000000"; }
+			if (getskilllv(2252) > 0) { mes "^0000FF 2252 ^000000:^990B0B Verdure Trap ^000000"; }
+			if (getskilllv(2251) > 0) { mes "^0000FF 2251 ^000000:^990B0B Maize Trap ^000000"; }
+			if (getskilllv(2250) > 0) { mes "^0000FF 2250 ^000000:^990B0B Cobalt Trap ^000000"; }
+			if (getskilllv(2249) > 0) { mes "^0000FF 2249 ^000000:^990B0B Magenta Trap ^000000"; }
+			if (getskilllv(2246) > 0) { mes "^0000FF 2246 ^000000:^990B0B Keen Nose ^000000"; }
+			if (getskilllv(2239) > 0) { mes "^0000FF 2239 ^000000:^990B0B Bomb Cluster ^000000"; }
+			if (getskilllv(2238) > 0) { mes "^0000FF 2238 ^000000:^990B0B Electric Shock ^000000"; }
+			if (getskilllv(2237) > 0) { mes "^0000FF 2237 ^000000:^990B0B Detonator ^000000"; }
+			if (getskilllv(2216) > 0) { mes "^0000FF 2216 ^000000:^990B0B Earth Strain ^000000"; }
+			if (getskilllv(2213) > 0) { mes "^0000FF 2213 ^000000:^990B0B Comet ^000000"; }
+			if (getskilllv(2203) > 0) { mes "^0000FF 2203 ^000000:^990B0B Frost Misty ^000000"; }
+			if (getskilllv(2036) > 0) { mes "^0000FF 2036 ^000000:^990B0B Rolling Cutter ^000000"; }
+			if (getskilllv(2034) > 0) { mes "^0000FF 2034 ^000000:^990B0B Phantom Menace ^000000"; }
+			if (getskilllv(2008) > 0) { mes "^0000FF 2008 ^000000:^990B0B Dragon Breath ^000000"; }
+			if (getskilllv(2006) > 0) { mes "^0000FF 2006 ^000000:^990B0B Ignition Break ^000000"; }
+			if (getskilllv(2005) > 0) { mes "^0000FF 2005 ^000000:^990B0B Wind Cutter ^000000"; }
+			if (getskilllv(2002) > 0) { mes "^0000FF 2002 ^000000:^990B0B Sonic Wave ^000000"; }
+			if (getskilllv(541) > 0) { mes "^0000FF 0541 ^000000:^990B0B Lightning Jolt ^000000"; }
+			if (getskilllv(539) > 0) { mes "^0000FF 0539 ^000000:^990B0B Snow Flake Draft ^000000"; }
+			if (getskilllv(538) > 0) { mes "^0000FF 0538 ^000000:^990B0B Watery Evasion ^000000"; }
+			if (getskilllv(527) > 0) { mes "^0000FF 0527 ^000000:^990B0B Flip Tatami ^000000"; }
+			if (getskilllv(484) > 0) { mes "^0000FF 0484 ^000000:^990B0B Gravitational Field ^000000"; }
+			if (getskilllv(413) > 0) { mes "^0000FF 0413 ^000000:^990B0B Storm Kick ^000000"; }
+			if (getskilllv(406) > 0) { mes "^0000FF 0406 ^000000:^990B0B Meteor Assault ^000000"; }
+			if (getskilllv(362) > 0) { mes "^0000FF 0362 ^000000:^990B0B Basilica ^000000"; }
+			if (getskilllv(318) > 0) { mes "^0000FF 0318 ^000000:^990B0B Frost Joker ^000000"; }
+			if (getskilllv(254) > 0) { mes "^0000FF 0254 ^000000:^990B0B Grand Cross ^000000"; }
+			if (getskilllv(131) > 0) { mes "^0000FF 0131 ^000000:^990B0B Spring Trap ^000000"; }
+			if (getskilllv(130) > 0) { mes "^0000FF 0130 ^000000:^990B0B Detecting ^000000"; }
+			if (getskilllv(125) > 0) { mes "^0000FF 0125 ^000000:^990B0B Talkie Box ^000000"; }
+			if (getskilllv(123) > 0) { mes "^0000FF 0123 ^000000:^990B0B Claymore Trap ^000000"; }
+			if (getskilllv(122) > 0) { mes "^0000FF 0122 ^000000:^990B0B Blast Mine ^000000"; }
+			if (getskilllv(121) > 0) { mes "^0000FF 0121 ^000000:^990B0B Freezing Trap ^000000"; }
+			if (getskilllv(120) > 0) { mes "^0000FF 0120 ^000000:^990B0B Flasher ^000000"; }
+			if (getskilllv(119) > 0) { mes "^0000FF 0119 ^000000:^990B0B Sandman ^000000"; }
+			if (getskilllv(118) > 0) { mes "^0000FF 0118 ^000000:^990B0B Shockwave Trap ^000000"; }
+			if (getskilllv(117) > 0) { mes "^0000FF 0117 ^000000:^990B0B Ankle Snare ^000000"; }
+			if (getskilllv(116) > 0) { mes "^0000FF 0116 ^000000:^990B0B Land Mine ^000000"; }
+			if (getskilllv(115) > 0) { mes "^0000FF 0115 ^000000:^990B0B Skid Trap ^000000"; }
+			if (getskilllv(92) > 0) { mes "^0000FF 0092 ^000000:^990B0B Quagmire ^000000"; }
+			if (getskilllv(91) > 0) { mes "^0000FF 0091 ^000000:^990B0B Heaven's Drive ^000000"; }
+			if (getskilllv(89) > 0) { mes "^0000FF 0089 ^000000:^990B0B Storm Gust ^000000"; }
+			if (getskilllv(88) > 0) { mes "^0000FF 0088 ^000000:^990B0B Frost Nova ^000000"; }
+			if (getskilllv(87) > 0) { mes "^0000FF 0087 ^000000:^990B0B Ice Wall ^000000"; }
+			if (getskilllv(85) > 0) { mes "^0000FF 0085 ^000000:^990B0B Lord of Vermilion ^000000"; }
+			if (getskilllv(83) > 0) { mes "^0000FF 0083 ^000000:^990B0B Meteor Storm ^000000"; }
+			if (getskilllv(81) > 0) { mes "^0000FF 0081 ^000000:^990B0B Sightrasher ^000000"; }
+			if (getskilllv(80) > 0) { mes "^0000FF 0080 ^000000:^990B0B Fire Pillar ^000000"; }
+			if (getskilllv(79) > 0) { mes "^0000FF 0079 ^000000:^990B0B Magnus Exorcismus ^000000"; }
+			if (getskilllv(70) > 0) { mes "^0000FF 0070 ^000000:^990B0B Sanctuary ^000000"; }
+			if (getskilllv(47) > 0) { mes "^0000FF 0047 ^000000:^990B0B Arrow Shower ^000000"; }
+			if (getskilllv(32) > 0) { mes "^0000FF 0032 ^000000:^990B0B Signum Crucis ^000000"; }
+			if (getskilllv(21) > 0) { mes "^0000FF 0021 ^000000:^990B0B Thunder Storm ^000000"; }
+			if (getskilllv(18) > 0) { mes "^0000FF 0018 ^000000:^990B0B Fire Wall ^000000"; }
+			if (getskilllv(12) > 0) { mes "^0000FF 0012 ^000000:^990B0B Safety Wall ^000000"; }
+			if (getskilllv(7) > 0) { mes "^0000FF 0007 ^000000:^990B0B Magnum Break ^000000"; }
+			
+            next;
+        input .@tid;
+        
+        // 1. ถ้าใส่เลข 0 ให้ล้างข้อมูลช่องนั้น
+        if (.@tid <= 0) {
+            multi_skid[.@idx] = 0;
+            multi_sklv[.@idx] = 0;
+            dispbottom "[แจ้งเตือน] ล้างข้อมูลช่องโจมตีที่ " + (.@idx+1);
+        } 
+        
+        // 2. ถ้าใส่ ID สกิล (มากกว่า 0)
+        else {
+            // --- [ส่วนเช็คซ้ำ] ตรวจสอบ ID ซ้ำใน 5 ช่องโจมตี ---
+            .@is_duplicate = 0;
+            for (.@d = 0; .@d < 5; .@d++) {
+                if (multi_skid[.@d] == .@tid && .@d != .@idx) {
+                    .@is_duplicate = 1;
+                    break;
+                }
+            }
+
+            if (.@is_duplicate) {
+                dispbottom "[แจ้งเตือน] สกิล ID (" + .@tid + ") ถูกตั้งค่าไว้ในช่องอื่นแล้ว";
+            }
+            // ถ้าไม่ซ้ำ ให้เช็คต่อว่าเรียนสกิลหรือยัง
+            else {
+                .@learned_lv = getskilllv(.@tid);
+                
+                if (.@learned_lv > 0) {
+                    // --- ส่วนเลือกเลเวลสกิล ---
+                    next;
+                    mes "[ ช่องโจมตีที่ " + (.@idx+1) + " ]";
+                    mes "ID สกิล: ^0000FF" + .@tid + "^000000";
+                    mes "เลเวลที่เรียนมาสูงสุด: ^0000FF" + .@learned_lv + "^000000";
+                    mes "กรุณาใส่เลเวลที่ต้องการใช้งาน ^0000FF(1 - " + .@learned_lv + ")^000000";
+                    mes "^777777(ใส่ 0 เท่ากับเลเวลสูงสุดที่เรียน)^000000";
+                    next;
+                    input .@tlv;
+
+                    // ดักจับกรณีใส่เลเวลผิด
+                    if (.@tlv < 1 || .@tlv > .@learned_lv) {
+                        dispbottom "[แจ้งเตือน] เลเวลไม่ถูกต้อง ระบบใช้เลเวลสูงสุด (" + .@learned_lv + ") ให้แทน";
+                        .@tlv = .@learned_lv;
+                    }
+
+                    // บันทึกค่า ID และ เลเวล
+                    multi_skid[.@idx] = .@tid;
+                    multi_sklv[.@idx] = .@tlv;
+                    dispbottom "[แจ้งเตือน] บันทึกสกิลโจมตี ID (" + .@tid + ") เลเวล " + .@tlv + " เรียบร้อย";
+                } 
+                else {
+                    dispbottom "[แจ้งเตือน] คุณยังไม่ได้เรียนสกิล ID " + .@tid;
+                }
+            }
+        }
+        
+        goto L_Settings;
+
+        }
+        else if (.@s == 7) {
+            next;
+            mes "[ ตั้งค่าความเร็วการใช้สกิล ]";
+            mes "ระบุเวลาที่ต้องการหน่วงการใช้สกิล";
+            mes "^777777ใส่ 1000 เท่ากับ 1 วินาที^000000";
+            mes "^777777ใส่ 0 เท่ากับเวลาที่น้อยที่สุด^000000";
+            mes "^777777ใส่เวลาใช้สกิล (มิลลิวินาที)^000000";
+            
+            input auto_skdelay, 100, 60000;
+            next;
+            dispbottom "[แจ้งเตือน] ตั้งค่าเวลาใช้สกิลเป็น: " + auto_skdelay + " มิลลิวินาที";
+            
+            goto L_Settings;
+        }
+
+		
+    L_BuffSettings:
+        // ส่วนแสดงหน้าหลักของระบบบัพ
+        mes "[ เมนูตั้งค่าสกิลบัพ ]";
+        mes "^FF0000ถ้ามีการแจ้งเตือนจากระบบ ดีเลย์สกิลยังไม่ถูกตั้งโปรดติดต่อทีมงาน^000000";
+
+		mes "--- สกิลบัพที่คุณสามารถใช้งานได้ ---";
+        .@has_buff = 0;
+        
+        if (getskilllv(138) > 0) { mes "^0000FF 138 ^000000:^990B0B Enchant Poison^000000"; .@has_buff = 1; }
+        if (getskilllv(378) > 0) { mes "^0000FF 378 ^000000:^990B0B Enchant Deadly Poison^000000"; .@has_buff = 1; }
+        if (getskilllv(5285) > 0) { mes "^0000FF 5285 ^000000:^990B0B Shadow Exceed^000000"; .@has_buff = 1; }
+        if (getskilllv(5286) > 0) { mes "^0000FF 5286 ^000000:^990B0B Dancing Knife^000000"; .@has_buff = 1; }
+        if (getskilllv(5290) > 0) { mes "^0000FF 5290 ^000000:^990B0B Potent Venom^000000"; .@has_buff = 1; }
+        if (getskilllv(5293) > 0) { mes "^0000FF 5293 ^000000:^990B0B Enchanting Shadow^000000"; .@has_buff = 1; }
+        if (getskilllv(10) > 0) { mes "^0000FF 10 ^000000:^990B0B Sight^000000"; .@has_buff = 1; }
+        if (getskilllv(157) > 0) { mes "^0000FF 157 ^000000:^990B0B Energy Coat^000000"; .@has_buff = 1; }
+        if (getskilllv(2451) > 0) { mes "^0000FF 2451 ^000000:^990B0B Striking^000000"; .@has_buff = 1; }
+        if (getskilllv(5366) > 0) { mes "^0000FF 5366 ^000000:^990B0B Spell Enchanting^000000"; .@has_buff = 1; }
+        if (getskilllv(8) > 0) { mes "^0000FF 8 ^000000:^990B0B Endure^000000"; .@has_buff = 1; }
+        if (getskilllv(60) > 0) { mes "^0000FF 60 ^000000:^990B0B Two hand Quicken^000000"; .@has_buff = 1; }
+        if (getskilllv(355) > 0) { mes "^0000FF 355 ^000000:^990B0B Aura Blade^000000"; .@has_buff = 1; }
+        if (getskilllv(357) > 0) { mes "^0000FF 357 ^000000:^990B0B Spear Dynamo^000000"; .@has_buff = 1; }
+        if (getskilllv(2001) > 0) { mes "^0000FF 2001 ^000000:^990B0B Enchant Blade^000000"; .@has_buff = 1; }
+        if (getskilllv(5212) > 0) { mes "^0000FF 5212 ^000000:^990B0B Vigor"; .@has_buff = 1; }  
+        if (getskilllv(155) > 0) { mes "^0000FF 155 ^000000:^990B0B Crazy Uproar^000000"; .@has_buff = 1; }
+        if (getskilllv(2478) > 0) { mes "^0000FF 2478 ^000000:^990B0B Cart Boost^000000"; .@has_buff = 1; }
+        if (getskilllv(2480) > 0) { mes "^0000FF 2480 ^000000:^990B0B Blood Sucker^000000"; .@has_buff = 1; }
+        if (getskilllv(5338) > 0) { mes "^0000FF 5338 ^000000:^990B0B Group Protection^000000"; .@has_buff = 1; }
+        if (getskilllv(5339) > 0) { mes "^0000FF 5339 ^000000:^990B0B Full Shadow Protection^000000"; .@has_buff = 1; }
+        if (getskilllv(5344) > 0) { mes "^0000FF 5344 ^000000:^990B0B Wooden Warrior^000000"; .@has_buff = 1; }
+        if (getskilllv(5345) > 0) { mes "^0000FF 5345 ^000000:^990B0B Wooden Fairy^000000"; .@has_buff = 1; }
+        if (getskilllv(5346) > 0) { mes "^0000FF 5346 ^000000:^990B0B Creeper"; .@has_buff = 1; }
+        if (getskilllv(5347) > 0) { mes "^0000FF 5347 ^000000:^990B0B Research Report^000000"; .@has_buff = 1; }
+        if (getskilllv(5348) > 0) { mes "^0000FF 5348 ^000000:^990B0B Hell Tree^000000"; .@has_buff = 1; }
+        if (getskilllv(366) > 0) { mes "^0000FF 0366 ^000000:^990B0B Mystical Amplification^000000"; .@has_buff = 1; }
+
+        if (!.@has_buff) {
+            mes "^0000FFคุณยังไม่มีสกิลบัพที่สามารถใช้งานได้^000000"; 
+        }
+        next;
+        // สร้างรายการเมนูบัพ 1-5 โดยนำค่าสถานะไว้หน้าสุด
+        .@menu$ = "< ^0000FFย้อนกลับ^000000 :";
+        for(.@i=0; .@i<5; .@i++) { 
+            .@sk_id = multi_buffid[.@i];
+            .@sk_lv = multi_buflv[.@i]; // ตัวแปรเลเวลสกิลบัพ
+
+            if (.@sk_id > 0) {
+                // รูปแบบ: [ID Lv.X] บัพที่ 1 :
+                .@menu$ += "^0000FF[" + .@sk_id + " Lv." + .@sk_lv + "]^000000 บัพที่ " + (.@i+1) + " :";
+            } else {
+                .@menu$ += "^D6C4E8[ว่าง]^000000 บัพที่ " + (.@i+1) + " :";
+            }
+        }
+
+
+        .@s = select(.@menu$);
+        
+        // 1. กดกดย้อนกลับ (ไปที่หน้าตั้งค่าหลัก)
+        if (.@s == 1) { 
+            next; 
+            goto L_ConfigMenu; 
+        }
+
+        // 2. ถ้าเลือกช่องบัพ (1-5) ให้ล้างหน้าจอด้วย next และแสดงสกิลแนะนำ
+        next; 
+        .@idx = .@s - 2;
+        mes "ID สกิลช่องที่ " + (.@idx+1) + " ^777777(ใส่ 0 เพื่อล้างช่องนี้)^000000";
+		mes "--- สกิลบัพที่คุณสามารถใช้งานได้ ---";
+        if (getskilllv(138) > 0) { mes "^0000FF 138 ^000000:^990B0B Enchant Poison^000000"; }
+        if (getskilllv(378) > 0) { mes "^0000FF 378 ^000000:^990B0B Enchant Deadly Poison^000000"; }
+        if (getskilllv(5285) > 0) { mes "^0000FF 5285 ^000000:^990B0B Shadow Exceed^000000"; }
+        if (getskilllv(5286) > 0) { mes "^0000FF 5286 ^000000:^990B0B Dancing Knife^000000"; }
+        if (getskilllv(5290) > 0) { mes "^0000FF 5290 ^000000:^990B0B Potent Venom^000000"; }
+        if (getskilllv(5293) > 0) { mes "^0000FF 5293 ^000000:^990B0B Enchanting Shadow^000000"; }
+        if (getskilllv(10) > 0) { mes "^0000FF 10 ^000000:^990B0B Sight^000000"; }
+        if (getskilllv(157) > 0) { mes "^0000FF 157 ^000000:^990B0B Energy Coat^000000"; }
+        if (getskilllv(2451) > 0) { mes "^0000FF 2451 ^000000:^990B0B Striking^000000"; }
+        if (getskilllv(5366) > 0) { mes "^0000FF 5366 ^000000:^990B0B Spell Enchanting^000000"; }
+        if (getskilllv(8) > 0) { mes "^0000FF 8 ^000000:^990B0B Endure^000000"; }
+        if (getskilllv(60) > 0) { mes "^0000FF 60 ^000000:^990B0B Two hand Quicken^000000"; }
+        if (getskilllv(355) > 0) { mes "^0000FF 355 ^000000:^990B0B Aura Blade^000000"; }
+        if (getskilllv(357) > 0) { mes "^0000FF 357 ^000000:^990B0B Spear Dynamo^000000"; }
+        if (getskilllv(2001) > 0) { mes "^0000FF 2001 ^000000:^990B0B Enchant Blade^000000"; }
+        if (getskilllv(5212) > 0) { mes "^0000FF 5212 ^000000:^990B0B Vigor"; }
+        if (getskilllv(155) > 0) { mes "^0000FF 155 ^000000:^990B0B Crazy Uproar^000000"; }
+        if (getskilllv(2478) > 0) { mes "^0000FF 2478 ^000000:^990B0B Cart Boost^000000"; }
+        if (getskilllv(2480) > 0) { mes "^0000FF 2480 ^000000:^990B0B Blood Sucker^000000"; }
+        if (getskilllv(5338) > 0) { mes "^0000FF 5338 ^000000:^990B0B Group Protection^000000"; }
+        if (getskilllv(5339) > 0) { mes "^0000FF 5339 ^000000:^990B0B Full Shadow Protection^000000"; }
+        if (getskilllv(5344) > 0) { mes "^0000FF 5344 ^000000:^990B0B Wooden Warrior^000000"; }
+        if (getskilllv(5345) > 0) { mes "^0000FF 5345 ^000000:^990B0B Wooden Fairy^000000"; }
+        if (getskilllv(5346) > 0) { mes "^0000FF 5346 ^000000:^990B0B Creeper"; }
+        if (getskilllv(5347) > 0) { mes "^0000FF 5347 ^000000:^990B0B Research Report^000000"; }
+        if (getskilllv(5348) > 0) { mes "^0000FF 5348 ^000000:^990B0B Hell Tree^000000"; }
+        if (getskilllv(366) > 0) { mes "^0000FF 0366 ^000000:^990B0B Mystical Amplification^000000"; }
+        
+        input .@bid;
+        
+        // 1. ถ้าใส่เลข 0 หรือติดลบ ให้ล้างข้อมูลช่องนั้น
+        if (.@bid <= 0) {
+            multi_buffid[.@idx] = 0;
+            multi_buflv[.@idx] = 0; // ล้างเลเวลด้วย
+            @buff_timer[.@idx] = 0;
+            dispbottom "[แจ้งเตือน] ล้างข้อมูลช่องบัพที่ " + (.@idx+1);
+        } 
+        
+        // 2. ถ้าใส่ ID สกิล
+        else {
+            // --- ตรวจสอบ ID ซ้ำใน 5 ช่อง ---
+            .@is_duplicate = 0;
+            for (.@d = 0; .@d < 5; .@d++) {
+                if (multi_buffid[.@d] == .@bid && .@d != .@idx) {
+                    .@is_duplicate = 1;
+                    break;
+                }
+            }
+
+            if (.@is_duplicate) {
+                dispbottom "[แจ้งเตือน] สกิล ID (" + .@bid + ") ถูกตั้งค่าไว้ในช่องอื่นแล้ว";
+            } 
+            else {
+                // เช็คว่าเรียนสกิลนี้หรือยัง และเรียนมาเลเวลอะไร
+                .@learned_lv = getskilllv(.@bid);
+                
+                if (.@learned_lv > 0) {
+                    // --- ส่วนใหม่: ให้เลือกเลเวลสกิล ---
+                    next;
+                    mes "[ ช่องบัพที่ " + (.@idx+1) + " ]";
+                    mes "ID สกิล: ^0000FF" + .@bid + "^000000";
+                    mes "เลเวลที่เรียนมาสูงสุด: ^0000FF" + .@learned_lv + "^000000";
+                    mes "กรุณาใส่เลเวลที่ต้องการใช้งาน ^0000FF(1 - " + .@learned_lv + ")^000000";
+                    mes "^777777(ใส่ 0 เท่ากับเลเวลสูงสุดที่เรียน)^000000";
+                    next;
+                    input .@blv;
+
+                    // ดักจับกรณีใส่เลเวลผิด (ต่ำกว่า 1 หรือ เกินที่เรียน)
+                    if (.@blv < 1 || .@blv > .@learned_lv) {
+                        dispbottom "[แจ้งเตือน] เลเวลไม่ถูกต้อง ระบบจะใช้เลเวลสูงสุด (" + .@learned_lv + ") ให้แทน";
+                        .@blv = .@learned_lv;
+                    }
+
+                    // บันทึกค่า ID และ เลเวล
+                    multi_buffid[.@idx] = .@bid;
+                    multi_buflv[.@idx] = .@blv;
+                    @buff_timer[.@idx] = 0; 
+                    dispbottom "[แจ้งเตือน] บันทึกสกิล ID (" + .@bid + ") เลเวล " + .@blv + " เรียบร้อย";
+                } 
+                else {
+                    dispbottom "[แจ้งเตือน] คุณยังไม่ได้เรียนสกิล ID " + .@bid;
+                }
+            }
+        }
+        // ล้างหน้าจอแล้ววนกลับไปที่หน้าตั้งค่าบัพใหม่
+        next; 
+        goto L_BuffSettings;
+
+
+    L_TeleSettings:
+        mes "[ เมนูตั้งค่าวาร์ป ]";
+        .@tele_info$ = (auto_tele) ? " ^0000FF(" + (auto_tledelay/1000) + " วินาที)^000000" : "";
+        mes ((auto_tele)?"^0000FF[เปิด]^000000":"^FF0000[ปิด]^000000") + " ระบบวาร์ป" + .@tele_info$;
+        
+        // ระบบกระเป๋าเต็ม
+        mes ((auto_weight_return)?"^0000FF[เปิด]^000000":"^FF0000[ปิด]^000000") + " ระบบกระเป๋าเต็ม";
+        .@tele_status$ = (auto_tele) ? "^0000FF[เปิด]^000000" : "^FF0000[ปิด]^000000";
+        .@weight_status$ = (auto_weight_return) ? "^0000FF[เปิด]^000000" : "^FF0000[ปิด]^000000";
+        
+        // สร้างเมนูตามลำดับที่ต้องการ
+        .@menu$ = "< ^0000FFย้อนกลับ^000000 :" +
+                   .@tele_status$ + " ใช้งานวาร์ปสุ่มแผนที่:" +
+                   .@weight_status$ + " กลับจุดเซฟเมื่อน้ำหนัก 90%:" +
+                   "^0000FF["+(auto_tledelay/1000)+" s]^000000 ตั้งค่าเวลาใช้วาร์ป";
+
+        switch(select(.@menu$)) {
+            case 1: 
+                next;
+				goto L_ConfigMenu;
+            case 2:
+                auto_tele = !auto_tele;
+                next;
+                goto L_TeleSettings;
+
+            case 3:
+                auto_weight_return = !auto_weight_return;
+                next;
+                goto L_TeleSettings;
+				
+            case 4:
+				next;
+				mes "[ ตั้งค่าความเร็วการใช้วาป ]";
+				mes "^777777ใส่ 1 = 1 วินาที^000000";
+				mes "^777777ใส่ 0 เท่ากับเวลาที่น้อยที่สุด^000000";
+				mes "^777777ใส่เวลาใช้สกิล (วินาที)^000000";
+                input .@sec, 2, 300;
+                auto_tledelay = .@sec * 1000;
+                next;
+                goto L_TeleSettings;
+        }
+
+    L_VirtualItemSettings:
+        // --- ส่วนที่ 1: ตรวจสอบธาตุชุดที่เปิดอยู่ (6-9) ---
+        .@armor_status$ = "^FF0000[ปิด]^000000 เคลือบธาตุชุด";
+        for (.@i = 6; .@i <= 9; .@i++) {
+            if (vbuff_on[.@i]) {
+                if (.@i == 6) .@armor_status$ = "^0000FF[เปิด]^000000 เคลือบธาตุชุด ไฟ";
+                if (.@i == 7) .@armor_status$ = "^0000FF[เปิด]^000000 เคลือบธาตุชุด น้ำ";
+                if (.@i == 8) .@armor_status$ = "^0000FF[เปิด]^000000 เคลือบธาตุชุด ดิน";
+                if (.@i == 9) .@armor_status$ = "^0000FF[เปิด]^000000 เคลือบธาตุชุด ลม";
+                break;
+            }
+        }
+
+        // --- ส่วนที่ 2: ตรวจสอบธาตุอาวุธที่เปิดอยู่ (10-16) ---
+        .@weapon_status$ = "^FF0000[ปิด]^000000 เคลือบธาตุอาวุธ";
+        for (.@i = 10; .@i <= 16; .@i++) {
+            if (vbuff_on[.@i]) {
+                if (.@i == 10) .@weapon_status$ = "^0000FF[เปิด]^000000 เคลือบธาตุอาวุธ ไฟ";
+                if (.@i == 11) .@weapon_status$ = "^0000FF[เปิด]^000000 เคลือบธาตุอาวุธ น้ำ";
+                if (.@i == 12) .@weapon_status$ = "^0000FF[เปิด]^000000 เคลือบธาตุอาวุธ ดิน";
+                if (.@i == 13) .@weapon_status$ = "^0000FF[เปิด]^000000 เคลือบธาตุอาวุธ ลม";
+                if (.@i == 14) .@weapon_status$ = "^0000FF[เปิด]^000000 เคลือบธาตุอาวุธ ความมืด";
+                if (.@i == 15) .@weapon_status$ = "^0000FF[เปิด]^000000 เคลือบธาตุอาวุธ แสง";
+                if (.@i == 16) .@weapon_status$ = "^0000FF[เปิด]^000000 เคลือบธาตุอาวุธ วิญญาณ";
+                break;
+            }
+        }
+
+        mes "[ เมนูตั้งค่ายาบัพ ]";
+        mes ((auto_vbuff)?"^0000FF[เปิด]^000000":"^FF0000[ปิด]^000000") + " ใช้ไอเทมรวม";
+        mes "" + .@armor_status$ + "";
+        mes "" + .@weapon_status$ + "";
+        next;
+
+        switch(select("1. < ^0000FFย้อนกลับ^000000 :2. " + ((auto_vbuff)?"^0000FF[เปิด]^000000":"^FF0000[ปิด]^000000") + " ระบบใช้งานยา:3. ตั้งค่าเคลือบธาตุชุด:4. ตั้งค่าเคลือบธาตุอาวุธ:5. ตั้งค่ายาบัพทั่วไป")) {
+            case 1: next; goto L_ConfigMenu;
+            case 2: auto_vbuff = !auto_vbuff; goto L_VirtualItemSettings;
+            case 3: next; goto L_ArmorElementMenu;
+            case 4: next; goto L_WeaponElementMenu;
+            case 5: next; goto L_GeneralBuffMenu;
+        }
+
+		
+    // --- เมนูย่อยเคลือบชุด (เลือกได้แค่อันเดียว) ---
+    L_ArmorElementMenu:
+        mes "[ ตั้งค่าเคลือบธาตุชุด ]";
+        mes "^FF0000*เลือกใช้งานได้เพียง 1 ธาตุเท่านั้น*^000000";
+        mes (vbuff_on[6]?"^0000FF[เปิด]^000000":"^FF0000[ปิด]^000000") + " ธาตุไฟ <ITEM>Fireproof Potion<INFO>12118</INFO></ITEM>";
+        mes (vbuff_on[7]?"^0000FF[เปิด]^000000":"^FF0000[ปิด]^000000") + " ธาตุน้ำ <ITEM>Coldproof Potion<INFO>12119</INFO></ITEM>";
+        mes (vbuff_on[8]?"^0000FF[เปิด]^000000":"^FF0000[ปิด]^000000") + " ธาตุดิน <ITEM>Earthproof Potion<INFO>12120</INFO></ITEM>";
+        mes (vbuff_on[9]?"^0000FF[เปิด]^000000":"^FF0000[ปิด]^000000") + " ธาตุลม <ITEM>Thunderproof Potion<INFO>12121</INFO></ITEM>";
+        next;
+        switch(select("1. < ^0000FFย้อนกลับ^000000 :2. ปิดการเคลือบชุดทั้งหมด:3. เคลือบธาตุ ไฟ:4. เคลือบธาตุ น้ำ:5. เคลือบธาตุ ดิน:6. เคลือบธาตุ ลม")) {
+            case 1: next; goto L_VirtualItemSettings;
+            case 2: vbuff_on[6]=0; vbuff_on[7]=0; vbuff_on[8]=0; vbuff_on[9]=0; goto L_ArmorElementMenu;
+            case 3: vbuff_on[6]=1; vbuff_on[7]=0; vbuff_on[8]=0; vbuff_on[9]=0; @vbuff_timer[6]=0; goto L_ArmorElementMenu;
+            case 4: vbuff_on[6]=0; vbuff_on[7]=1; vbuff_on[8]=0; vbuff_on[9]=0; @vbuff_timer[7]=0; goto L_ArmorElementMenu;
+            case 5: vbuff_on[6]=0; vbuff_on[7]=0; vbuff_on[8]=1; vbuff_on[9]=0; @vbuff_timer[8]=0; goto L_ArmorElementMenu;
+            case 6: vbuff_on[6]=0; vbuff_on[7]=0; vbuff_on[8]=0; vbuff_on[9]=1; @vbuff_timer[9]=0; goto L_ArmorElementMenu;
+        }
+
+    // --- เมนูย่อยเคลือบอาวุธ (เลือกได้แค่อันเดียว) ---
+    L_WeaponElementMenu:
+        mes "[ ตั้งค่าเคลือบธาตุอาวุธ ]";
+        mes "^FF0000*เลือกใช้งานได้เพียง 1 ธาตุเท่านั้น*^000000";
+        mes (vbuff_on[10]?"^0000FF[เปิด]^000000":"^FF0000[ปิด]^000000") + " ธาตุไฟ <ITEM>Elemental Fire<INFO>12114</INFO></ITEM>";
+        mes (vbuff_on[11]?"^0000FF[เปิด]^000000":"^FF0000[ปิด]^000000") + " ธาตุน้ำ <ITEM>Elemental Water<INFO>12115</INFO></ITEM>";
+        mes (vbuff_on[12]?"^0000FF[เปิด]^000000":"^FF0000[ปิด]^000000") + " ธาตุดิน <ITEM>Elemental Earth<INFO>12116</INFO></ITEM>";
+        mes (vbuff_on[13]?"^0000FF[เปิด]^000000":"^FF0000[ปิด]^000000") + " ธาตุลม <ITEM>Elemental Wind<INFO>12117</INFO></ITEM>";
+        mes (vbuff_on[14]?"^0000FF[เปิด]^000000":"^FF0000[ปิด]^000000") + " ธาตุความมืด <ITEM>Cursed Water<INFO>12020</INFO></ITEM>";
+        mes (vbuff_on[15]?"^0000FF[เปิด]^000000":"^FF0000[ปิด]^000000") + " ธาตุแสง <ITEM>Aspersio Scroll<INFO>12645</INFO></ITEM>";
+        mes (vbuff_on[16]?"^0000FF[เปิด]^000000":"^FF0000[ปิด]^000000") + " ธาตุวิญญาณ <ITEM>Elemental Ghost<INFO>3000010</INFO></ITEM>";
+        next;                                                               
+        switch(select("1. < ^0000FFย้อนกลับ^000000 :2. ปิดการเคลือบอาวุธทั้งหมด:3. เคลือบธาตุ ไฟ:4. เคลือบธาตุ น้ำ:5. เคลือบธาตุ ดิน:6. เคลือบธาตุ ลม:7. เคลือบธาตุ ความมืด:8. เคลือบธาตุ แสง:9. เคลือบธาตุ วิญญาณ")) {
+            case 1: next; goto L_VirtualItemSettings;
+            case 2: vbuff_on[10]=0; vbuff_on[11]=0; vbuff_on[12]=0; vbuff_on[13]=0; vbuff_on[14]=0; vbuff_on[15]=0; vbuff_on[16]=0; goto L_WeaponElementMenu;
+            case 3: vbuff_on[10]=1; vbuff_on[11]=0; vbuff_on[12]=0; vbuff_on[13]=0; vbuff_on[14]=0; vbuff_on[15]=0; vbuff_on[16]=0; @vbuff_timer[10]=0; goto L_WeaponElementMenu;
+            case 4: vbuff_on[10]=0; vbuff_on[11]=1; vbuff_on[12]=0; vbuff_on[13]=0; vbuff_on[14]=0; vbuff_on[15]=0; vbuff_on[16]=0; @vbuff_timer[11]=0; goto L_WeaponElementMenu;
+            case 5: vbuff_on[10]=0; vbuff_on[11]=0; vbuff_on[12]=1; vbuff_on[13]=0; vbuff_on[14]=0; vbuff_on[15]=0; vbuff_on[16]=0; @vbuff_timer[12]=0; goto L_WeaponElementMenu;
+            case 6: vbuff_on[10]=0; vbuff_on[11]=0; vbuff_on[12]=0; vbuff_on[13]=1; vbuff_on[14]=0; vbuff_on[15]=0; vbuff_on[16]=0; @vbuff_timer[13]=0; goto L_WeaponElementMenu;
+            case 7: vbuff_on[10]=0; vbuff_on[11]=0; vbuff_on[12]=0; vbuff_on[13]=0; vbuff_on[14]=1; vbuff_on[15]=0; vbuff_on[16]=0; @vbuff_timer[14]=0; goto L_WeaponElementMenu;
+            case 8: vbuff_on[10]=0; vbuff_on[11]=0; vbuff_on[12]=0; vbuff_on[13]=0; vbuff_on[14]=0; vbuff_on[15]=1; vbuff_on[16]=0; @vbuff_timer[15]=0; goto L_WeaponElementMenu;
+            case 9: vbuff_on[10]=0; vbuff_on[11]=0; vbuff_on[12]=0; vbuff_on[13]=0; vbuff_on[14]=0; vbuff_on[15]=0; vbuff_on[16]=1; @vbuff_timer[16]=0; goto L_WeaponElementMenu;
+
+        }
+
+    L_GeneralBuffMenu:
+        mes "[ ตั้งค่ายาบัพทั่วไป ]";
+
+        setarray .@show_idx[0], 0, 1, 2, 3, 4, 5, 17, 18, 19;
+
+        for (.@i = 0; .@i < 9; .@i++) {
+            .@target = .@show_idx[.@i]; // ดึง Index จริงจากรายการที่เรากำหนดไว้
+            
+            .@color$ = (vbuff_on[.@target]) ? "^0000FF" : "^FF0000";
+            mes .@color$ + "[" + ((vbuff_on[.@target]) ? "เปิด" : "ปิด") + "]^000000 " + (.@i + 1) + ". <ITEM>" + getitemname(.vitem_id[.@target]) + "<INFO>" + .vitem_id[.@target] + "</INFO></ITEM>";
+        }
+        
+        // ใช้ switch แบบระบุ Case เพื่อลดการคำนวณที่ทำให้ค้าง
+        switch(select("< ^0000FFย้อนกลับ^000000 :ไอเทมที่ 1. All In One Buff:ไอเทมที่ 2. Battle Manual:ไอเทมที่ 3. Job Battle Manual:ไอเทมที่ 4. HE Battle Manual:ไอเทมที่ 5. Bubble Gum:ไอเทมที่ 6. HE Bubble Gum:ไอเทมที่ 7. Golden X Potion:ไอเทมที่ 8. Red Herb Activator:ไอเทมที่ 9. Blue Herb Activator")) {
+            case 1: next;
+                goto L_VirtualItemSettings;
+            
+            case 2: .@idx = 0; next; goto L_DoToggle;
+            case 3: .@idx = 1; next; goto L_DoToggle;
+            case 4: .@idx = 2; next; goto L_DoToggle;
+            case 5: .@idx = 3; next; goto L_DoToggle;
+            case 6: .@idx = 4; next; goto L_DoToggle;
+            case 7: .@idx = 5; next; goto L_DoToggle;
+            case 8: .@idx = 17; next; goto L_DoToggle;
+            case 9: .@idx = 18; next; goto L_DoToggle;
+            case 10: .@idx = 19; next; goto L_DoToggle;
+        }
+
+    L_DoToggle:
+        // ส่วนประมวลผลการสลับค่า
+        vbuff_on[.@idx] = !vbuff_on[.@idx];
+        @vbuff_timer[.@idx] = 0; 
+        dispbottom "[แจ้งเตือน] " + getitemname(.vitem_id[.@idx]) + ": " + ((vbuff_on[.@idx]) ? "[เปิด]" : "[ปิด]");
+        
+        // วนกลับไปที่เมนูเดิม
+        goto L_GeneralBuffMenu;
+
+
+
+    L_PotSettings:
+        mes "[ ตั้งค่าปั้มยา ]";
+        .@pot_info$ = (auto_pot) ? " ^0000FF(HP:" + auto_hplimit + "%) (SP:" + auto_splimit + "%)^000000" : "";
+        mes ((auto_pot)?"^0000FF[เปิด]^000000":"^FF0000[ปิด]^000000") + " ระบบปั๊มยา" + .@pot_info$;
+        mes "ระบบนี้จะใช้ไอเทมตามลำดับ";
+        mes "HP: ^FF0000<ITEM>ชิ้นที่ 1<INFO>607</INFO></ITEM> > <ITEM>ชิ้นที่ 2<INFO>14522</INFO></ITEM>^000000";
+        mes "SP: ^FF0000<ITEM>ชิ้นที่ 1<INFO>607</INFO></ITEM> > <ITEM>ชิ้นที่ 2<INFO>14523</INFO></ITEM>^000000";
+
+        next;
+
+        // เพิ่มตัวเลือก เปิด/ปิด กลับเข้ามาเป็นข้อแรก
+        .@pot_toggle$ = ((auto_pot) ? "- ^0000FF[เปิด]^000000":"^FF0000[ปิด]^000000") + " ระบบปั๊มยา";
+        
+        switch(select("< ^0000FFย้อนกลับ^000000 :" + .@pot_toggle$ + ":- ตั้งค่า HP% ที่ให้เริ่มปั๊ม:- ตั้งค่า SP% ที่ให้เริ่มปั๊ม")) {
+            case 1:
+                next;
+                goto L_ConfigMenu;
+
+            case 2:
+                auto_pot = !auto_pot;
+                // ถ้าเปิด AI อยู่ ให้ระบบ Pot เริ่มทำงานทันที
+                if (auto_pot && @auto_skill) doevent "AutoBattleSystem::OnAISystemTick";
+                goto L_PotSettings;
+
+            case 3:
+                mes "ระบุ HP% ที่ต้องการให้เริ่มปั๊ม ^0000FF(20-80)^000000:";
+				mes "^777777ใส่ 0 เท่ากับ HP% ที่เริ่มปั้มน้อยที่สุด^000000";
+                next;
+                input auto_hplimit, 20, 80;
+                goto L_PotSettings;
+
+            case 4:
+                mes "ระบุ SP% ที่ต้องการให้เริ่มปั๊ม ^0000FF(20-80)^000000:";
+				mes "^777777ใส่ 0 เท่ากับ SP% ที่เริ่มปั้มน้อยที่สุด^000000";
+                next;
+                input auto_splimit, 20, 80;
+                goto L_PotSettings;
+        }
+		
+    // --- ระบบ AI หลัก (Loop เดียวจบ) ---
+    OnAISystemTick:
+        if (!attachrid(getcharid(3))) end;
+        if (!@auto_skill) { end; }
+
+        // --- [ความสำคัญ 1] เช็คน้ำหนัก 90% ---
+        if (auto_weight_return && Weight * 100 / MaxWeight >= 90) {
+            @auto_skill = 0;
+            deltimer "AutoBattleSystem::OnAISystemTick";
+            deltimer "AutoBattleSystem::OnTeleTick";
+            dispbottom "[ปิดการใช้งาน] น้ำหนักเกิน 90% กลับจุดเซฟ";
+            sleep2 1000;
+            warp "SavePoint", 0, 0;
+            end;
+        }
+
+        // --- [ความสำคัญ 2] ระบบยาบัพเสมือน ---
+        if (auto_vbuff) {
+            .@now = gettimetick(2);
+            for (.@v = 0; .@v < 20; .@v++) {
+                
+                if (vbuff_on[.@v] <= 0) continue;
+
+                .@vid = .vitem_id[.@v];
+                
+                // ตรวจสอบเวลา
+                if (.@now >= @vbuff_timer[.@v]) {
+                    if (countitem(.@vid) > 0) {
+                        delitem .@vid, 1;
+                        
+                        if (.@vid == 100906) {
+                            sc_start2 SC_S_LIFEPOTION,3600000,-5,5; sc_start2 SC_L_LIFEPOTION,3600000,-7,4; sc_start2 SC_M_LIFEPOTION,3600000,-4,3;
+                            sc_start2 SC_M_DEFSCROLL,3600000,500,200; sc_start2 SC_S_MANAPOTION,3600000,-5,5; sc_start SC_ALMIGHTY,3600000,30;
+                            sc_start SC_INFINITY_DRINK,3600000,0; sc_start SC_FOOD_STR_CASH,3600000,20; sc_start SC_FOOD_AGI_CASH,3600000,20;
+                            sc_start SC_FOOD_VIT_CASH,3600000,20; sc_start SC_FOOD_INT_CASH,3600000,20; sc_start SC_FOOD_DEX_CASH,3600000,20;
+                            sc_start SC_FOOD_LUK_CASH,3600000,20; sc_start SC_FLEEFOOD,3600000,30; sc_start SC_HITFOOD,3600000,30;
+                            sc_start SC_ATKPOTION,3600000,20; sc_start SC_MATKPOTION,3600000,20; sc_start4 SC_LIMIT_POWER_BOOSTER,3600000,30,1,5,0;
+                            sc_start SC_SPEEDUP0,3600000,25;
+                        }
+                        // --- ทั่วไป ---
+                        else if (.@vid == 12208) { sc_start SC_EXPBOOST,1800000,50; }
+                        else if (.@vid == 14592) { sc_start SC_JEXPBOOST,1800000,50; }
+                        else if (.@vid == 12411) { sc_start SC_EXPBOOST,900000,200; }
+                        else if (.@vid == 12210) { sc_start SC_ITEMBOOST,1800000,100; }
+                        else if (.@vid == 12412) { sc_start SC_ITEMBOOST,900000,200; }
+                        else if (.@vid == 100231) { sc_start SC_REF_T_POTION,30000,0; }
+                        else if (.@vid == 100232) { sc_start SC_ADD_ATK_DAMAGE,500000,15; }
+                        else if (.@vid == 100233) { sc_start SC_ADD_MATK_DAMAGE,500000,15; }
+
+                        // --- ธาตุชุด ---
+                        else if (.@vid == 12118) { sc_start4 SC_ARMOR_ELEMENT_FIRE,1200000,-15,0,20,0; }
+                        else if (.@vid == 12119) { sc_start4 SC_ARMOR_ELEMENT_WATER,1200000,-15,0,20,0; }
+                        else if (.@vid == 12120) { sc_start4 SC_ARMOR_ELEMENT_EARTH,1200000,-15,0,20,0; }
+                        else if (.@vid == 12121) { sc_start4 SC_ARMOR_ELEMENT_WIND,1200000,-15,0,20,0; }
+                        
+                        // --- ธาตุอาวุธ ---
+                        else if (.@vid == 12114) { sc_start SC_FIREWEAPON,1200000,1; }
+                        else if (.@vid == 12115) { sc_start SC_WATERWEAPON,1200000,1; }
+                        else if (.@vid == 12116) { sc_start SC_EARTHWEAPON,1200000,1; }
+                        else if (.@vid == 12117) { sc_start SC_WINDWEAPON,1200000,1; }
+                        else if (.@vid == 12020) { sc_start SC_SHADOWWEAPON,1200000,1; }
+                        else if (.@vid == 12645) { sc_start SC_ASPERSIO,120000,1; }
+                        else if (.@vid == 3000010) { sc_start SC_GHOSTWEAPON,300000,1; }
+						
+
+                        @vbuff_timer[.@v] = .@now + .vitem_dur[.@v];
+                        dispbottom "[แจ้งเตือน] ใช้งานยาบัพ: " + getitemname(.@vid);
+                    } 
+                    else {
+                        @vbuff_timer[.@v] = .@now + 60; 
+                        dispbottom "[แจ้งเตือน] ไอเทม " + getitemname(.@vid) + " หมด!";
+                    }
+                }
+            }
+        }
+
+        // --- [ความสำคัญ 3] ระบบ Auto Pot ---
+        if (auto_pot) {
+            if (Hp * 100 / MaxHp < auto_hplimit || Sp * 100 / MaxSp < auto_splimit) {
+                getinventorylist; 
+                if (Hp * 100 / MaxHp < auto_hplimit) {
+                    .@f1 = 0; .@f2 = 0; .@f3 = 0;
+                    for(.@i=0; .@i<@inventorylist_count; .@i++) {
+                        if(@inventorylist_id[.@i] == 607) .@f1 = 1;
+                        if(@inventorylist_id[.@i] == 14522) .@f2 = 1;
+                        if(@inventorylist_id[.@i] == 501) .@f3 = 1;
+                    }
+                    if (.@f1) { delitem 607, 1; heal 1000000, 0; }
+                    else if (.@f2) { delitem 14522, 1; heal 1000000, 0; }
+                    else if (.@f3) { delitem 501, 1; heal 100, 0; }
+                }
+                if (Sp * 100 / MaxSp < auto_splimit) {
+                    .@fs1 = 0; .@fs2 = 0;
+                    for(.@i=0; .@i<@inventorylist_count; .@i++) {
+                        if(@inventorylist_id[.@i] == 607) .@fs1 = 1;
+                        if(@inventorylist_id[.@i] == 14523) .@fs2 = 1;
+                    }
+                    if (.@fs1) { delitem 607, 1; heal 0, 1000000; }
+                    else if (.@fs2) { delitem 14523, 1; heal 0, 1000000; }
+                }
+            }
+        }
+
+        // --- [ความสำคัญ 4] ระบบสกิลบัพ ---
+        .@now = gettimetick(2);
+        for (.@b = 0; .@b < 5; .@b++) {
+            .@skid = multi_buffid[.@b];
+
+            if (.@skid > 0) {
+                if (getskilllv(.@skid) > 0) {
+                    
+                    if (.@now >= @buff_timer[.@b]) {
+                        
+                        // 1. ตรวจสอบว่าผู้พัฒนาตั้งค่า Delay ไว้หรือยัง
+                        .@delay_val = .buff_delay[.@skid];
+                        
+                        if (.@delay_val <= 0) {
+                            // แจ้งเตือนเข้าช่องแชท (เฉพาะคนใช้งานเห็น)
+                            dispbottom "[แจ้งเตือน]: พบสกิลบัพ ID (" + .@skid + ") ยังไม่ได้ตั้งค่า Delay (ระบบใช้ค่าเริ่มต้น 60s) โปรดแจ้งทีมงาน";
+                            .@delay_val = 60; // ใช้ค่าเริ่มต้นตามที่คุณต้องการ
+                        }
+                        
+                        // 2. ร่ายสกิล
+                        atcommand "@useskill " + .@skid + " " + multi_buflv[.@b] + " " + strcharinfo(0);
+                        
+                        // 3. บันทึกเวลาที่ต้องร่ายรอบหน้า
+                        @buff_timer[.@b] = .@now + .@delay_val;
+                        
+                        // หน่วงรอรอบถัดไป
+                        addtimer auto_skdelay, "AutoBattleSystem::OnAISystemTick";
+                        end;
+                    }
+                }
+            }
+        }
+
+        // --- [ความสำคัญ 5] ระบบร่ายสกิลโจมตี (วน Loop) ---
+        .@loop = 0;
+        while (multi_skid[@sk_index] <= 0 && .@loop < 5) {
+            @sk_index = (@sk_index + 1) % 5;
+            .@loop++;
+        }
+        
+        if (multi_skid[@sk_index] > 0) {
+            atcommand "@useskill " + multi_skid[@sk_index] + " " + multi_sklv[@sk_index] + " " + strcharinfo(0);
+            @sk_index = (@sk_index + 1) % 5;
+        }
+
+        addtimer auto_skdelay, "AutoBattleSystem::OnAISystemTick";
+        end;
+
+
+
+    OnTeleTick:
+        if (!attachrid(getcharid(3))) { @warn_notele = 0; end; }
+        if (!@auto_skill || !auto_tele) end;
+
+        .@map$ = strcharinfo(3);
+        if (getmapflag(.@map$, mf_noteleport)) {
+            if (!@warn_notele) { 
+                dispbottom "[แจ้งเตือน] แผนที่นี้ไม่สามารถงานวาร์ปได้"; 
+                @warn_notele = 1; 
+            }
+            addtimer auto_tledelay, "AutoBattleSystem::OnTeleTick"; 
+            end;
+        }
+        @warn_notele = 0;
+
+        // สแกนไอเทมวาร์ปฟรี (เช่า/ไม่จำกัด)
+        .@has_free = 0; getinventorylist;
+        for(.@i=0; .@i<@inventorylist_count; .@i++) {
+            if(@inventorylist_id[.@i] == 14645 || @inventorylist_id[.@i] == 12887) { 
+                .@has_free = 1; break; 
+            }
+        }
+
+        // --- ลำดับการตรวจสอบพร้อมการแจ้งเตือน ---
+        if (getskilllv(26) > 0) { 
+            warp .@map$, 0, 0;
+            // dispbottom "Auto-Teleport: ใช้งานสกิล Teleport"; // เปิดทิ้งไว้ถ้าต้องการเช็ค
+        }
+        else if (.@has_free) { 
+            warp .@map$, 0, 0;
+            // dispbottom "Auto-Teleport: ใช้งานบัตรวาร์ปไม่จำกัด";
+        }
+        else if (countitem(601) > 0) { 
+            delitem 601, 1; 
+            warp .@map$, 0, 0; 
+            // dispbottom "Auto-Teleport: ใช้งาน Fly Wing (หัก 1 ชิ้น)";
+        }
+        else if (countitem(23288) > 0) { 
+            delitem 23288, 1; 
+            warp .@map$, 0, 0; 
+            // dispbottom "Auto-Teleport: ใช้งาน Giant Fly Wing (หัก 1 ชิ้น)";
+        }
+        
+        // --- ส่วนที่เพิ่มเข้ามา: แจ้งเตือนเมื่อไม่ผ่านทุกเงื่อนไข ---
+        else {
+            dispbottom "Auto-Teleport: [แจ้งเตือน] ไม่พบไอเทมหรือสกิลสำหรับวาร์ป";
+        }
+
+        addtimer auto_tledelay, "AutoBattleSystem::OnTeleTick";
+        end;
+
+
+
+
+    OnPCLoginEvent:
+        // ย้ายการกำหนดค่าเริ่มต้นมาไว้ที่นี่ทั้งหมด
+        if (auto_hplimit <= 0) auto_hplimit = 50;
+        if (auto_splimit <= 0) auto_splimit = 30;
+        if (auto_skdelay <= 0) auto_skdelay = 1000;
+        if (auto_tledelay <= 0) auto_tledelay = 10000; 
+        end;
+		
+    OnPCDieEvent:
+    OnPCLoadMapEvent:
+        if (!attachrid(getcharid(3))) end;
+        if (@auto_skill) {
+            if (strcharinfo(3) != @current_battle_map$ || getmapflag(strcharinfo(3), mf_pvp) || getmapflag(strcharinfo(3), mf_gvg) || Hp <= 0) {
+                @auto_skill = 0;
+                // auto_pot = 1; // ไม่ต้องทำอะไรกับตัวแปรนี้ เพื่อให้มันปั๊มต่อ
+                deltimer "AutoBattleSystem::OnAISystemTick";
+                deltimer "AutoBattleSystem::OnTeleTick";
+                dispbottom "[ปิดการใช้งาน] ผู้เล่นหมดสติ";
+            }
+        }
+        end;
+
+    OnInit:
+        // --- ส่วนกำหนด Delay สกิลบัพ (ผู้พัฒนาแก้ไขที่นี่) ---
+        // .buff_delay[ID สกิล] = [วินาที];
+        .buff_delay[138] = 160;
+        .buff_delay[378] = 300;
+        .buff_delay[5286] = 120;
+        .buff_delay[5293] = 120;
+        .buff_delay[5290] = 75;
+        .buff_delay[5285] = 270;
+        .buff_delay[10] = 10;
+        .buff_delay[157] = 300;
+        .buff_delay[2451] = 90;
+        .buff_delay[5366] = 240;
+        .buff_delay[8] = 37;
+        .buff_delay[60] = 300;
+        .buff_delay[355] = 60;
+        .buff_delay[357] = 60;
+        .buff_delay[2001] = 300;
+        .buff_delay[5212] = 270;
+        .buff_delay[155] = 300;
+        .buff_delay[2480] = 280;
+        .buff_delay[2478] = 90;
+        .buff_delay[5338] = 180;
+        .buff_delay[5339] = 180;
+        .buff_delay[5344] = 370;
+        .buff_delay[5346] = 370;
+        .buff_delay[5347] = 150;
+        .buff_delay[5348] = 190;
+        .buff_delay[366] = 60;
+        
+        // --- การตั้งค่าระบบยาบัพเสมือน [วินาที] ---
+		// --- 2. ไอเทมทั่วไป ---
+        .vitem_id[0] = 100906; .vitem_dur[0] = 3600;
+        .vitem_id[1] = 12208; .vitem_dur[1] = 1800;
+        .vitem_id[2] = 14592; .vitem_dur[2] = 1800;
+        .vitem_id[3] = 12411; .vitem_dur[3] = 900;
+        .vitem_id[4] = 12210; .vitem_dur[4] = 1800;
+        .vitem_id[5] = 12412; .vitem_dur[5] = 900;
+        .vitem_id[17] = 100231; .vitem_dur[17] = 30;
+        .vitem_id[18] = 100232; .vitem_dur[18] = 500;
+        .vitem_id[19] = 100233; .vitem_dur[19] = 500;
+		
+        // --- 2. เคลือบชุด ---
+        .vitem_id[6] = 12118; .vitem_dur[6] = 1200;
+        .vitem_id[7] = 12119; .vitem_dur[7] = 1200;
+        .vitem_id[8] = 12120; .vitem_dur[8] = 1200;
+        .vitem_id[9] = 12121; .vitem_dur[9] = 1200;
+
+        // --- 3. เคลือบอาวุธ ---
+        .vitem_id[10] = 12114; .vitem_dur[10] = 1200;
+        .vitem_id[11] = 12115; .vitem_dur[11] = 1200;
+        .vitem_id[12] = 12116; .vitem_dur[12] = 1200;
+        .vitem_id[13] = 12117; .vitem_dur[13] = 1200;
+        .vitem_id[14] = 12020; .vitem_dur[14] = 1200;
+        .vitem_id[15] = 12645; .vitem_dur[15] = 180;
+        .vitem_id[16] = 3000010; .vitem_dur[16] = 300;
+        // ค่าตั้งค่าพื้นฐานอื่นๆ
+        bindatcmd "skon", "AutoBattleSystem::OnAtcommand", 99, 99;
+        bindatcmd "skoff", "AutoBattleSystem::OnAtcommand", 99, 99;
+        end;
+
+}
+
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// - Id: 30001 # เปลี่ยนเป็น ID ที่คุณต้องการ                                                                           //
+//   Name: Auto_Skill_Scroll                                                                                   //
+//   Type: Etcetera                                                                                            //
+//   Script: |                                                                                                 //
+//     doevent "AutoSkillSystem::OnAtcommand";                                                                 //
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////

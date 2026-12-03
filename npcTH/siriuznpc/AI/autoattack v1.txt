@@ -1,0 +1,1522 @@
+// ==========================================================
+// NPC Menu สำหรับควบคุม AI Bot (ทำงานร่วมกับ Core C++ V5)
+// พร้อมระบบตรวจสอบการเรียนสกิล (Skill Validation)
+// ==========================================================
+-	script	AutoBattleSystem	-1,{
+OnAtcommand:
+    if (!attachrid(getcharid(3))) end;
+    // ---  ปิดระบบ AI ทันทีที่เรียกเมนู ---
+    atcommand "@bot off";
+    @bot_is_on = 0;
+    
+    // --- ตรวจสอบสิทธิ์การใช้คำสั่ง ---
+    if (getgroupid() < 0) { 
+        dispbottom "[แจ้งเตือน AI] คุณไม่มีสิทธิ์ใช้งานคำสั่งนี้"; 
+        end; 
+    }
+
+    // --- เช็คแผนที่ห้ามใช้งาน ---
+    if (getmapflag(strcharinfo(3), mf_pvp) || getmapflag(strcharinfo(3), mf_gvg) || getmapflag(strcharinfo(3), mf_gvg_castle)) {
+        dispbottom "[แจ้งเตือน AI] ไม่สามารถใช้งานได้ในแผนที่นี้ได้"; 
+        end;
+    }
+
+    // --- ค่าเริ่มต้น (ถ้ายังไม่เคยตั้งค่า) ---
+    if (p_bot_tele_sec == 0) set p_bot_tele_sec, 5; // เริ่มต้นเทเลพอร์ตทุก 5 วิ
+
+L_StartMenu:
+    // --- หน้าหลัก: 1. เปิด/ปิด 2. ตั้งค่า ---
+    switch(select("ปิด:^0000FFเริ่มต้นระบบ AI^000000:ตั้งค่าระบบ AI")) {
+        case 1: end;
+        case 2:
+
+            @bot_is_on = 1;
+            .@cmd$ = "@bot on " + p_bot_tele_sec + " " + p_bot_avoid_mvp + " ";
+			// ==========================================
+            // --- Sync ข้อมูลทั้งหมดเข้า C++ Core ---
+            // ==========================================
+            
+            // 1. ส่งค่าสกิลโจมตีและดีเลย์ (ไม่ต้องใส่ if > 0 เพื่อให้มันส่ง ID 0 ไปเคลียร์ช่องที่ถูกลบทิ้งด้วย)
+            for(.@i=0; .@i<5; .@i++) {
+                atcommand "@bot skill " + (.@i+1) + " " + p_bot_sk_id[.@i] + " " + p_bot_sk_lv[.@i] + " " + p_bot_sk_delay[.@i];
+            }
+
+            // 2. ส่งค่าสกิลบัพ (เอา if > 0 ออกเช่นกัน เพื่อแก้บัคลบสกิลบัพไม่ออก)
+            for(.@i=0; .@i<5; .@i++) {
+                atcommand "@bot buff " + (.@i+1) + " " + p_bot_buff_id[.@i] + " " + p_bot_buff_lv[.@i] + " " + p_bot_buff_delay[.@i];
+            }
+
+            // 3. ส่งค่ายา HP/SP
+            if (p_bot_pot_on) {
+                atcommand "@bot potion " + p_bot_hp_id + " " + p_bot_hp_pct + " " + p_bot_sp_id + " " + p_bot_sp_pct;
+            }
+
+            // 4. ส่งค่า Item Buff
+            for(.@i=0; .@i<5; .@i++) {
+                if (p_bot_itembuff_on) {
+                    atcommand "@bot itembuff " + (.@i+1) + " " + p_bot_ibuff_id[.@i] + " " + p_bot_ibuff_delay[.@i];
+                }
+            }
+
+            // 5. ส่งตั้งค่าตีธรรมดา
+            atcommand "@bot atk " + p_bot_auto_atk;
+
+            // 6. ส่งค่าเปิดบอท ระบบหลัก
+            atcommand "@bot on " + p_bot_tele_sec + " " + p_bot_avoid_mvp + " " + p_bot_allow_move + " " + p_bot_allow_tele;
+            
+            @bot_is_on = 1;
+            dispbottom "[แจ้งเตือน AI] ระบบเริ่มทำงาน";
+            end;
+            
+        case 3:
+            mes "ตั้งค่าระบบ AI";
+            goto L_SetMain;
+    }
+
+L_SetMain:
+    next;
+    mes "[ เมนูตั้งค่าระบบ AI ]";
+    mes " - โจมตีธรรมดาสลับสกิล: " + ((p_bot_auto_atk) ? "^0000FFเปิด^000000" : "^FF0000ปิด^000000");
+	mes " - เดินตามมอนสเตอร์: " + (p_bot_allow_move ? "^0000FFเปิด^000000" : "^FF0000ปิด^000000 (ระยะโจมตี " + p_bot_stand_range + ")");
+    mes " - เทเลพอร์ตเวลา: " + (p_bot_allow_tele ? "^0000FFเปิด^000000" : "^FF0000ปิด^000000") + " (^0000FF" + p_bot_tele_sec + "^000000 m)";
+    mes " - หลบหนี MVP: " + (p_bot_avoid_mvp ? "^0000FFเปิด^000000" : "^FF0000ปิด^000000");
+    mes " - ไอเทมบัพ: " + ((p_bot_itembuff_on) ? "^0000FFเปิด^000000" : "^FF0000ปิด^000000");	
+    mes " - ปั้มยาออโต้: " + ((p_bot_pot_on) ? "^0000FFเปิด^000000" : "^FF0000ปิด^000000");
+    if (p_bot_pot_on) {
+        mes "    HP: " + ((p_bot_hp_id)?"ID "+p_bot_hp_id+" ("+p_bot_hp_pct+"%)":"^777777ไม่ตั้งค่า^000000");
+        mes "    SP: " + ((p_bot_sp_id)?"ID "+p_bot_sp_id+" ("+p_bot_sp_pct+"%)":"^777777ไม่ตั้งค่า^000000");
+    }
+	mes "[ รายการสกิลโจมตี ]";
+    .@any_atk = 0;
+    for (.@i = 0; .@i < 5; .@i++) {
+        if (p_bot_sk_id[.@i] > 0) {
+            mes " - ช่อง " + (.@i+1) + " ID ^990B0B" + p_bot_sk_id[.@i] + "^000000 (Lv." + p_bot_sk_lv[.@i] + ") (" + p_bot_sk_delay[.@i] + " ms)";
+            .@any_atk = 1;
+        }
+    }
+    if (!.@any_atk) mes " - ^777777ยังไม่ได้ตั้งค่าสกิลโจมตี^000000";
+
+    mes ""; // เว้นบรรทัด
+
+    // --- ส่วนแสดงสรุปสกิลบัพ ---
+    mes "[ รายการสกิลบัพ ]";
+    .@any_buff = 0;
+    for (.@i = 0; .@i < 5; .@i++) {
+        if (p_bot_buff_id[.@i] > 0) {
+            mes " - ช่อง " + (.@i+1) + " ID ^990B0B" + p_bot_buff_id[.@i] + "^000000 (Lv." + p_bot_buff_lv[.@i] + ") (" + (p_bot_buff_delay[.@i]/1000) + " m)";
+            .@any_buff = 1;
+        }
+    }
+    if (!.@any_buff) mes " - ^777777ยังไม่ได้ตั้งค่าสกิลบัพ^000000";
+	
+	// ==========================================
+    // --- [เพิ่มใหม่] ส่วนแสดงสรุปเป้าหมายที่เมิน ---
+    // ==========================================
+    mes "[ รายการเมินเป้าหมาย ]";
+    .@any_ignore = 0;
+    for (.@i = 0; .@i < 20; .@i++) {
+        if (p_bot_ignore_id[.@i] > 0) {
+            mes " - เมิน ^990B0B" + getmonsterinfo(p_bot_ignore_id[.@i], MOB_NAME) + "^000000 (" + p_bot_ignore_id[.@i] + ")";
+            .@any_ignore = 1;
+        }
+    }
+    if (!.@any_ignore) mes " - ^777777ยังไม่ได้ตั้งค่าเมินเป้าหมาย^000000";
+    mes "";
+    
+	switch(select("ตั้งค่าโจมตีธรรมดา (เปิด/ปิด):ตั้งค่าสกิลโจมตี:ตั้งค่าสกิลบัพ:ตั้งค่าใช้ไอเทมฟื้นฟู:ตั้งค่าใช้ไอเทมบัพ:ตั้งค่าเทเลพอร์ต:ตั้งค่าเดินเข้าหาเป้าหมาย:ตั้งค่าเมนูเมินเป้าหมาย:ปิด")) {
+        case 1: 
+            p_bot_auto_atk = (p_bot_auto_atk) ? 0 : 1; 
+            // อัปเดตไปยัง C++ ทันทีถ้าเกิดผู้เล่นเปิดบอททิ้งไว้อยู่
+            if (@bot_is_on) atcommand "@bot atk " + p_bot_auto_atk;
+            goto L_SetMain;
+        case 2: goto L_SetAttack;
+        case 3: goto L_SetBuff;
+        case 4: goto L_SetPotion;
+        case 5: goto L_SetItemBuff;
+        case 6: goto L_SetTeleport;
+        case 7:
+            if (p_bot_allow_move) {
+                // ถ้าเปิดอยู่ ให้ปิด แล้วเด้งหน้าต่างให้เลือกระยะตรวจจับ
+                p_bot_allow_move = 0;
+                next;
+                mes "[ โหมดยืนนิ่ง ]";
+                mes "ระบบเดินเข้าหาเป้าหมายถูก ^FF0000ปิด^000000 แล้ว";
+                mes "กรุณาเลือกระยะตรวจจับมอนสเตอร์ให้เหมาะกับสกิลของคุณ:";
+				switch(select("ระยะ 7 ช่อง (ระยะไกล):ระยะ 5 ช่อง (ระยะกลาง):ระยะ 3 ช่อง (ระยะใกล้)")) {
+                    case 1: p_bot_stand_range = 7; break;
+                    case 2: p_bot_stand_range = 5; break; // เพิ่มเคสใหม่ตรงนี้
+                    case 3: p_bot_stand_range = 3; break;
+                }
+            } else {
+                // ถ้าปิดอยู่ ให้กดเปิดได้เลย
+                p_bot_allow_move = 1;
+            }
+            goto L_SetMain;
+
+		case 8: goto L_SetIgnore; 
+        case 9: close;            
+    }
+// ==========================================
+// --- เมนูเมินเป้าหมาย (กรอก ID) รูปแบบใหม่ ---
+// ==========================================
+L_SetIgnore:
+    next;
+    mes "[ รายชื่อมอนสเตอร์ที่เมิน ]";
+    
+    .@count = 0;
+    for (.@k = 0; .@k < 20; .@k++) {
+        if (p_bot_ignore_id[.@k] > 0) {
+            // [แก้ไข] เปลี่ยนเป็น MOB_NAME แทนการใช้เลข 0
+            mes " - ^990B0B" + getmonsterinfo(p_bot_ignore_id[.@k], MOB_NAME) + "^000000 (" + p_bot_ignore_id[.@k] + ")";
+            .@count++;
+        }
+    }
+    if (.@count == 0) mes " - ^777777ยังไม่มีรายชื่อมอนสเตอร์^000000";
+
+    // เปลี่ยนเมนูเป็น 4 ตัวเลือกตามที่ต้องการ
+    switch(select("< ย้อนกลับ :เพิ่มมอนสเตอร์:ลบมอนสเตอร์:ลบมอนสเตอร์ทั้งหมด")) {
+        case 1: 
+            goto L_SetMain;
+            
+        case 2:
+            next;
+            mes "[ เพิ่มมอนสเตอร์ที่ต้องการเมิน ]";
+            mes "กรุณากรอกรหัสมอนสเตอร์";
+            mes "^777777ใส่ 0 เพิ่อยกเลิก^000000";
+            input .@target_id;
+            
+            if (.@target_id <= 0) goto L_SetIgnore;
+
+            // เช็คว่ามีซ้ำในรายการอยู่แล้วหรือไม่
+            .@found = 0;
+            for (.@k = 0; .@k < 20; .@k++) {
+                if (p_bot_ignore_id[.@k] == .@target_id) { .@found = 1; break; }
+            }
+            if (.@found) {
+                mes "^777777มีมอนสเตอร์ตัวนี้ในรายการอยู่แล้ว!^000000";
+                 
+                goto L_SetIgnore;
+            }
+
+            // เพิ่มลงในช่องว่าง (หรือดันตัวเก่าสุดทิ้ง ถ้าช่องเต็ม 20)
+            .@added = 0;
+            for (.@k = 0; .@k < 20; .@k++) {
+                if (p_bot_ignore_id[.@k] == 0) {
+                    p_bot_ignore_id[.@k] = .@target_id;
+                    atcommand "@bot ignore " + .@target_id + " 1"; 
+                    .@added = 1;
+                    break;
+                }
+            }
+            
+            if (!.@added) {
+                atcommand "@bot ignore " + p_bot_ignore_id[0] + " 0";
+                for (.@k = 0; .@k < 19; .@k++) {
+                    p_bot_ignore_id[.@k] = p_bot_ignore_id[.@k+1];
+                }
+                p_bot_ignore_id[19] = .@target_id;
+                atcommand "@bot ignore " + .@target_id + " 1";
+            }
+            goto L_SetIgnore;
+
+        case 3:
+            if (.@count == 0) {
+                next;
+                mes "^FF0000ไม่มีรายชื่อให้ลบ!^000000";
+                 
+                goto L_SetIgnore;
+            }
+            
+            .@menu$ = "< ย้อนกลับ :";
+            .@idx = 0;
+            for (.@k = 0; .@k < 20; .@k++) {
+                if (p_bot_ignore_id[.@k] > 0) {
+                    // [แก้ไข] เปลี่ยนเป็น MOB_NAME ตรงเมนูลบด้วยเช่นกัน
+                    .@menu$ += "ลบ " + getmonsterinfo(p_bot_ignore_id[.@k], MOB_NAME) + ":";
+                    .@del_idx[.@idx] = .@k;
+                    .@idx++;
+                }
+            }
+            
+            .@s = select(.@menu$);
+            if (.@s == 1) goto L_SetIgnore;
+
+            .@real_k = .@del_idx[.@s - 2];
+            .@del_id = p_bot_ignore_id[.@real_k];
+            p_bot_ignore_id[.@real_k] = 0;
+            atcommand "@bot ignore " + .@del_id + " 0"; 
+            
+            goto L_SetIgnore;
+            
+        case 4:
+            // --- ลบรายชื่อทั้งหมด ---
+            for (.@k = 0; .@k < 20; .@k++) {
+                if (p_bot_ignore_id[.@k] > 0) {
+                    atcommand "@bot ignore " + p_bot_ignore_id[.@k] + " 0"; 
+                    p_bot_ignore_id[.@k] = 0; 
+                }
+            }
+            next;
+            mes "[ แจ้งเตือน ]";
+            mes "^00AA00ลบรายชื่อที่เมินทั้งหมดเรียบร้อยแล้ว^000000";
+            
+            goto L_SetIgnore;
+    }
+// ----------------------------------------------------
+// ระบบ เทเลพอร์ต
+// ----------------------------------------------------
+L_SetTeleport:
+            next;
+            mes "[ ตั้งค่าเทเลพอร์ตและหลบหนี ]";
+            mes "สถานะเทเลพอร์ต: " + (p_bot_allow_tele ? "^0000FFเปิด^000000" : "^FF0000ปิด^000000");
+            mes "เวลาเทเลพอร์ต: ^0000FF" + p_bot_tele_sec + "^000000 วินาที";
+            mes "สถานะหลบหนี MVP: " + (p_bot_avoid_mvp ? "^0000FFเปิด^000000" : "^FF0000ปิด^000000");
+            mes "--------------------------------";
+            switch(select("< ย้อนกลับ :ตั้งค่าระบบเทเลพอร์ต (เปิด/ปิด):ตั้งเวลาเทเลพอร์ต:ตั้งค่าระบบเทเลพอร์ตหลบหนี MVP (เปิด/ปิด)")) {
+                case 1: 
+                    goto L_SetMain;
+                case 2: 
+                    p_bot_allow_tele = (p_bot_allow_tele) ? 0 : 1;
+                    goto L_SetTeleport;
+                case 3:
+                    next;
+                    mes "[ ตั้งเวลาเทเลพอร์ต ]";
+                    mes "ระบุระยะเวลาเทเลพอร์ตเวลาไม่เจอเป้าหมาย";
+                    mes "^777777ใส่ 0 เท่ากับน้อยที่สุดคือ 2 วินาที^000000";
+                    input p_bot_tele_sec;
+                    if (p_bot_tele_sec < 2) p_bot_tele_sec = 2;
+                    goto L_SetTeleport;
+                case 4:
+                    p_bot_avoid_mvp = (p_bot_avoid_mvp) ? 0 : 1;
+                    goto L_SetTeleport;
+            }
+// ----------------------------------------------------
+// ระบบ Potion HP / SP
+// ----------------------------------------------------
+L_SetPotion:
+    next;
+    mes "[ ระบบใช้ไอเทม HP / SP ]";
+    mes "สถานะระบบ: " + ((p_bot_pot_on) ? "^0000FFเปิดทำงาน^000000" : "^FF0000ปิดการทำงาน^000000");
+    mes "--------------------------------";
+    mes "HP: " + ((p_bot_hp_id)?"ID "+p_bot_hp_id+" (เมื่อต่ำกว่า "+p_bot_hp_pct+"%)":"^777777ไม่ตั้งค่า^000000");
+    mes "SP: " + ((p_bot_sp_id)?"ID "+p_bot_sp_id+" (เมื่อต่ำกว่า "+p_bot_sp_pct+"%)":"^777777ไม่ตั้งค่า^000000");
+    mes "--------------------------------";
+    
+    switch(select("< ย้อนกลับ:ตั้งค่าระบบใช้ไอเทม (เปิด/ปิด):ตั้งค่าไอเทมที่ใช้งาน")) {
+        case 1: goto L_SetMain;
+        case 2:
+            p_bot_pot_on = (p_bot_pot_on) ? 0 : 1;
+            goto L_SetPotion;
+        case 3:
+            goto L_ConfigPotion;
+    }
+
+L_ConfigPotion:
+    next;
+    mes "[ ตั้งค่าไอเทม HP/SP ]";
+    mes "กรุณาเลือกหัวข้อที่ต้องการตั้งค่า";
+    mes "--------------------------------";
+    mes "HP: " + ((p_bot_hp_id)?"ID "+p_bot_hp_id+" (เมื่อต่ำกว่า "+p_bot_hp_pct+"%)":"^777777ไม่ตั้งค่า^000000");
+    mes "SP: " + ((p_bot_sp_id)?"ID "+p_bot_sp_id+" (เมื่อต่ำกว่า "+p_bot_sp_pct+"%)":"^777777ไม่ตั้งค่า^000000");
+    mes "--------------------------------";
+    switch(select("< ย้อนกลับ:ตั้งค่า ID ไอเทม HP:ตั้งค่า ID ไอเทม SP:ตั้งค่า % การใช้ HP:ตั้งค่า % การใช้ SP:ล้างการตั้งค่าทั้งหมด")) {
+        case 1:
+            goto L_SetPotion;
+        case 2:
+			next;
+            mes "ใส่เลข ID ไอเทมปั้ม HP ^777777ใส่ 0 เพื่อลบไอเทม^000000"; 
+            mes "ไอเทมแนะนำ"; 
+            mes "^990B0B14522^000000 - <ITEM>Big Bun<INFO>14522</INFO></ITEM>"; 
+			input p_bot_hp_id; 
+			goto L_ConfigPotion;
+        case 3:
+			next;
+            mes "ใส่เลข ID ไอเทมปั้ม SP ^777777ใส่ 0 เพื่อลบไอเทม^000000"; 
+            mes "ไอเทมแนะนำ";
+            mes "^990B0B14523^000000 - <ITEM>Pill<INFO>14523</INFO></ITEM>"; 
+			input p_bot_sp_id; 
+			goto L_ConfigPotion;
+        case 4:
+			next;
+            mes "ตั้งค่าเปอร์เซ็นต์ HP (20 - 80)";
+            mes "^777777ใส่ 0 เท่ากับน้อยที่สุดคือ 20%^000000";
+            input .@pct;
+            if (.@pct == 0) .@pct = 20;
+            if (.@pct < 20) .@pct = 20;
+            if (.@pct > 80) .@pct = 80;
+            p_bot_hp_pct = .@pct;
+            goto L_ConfigPotion;
+        case 5:
+			next;
+            mes "ตั้งค่าเปอร์เซ็นต์ SP (20 - 80)";
+            mes "^777777ใส่ 0 เท่ากับน้อยที่สุดคือ 20%^000000";
+            input .@pct;
+            if (.@pct == 0) .@pct = 20;
+            if (.@pct < 20) .@pct = 20;
+            if (.@pct > 80) .@pct = 80;
+            p_bot_sp_pct = .@pct;
+            goto L_ConfigPotion;
+        case 6:
+            p_bot_hp_id = 0; p_bot_hp_pct = 0;
+            p_bot_sp_id = 0; p_bot_sp_pct = 0;
+            mes "ล้างการตั้งค่า HP/SP เรียบร้อยแล้ว";
+            next; goto L_ConfigPotion;
+    }
+
+// ----------------------------------------------------
+// ระบบ Item Buff
+// ----------------------------------------------------
+L_SetItemBuff:
+    next;
+    mes "[ ระบบใช้ไอเทมบัพ ]";
+    mes "สถานะระบบ: " + ((p_bot_itembuff_on) ? "^0000FFเปิดทำงาน^000000" : "^FF0000ปิดการทำงาน^000000");
+    mes "--------------------------------";
+    .@any_ibuff = 0;
+    for(.@i=0; .@i<5; .@i++) {
+        if(p_bot_ibuff_id[.@i] > 0) {
+            mes "ช่อง " + (.@i+1) + ": ^0000FF" + getitemname(p_bot_ibuff_id[.@i]) + "^000000 (ทุก " + (p_bot_ibuff_delay[.@i]/1000) + " วิ)";
+            .@any_ibuff = 1;
+        }
+    }
+    if (!.@any_ibuff) mes "^777777ยังไม่มีรายการไอเทมบัพ^000000";
+    mes "--------------------------------";
+
+    switch(select("< ย้อนกลับ:ตั้งค่าระบบใช้ไอเทม (เปิด/ปิด):ตั้งค่าเพิ่มไอเทมและระยะเวลาร่าย:ลบไอเทม:ล้างไอเทมทั้งหมด")) {
+        case 1: goto L_SetMain;
+		case 2: 
+            p_bot_itembuff_on = (p_bot_itembuff_on) ? 0 : 1; 
+            
+            // [แก้ไขเพิ่ม] ซิงค์เข้า C++ ทันทีถ้าเกิดผู้เล่นเปิดบอททิ้งไว้อยู่
+            if (@bot_is_on) {
+                for(.@i=0; .@i<5; .@i++) {
+                    if(p_bot_itembuff_on && p_bot_ibuff_id[.@i] > 0) {
+                        atcommand "@bot itembuff " + (.@i+1) + " " + p_bot_ibuff_id[.@i] + " " + p_bot_ibuff_delay[.@i];
+                    } else {
+                        atcommand "@bot itembuff " + (.@i+1) + " 0 0";
+                    }
+                }
+            }
+            goto L_SetItemBuff;
+        case 3:
+            next;
+            mes "กรุณาใส่เลข ID ไอเทมบัพที่ต้องการเพิ่ม";
+            mes "^777777ใส่ 0 เพื่อยกเลิก^000000";
+            mes "ไอเทมแนะนำ"; 
+            mes "^990B0B100906^000000 - <ITEM>All in One potion<INFO>100906</INFO></ITEM>"; 
+            mes "^990B0B100232^000000 - <ITEM>Red Herb Activator<INFO>100232</INFO></ITEM>"; 
+            mes "^990B0B100233^000000 - <ITEM>Blue Herb Activator<INFO>100233</INFO></ITEM>"; 
+            input .@iid;
+            if (.@iid <= 0) goto L_SetItemBuff;
+
+            // ตรวจสอบว่ามีไอเทมนี้อยู่ในระบบแล้วหรือไม่
+            .@target_slot = -1;
+            for(.@i=0; .@i<5; .@i++) {
+                if(p_bot_ibuff_id[.@i] == .@iid) { 
+                    .@target_slot = .@i; // พบไอเทมซ้ำ จำช่องนี้ไว้เพื่ออัปเดต
+                    break; 
+                }
+            }
+
+            // ถ้าไม่มีไอเทมนี้ ให้หาช่องว่างใหม่
+            if (.@target_slot == -1) {
+                for(.@i=0; .@i<5; .@i++) {
+                    if(p_bot_ibuff_id[.@i] == 0) { 
+                        .@target_slot = .@i; 
+                        break; 
+                    }
+                }
+            }
+
+            // ถ้าหาช่องว่างไม่ได้ (ช่องเต็ม 5 ช่องแล้ว และไม่ใช่ไอเทมเดิม)
+            if (.@target_slot == -1) {
+                next;
+                mes "^FF0000ช่องใส่ไอเทมเต็มแล้ว (สูงสุด 5 ช่อง)^000000";
+                goto L_SetItemBuff;
+            }
+            
+            next;
+            mes "[ ตั้งค่าดีเลย์ไอเทมบัพ ]";
+            mes "ไอเทมที่เลือก: ^0000FF" + getitemname(.@iid) + "^000000";
+            mes "--------------------------------";
+            
+            switch(.@iid) {
+                case 100906: mes "ระยะเวลาบัพ:^FF0000 3,600 วินาที^000000"; break;
+                case 100232: mes "ระยะเวลาบัพ:^FF0000 500 วินาที^000000"; break;
+                case 100233: mes "ระยะเวลาบัพ:^FF0000 500 วินาที^000000"; break;
+                case 100231: mes "ระยะเวลาบัพ:^FF0000 30 วินาที^000000"; break;
+                case 12208: mes "ระยะเวลาบัพ:^FF0000 1,800 วินาที^000000"; break;
+                case 14592: mes "ระยะเวลาบัพ:^FF0000 1,800 วินาที^000000"; break;
+                case 12210: mes "ระยะเวลาบัพ:^FF0000 1,800 วินาที^000000"; break;
+                case 12412: mes "ระยะเวลาบัพ:^FF0000 900 วินาที^000000"; break;
+                case 12411: mes "ระยะเวลาบัพ:^FF0000 900 วินาที^000000"; break;
+                case 645: mes "ระยะเวลาบัพ:^FF0000 1,800 วินาที^000000"; break;
+                case 646: mes "ระยะเวลาบัพ:^FF0000 1,800 วินาที^000000"; break;
+                case 647: mes "ระยะเวลาบัพ:^FF0000 1,800 วินาที^000000"; break;
+                case 12118: mes "ระยะเวลาบัพ:^FF0000 1,200 วินาที^000000"; break;
+                case 12119: mes "ระยะเวลาบัพ:^FF0000 1,200 วินาที^000000"; break;
+                case 12120: mes "ระยะเวลาบัพ:^FF0000 1,200 วินาที^000000"; break;
+                case 12121: mes "ระยะเวลาบัพ:^FF0000 1,200 วินาที^000000"; break;
+                case 12114: mes "ระยะเวลาบัพ:^FF0000 1,200 วินาที^000000"; break;
+                case 12115: mes "ระยะเวลาบัพ:^FF0000 1,200 วินาที^000000"; break;
+                case 12116: mes "ระยะเวลาบัพ:^FF0000 1,200 วินาที^000000"; break;
+                case 12117: mes "ระยะเวลาบัพ:^FF0000 1,200 วินาที^000000"; break;
+                case 12020: mes "ระยะเวลาบัพ:^FF0000 1,200 วินาที^000000"; break;
+                case 12645: mes "ระยะเวลาบัพ:^FF0000 180 วินาที^000000"; break;
+                case 3000010: mes "ระยะเวลาบัพ:^FF0000 300 วินาที^000000"; break;
+                case 12710: mes "ระยะเวลาบัพ:^FF0000 300 วินาที^000000"; break;
+                default:    mes "^777777โปรดเช็คระยะเวลาจากคำอธิบายไอเทม^000000"; mes "^777777หรือติดต่อทีมงานเพื่อขอความช่วยเหลือ^000000"; 
+                break;
+            }
+            mes "--------------------------------";
+
+            mes "^777777ใส่ 0 เพื่อยกเลิก^000000";
+            input .@idelay;
+            if (.@idelay <= 0) goto L_SetItemBuff;
+
+            // ตรวจสอบกรณีเป็นไอเทมเดิม และตั้งเวลาเท่าเดิม
+            if (p_bot_ibuff_id[.@target_slot] == .@iid && p_bot_ibuff_delay[.@target_slot] == (.@idelay * 1000)) {
+                next;
+                mes "บันทึกไอเทม ^0000FF" + getitemname(.@iid) + "^000000 เรียบร้อยแล้ว";
+                goto L_SetItemBuff;
+            }
+
+            p_bot_ibuff_id[.@target_slot] = .@iid;
+            p_bot_ibuff_delay[.@target_slot] = .@idelay * 1000;
+            
+            // ซิงค์เข้า C++ ทันที
+            atcommand "@bot itembuff " + (.@target_slot+1) + " " + p_bot_ibuff_id[.@target_slot] + " " + p_bot_ibuff_delay[.@target_slot];
+            next;
+            mes "บันทึกไอเทม ^0000FF" + getitemname(.@iid) + "^000000 เรียบร้อยแล้ว";
+            goto L_SetItemBuff;
+
+        case 4:
+            next;
+            mes "กรุณาใส่เลข ID ไอเทมบัพที่ต้องการลบ";
+            mes "^777777ใส่ 0 เพื่อยกเลิก^000000";
+            mes "--------------------------------";
+            
+            // แสดงรายการไอเทมที่ถูกตั้งค่าไว้ปัจจุบัน
+            .@has_list = 0;
+            for(.@i=0; .@i<5; .@i++) {
+                if(p_bot_ibuff_id[.@i] > 0) {
+                    mes "^990B0B" + p_bot_ibuff_id[.@i] + "^000000 - ^0000FF" + getitemname(p_bot_ibuff_id[.@i]) + "^000000";
+                    .@has_list = 1;
+                }
+            }
+            if (!.@has_list) mes "^777777ไม่มีไอเทมบัพที่ถูกตั้งค่าไว้^000000";
+            
+            mes "--------------------------------";
+            input .@iid;
+            if (.@iid <= 0) goto L_SetItemBuff;
+            
+            .@found = 0;
+            for(.@i=0; .@i<5; .@i++) {
+                if(p_bot_ibuff_id[.@i] == .@iid) {
+                    p_bot_ibuff_id[.@i] = 0;
+                    p_bot_ibuff_delay[.@i] = 0;
+                    atcommand "@bot itembuff " + (.@i+1) + " 0 0"; // ลบออกจาก C++ ด้วย
+                    .@found = 1;
+                }
+            }
+            next;
+            if (.@found) mes "ลบไอเทม ^0000FF" + getitemname(.@iid) + "^000000 ออกเรียบร้อย";
+            else mes "^FF0000ไม่พบไอเทมบัพนี้ " + .@iid + " ในระบบ^000000";
+            goto L_SetItemBuff;
+            
+        case 5:
+			next;
+            for(.@i=0; .@i<5; .@i++) { 
+                p_bot_ibuff_id[.@i] = 0; 
+                p_bot_ibuff_delay[.@i] = 0; 
+                atcommand "@bot itembuff " + (.@i+1) + " 0 0"; // ล้างใน C++ ด้วย
+            }
+            mes "^FF0000ล้างไอเทมบัพทั้งหมดเรียบร้อยแล้ว^000000";
+            goto L_SetItemBuff;
+    }
+// ----------------------------------------------------
+// เมนูสกิลโจมตี
+// ----------------------------------------------------
+L_SetAttack:
+    next;
+    mes "[ รายการสกิลโจมตี ]";
+	callsub L_SubAttackList;
+    
+    // [แก้ไข] เพิ่มปุ่มล้างสกิลทั้งหมด เป็นเมนูที่ 2
+    .@menu$ = "< ย้อนกลับ :^FF0000ล้างสกิลโจมตีทั้งหมด^000000 :";
+    for(.@i=0; .@i<5; .@i++) { 
+        .@menu$ += (p_bot_sk_id[.@i] ? "^0000FF["+p_bot_sk_id[.@i]+" Lv."+p_bot_sk_lv[.@i]+" "+ p_bot_sk_delay[.@i] +"ms]^000000 " : "^777777[ว่าง]^000000 ") + "ช่องที่ "+(.@i+1)+":"; 
+    }
+    
+    .@s = select(.@menu$);
+    if (.@s == 1) goto L_SetMain;
+    
+    // [เพิ่มใหม่] เงื่อนไขเมื่อกดเลือกล้างสกิลทั้งหมด
+    if (.@s == 2) {
+        for (.@i = 0; .@i < 5; .@i++) {
+            p_bot_sk_id[.@i] = 0;
+            p_bot_sk_lv[.@i] = 0;
+            p_bot_sk_delay[.@i] = 0;
+        }
+        goto L_SetAttack; // โหลดหน้าเมนูใหม่เพื่ออัปเดตการแสดงผล
+    }
+    
+    .@idx = .@s - 3; // [แก้ไข] ลบ 3 เพราะมีเมนูเพิ่มขึ้นมา 1 อัน
+	
+L_InputAttackID:
+    next;
+    mes "[ เลือกสกิลโจมตีช่องที่ "+(.@idx+1)+" ]";
+    mes "ใส่ ID สกิล ^777777ใส่ 0 เพื่อล้างช่อง^000000";
+
+    callsub L_SubAttackList;
+    input .@tid;
+    
+    if (.@tid <= 0) {
+        // [แก้ไข] ถ้าผู้เล่นเคลียร์ช่องสกิล ให้ล้างค่าดีเลย์ทิ้งด้วย
+        p_bot_sk_id[.@idx] = 0; 
+        p_bot_sk_lv[.@idx] = 0;
+        p_bot_sk_delay[.@idx] = 0; 
+        goto L_SetAttack;
+    }
+    .@learned = getskilllv(.@tid);
+    if (.@learned > 0) {
+        next;
+        mes "ใส่เลเวลสกิล (1 - " + .@learned + ")";
+        mes "^777777ใส่ 0 เพื่อเลือกเลเวลสกิลสูงสุด^000000";
+        input .@tlv;
+        p_bot_sk_id[.@idx] = .@tid;
+        p_bot_sk_lv[.@idx] = (.@tlv > .@learned || .@tlv < 1) ? .@learned : .@tlv;
+
+        // ==========================================
+        // --- [เพิ่มใหม่] รับค่าดีเลย์สกิล ---
+        // ==========================================
+        next;
+        mes "[ ตั้งค่าดีเลย์การร่ายสกิล ]";
+        mes "ใส่ความเร็วสกิล";
+        mes "^777777สกิลที่มีคูลดาวน์มากกว่าที่ตั้งไว้^000000";
+        mes "^777777จะร่ายตามระยะเวลาของคูลดาวน์สกิล^000000";
+		mes "^777777ใส่ 0 เท่ากับน้อยสุด 300 มิลลิวินาที^000000";
+        input .@delay;
+        
+        // ตรวจสอบและบังคับขั้นต่ำ
+        if (.@delay < 300) {
+            .@delay = 300;
+        }
+        
+        // บันทึกตัวแปร (สมมติว่าคุณใช้ชื่อตัวแปร p_bot_sk_delay)
+        p_bot_sk_delay[.@idx] = .@delay;
+        // ==========================================
+
+        goto L_SetAttack;
+    } else {
+        next;
+        mes "^FF0000คุณยังไม่ได้เรียนสกิล ID " + .@tid + " นี้^000000";
+        goto L_InputAttackID;
+    }
+
+// ----------------------------------------------------
+// เมนูสกิลบัพ
+// ----------------------------------------------------
+L_SetBuff:
+    next;
+    mes "[ รายการสกิลบัพ ]";
+	callsub L_SubBuffList;
+    
+    // [แก้ไข] เพิ่มปุ่มล้างสกิลทั้งหมด เป็นเมนูที่ 2
+    .@menu$ = "< ย้อนกลับ :^FF0000ล้างสกิลบัพทั้งหมด^000000 :";
+    for(.@i=0; .@i<5; .@i++) {
+        .@menu$ += (p_bot_buff_id[.@i] ? "^0000FF["+p_bot_buff_id[.@i]+" Lv."+p_bot_buff_lv[.@i]+" "+ (p_bot_buff_delay[.@i]/1000) +"m]^000000 " : "^777777[ว่าง]^000000 ") + "ช่องที่ "+(.@i+1)+":"; 
+    }
+    
+    .@s = select(.@menu$);
+    if (.@s == 1) goto L_SetMain;
+    
+    // [เพิ่มใหม่] เงื่อนไขเมื่อกดเลือกล้างสกิลบัพทั้งหมด
+    if (.@s == 2) {
+        for (.@i = 0; .@i < 5; .@i++) {
+            p_bot_buff_id[.@i] = 0;
+            p_bot_buff_lv[.@i] = 0;
+            p_bot_buff_delay[.@i] = 0;
+        }
+        goto L_SetBuff; // โหลดหน้าเมนูใหม่เพื่ออัปเดตการแสดงผล
+    }
+    
+    .@idx = .@s - 3; // [แก้ไข] ลบ 3 เพราะมีเมนูเพิ่มขึ้นมา 1 อัน
+	
+L_InputBuffID:
+    next;
+    mes "[ เลือกสกิลบัพช่องที่ "+(.@idx+1)+" ]";
+    mes "ใส่ ID สกิล ^777777ใส่ 0 เพื่อล้างช่อง^000000";
+    callsub L_SubBuffList;
+    input .@bid;
+
+    if (.@bid <= 0) {
+        p_bot_buff_id[.@idx] = 0; p_bot_buff_lv[.@idx] = 0; p_bot_buff_delay[.@idx] = 0;
+        atcommand "@bot buff " + (.@idx+1) + " 0 0 0";
+        goto L_SetBuff;
+    }
+
+    .@learned = getskilllv(.@bid);
+    if (.@learned > 0) {
+        
+        // --- หน้าที่ 2: เลือกเลเวลสกิล ---
+        next;
+        mes "[ ตั้งค่าเลเวลสกิล ]";
+        mes "ระบุเลเวลที่ต้องการใช้งาน (1 - " + .@learned + ")";
+        mes "^777777ใส่ 0 เพื่อเลือกเลเวลสกิลสูงสุด^000000";
+        input .@blv;
+        .@blv = (.@blv > .@learned || .@blv < 1) ? .@learned : .@blv;
+
+        // --- หน้าที่ 3: แสดงข้อมูลระยะเวลา และ ตั้งค่าดีเลย์ ---
+        next;
+        mes "[ ตั้งค่าระยะเวลาร่ายซ้ำ ]";
+        mes "^777777ใส่ 0 เท่ากับน้อยสุด 5 วินาที^000000";
+        // ดึงเฉพาะข้อมูลสกิลที่เลือกมาแสดง เพื่อให้ผู้เล่นคำนวณดีเลย์
+		switch(.@bid) {
+            case 5447:  mes "สกิล:^990B0B Temporary Communion ^000000"; mes "ระยะเวลาบัพ:^0000FF 30 - 150 ^000000วินาที"; break;
+            case 5444:  mes "สกิล:^990B0B Colors of Hyunrok ^000000"; mes "ระยะเวลาบัพ:^0000FF 300 ^000000วินาที"; break;
+            case 5442:  mes "สกิล:^990B0B Kisul Rampage ^000000"; mes "ระยะเวลาบัพ:^0000FF 4 - 10 ^000000วินาที"; break;
+            case 5441:  mes "สกิล:^990B0B Sandy Festival of Kisul ^000000"; mes "ระยะเวลาบัพ:^0000FF 60 - 120 ^000000วินาที"; break;
+            case 5440:  mes "สกิล:^990B0B Marine Festival of Kisul ^000000"; mes "ระยะเวลาบัพ:^0000FF 60 - 120 ^000000วินาที"; break;
+            case 5439:  mes "สกิล:^990B0B Kisul Water Spraying ^000000"; mes "สกิลฟื้นฟู"; break;
+            case 5366:  mes "สกิล:^990B0B Spell Enchanting ^000000"; mes "ระยะเวลาบัพ:^0000FF 80 - 240 ^000000วินาที"; break;
+            case 5348:  mes "สกิล:^990B0B Hell Tree ^000000"; mes "ระยะเวลาบัพ:^0000FF 60 - 180 ^000000วินาที"; break;
+            case 5347:  mes "สกิล:^990B0B Research Report ^000000"; mes "ระยะเวลาบัพ:^0000FF 150 ^000000วินาที"; break;
+            case 5346:  mes "สกิล:^990B0B Creeper ^000000"; mes "ระยะเวลาบัพ:^0000FF 120 - 360 ^000000วินาที"; break;
+            case 5345:  mes "สกิล:^990B0B Wooden Fairy ^000000"; mes "ระยะเวลาบัพ:^0000FF 120 - 360 ^000000วินาที"; break;
+            case 5344:  mes "สกิล:^990B0B Wooden Warrior ^000000"; mes "ระยะเวลาบัพ:^0000FF 120 - 360 ^000000วินาที"; break;
+            case 5339:  mes "สกิล:^990B0B Full Shadow Protection ^000000"; mes "ระยะเวลาบัพ:^0000FF 90 - 180 ^000000วินาที"; break;
+            case 5338:  mes "สกิล:^990B0B The Whole Protection ^000000"; mes "ระยะเวลาบัพ:^0000FF 60 - 180 ^000000วินาที"; break;
+            case 5328:  mes "สกิล:^990B0B Calamity Gale ^000000"; mes "ระยะเวลาบัพ:^0000FF 180 ^000000วินาที"; break;
+            case 5318:  mes "สกิล:^990B0B Abyss Slayer ^000000"; mes "ระยะเวลาบัพ:^0000FF 300 ^000000วินาที"; break;
+            case 5317:  mes "สกิล:^990B0B From the Abyss ^000000"; mes "ระยะเวลาบัพ:^0000FF 30 - 150 ^000000วินาที"; break;
+            case 5305:  mes "สกิล:^990B0B ABR: Infinity ^000000"; mes "ระยะเวลาบัพ:^0000FF 120 - 300 ^000000วินาที"; break;
+            case 5304:  mes "สกิล:^990B0B ABR: Mother Net ^000000"; mes "ระยะเวลาบัพ:^0000FF 120 - 300 ^000000วินาที"; break;
+            case 5303:  mes "สกิล:^990B0B ABR: Dual Cannon ^000000"; mes "ระยะเวลาบัพ:^0000FF 120 - 300 ^000000วินาที"; break;
+            case 5302:  mes "สกิล:^990B0B ABR: Battle Warrior ^000000"; mes "ระยะเวลาบัพ:^0000FF 120 - 300 ^000000วินาที"; break;
+            case 5299:  mes "สกิล:^990B0B Activate Defense Device ^000000"; mes "ระยะเวลาบัพ:^0000FF 80 - 240 ^000000วินาที"; break;
+            case 5298:  mes "สกิล:^990B0B Activate Attack Device ^000000"; mes "ระยะเวลาบัพ:^0000FF 80 - 240 ^000000วินาที"; break;
+            case 5293:  mes "สกิล:^990B0B Enchanting Shadow ^000000"; mes "ระยะเวลาบัพ:^0000FF 180 ^000000วินาที"; break;
+            case 5290:  mes "สกิล:^990B0B Potent Venom ^000000"; mes "ระยะเวลาบัพ:^0000FF 75 - 300 ^000000วินาที"; break;
+            case 5286:  mes "สกิล:^990B0B Dancing Knife ^000000"; mes "ระยะเวลาบัพ:^0000FF 120 ^000000วินาที"; break;
+            case 5285:  mes "สกิล:^990B0B Shadow Exceed ^000000"; mes "ระยะเวลาบัพ:^0000FF 30 - 300 ^000000วินาที"; break;
+            case 5282:  mes "สกิล:^990B0B Benedictum ^000000"; mes "ระยะเวลาบัพ:^0000FF 120 - 240 ^000000วินาที"; break;
+            case 5281:  mes "สกิล:^990B0B Religio ^000000"; mes "ระยะเวลาบัพ:^0000FF 120 - 240 ^000000วินาที"; break;
+            case 5278:  mes "สกิล:^990B0B Competentia ^000000"; mes "ระยะเวลาบัพ:^0000FF 180 - 300 ^000000วินาที"; break;
+            case 5275:  mes "สกิล:^990B0B Presens Acies ^000000"; mes "ระยะเวลาบัพ:^0000FF 120 - 240 ^000000วินาที"; break;
+            case 5272:  mes "สกิล:^990B0B Argutus Telum ^000000"; mes "ระยะเวลาบัพ:^0000FF 120 - 240 ^000000วินาที"; break;
+            case 5271:  mes "สกิล:^990B0B Argutus Vita ^000000"; mes "ระยะเวลาบัพ:^0000FF 120 - 240 ^000000วินาที"; break;
+            case 5269:  mes "สกิล:^990B0B Mediale Votum ^000000"; mes "ระยะเวลาบัพ:^0000FF 40 - 120 ^000000วินาที"; break;
+            case 5262:  mes "สกิล:^990B0B Holy Shield ^000000"; mes "ระยะเวลาบัพ:^0000FF 180 ^000000วินาที"; break;
+            case 5261:  mes "สกิล:^990B0B Ultimate Sacrifice ^000000"; mes "ระยะเวลาบัพ:^0000FF 40 - 120 ^000000วินาที"; break;
+            case 5257:  mes "สกิล:^990B0B Rebound Shield ^000000"; mes "ระยะเวลาบัพ:^0000FF 60 ^000000วินาที"; break;
+            case 5256:  mes "สกิล:^990B0B Guardian Shield ^000000"; mes "ระยะเวลาบัพ:^0000FF 60 ^000000วินาที"; break;
+            case 5254:  mes "สกิล:^990B0B Third Exorcism Flame ^000000"; mes "ระยะเวลาบัพ:^0000FF 300 ^000000วินาที"; break;
+            case 5247:  mes "สกิล:^990B0B 2nd chapter - Arbiter(Judge) ^000000"; mes "ระยะเวลาบัพ:^0000FF 300 ^000000วินาที"; break;
+            case 5246:  mes "สกิล:^990B0B First Faith Power ^000000"; mes "ระยะเวลาบัพ:^0000FF 300 ^000000วินาที"; break;
+            case 5242:  mes "สกิล:^990B0B Sincere Faith ^000000"; mes "ระยะเวลาบัพ:^0000FF 120 - 240 ^000000วินาที"; break;
+            case 5239:  mes "สกิล:^990B0B Firm Faith ^000000"; mes "ระยะเวลาบัพ:^0000FF 120 - 240 ^000000วินาที"; break;
+            case 5238:  mes "สกิล:^990B0B Powerful Faith ^000000"; mes "ระยะเวลาบัพ:^0000FF 120 - 240 ^000000วินาที"; break;
+            case 5232:  mes "สกิล:^990B0B Climax ^000000"; mes "ระยะเวลาบัพ:^0000FF 300 ^000000วินาที"; break;
+            case 5212:  mes "สกิล:^990B0B Vigor ^000000"; mes "ระยะเวลาบัพ:^0000FF 30 - 300 ^000000วินาที"; break;
+            case 5206:  mes "สกิล:^990B0B Charging Pierce ^000000"; mes "ระยะเวลาบัพ:^0000FF 90 - 180 ^000000วินาที"; break;
+            case 5203:  mes "สกิล:^990B0B Servant Weapon - Sign ^000000"; mes "ระยะเวลาบัพ:^0000FF 2 - 10 ^000000วินาที"; break;
+            case 5201:  mes "สกิล:^990B0B Servant Weapon ^000000"; mes "ระยะเวลาบัพ:^0000FF 30 - 150 ^000000วินาที"; break;
+            case 5055:  mes "สกิล:^990B0B Chattering ^000000"; mes "ระยะเวลาบัพ:^0000FF 10 ^000000วินาที"; break;
+            case 5053:  mes "สกิล:^990B0B Meow Meow ^000000"; mes "ระยะเวลาบัพ:^0000FF 8 - 12 ^000000วินาที"; break;
+            case 5051:  mes "สกิล:^990B0B Tasty Shrimp Party ^000000"; mes "ระยะเวลาบัพ:^0000FF 12 - 20 ^000000วินาที"; break;
+            case 5050:  mes "สกิล:^990B0B Purring ^000000"; mes "ระยะเวลาบัพ:^0000FF 7 - 9 ^000000วินาที"; break;
+            case 5049:  mes "สกิล:^990B0B Grooming ^000000"; mes "ระยะเวลาบัพ:^0000FF 3 - 7 ^000000วินาที"; break;
+            case 5047:  mes "สกิล:^990B0B Hiss ^000000"; mes "ระยะเวลาบัพ:^0000FF 3 - 5 ^000000วินาที"; break;
+            case 5041:  mes "สกิล:^990B0B Frash Shrimp ^000000"; mes "ระยะเวลาบัพ:^0000FF 120 ^000000วินาที"; break;
+            case 5040:  mes "สกิล:^990B0B Bunch of Shrimp ^000000"; mes "ระยะเวลาบัพ:^0000FF 60 - 180 ^000000วินาที"; break;
+            case 5039:  mes "สกิล:^990B0B Tuna Party ^000000"; mes "ระยะเวลาบัพ:^0000FF 30 ^000000วินาที"; break;
+            case 5038:  mes "สกิล:^990B0B Tuna Belly ^000000"; mes "สกิลฟื้นฟู"; break;
+            case 5035:  mes "สกิล:^990B0B Arclouse Dash ^000000"; mes "ระยะเวลาบัพ:^0000FF 60 - 100 ^000000วินาที"; break;
+            case 5014:  mes "สกิล:^990B0B Full Throttle ^000000"; mes "ระยะเวลาบัพ:^0000FF 10 - 30 ^000000วินาที"; break;
+            case 5013:  mes "สกิล:^990B0B King's Grace ^000000"; mes "ระยะเวลาบัพ:^0000FF 5 ^000000วินาที"; break;
+            case 5012:  mes "สกิล:^990B0B Intensification ^000000"; mes "ระยะเวลาบัพ:^0000FF 60 ^000000วินาที"; break;
+            case 5011:  mes "สกิล:^990B0B Offertorium ^000000"; mes "ระยะเวลาบัพ:^0000FF 90 ^000000วินาที"; break;
+            case 5002:  mes "สกิล:^990B0B Unlimit ^000000"; mes "ระยะเวลาบัพ:^0000FF 150 ^000000วินาที"; break;
+            case 2515:  mes "สกิล:^990B0B Secrament ^000000"; mes "ระยะเวลาบัพ:^0000FF 60 - 180 ^000000วินาที"; break;
+            case 2480:  mes "สกิล:^990B0B Blood Sucker ^000000"; mes "ระยะเวลาบัพ:^0000FF 40 - 280 ^000000วินาที"; break;
+            case 2478:  mes "สกิล:^990B0B Cart Boost ^000000"; mes "ระยะเวลาบัพ:^0000FF 90 ^000000วินาที"; break;
+            case 2451:  mes "สกิล:^990B0B Striking ^000000"; mes "ระยะเวลาบัพ:^0000FF 90 ^000000วินาที"; break;
+            case 2348:  mes "สกิล:^990B0B Gentle Touch - Alive ^000000"; mes "ระยะเวลาบัพ:^0000FF 240 ^000000วินาที"; break;
+            case 2347:  mes "สกิล:^990B0B Gentle Touch - Opposite ^000000"; mes "ระยะเวลาบัพ:^0000FF 240 ^000000วินาที"; break;
+            case 2338:  mes "สกิล:^990B0B Rising Dragon ^000000"; mes "ระยะเวลาบัพ:^0000FF 120 - 300 ^000000วินาที"; break;
+            case 2325:  mes "สกิล:^990B0B Inspiration ^000000"; mes "ระยะเวลาบัพ:^0000FF 60 - 180 ^000000วินาที"; break;
+            case 2322:  mes "สกิล:^990B0B Piety ^000000"; mes "ระยะเวลาบัพ:^0000FF 60 - 140 ^000000วินาที"; break;
+            case 2319:  mes "สกิล:^990B0B Banding ^000000"; mes "ระยะเวลาบัพ:^0000FF 60 - 180 ^000000วินาที"; break;
+            case 2318:  mes "สกิล:^990B0B Prestige ^000000"; mes "ระยะเวลาบัพ:^0000FF 30 - 90 ^000000วินาที"; break;
+            case 2316:  mes "สกิล:^990B0B Exceed Break ^000000"; mes "ระยะเวลาบัพ:^0000FF 300 ^000000วินาที"; break;
+            case 2315:  mes "สกิล:^990B0B Shield Spell ^000000"; mes "ระยะเวลาบัพ:^0000FF 90 ^000000วินาที"; break;
+            case 2311:  mes "สกิล:^990B0B PieReflect Damage Reductionty ^000000"; mes "ระยะเวลาบัพ:^0000FF 300 ^000000วินาที"; break;
+            case 2291:  mes "สกิล:^990B0B Deadly Infection ^000000"; mes "ระยะเวลาบัพ:^0000FF 10 - 30 ^000000วินาที"; break;
+            case 2274:  mes "สกิล:^990B0B Stealth Field ^000000"; mes "ระยะเวลาบัพ:^0000FF 15 - 25 ^000000วินาที"; break;
+            case 2273:  mes "สกิล:^990B0B Neutral Barrier ^000000"; mes "ระยะเวลาบัพ:^0000FF 30 - 60 ^000000วินาที"; break;
+            case 2268:  mes "สกิล:^990B0B Shift Shape ^000000"; mes "ระยะเวลาบัพ:^0000FF 300 ^000000วินาที"; break;
+            case 2263:  mes "สกิล:^990B0B Hover ^000000"; mes "ระยะเวลาบัพ:^0000FF 90 ^000000วินาที"; break;
+            case 2262:  mes "สกิล:^990B0B Acceleration ^000000"; mes "ระยะเวลาบัพ:^0000FF 60 - 120 ^000000วินาที"; break;
+            case 2234:  mes "สกิล:^990B0B Fear Breeze ^000000"; mes "ระยะเวลาบัพ:^0000FF 60 - 180 ^000000วินาที"; break;
+            case 2206:  mes "สกิล:^990B0B Recognized Spell ^000000"; mes "ระยะเวลาบัพ:^0000FF 60 - 180 ^000000วินาที"; break;
+            case 2054:  mes "สกิล:^990B0B Duple Light ^000000"; mes "ระยะเวลาบัพ:^0000FF 90 - 360 ^000000วินาที"; break;
+            case 2053:  mes "สกิล:^990B0B Expiatio ^000000"; mes "ระยะเวลาบัพ:^0000FF 150 - 270 ^000000วินาที"; break;
+            case 2050:  mes "สกิล:^990B0B Renovatio ^000000"; mes "ระยะเวลาบัพ:^0000FF 90 - 180 ^000000วินาที"; break;
+            case 2045:  mes "สกิล:^990B0B Praefatio ^000000"; mes "ระยะเวลาบัพ:^0000FF 120 ^000000วินาที"; break;
+            case 2042:  mes "สกิล:^990B0B Cantocandidus ^000000"; mes "ระยะเวลาบัพ:^0000FF 120 - 240 ^000000วินาที"; break;
+            case 2041:  mes "สกิล:^990B0B Clementia ^000000"; mes "ระยะเวลาบัพ:^0000FF 120 - 240 ^000000วินาที"; break;
+            case 2035:  mes "สกิล:^990B0B Hallucination Walk ^000000"; mes "ระยะเวลาบัพ:^0000FF 30 - 50 ^000000วินาที"; break;
+            case 2028:  mes "สกิล:^990B0B Weapon Blocking ^000000"; mes "ระยะเวลาบัพ:^0000FF 180 ^000000วินาที"; break;
+            case 2001:  mes "สกิล:^990B0B Enchant Blade ^000000"; mes "ระยะเวลาบัพ:^0000FF 300 ^000000วินาที"; break;
+            case 486:  mes "สกิล:^990B0B Power Thrust Max ^000000"; mes "ระยะเวลาบัพ:^0000FF 1800 ^000000วินาที"; break;
+            case 479:  mes "สกิล:^990B0B Full Chemical Protection ^000000"; mes "ระยะเวลาบัพ:^0000FF 120 - 600 ^000000วินาที"; break;
+            case 387:  mes "สกิล:^990B0B Cart Boost ^000000"; mes "ระยะเวลาบัพ:^0000FF 60 ^000000วินาที"; break;
+            case 384:  mes "สกิล:^990B0B Shattering Strike ^000000"; mes "ระยะเวลาบัพ:^0000FF 15 - 60 ^000000วินาที"; break;
+            case 383:  mes "สกิล:^990B0B Wind Walker ^000000"; mes "ระยะเวลาบัพ:^0000FF 130 - 400 ^000000วินาที"; break;
+            case 380:  mes "สกิล:^990B0B Falcon Eyes ^000000"; mes "ระยะเวลาบัพ:^0000FF 30 ^000000วินาที"; break;
+            case 378:  mes "สกิล:^990B0B Enchant Deadly Poison ^000000"; mes "ระยะเวลาบัพ:^0000FF 20 - 180 ^000000วินาที"; break;
+            case 366:  mes "สกิล:^990B0B Mystical Amplification ^000000"; mes "ระยะเวลาบัพ:^0000FF 60 ^000000วินาที"; break;
+            case 361:  mes "สกิล:^990B0B Assumptio ^000000"; mes "ระยะเวลาบัพ:^0000FF 20 - 100 ^000000วินาที"; break;
+            case 359:  mes "สกิล:^990B0B Frenzy ^000000"; mes "ระยะเวลาบัพ:^0000FF 300 ^000000วินาที"; break;
+            case 358:  mes "สกิล:^990B0B Relax ^000000"; mes "ระยะเวลาบัพ:^0000FF 180 ^000000วินาที"; break;
+            case 357:  mes "สกิล:^990B0B Spear Dynamo ^000000"; mes "ระยะเวลาบัพ:^0000FF 25 - 60 ^000000วินาที"; break;
+            case 355:  mes "สกิล:^990B0B Aura Blade ^000000"; mes "ระยะเวลาบัพ:^0000FF 120 ^000000วินาที"; break;
+            case 283:  mes "สกิล:^990B0B Seismic Weapon ^000000"; mes "ระยะเวลาบัพ:^0000FF 60 - 1800 ^000000วินาที"; break;
+            case 282:  mes "สกิล:^990B0B Lightning Loader ^000000"; mes "ระยะเวลาบัพ:^0000FF 60 - 1800 ^000000วินาที"; break;
+            case 281:  mes "สกิล:^990B0B Frost Weapon ^000000"; mes "ระยะเวลาบัพ:^0000FF 60 - 1800 ^000000วินาที"; break;
+            case 280:  mes "สกิล:^990B0B Flame Launcher ^000000"; mes "ระยะเวลาบัพ:^0000FF 60 - 1800 ^000000วินาที"; break;
+            case 258:  mes "สกิล:^990B0B Spear Quicken ^000000"; mes "ระยะเวลาบัพ:^0000FF 30 - 300 ^000000วินาที"; break;
+            case 257:  mes "สกิล:^990B0B Defending Aura ^000000"; mes "ระยะเวลาบัพ:^0000FF 180 ^000000วินาที"; break;
+            case 256:  mes "สกิล:^990B0B Divine Providence ^000000"; mes "ระยะเวลาบัพ:^0000FF 180 ^000000วินาที"; break;
+            case 252:  mes "สกิล:^990B0B Reflect Shield ^000000"; mes "ระยะเวลาบัพ:^0000FF 300 ^000000วินาที"; break;
+            case 249:  mes "สกิล:^990B0B Auto Guard ^000000"; mes "ระยะเวลาบัพ:^0000FF 300 ^000000วินาที"; break;
+            case 237:  mes "สกิล:^990B0B Chemical Protection (Helm) ^000000"; mes "ระยะเวลาบัพ:^0000FF 120 - 600 ^000000วินาที"; break;
+            case 236:  mes "สกิล:^990B0B Chemical Protection (Armor) ^000000"; mes "ระยะเวลาบัพ:^0000FF 120 - 600 ^000000วินาที"; break;
+            case 235:  mes "สกิล:^990B0B Chemical Protection (Shield) ^000000"; mes "ระยะเวลาบัพ:^0000FF 120 - 600 ^000000วินาที"; break;
+            case 234:  mes "สกิล:^990B0B Chemical Protection (Weapon) ^000000"; mes "ระยะเวลาบัพ:^0000FF 120 - 600 ^000000วินาที"; break;
+            case 157:  mes "สกิล:^990B0B Energy Coat ^000000"; mes "ระยะเวลาบัพ:^0000FF 300 ^000000วินาที"; break;
+            case 155:  mes "สกิล:^990B0B Crazy Uproar ^000000"; mes "ระยะเวลาบัพ:^0000FF 300 ^000000วินาที"; break;
+            case 138:  mes "สกิล:^990B0B Enchant Poison ^000000"; mes "ระยะเวลาบัพ:^0000FF 30 - 165 ^000000วินาที"; break;
+            case 113:  mes "สกิล:^990B0B Power Thrust ^000000"; mes "ระยะเวลาบัพ:^0000FF 20 - 100 ^000000วินาที"; break;
+            case 112:  mes "สกิล:^990B0B Weapon Perfection ^000000"; mes "ระยะเวลาบัพ:^0000FF 10 - 50 ^000000วินาที"; break;
+            case 111:  mes "สกิล:^990B0B Adrenaline Rush ^000000"; mes "ระยะเวลาบัพ:^0000FF 30 - 150 ^000000วินาที"; break;
+            case 75:  mes "สกิล:^990B0B Gloria ^000000"; mes "ระยะเวลาบัพ:^0000FF 10 - 30 ^000000วินาที"; break;
+            case 74:  mes "สกิล:^990B0B Magnificat ^000000"; mes "ระยะเวลาบัพ:^0000FF 30 - 90 ^000000วินาที"; break;
+            case 73:  mes "สกิล:^990B0B Kyrie Eleison ^000000"; mes "ระยะเวลาบัพ:^0000FF 120 ^000000วินาที"; break;
+            case 68:  mes "สกิล:^990B0B Aspersio ^000000"; mes "ระยะเวลาบัพ:^0000FF 60 - 180 ^000000วินาที"; break;
+            case 67:  mes "สกิล:^990B0B Suffragium ^000000"; mes "ระยะเวลาบัพ:^0000FF 60 ^000000วินาที"; break;
+            case 66:  mes "สกิล:^990B0B Impositio Manus ^000000"; mes "ระยะเวลาบัพ:^0000FF 120 ^000000วินาที"; break;
+            case 60:  mes "สกิล:^990B0B Two hand Quicken ^000000"; mes "ระยะเวลาบัพ:^0000FF 30 - 300 ^000000วินาที"; break;
+            case 45:  mes "สกิล:^990B0B Improve Concentration ^000000"; mes "ระยะเวลาบัพ:^0000FF 60 - 240 ^000000วินาที"; break;
+            case 34:  mes "สกิล:^990B0B Blessing ^000000"; mes "ระยะเวลาบัพ:^0000FF 60 - 240 ^000000วินาที"; break;
+            case 33:  mes "สกิล:^990B0B Angelus ^000000"; mes "ระยะเวลาบัพ:^0000FF 30 - 300 ^000000วินาที"; break;
+            case 29:  mes "สกิล:^990B0B Increase AGI ^000000"; mes "ระยะเวลาบัพ:^0000FF 60 - 240 ^000000วินาที"; break;
+            case 24:  mes "สกิล:^990B0B Ruwach ^000000"; mes "ระยะเวลาบัพ:^0000FF 10 ^000000วินาที"; break;
+            case 10:  mes "สกิล:^990B0B Sight ^000000"; mes "ระยะเวลาบัพ:^0000FF 10 ^000000วินาที"; break;
+            case 8:  mes "สกิล:^990B0B Endure ^000000"; mes "ระยะเวลาบัพ:^0000FF 10 - 37 ^000000วินาที"; break;
+			
+            default:   mes "สกิล ID: ^0000FF" + .@bid + "^000000"; mes "^777777(โปรดเช็คระยะเวลาสกิลใน Skill Tree)^000000"; break;
+        }
+        input .@bsec;
+        
+        if (.@bsec < 5) .@bsec = 5;
+
+        // บันทึกค่า
+        p_bot_buff_id[.@idx] = .@bid;
+        p_bot_buff_lv[.@idx] = .@blv;
+        p_bot_buff_delay[.@idx] = .@bsec * 1000;
+        
+        atcommand "@bot buff " + (.@idx+1) + " " + p_bot_buff_id[.@idx] + " " + p_bot_buff_lv[.@idx] + " " + p_bot_buff_delay[.@idx];
+        dispbottom "[แจ้งเตือน AI] บันทึกสกิลบัพเรียบร้อย";
+        goto L_SetBuff;
+
+    } else {
+        next;
+        mes "^FF0000คุณยังไม่ได้เรียนสกิล ID " + .@bid + "^000000";
+        goto L_InputBuffID;
+    }
+
+// ----------------------------------------------------
+// รายชื่อสกิลโจมตี
+// ----------------------------------------------------
+L_SubAttackList:
+    .@has_skill = 0;
+    
+	if (getskilllv(5492) > 0) { mes "^0000FF 5492 ^000000:^990B0B Darkening Cannon ^000000"; .@has_skill = 1; }
+	if (getskilllv(5491) > 0) { mes "^0000FF 5491 ^000000:^990B0B Golden Dragon Cannon ^000000"; .@has_skill = 1; }
+	if (getskilllv(5490) > 0) { mes "^0000FF 5490 ^000000:^990B0B Thundering Cannon ^000000"; .@has_skill = 1; }
+	if (getskilllv(5489) > 0) { mes "^0000FF 5489 ^000000:^990B0B Cold Blooded Cannon ^000000"; .@has_skill = 1; }
+	if (getskilllv(5488) > 0) { mes "^0000FF 5488 ^000000:^990B0B Red Flame Cannon ^000000"; .@has_skill = 1; }
+	if (getskilllv(5487) > 0) { mes "^0000FF 5487 ^000000:^990B0B Kunai - Refraction ^000000"; .@has_skill = 1; }
+	if (getskilllv(5486) > 0) { mes "^0000FF 5486 ^000000:^990B0B Kunai - Rotation ^000000"; .@has_skill = 1; }
+	if (getskilllv(5485) > 0) { mes "^0000FF 5485 ^000000:^990B0B Kunai - Distortion ^000000"; .@has_skill = 1; }
+	if (getskilllv(5484) > 0) { mes "^0000FF 5484 ^000000:^990B0B Huuma Shuriken - Construct ^000000"; .@has_skill = 1; }
+	if (getskilllv(5483) > 0) { mes "^0000FF 5483 ^000000:^990B0B Huuma Shuriken - Grasp ^000000"; .@has_skill = 1; }
+	if (getskilllv(5482) > 0) { mes "^0000FF 5482 ^000000:^990B0B Shadow Flash ^000000"; .@has_skill = 1; }
+	if (getskilllv(5481) > 0) { mes "^0000FF 5481 ^000000:^990B0B Shadow Dance ^000000"; .@has_skill = 1; }
+	if (getskilllv(5480) > 0) { mes "^0000FF 5480 ^000000:^990B0B Nightmare ^000000"; .@has_skill = 1; }
+	if (getskilllv(5477) > 0) { mes "^0000FF 5477 ^000000:^990B0B Infiltrate ^000000"; .@has_skill = 1; }
+	if (getskilllv(5476) > 0) { mes "^0000FF 5476 ^000000:^990B0B Melt Away ^000000"; .@has_skill = 1; }
+	
+	if (getskilllv(6521) > 0) { mes "^0000FF 6521 ^000000:^990B0B Rhythmical Wave ^000000"; .@has_skill = 1; }
+	if (getskilllv(6520) > 0) { mes "^0000FF 6520 ^000000:^990B0B Wild Walk ^000000"; .@has_skill = 1; }
+	if (getskilllv(6519) > 0) { mes "^0000FF 6519 ^000000:^990B0B Blazing Flame Blast ^000000"; .@has_skill = 1; }
+	if (getskilllv(6518) > 0) { mes "^0000FF 6518 ^000000:^990B0B Divinus Flos ^000000"; .@has_skill = 1; }
+	if (getskilllv(6517) > 0) { mes "^0000FF 6517 ^000000:^990B0B Psychic Stream ^000000"; .@has_skill = 1; }
+	if (getskilllv(6515) > 0) { mes "^0000FF 6515 ^000000:^990B0B Abyss Flame ^000000"; .@has_skill = 1; }
+	if (getskilllv(6514) > 0) { mes "^0000FF 6514 ^000000:^990B0B Chasing Shot ^000000"; .@has_skill = 1; }
+	if (getskilllv(6513) > 0) { mes "^0000FF 6513 ^000000:^990B0B Chasing Break ^000000"; .@has_skill = 1; }
+	if (getskilllv(6512) > 0) { mes "^0000FF 6512 ^000000:^990B0B Hit and Sliding ^000000"; .@has_skill = 1; }
+	if (getskilllv(6511) > 0) { mes "^0000FF 6511 ^000000:^990B0B Cross Slash ^000000"; .@has_skill = 1; }
+	if (getskilllv(6510) > 0) { mes "^0000FF 6510 ^000000:^990B0B Dust Explosion ^000000"; .@has_skill = 1; }
+	if (getskilllv(6509) > 0) { mes "^0000FF 6509 ^000000:^990B0B Mystery Powder ^000000"; .@has_skill = 1; }
+	if (getskilllv(6508) > 0) { mes "^0000FF 6508 ^000000:^990B0B Energy Cannonade ^000000"; .@has_skill = 1; }
+	if (getskilllv(6507) > 0) { mes "^0000FF 6507 ^000000:^990B0B Powerful Swing ^000000"; .@has_skill = 1; }
+	if (getskilllv(6506) > 0) { mes "^0000FF 6506 ^000000:^990B0B Rush Strike ^000000"; .@has_skill = 1; }
+	if (getskilllv(6505) > 0) { mes "^0000FF 6505 ^000000:^990B0B Imperial Pressure ^000000"; .@has_skill = 1; }
+	if (getskilllv(6504) > 0) { mes "^0000FF 6504 ^000000:^990B0B Imperial Cross ^000000"; .@has_skill = 1; }
+	if (getskilllv(6503) > 0) { mes "^0000FF 6503 ^000000:^990B0B Radiant Spear ^000000"; .@has_skill = 1; }
+	if (getskilllv(6502) > 0) { mes "^0000FF 6502 ^000000:^990B0B Dragonic Pierce ^000000"; .@has_skill = 1; }
+	if (getskilllv(6006) > 0) { mes "^0000FF 6006 ^000000:^990B0B Mayhemic Thorns ^000000"; .@has_skill = 1; }
+	if (getskilllv(6005) > 0) { mes "^0000FF 6005 ^000000:^990B0B Explosive Powder ^000000"; .@has_skill = 1; }
+	if (getskilllv(6004) > 0) { mes "^0000FF 6004 ^000000:^990B0B Mighty Smash ^000000"; .@has_skill = 1; }
+	if (getskilllv(6003) > 0) { mes "^0000FF 6003 ^000000:^990B0B Triple Laser ^000000"; .@has_skill = 1; }
+	if (getskilllv(6002) > 0) { mes "^0000FF 6002 ^000000:^990B0B Spark Blaster ^000000"; .@has_skill = 1; }
+	if (getskilllv(6001) > 0) { mes "^0000FF 6001 ^000000:^990B0B Dragonic Breath ^000000"; .@has_skill = 1; }
+	if (getskilllv(5507) > 0) { mes "^0000FF 5507 ^000000:^990B0B Hyunrok Spirit Power ^000000"; .@has_skill = 1; }
+	if (getskilllv(5506) > 0) { mes "^0000FF 5506 ^000000:^990B0B Chulho Battering ^000000"; .@has_skill = 1; }
+	if (getskilllv(5504) > 0) { mes "^0000FF 5504 ^000000:^990B0B Star Light Kick ^000000"; .@has_skill = 1; }
+	if (getskilllv(5503) > 0) { mes "^0000FF 5503 ^000000:^990B0B Sky Moon ^000000"; .@has_skill = 1; }
+	if (getskilllv(5502) > 0) { mes "^0000FF 5502 ^000000:^990B0B Sky Sun ^000000"; .@has_skill = 1; }
+	if (getskilllv(5501) > 0) { mes "^0000FF 5501 ^000000:^990B0B Midnight Fallen ^000000"; .@has_skill = 1; }
+	if (getskilllv(5500) > 0) { mes "^0000FF 5500 ^000000:^990B0B Wild Shot ^000000"; .@has_skill = 1; }
+	if (getskilllv(5495) > 0) { mes "^0000FF 5495 ^000000:^990B0B Dark Dragon - Nightmare ^000000"; .@has_skill = 1; }
+	if (getskilllv(5494) > 0) { mes "^0000FF 5494 ^000000:^990B0B Kunai - Nightmare ^000000"; .@has_skill = 1; }
+	if (getskilllv(5493) > 0) { mes "^0000FF 5493 ^000000:^990B0B Shadow - Nightmare ^000000"; .@has_skill = 1; }
+	if (getskilllv(5492) > 0) { mes "^0000FF 5492 ^000000:^990B0B Darkening Cannon ^000000"; .@has_skill = 1; }
+	if (getskilllv(5491) > 0) { mes "^0000FF 5491 ^000000:^990B0B Golden Dragon Cannon ^000000"; .@has_skill = 1; }
+	if (getskilllv(5490) > 0) { mes "^0000FF 5490 ^000000:^990B0B Thundering Cannon ^000000"; .@has_skill = 1; }
+	if (getskilllv(5489) > 0) { mes "^0000FF 5489 ^000000:^990B0B Cold Blooded Cannon ^000000"; .@has_skill = 1; }
+	if (getskilllv(5487) > 0) { mes "^0000FF 5487 ^000000:^990B0B Kunai - Refraction ^000000"; .@has_skill = 1; }
+	if (getskilllv(5486) > 0) { mes "^0000FF 5486 ^000000:^990B0B Kunai - Rotation ^000000"; .@has_skill = 1; }
+	if (getskilllv(5485) > 0) { mes "^0000FF 5485 ^000000:^990B0B Kunai - Distortion ^000000"; .@has_skill = 1; }
+	if (getskilllv(5484) > 0) { mes "^0000FF 5484 ^000000:^990B0B Huuma Shuriken - Construct ^000000"; .@has_skill = 1; }
+	if (getskilllv(5483) > 0) { mes "^0000FF 5483 ^000000:^990B0B Huuma Shuriken - Grasp ^000000"; .@has_skill = 1; }
+	if (getskilllv(5482) > 0) { mes "^0000FF 5482 ^000000:^990B0B Shadow Flash ^000000"; .@has_skill = 1; }
+	if (getskilllv(5481) > 0) { mes "^0000FF 5481 ^000000:^990B0B Shadow Dance ^000000"; .@has_skill = 1; }
+	if (getskilllv(5480) > 0) { mes "^0000FF 5480 ^000000:^990B0B Shadow Hunting ^000000"; .@has_skill = 1; }
+	if (getskilllv(5478) > 0) { mes "^0000FF 5478 ^000000:^990B0B Nightmare Erasion ^000000"; .@has_skill = 1; }
+	if (getskilllv(5477) > 0) { mes "^0000FF 5477 ^000000:^990B0B Infiltrate ^000000"; .@has_skill = 1; }
+	if (getskilllv(5476) > 0) { mes "^0000FF 5476 ^000000:^990B0B Melt Away ^000000"; .@has_skill = 1; }
+	if (getskilllv(5474) > 0) { mes "^0000FF 5474 ^000000:^990B0B All in the Sky ^000000"; .@has_skill = 1; }
+	if (getskilllv(5473) > 0) { mes "^0000FF 5473 ^000000:^990B0B Star Cannon ^000000"; .@has_skill = 1; }
+	if (getskilllv(5472) > 0) { mes "^0000FF 5472 ^000000:^990B0B Star Burst ^000000"; .@has_skill = 1; }
+	if (getskilllv(5471) > 0) { mes "^0000FF 5471 ^000000:^990B0B Twinkling Galaxy ^000000"; .@has_skill = 1; }
+	if (getskilllv(5470) > 0) { mes "^0000FF 5470 ^000000:^990B0B Dawn Break ^000000"; .@has_skill = 1; }
+	if (getskilllv(5469) > 0) { mes "^0000FF 5469 ^000000:^990B0B Midnight Kick ^000000"; .@has_skill = 1; }
+	if (getskilllv(5468) > 0) { mes "^0000FF 5468 ^000000:^990B0B Rising Moon ^000000"; .@has_skill = 1; }
+	if (getskilllv(5467) > 0) { mes "^0000FF 5467 ^000000:^990B0B Sunset Blast ^000000"; .@has_skill = 1; }
+	if (getskilllv(5466) > 0) { mes "^0000FF 5466 ^000000:^990B0B Noon Blast ^000000"; .@has_skill = 1; }
+	if (getskilllv(5465) > 0) { mes "^0000FF 5465 ^000000:^990B0B Rising Sun ^000000"; .@has_skill = 1; }
+	if (getskilllv(5460) > 0) { mes "^0000FF 5460 ^000000:^990B0B Napalm Vulcan Strike ^000000"; .@has_skill = 1; }
+	if (getskilllv(5459) > 0) { mes "^0000FF 5459 ^000000:^990B0B Ground Gravitation ^000000"; .@has_skill = 1; }
+	if (getskilllv(5458) > 0) { mes "^0000FF 5458 ^000000:^990B0B Hell's Drive ^000000"; .@has_skill = 1; }
+	if (getskilllv(5457) > 0) { mes "^0000FF 5457 ^000000:^990B0B Jack Frost Nova ^000000"; .@has_skill = 1; }
+	if (getskilllv(5456) > 0) { mes "^0000FF 5456 ^000000:^990B0B Jupitel Thunderstorm ^000000"; .@has_skill = 1; }
+	if (getskilllv(5455) > 0) { mes "^0000FF 5455 ^000000:^990B0B Meteor Storm Buster ^000000"; .@has_skill = 1; }
+	if (getskilllv(5454) > 0) { mes "^0000FF 5454 ^000000:^990B0B Spiral Pierce Max ^000000"; .@has_skill = 1; }
+	if (getskilllv(5453) > 0) { mes "^0000FF 5453 ^000000:^990B0B Shield Chain Rush ^000000"; .@has_skill = 1; }
+	if (getskilllv(5452) > 0) { mes "^0000FF 5452 ^000000:^990B0B Mega Sonic Blow ^000000"; .@has_skill = 1; }
+	if (getskilllv(5451) > 0) { mes "^0000FF 5451 ^000000:^990B0B Double Bowling Bash ^000000"; .@has_skill = 1; }
+	if (getskilllv(5446) > 0) { mes "^0000FF 5446 ^000000:^990B0B Hyunrok Cannon ^000000"; .@has_skill = 1; }
+	if (getskilllv(5445) > 0) { mes "^0000FF 5445 ^000000:^990B0B Hyunrok Breeze ^000000"; .@has_skill = 1; }
+	if (getskilllv(5437) > 0) { mes "^0000FF 5437 ^000000:^990B0B Hogogong Strike ^000000"; .@has_skill = 1; }
+	if (getskilllv(5436) > 0) { mes "^0000FF 5436 ^000000:^990B0B Howling of Chulho ^000000"; .@has_skill = 1; }
+	if (getskilllv(5435) > 0) { mes "^0000FF 5435 ^000000:^990B0B Chulho Sonic Claw ^000000"; .@has_skill = 1; }
+	if (getskilllv(5432) > 0) { mes "^0000FF 5432 ^000000:^990B0B Soul of Heaven and Earth ^000000"; .@has_skill = 1; }
+	if (getskilllv(5431) > 0) { mes "^0000FF 5431 ^000000:^990B0B Circle of Directions and Elementals ^000000"; .@has_skill = 1; }
+	if (getskilllv(5430) > 0) { mes "^0000FF 5430 ^000000:^990B0B Talisman of Four Bearing God ^000000"; .@has_skill = 1; }
+	if (getskilllv(5429) > 0) { mes "^0000FF 5429 ^000000:^990B0B Talisman of Black Tortoise ^000000"; .@has_skill = 1; }
+	if (getskilllv(5428) > 0) { mes "^0000FF 5428 ^000000:^990B0B Talisman of Red Phoenix ^000000"; .@has_skill = 1; }
+	if (getskilllv(5427) > 0) { mes "^0000FF 5427 ^000000:^990B0B Talisman of White Tiger ^000000"; .@has_skill = 1; }
+	if (getskilllv(5426) > 0) { mes "^0000FF 5426 ^000000:^990B0B Talisman of Blue Dragon ^000000"; .@has_skill = 1; }
+	if (getskilllv(5425) > 0) { mes "^0000FF 5425 ^000000:^990B0B Exorcism of Malicious Soul ^000000"; .@has_skill = 1; }
+	if (getskilllv(5424) > 0) { mes "^0000FF 5424 ^000000:^990B0B Talisman of Soul Stealing ^000000"; .@has_skill = 1; }
+	if (getskilllv(5422) > 0) { mes "^0000FF 5422 ^000000:^990B0B Totem of Tutelary ^000000"; .@has_skill = 1; }
+	if (getskilllv(5415) > 0) { mes "^0000FF 5415 ^000000:^990B0B Mission Bombard ^000000"; .@has_skill = 1; }
+	if (getskilllv(5412) > 0) { mes "^0000FF 5412 ^000000:^990B0B Grenades Dropping ^000000"; .@has_skill = 1; }
+	if (getskilllv(5411) > 0) { mes "^0000FF 5411 ^000000:^990B0B Hasty Fire in the Hole ^000000"; .@has_skill = 1; }
+	if (getskilllv(5410) > 0) { mes "^0000FF 5410 ^000000:^990B0B Basic Grenade ^000000"; .@has_skill = 1; }
+	if (getskilllv(5409) > 0) { mes "^0000FF 5409 ^000000:^990B0B Wild Fire ^000000"; .@has_skill = 1; }
+	if (getskilllv(5408) > 0) { mes "^0000FF 5408 ^000000:^990B0B Magazine for One ^000000"; .@has_skill = 1; }
+	if (getskilllv(5407) > 0) { mes "^0000FF 5407 ^000000:^990B0B Spiral Shooting ^000000"; .@has_skill = 1; }
+	if (getskilllv(5406) > 0) { mes "^0000FF 5406 ^000000:^990B0B Only One Bullet ^000000"; .@has_skill = 1; }
+	if (getskilllv(5405) > 0) { mes "^0000FF 5405 ^000000:^990B0B The Vigilante at Night ^000000"; .@has_skill = 1; }
+	if (getskilllv(5380) > 0) { mes "^0000FF 5380 ^000000:^990B0B Elemental Buster ^000000"; .@has_skill = 1; }
+	if (getskilllv(5373) > 0) { mes "^0000FF 5373 ^000000:^990B0B Terra Drive ^000000"; .@has_skill = 1; }
+	if (getskilllv(5372) > 0) { mes "^0000FF 5372 ^000000:^990B0B Conflagration ^000000"; .@has_skill = 1; }
+	if (getskilllv(5371) > 0) { mes "^0000FF 5371 ^000000:^990B0B Venom Swamp ^000000"; .@has_skill = 1; }
+	if (getskilllv(5370) > 0) { mes "^0000FF 5370 ^000000:^990B0B Lightning Land ^000000"; .@has_skill = 1; }
+	if (getskilllv(5369) > 0) { mes "^0000FF 5369 ^000000:^990B0B Diamond Storm ^000000"; .@has_skill = 1; }
+	if (getskilllv(5360) > 0) { mes "^0000FF 5360 ^000000:^990B0B Miner Rhapsody ^000000"; .@has_skill = 1; }
+	if (getskilllv(5358) > 0) { mes "^0000FF 5358 ^000000:^990B0B Geffenia Nocturne ^000000"; .@has_skill = 1; }
+	if (getskilllv(5357) > 0) { mes "^0000FF 5357 ^000000:^990B0B Sound Blend ^000000"; .@has_skill = 1; }
+	if (getskilllv(5356) > 0) { mes "^0000FF 5356 ^000000:^990B0B Metalic Fury ^000000"; .@has_skill = 1; }
+	if (getskilllv(5355) > 0) { mes "^0000FF 5355 ^000000:^990B0B Rhythm Shooting ^000000"; .@has_skill = 1; }
+	if (getskilllv(5353) > 0) { mes "^0000FF 5353 ^000000:^990B0B Rose Blossom ^000000"; .@has_skill = 1; }
+	if (getskilllv(5343) > 0) { mes "^0000FF 5343 ^000000:^990B0B Acidified Zone (Fire) ^000000"; .@has_skill = 1; }
+	if (getskilllv(5342) > 0) { mes "^0000FF 5342 ^000000:^990B0B Acidified Zone (Wind) ^000000"; .@has_skill = 1; }
+	if (getskilllv(5341) > 0) { mes "^0000FF 5341 ^000000:^990B0B Acidified Zone (Ground) ^000000"; .@has_skill = 1; }
+	if (getskilllv(5340) > 0) { mes "^0000FF 5340 ^000000:^990B0B Acidified Zone (Water) ^000000"; .@has_skill = 1; }
+	if (getskilllv(5335) > 0) { mes "^0000FF 5335 ^000000:^990B0B Flame Trap ^000000"; .@has_skill = 1; }
+	if (getskilllv(5334) > 0) { mes "^0000FF 5334 ^000000:^990B0B Crescive Bolt ^000000"; .@has_skill = 1; }
+	if (getskilllv(5333) > 0) { mes "^0000FF 5333 ^000000:^990B0B Swift Trap ^000000"; .@has_skill = 1; }
+	if (getskilllv(5332) > 0) { mes "^0000FF 5332 ^000000:^990B0B Solid Trap ^000000"; .@has_skill = 1; }
+	if (getskilllv(5331) > 0) { mes "^0000FF 5331 ^000000:^990B0B Deep Blind Trap ^000000"; .@has_skill = 1; }
+	if (getskilllv(5330) > 0) { mes "^0000FF 5330 ^000000:^990B0B Gale Storm ^000000"; .@has_skill = 1; }
+	if (getskilllv(5329) > 0) { mes "^0000FF 5329 ^000000:^990B0B Hawk Boomerang ^000000"; .@has_skill = 1; }
+	if (getskilllv(5326) > 0) { mes "^0000FF 5326 ^000000:^990B0B Hawk Rush ^000000"; .@has_skill = 1; }
+	if (getskilllv(5324) > 0) { mes "^0000FF 5324 ^000000:^990B0B Wind Sign ^000000"; .@has_skill = 1; }
+	if (getskilllv(5322) > 0) { mes "^0000FF 5322 ^000000:^990B0B Frenzy Shot ^000000"; .@has_skill = 1; }
+	if (getskilllv(5321) > 0) { mes "^0000FF 5321 ^000000:^990B0B Abyss Square ^000000"; .@has_skill = 1; }
+	if (getskilllv(5320) > 0) { mes "^0000FF 5320 ^000000:^990B0B Deft Stab ^000000"; .@has_skill = 1; }
+	if (getskilllv(5319) > 0) { mes "^0000FF 5319 ^000000:^990B0B Omega Abyss Strike ^000000"; .@has_skill = 1; }
+	if (getskilllv(5316) > 0) { mes "^0000FF 5316 ^000000:^990B0B Chain Reaction Shot ^000000"; .@has_skill = 1; }
+	if (getskilllv(5315) > 0) { mes "^0000FF 5315 ^000000:^990B0B Unlucky Rush ^000000"; .@has_skill = 1; }
+	if (getskilllv(5314) > 0) { mes "^0000FF 5314 ^000000:^990B0B Abyss Dagger ^000000"; .@has_skill = 1; }
+	if (getskilllv(5296) > 0) { mes "^0000FF 5296 ^000000:^990B0B Rush Quake ^000000"; .@has_skill = 1; }
+	if (getskilllv(5295) > 0) { mes "^0000FF 5295 ^000000:^990B0B Axe Stomp ^000000"; .@has_skill = 1; }
+	if (getskilllv(5294) > 0) { mes "^0000FF 5294 ^000000:^990B0B Fatal Shadow Claw ^000000"; .@has_skill = 1; }
+	if (getskilllv(5292) > 0) { mes "^0000FF 5292 ^000000:^990B0B Impact Crater ^000000"; .@has_skill = 1; }
+	if (getskilllv(5291) > 0) { mes "^0000FF 5291 ^000000:^990B0B Shadow Stab ^000000"; .@has_skill = 1; }
+	if (getskilllv(5289) > 0) { mes "^0000FF 5289 ^000000:^990B0B Eternal Slash ^000000"; .@has_skill = 1; }
+	if (getskilllv(5287) > 0) { mes "^0000FF 5287 ^000000:^990B0B Savage Impact ^000000"; .@has_skill = 1; }
+	if (getskilllv(5286) > 0) { mes "^0000FF 5286 ^000000:^990B0B Dancing Knife ^000000"; .@has_skill = 1; }
+	if (getskilllv(5284) > 0) { mes "^0000FF 5284 ^000000:^990B0B Framen ^000000"; .@has_skill = 1; }
+	if (getskilllv(5283) > 0) { mes "^0000FF 5283 ^000000:^990B0B Petitio ^000000"; .@has_skill = 1; }
+	if (getskilllv(5279) > 0) { mes "^0000FF 5279 ^000000:^990B0B Pneumaticus Procella ^000000"; .@has_skill = 1; }
+	if (getskilllv(5277) > 0) { mes "^0000FF 5277 ^000000:^990B0B Effligo ^000000"; .@has_skill = 1; }
+	if (getskilllv(5273) > 0) { mes "^0000FF 5273 ^000000:^990B0B Arbitrium ^000000"; .@has_skill = 1; }
+	if (getskilllv(5267) > 0) { mes "^0000FF 5267 ^000000:^990B0B Cross Rain ^000000"; .@has_skill = 1; }
+	if (getskilllv(5266) > 0) { mes "^0000FF 5266 ^000000:^990B0B Overslash ^000000"; .@has_skill = 1; }
+	if (getskilllv(5265) > 0) { mes "^0000FF 5265 ^000000:^990B0B Shield Shooting ^000000"; .@has_skill = 1; }
+	if (getskilllv(5264) > 0) { mes "^0000FF 5264 ^000000:^990B0B Judgement Cross ^000000"; .@has_skill = 1; }
+	if (getskilllv(5263) > 0) { mes "^0000FF 5263 ^000000:^990B0B Grand Judgement ^000000"; .@has_skill = 1; }
+	if (getskilllv(5253) > 0) { mes "^0000FF 5253 ^000000:^990B0B Third Consecration ^000000"; .@has_skill = 1; }
+	if (getskilllv(5252) > 0) { mes "^0000FF 5252 ^000000:^990B0B Third Flame Bomb ^000000"; .@has_skill = 1; }
+	if (getskilllv(5251) > 0) { mes "^0000FF 5251 ^000000:^990B0B Third Punishment ^000000"; .@has_skill = 1; }
+	if (getskilllv(5250) > 0) { mes "^0000FF 5250 ^000000:^990B0B Second Judgement ^000000"; .@has_skill = 1; }
+	if (getskilllv(5249) > 0) { mes "^0000FF 5249 ^000000:^990B0B Second Faith ^000000"; .@has_skill = 1; }
+	if (getskilllv(5248) > 0) { mes "^0000FF 5248 ^000000:^990B0B Second Flame ^000000"; .@has_skill = 1; }
+	if (getskilllv(5245) > 0) { mes "^0000FF 5245 ^000000:^990B0B First Brand ^000000"; .@has_skill = 1; }
+	if (getskilllv(5244) > 0) { mes "^0000FF 5244 ^000000:^990B0B Explosion Blaster ^000000"; .@has_skill = 1; }
+	if (getskilllv(5243) > 0) { mes "^0000FF 5243 ^000000:^990B0B Massive Flame Blaster ^000000"; .@has_skill = 1; }
+	if (getskilllv(5241) > 0) { mes "^0000FF 5241 ^000000:^990B0B Oleum Sanctum ^000000"; .@has_skill = 1; }
+	if (getskilllv(5237) > 0) { mes "^0000FF 5237 ^000000:^990B0B Frozen Slash ^000000"; .@has_skill = 1; }
+	if (getskilllv(5235) > 0) { mes "^0000FF 5235 ^000000:^990B0B Crimson Arrow ^000000"; .@has_skill = 1; }
+	if (getskilllv(5234) > 0) { mes "^0000FF 5234 ^000000:^990B0B Storm Cannon ^000000"; .@has_skill = 1; }
+	if (getskilllv(5233) > 0) { mes "^0000FF 5233 ^000000:^990B0B Rock Down ^000000"; .@has_skill = 1; }
+	if (getskilllv(5230) > 0) { mes "^0000FF 5230 ^000000:^990B0B Astral Strike ^000000"; .@has_skill = 1; }
+	if (getskilllv(5229) > 0) { mes "^0000FF 5229 ^000000:^990B0B Floral Flare Road ^000000"; .@has_skill = 1; }
+	if (getskilllv(5227) > 0) { mes "^0000FF 5227 ^000000:^990B0B Tornado Storm ^000000"; .@has_skill = 1; }
+	if (getskilllv(5225) > 0) { mes "^0000FF 5225 ^000000:^990B0B Crystal Impact ^000000"; .@has_skill = 1; }
+	if (getskilllv(5222) > 0) { mes "^0000FF 5222 ^000000:^990B0B All Bloom ^000000"; .@has_skill = 1; }
+	if (getskilllv(5221) > 0) { mes "^0000FF 5221 ^000000:^990B0B Stratum Tremor ^000000"; .@has_skill = 1; }
+	if (getskilllv(5220) > 0) { mes "^0000FF 5220 ^000000:^990B0B Soul Vulcan Strike ^000000"; .@has_skill = 1; }
+	if (getskilllv(5218) > 0) { mes "^0000FF 5218 ^000000:^990B0B Violent Quake ^000000"; .@has_skill = 1; }
+	if (getskilllv(5217) > 0) { mes "^0000FF 5217 ^000000:^990B0B Mystery Illusion ^000000"; .@has_skill = 1; }
+	if (getskilllv(5216) > 0) { mes "^0000FF 5216 ^000000:^990B0B Rain of Crystal ^000000"; .@has_skill = 1; }
+	if (getskilllv(5215) > 0) { mes "^0000FF 5215 ^000000:^990B0B Destructive Hurricane ^000000"; .@has_skill = 1; }
+	if (getskilllv(5214) > 0) { mes "^0000FF 5214 ^000000:^990B0B Deadly Projection ^000000"; .@has_skill = 1; }
+	if (getskilllv(5213) > 0) { mes "^0000FF 5213 ^000000:^990B0B Storm Slash ^000000"; .@has_skill = 1; }
+	if (getskilllv(5211) > 0) { mes "^0000FF 5211 ^000000:^990B0B Madness Crusher ^000000"; .@has_skill = 1; }
+	if (getskilllv(5210) > 0) { mes "^0000FF 5210 ^000000:^990B0B Dragonic Aura ^000000"; .@has_skill = 1; }
+	if (getskilllv(5208) > 0) { mes "^0000FF 5208 ^000000:^990B0B Hack And Slasher ^000000"; .@has_skill = 1; }
+	if (getskilllv(5205) > 0) { mes "^0000FF 5205 ^000000:^990B0B Servant Weapon - Demolition ^000000"; .@has_skill = 1; }
+	if (getskilllv(5204) > 0) { mes "^0000FF 5204 ^000000:^990B0B Servant Weapon - Phantom ^000000"; .@has_skill = 1; }
+	if (getskilllv(5203) > 0) { mes "^0000FF 5203 ^000000:^990B0B Servant Weapon - Sign ^000000"; .@has_skill = 1; }
+	if (getskilllv(5048) > 0) { mes "^0000FF 5048 ^000000:^990B0B Nyang Grass ^000000"; .@has_skill = 1; }
+	if (getskilllv(5046) > 0) { mes "^0000FF 5046 ^000000:^990B0B Sprit Of Savage ^000000"; .@has_skill = 1; }
+	if (getskilllv(5045) > 0) { mes "^0000FF 5045 ^000000:^990B0B Power Of Flock ^000000"; .@has_skill = 1; }
+	if (getskilllv(5036) > 0) { mes "^0000FF 5036 ^000000:^990B0B Lunatic Carrot Beat ^000000"; .@has_skill = 1; }
+	if (getskilllv(5033) > 0) { mes "^0000FF 5033 ^000000:^990B0B Picky Peck ^000000"; .@has_skill = 1; }
+	if (getskilllv(5032) > 0) { mes "^0000FF 5032 ^000000:^990B0B Scar of Tarou ^000000"; .@has_skill = 1; }
+	if (getskilllv(5029) > 0) { mes "^0000FF 5029 ^000000:^990B0B Silvervine Root Twist ^000000"; .@has_skill = 1; }
+	if (getskilllv(5028) > 0) { mes "^0000FF 5028 ^000000:^990B0B Catnip Meteor ^000000"; .@has_skill = 1; }
+	if (getskilllv(5026) > 0) { mes "^0000FF 5026 ^000000:^990B0B Silvervine Stem Spear ^000000"; .@has_skill = 1; }
+	if (getskilllv(5021) > 0) { mes "^0000FF 5021 ^000000:^990B0B Scratch ^000000"; .@has_skill = 1; }
+	if (getskilllv(5019) > 0) { mes "^0000FF 5019 ^000000:^990B0B Bite ^000000"; .@has_skill = 1; }
+	if (getskilllv(5010) > 0) { mes "^0000FF 5010 ^000000:^990B0B Urgent Escape ^000000"; .@has_skill = 1; }
+	if (getskilllv(5009) > 0) { mes "^0000FF 5009 ^000000:^990B0B Flash Combo ^000000"; .@has_skill = 1; }
+	if (getskilllv(5006) > 0) { mes "^0000FF 5006 ^000000:^990B0B Lava Flow ^000000"; .@has_skill = 1; }
+	if (getskilllv(5004) > 0) { mes "^0000FF 5004 ^000000:^990B0B Dragon Breath - WATER ^000000"; .@has_skill = 1; }
+	if (getskilllv(5003) > 0) { mes "^0000FF 5003 ^000000:^990B0B Hallucination Drug ^000000"; .@has_skill = 1; }
+	if (getskilllv(5001) > 0) { mes "^0000FF 5001 ^000000:^990B0B Dark Claw ^000000"; .@has_skill = 1; }
+	if (getskilllv(3020) > 0) { mes "^0000FF 3020 ^000000:^990B0B Cast Ninja Spell ^000000"; .@has_skill = 1; }
+	if (getskilllv(3009) > 0) { mes "^0000FF 3009 ^000000:^990B0B Swirling Petal ^000000"; .@has_skill = 1; }
+	if (getskilllv(3008) > 0) { mes "^0000FF 3008 ^000000:^990B0B Rapid Throw ^000000"; .@has_skill = 1; }
+	if (getskilllv(3007) > 0) { mes "^0000FF 3007 ^000000:^990B0B Kunai Splash ^000000"; .@has_skill = 1; }
+	if (getskilllv(3006) > 0) { mes "^0000FF 3006 ^000000:^990B0B Kunai Explosion ^000000"; .@has_skill = 1; }
+	if (getskilllv(3005) > 0) { mes "^0000FF 3005 ^000000:^990B0B Soul Cutter ^000000"; .@has_skill = 1; }
+	if (getskilllv(2604) > 0) { mes "^0000FF 2604 ^000000:^990B0B Eswhoo ^000000"; .@has_skill = 1; }
+	if (getskilllv(2603) > 0) { mes "^0000FF 2603 ^000000:^990B0B Esha ^000000"; .@has_skill = 1; }
+	if (getskilllv(2602) > 0) { mes "^0000FF 2602 ^000000:^990B0B Espa ^000000"; .@has_skill = 1; }
+	if (getskilllv(2600) > 0) { mes "^0000FF 2600 ^000000:^990B0B Curse Explosion ^000000"; .@has_skill = 1; }
+	if (getskilllv(2593) > 0) { mes "^0000FF 2593 ^000000:^990B0B Blaze Kick ^000000"; .@has_skill = 1; }
+	if (getskilllv(2592) > 0) { mes "^0000FF 2592 ^000000:^990B0B Solar Explosion ^000000"; .@has_skill = 1; }
+	if (getskilllv(2580) > 0) { mes "^0000FF 2580 ^000000:^990B0B Flash Kick ^000000"; .@has_skill = 1; }
+	if (getskilllv(2579) > 0) { mes "^0000FF 2579 ^000000:^990B0B New Moon Kick ^000000"; .@has_skill = 1; }
+	if (getskilllv(2576) > 0) { mes "^0000FF 2576 ^000000:^990B0B Full Moon Kick ^000000"; .@has_skill = 1; }
+	if (getskilllv(2571) > 0) { mes "^0000FF 2571 ^000000:^990B0B God's Hammer ^000000"; .@has_skill = 1; }
+	if (getskilllv(2570) > 0) { mes "^0000FF 2570 ^000000:^990B0B Slug Shot ^000000"; .@has_skill = 1; }
+	if (getskilllv(2569) > 0) { mes "^0000FF 2569 ^000000:^990B0B Anti-Material Blast ^000000"; .@has_skill = 1; }
+	if (getskilllv(2567) > 0) { mes "^0000FF 2567 ^000000:^990B0B Fire Rain ^000000"; .@has_skill = 1; }
+	if (getskilllv(2566) > 0) { mes "^0000FF 2566 ^000000:^990B0B Dragon Tail ^000000"; .@has_skill = 1; }
+	if (getskilllv(2565) > 0) { mes "^0000FF 2565 ^000000:^990B0B Round Trip ^000000"; .@has_skill = 1; }
+	if (getskilllv(2562) > 0) { mes "^0000FF 2562 ^000000:^990B0B Howling Mine ^000000"; .@has_skill = 1; }
+	if (getskilllv(2561) > 0) { mes "^0000FF 2561 ^000000:^990B0B Fire Dance ^000000"; .@has_skill = 1; }
+	if (getskilllv(2557) > 0) { mes "^0000FF 2557 ^000000:^990B0B Shatter Storm ^000000"; .@has_skill = 1; }
+	if (getskilllv(2555) > 0) { mes "^0000FF 2555 ^000000:^990B0B Binding Trap ^000000"; .@has_skill = 1; }
+	if (getskilllv(2554) > 0) { mes "^0000FF 2554 ^000000:^990B0B Vanishing Buster ^000000"; .@has_skill = 1; }
+	if (getskilllv(2553) > 0) { mes "^0000FF 2553 ^000000:^990B0B Mass Spiral ^000000"; .@has_skill = 1; }
+	if (getskilllv(2518) > 0) { mes "^0000FF 2518 ^000000:^990B0B Lightning Ride ^000000"; .@has_skill = 1; }
+	if (getskilllv(2517) > 0) { mes "^0000FF 2517 ^000000:^990B0B Lion Howling ^000000"; .@has_skill = 1; }
+	if (getskilllv(2492) > 0) { mes "^0000FF 2492 ^000000:^990B0B Mandragora Howling ^000000"; .@has_skill = 1; }
+	if (getskilllv(2486) > 0) { mes "^0000FF 2486 ^000000:^990B0B Fire Expansion ^000000"; .@has_skill = 1; }
+	if (getskilllv(2485) > 0) { mes "^0000FF 2485 ^000000:^990B0B Demonic Fire ^000000"; .@has_skill = 1; }
+	if (getskilllv(2483) > 0) { mes "^0000FF 2483 ^000000:^990B0B Crazy Weed ^000000"; .@has_skill = 1; }
+	if (getskilllv(2481) > 0) { mes "^0000FF 2481 ^000000:^990B0B Spore Explosion ^000000"; .@has_skill = 1; }
+	if (getskilllv(2479) > 0) { mes "^0000FF 2479 ^000000:^990B0B Thorns Trap ^000000"; .@has_skill = 1; }
+	if (getskilllv(2477) > 0) { mes "^0000FF 2477 ^000000:^990B0B Cart Cannon ^000000"; .@has_skill = 1; }
+	if (getskilllv(2476) > 0) { mes "^0000FF 2476 ^000000:^990B0B Cart Tornado Attack ^000000"; .@has_skill = 1; }
+	if (getskilllv(2454) > 0) { mes "^0000FF 2454 ^000000:^990B0B Varetyr Spear ^000000"; .@has_skill = 1; }
+	if (getskilllv(2450) > 0) { mes "^0000FF 2450 ^000000:^990B0B Killing Cloud ^000000"; .@has_skill = 1; }
+	if (getskilllv(2449) > 0) { mes "^0000FF 2449 ^000000:^990B0B Psychic Wave ^000000"; .@has_skill = 1; }
+	if (getskilllv(2447) > 0) { mes "^0000FF 2447 ^000000:^990B0B Diamond Dust ^000000"; .@has_skill = 1; }
+	if (getskilllv(2426) > 0) { mes "^0000FF 2426 ^000000:^990B0B Great Echo ^000000"; .@has_skill = 1; }
+	if (getskilllv(2418) > 0) { mes "^0000FF 2418 ^000000:^990B0B Severe Rainstorm ^000000"; .@has_skill = 1; }
+	if (getskilllv(2414) > 0) { mes "^0000FF 2414 ^000000:^990B0B Reverberation ^000000"; .@has_skill = 1; }
+	if (getskilllv(2343) > 0) { mes "^0000FF 2343 ^000000:^990B0B Hell Gate ^000000"; .@has_skill = 1; }
+	if (getskilllv(2336) > 0) { mes "^0000FF 2336 ^000000:^990B0B Knuckle Arrow ^000000"; .@has_skill = 1; }
+	if (getskilllv(2334) > 0) { mes "^0000FF 2334 ^000000:^990B0B Cursed Circle ^000000"; .@has_skill = 1; }
+	if (getskilllv(2333) > 0) { mes "^0000FF 2333 ^000000:^990B0B Crescent Elbow ^000000"; .@has_skill = 1; }
+	if (getskilllv(2332) > 0) { mes "^0000FF 2332 ^000000:^990B0B Rampage Blast ^000000"; .@has_skill = 1; }
+	if (getskilllv(2330) > 0) { mes "^0000FF 2330 ^000000:^990B0B Tiger Cannon ^000000"; .@has_skill = 1; }
+	if (getskilllv(2329) > 0) { mes "^0000FF 2329 ^000000:^990B0B Fallen Empire ^000000"; .@has_skill = 1; }
+	if (getskilllv(2328) > 0) { mes "^0000FF 2328 ^000000:^990B0B Earth Shaker ^000000"; .@has_skill = 1; }
+	if (getskilllv(2327) > 0) { mes "^0000FF 2327 ^000000:^990B0B Sky Blow ^000000"; .@has_skill = 1; }
+	if (getskilllv(2326) > 0) { mes "^0000FF 2326 ^000000:^990B0B Dragon Combo ^000000"; .@has_skill = 1; }
+	if (getskilllv(2324) > 0) { mes "^0000FF 2324 ^000000:^990B0B Hesperus Lit ^000000"; .@has_skill = 1; }
+	if (getskilllv(2323) > 0) { mes "^0000FF 2323 ^000000:^990B0B Earth Drive ^000000"; .@has_skill = 1; }
+	if (getskilllv(2321) > 0) { mes "^0000FF 2321 ^000000:^990B0B Genesis Ray ^000000"; .@has_skill = 1; }
+	if (getskilllv(2320) > 0) { mes "^0000FF 2320 ^000000:^990B0B Moon Slasher ^000000"; .@has_skill = 1; }
+	if (getskilllv(2317) > 0) { mes "^0000FF 2317 ^000000:^990B0B Over Brand ^000000"; .@has_skill = 1; }
+	if (getskilllv(2310) > 0) { mes "^0000FF 2310 ^000000:^990B0B Shield Press ^000000"; .@has_skill = 1; }
+	if (getskilllv(2308) > 0) { mes "^0000FF 2308 ^000000:^990B0B Pinpoint Attack ^000000"; .@has_skill = 1; }
+	if (getskilllv(2307) > 0) { mes "^0000FF 2307 ^000000:^990B0B Cannon Spear ^000000"; .@has_skill = 1; }
+	if (getskilllv(2288) > 0) { mes "^0000FF 2288 ^000000:^990B0B Triangle Shot ^000000"; .@has_skill = 1; }
+	if (getskilllv(2284) > 0) { mes "^0000FF 2284 ^000000:^990B0B Fatal Menace ^000000"; .@has_skill = 1; }
+	if (getskilllv(2282) > 0) { mes "^0000FF 2282 ^000000:^990B0B FAW Magic Decoy ^000000"; .@has_skill = 1; }
+	if (getskilllv(2281) > 0) { mes "^0000FF 2281 ^000000:^990B0B FAW Silver Sniper ^000000"; .@has_skill = 1; }
+	if (getskilllv(2280) > 0) { mes "^0000FF 2280 ^000000:^990B0B Axe Tornado ^000000"; .@has_skill = 1; }
+	if (getskilllv(2279) > 0) { mes "^0000FF 2279 ^000000:^990B0B Power Swing ^000000"; .@has_skill = 1; }
+	if (getskilllv(2278) > 0) { mes "^0000FF 2278 ^000000:^990B0B Axe Boomerang ^000000"; .@has_skill = 1; }
+	if (getskilllv(2271) > 0) { mes "^0000FF 2271 ^000000:^990B0B Analyze ^000000"; .@has_skill = 1; }
+	if (getskilllv(2261) > 0) { mes "^0000FF 2261 ^000000:^990B0B Arm Cannon ^000000"; .@has_skill = 1; }
+	if (getskilllv(2260) > 0) { mes "^0000FF 2260 ^000000:^990B0B Cold Slower ^000000"; .@has_skill = 1; }
+	if (getskilllv(2259) > 0) { mes "^0000FF 2259 ^000000:^990B0B Flame Launcher ^000000"; .@has_skill = 1; }
+	if (getskilllv(2258) > 0) { mes "^0000FF 2258 ^000000:^990B0B Vulcan Arm ^000000"; .@has_skill = 1; }
+	if (getskilllv(2257) > 0) { mes "^0000FF 2257 ^000000:^990B0B Pile Bunker ^000000"; .@has_skill = 1; }
+	if (getskilllv(2256) > 0) { mes "^0000FF 2256 ^000000:^990B0B Knuckle Boost ^000000"; .@has_skill = 1; }
+	if (getskilllv(2254) > 0) { mes "^0000FF 2254 ^000000:^990B0B Ice Bound Trap ^000000"; .@has_skill = 1; }
+	if (getskilllv(2253) > 0) { mes "^0000FF 2253 ^000000:^990B0B Firing Trap ^000000"; .@has_skill = 1; }
+	if (getskilllv(2252) > 0) { mes "^0000FF 2252 ^000000:^990B0B Verdure Trap ^000000"; .@has_skill = 1; }
+	if (getskilllv(2251) > 0) { mes "^0000FF 2251 ^000000:^990B0B Maize Trap ^000000"; .@has_skill = 1; }
+	if (getskilllv(2250) > 0) { mes "^0000FF 2250 ^000000:^990B0B Cobalt Trap ^000000"; .@has_skill = 1; }
+	if (getskilllv(2249) > 0) { mes "^0000FF 2249 ^000000:^990B0B Magenta Trap ^000000"; .@has_skill = 1; }
+	if (getskilllv(2246) > 0) { mes "^0000FF 2246 ^000000:^990B0B Keen Nose ^000000"; .@has_skill = 1; }
+	if (getskilllv(2239) > 0) { mes "^0000FF 2239 ^000000:^990B0B Bomb Cluster ^000000"; .@has_skill = 1; }
+	if (getskilllv(2238) > 0) { mes "^0000FF 2238 ^000000:^990B0B Electric Shock ^000000"; .@has_skill = 1; }
+	if (getskilllv(2237) > 0) { mes "^0000FF 2237 ^000000:^990B0B Detonator ^000000"; .@has_skill = 1; }
+	if (getskilllv(2236) > 0) { mes "^0000FF 2236 ^000000:^990B0B Aimed Bolt ^000000"; .@has_skill = 1; }
+	if (getskilllv(2233) > 0) { mes "^0000FF 2233 ^000000:^990B0B Arrow Storm ^000000"; .@has_skill = 1; }
+	if (getskilllv(2217) > 0) { mes "^0000FF 2217 ^000000:^990B0B Tetra Vortex ^000000"; .@has_skill = 1; }
+	if (getskilllv(2216) > 0) { mes "^0000FF 2216 ^000000:^990B0B Earth Strain ^000000"; .@has_skill = 1; }
+	if (getskilllv(2213) > 0) { mes "^0000FF 2213 ^000000:^990B0B Comet ^000000"; .@has_skill = 1; }
+	if (getskilllv(2212) > 0) { mes "^0000FF 2212 ^000000:^990B0B Hell Inferno ^000000"; .@has_skill = 1; }
+	if (getskilllv(2211) > 0) { mes "^0000FF 2211 ^000000:^990B0B Crimson Rock ^000000"; .@has_skill = 1; }
+	if (getskilllv(2210) > 0) { mes "^0000FF 2210 ^000000:^990B0B Drain Life ^000000"; .@has_skill = 1; }
+	if (getskilllv(2207) > 0) { mes "^0000FF 2207 ^000000:^990B0B Sienna Execrate ^000000"; .@has_skill = 1; }
+	if (getskilllv(2205) > 0) { mes "^0000FF 2205 ^000000:^990B0B Marsh Of Abyss ^000000"; .@has_skill = 1; }
+	if (getskilllv(2203) > 0) { mes "^0000FF 2203 ^000000:^990B0B Frost Misty ^000000"; .@has_skill = 1; }
+	if (getskilllv(2202) > 0) { mes "^0000FF 2202 ^000000:^990B0B Soul Expansion ^000000"; .@has_skill = 1; }
+	if (getskilllv(2201) > 0) { mes "^0000FF 2201 ^000000:^990B0B White Imprison ^000000"; .@has_skill = 1; }
+	if (getskilllv(2040) > 0) { mes "^0000FF 2040 ^000000:^990B0B Adoramus ^000000"; .@has_skill = 1; }
+	if (getskilllv(2038) > 0) { mes "^0000FF 2038 ^000000:^990B0B Judex ^000000"; .@has_skill = 1; }
+	if (getskilllv(2037) > 0) { mes "^0000FF 2037 ^000000:^990B0B Cross Ripper Slasher ^000000"; .@has_skill = 1; }
+	if (getskilllv(2036) > 0) { mes "^0000FF 2036 ^000000:^990B0B Rolling Cutter ^000000"; .@has_skill = 1; }
+	if (getskilllv(2034) > 0) { mes "^0000FF 2034 ^000000:^990B0B Phantom Menace ^000000"; .@has_skill = 1; }
+	if (getskilllv(2029) > 0) { mes "^0000FF 2029 ^000000:^990B0B Counter Slash ^000000"; .@has_skill = 1; }
+	if (getskilllv(2023) > 0) { mes "^0000FF 2023 ^000000:^990B0B Dark Illusion ^000000"; .@has_skill = 1; }
+	if (getskilllv(2022) > 0) { mes "^0000FF 2022 ^000000:^990B0B Cross Impact ^000000"; .@has_skill = 1; }
+	if (getskilllv(2021) > 0) { mes "^0000FF 2021 ^000000:^990B0B Venom Impression ^000000"; .@has_skill = 1; }
+	if (getskilllv(2020) > 0) { mes "^0000FF 2020 ^000000:^990B0B Phantom Thrust ^000000"; .@has_skill = 1; }
+	if (getskilllv(2009) > 0) { mes "^0000FF 2009 ^000000:^990B0B Dragon Howling ^000000"; .@has_skill = 1; }
+	if (getskilllv(2008) > 0) { mes "^0000FF 2008 ^000000:^990B0B Dragon Breath ^000000"; .@has_skill = 1; }
+	if (getskilllv(2006) > 0) { mes "^0000FF 2006 ^000000:^990B0B Ignition Break ^000000"; .@has_skill = 1; }
+	if (getskilllv(2005) > 0) { mes "^0000FF 2005 ^000000:^990B0B Wind Cutter ^000000"; .@has_skill = 1; }
+	if (getskilllv(2004) > 0) { mes "^0000FF 2004 ^000000:^990B0B Hundred Spears ^000000"; .@has_skill = 1; }
+	if (getskilllv(2003) > 0) { mes "^0000FF 2003 ^000000:^990B0B Death Bound ^000000"; .@has_skill = 1; }
+	if (getskilllv(2002) > 0) { mes "^0000FF 2002 ^000000:^990B0B Sonic Wave ^000000"; .@has_skill = 1; }
+	if (getskilllv(1016) > 0) { mes "^0000FF 1016 ^000000:^990B0B Ki Explosion ^000000"; .@has_skill = 1; }
+	if (getskilllv(1009) > 0) { mes "^0000FF 1009 ^000000:^990B0B Phantasmic Arrow ^000000"; .@has_skill = 1; }
+	if (getskilllv(1004) > 0) { mes "^0000FF 1004 ^000000:^990B0B Venom Knife ^000000"; .@has_skill = 1; }
+	if (getskilllv(542) > 0) { mes "^0000FF 0542 ^000000:^990B0B First Wind ^000000"; .@has_skill = 1; }
+	if (getskilllv(541) > 0) { mes "^0000FF 0541 ^000000:^990B0B Lightning Jolt ^000000"; .@has_skill = 1; }
+	if (getskilllv(540) > 0) { mes "^0000FF 0540 ^000000:^990B0B Wind Blade ^000000"; .@has_skill = 1; }
+	if (getskilllv(539) > 0) { mes "^0000FF 0539 ^000000:^990B0B Snow Flake Draft ^000000"; .@has_skill = 1; }
+	if (getskilllv(538) > 0) { mes "^0000FF 0538 ^000000:^990B0B Watery Evasion ^000000"; .@has_skill = 1; }
+	if (getskilllv(537) > 0) { mes "^0000FF 0537 ^000000:^990B0B Freezing Spear ^000000"; .@has_skill = 1; }
+	if (getskilllv(536) > 0) { mes "^0000FF 0536 ^000000:^990B0B Exploding Dragon ^000000"; .@has_skill = 1; }
+	if (getskilllv(535) > 0) { mes "^0000FF 0535 ^000000:^990B0B Blaze Shield ^000000"; .@has_skill = 1; }
+	if (getskilllv(534) > 0) { mes "^0000FF 0534 ^000000:^990B0B Flaming Petals ^000000"; .@has_skill = 1; }
+	if (getskilllv(530) > 0) { mes "^0000FF 0530 ^000000:^990B0B Shadow Slash ^000000"; .@has_skill = 1; }
+	if (getskilllv(528) > 0) { mes "^0000FF 0528 ^000000:^990B0B Haze Slasher ^000000"; .@has_skill = 1; }
+	if (getskilllv(527) > 0) { mes "^0000FF 0527 ^000000:^990B0B Flip Tatami ^000000"; .@has_skill = 1; }
+	if (getskilllv(526) > 0) { mes "^0000FF 0526 ^000000:^990B0B Throw Coins ^000000"; .@has_skill = 1; }
+	if (getskilllv(525) > 0) { mes "^0000FF 0525 ^000000:^990B0B Throw Huuma Shuriken ^000000"; .@has_skill = 1; }
+	if (getskilllv(524) > 0) { mes "^0000FF 0524 ^000000:^990B0B Throw Kunai ^000000"; .@has_skill = 1; }
+	if (getskilllv(523) > 0) { mes "^0000FF 0523 ^000000:^990B0B Throw Shuriken ^000000"; .@has_skill = 1; }
+	if (getskilllv(521) > 0) { mes "^0000FF 0521 ^000000:^990B0B Gunslinger Mine ^000000"; .@has_skill = 1; }
+	if (getskilllv(520) > 0) { mes "^0000FF 0520 ^000000:^990B0B Spread Shot ^000000"; .@has_skill = 1; }
+	if (getskilllv(519) > 0) { mes "^0000FF 0519 ^000000:^990B0B Full Blast ^000000"; .@has_skill = 1; }
+	if (getskilllv(518) > 0) { mes "^0000FF 0518 ^000000:^990B0B Crowd Control Shot ^000000"; .@has_skill = 1; }
+	if (getskilllv(516) > 0) { mes "^0000FF 0516 ^000000:^990B0B Desperado ^000000"; .@has_skill = 1; }
+	if (getskilllv(515) > 0) { mes "^0000FF 0515 ^000000:^990B0B Trigger Happy Shot ^000000"; .@has_skill = 1; }
+	if (getskilllv(514) > 0) { mes "^0000FF 0514 ^000000:^990B0B Wounding Shot ^000000"; .@has_skill = 1; }
+	if (getskilllv(512) > 0) { mes "^0000FF 0512 ^000000:^990B0B Tracking ^000000"; .@has_skill = 1; }
+	if (getskilllv(499) > 0) { mes "^0000FF 0499 ^000000:^990B0B Beast Strafing ^000000"; .@has_skill = 1; }
+	if (getskilllv(490) > 0) { mes "^0000FF 0490 ^000000:^990B0B Acid Demonstration ^000000"; .@has_skill = 1; }
+	if (getskilllv(485) > 0) { mes "^0000FF 0485 ^000000:^990B0B Cart Termination ^000000"; .@has_skill = 1; }
+	if (getskilllv(484) > 0) { mes "^0000FF 0484 ^000000:^990B0B Gravitational Field ^000000"; .@has_skill = 1; }
+	if (getskilllv(483) > 0) { mes "^0000FF 0483 ^000000:^990B0B Ganbantein ^000000"; .@has_skill = 1; }
+	if (getskilllv(480) > 0) { mes "^0000FF 0480 ^000000:^990B0B Shield Chain ^000000"; .@has_skill = 1; }
+	if (getskilllv(469) > 0) { mes "^0000FF 0469 ^000000:^990B0B Esma ^000000"; .@has_skill = 1; }
+	if (getskilllv(468) > 0) { mes "^0000FF 0468 ^000000:^990B0B Estun ^000000"; .@has_skill = 1; }
+	if (getskilllv(467) > 0) { mes "^0000FF 0467 ^000000:^990B0B Estin ^000000"; .@has_skill = 1; }
+	if (getskilllv(421) > 0) { mes "^0000FF 0421 ^000000:^990B0B Flying Kick ^000000"; .@has_skill = 1; }
+	if (getskilllv(413) > 0) { mes "^0000FF 0413 ^000000:^990B0B Storm Kick ^000000"; .@has_skill = 1; }
+	if (getskilllv(406) > 0) { mes "^0000FF 0406 ^000000:^990B0B Meteor Assault ^000000"; .@has_skill = 1; }
+	if (getskilllv(400) > 0) { mes "^0000FF 0400 ^000000:^990B0B Napalm Vulcan ^000000"; .@has_skill = 1; }
+	if (getskilllv(399) > 0) { mes "^0000FF 0399 ^000000:^990B0B Vital Strike ^000000"; .@has_skill = 1; }
+	if (getskilllv(398) > 0) { mes "^0000FF 0398 ^000000:^990B0B Traumatic Blow ^000000"; .@has_skill = 1; }
+	if (getskilllv(397) > 0) { mes "^0000FF 0397 ^000000:^990B0B Clashing Spiral ^000000"; .@has_skill = 1; }
+	if (getskilllv(382) > 0) { mes "^0000FF 0382 ^000000:^990B0B Focused Arrow Strike ^000000"; .@has_skill = 1; }
+	if (getskilllv(381) > 0) { mes "^0000FF 0381 ^000000:^990B0B Falcon Assault ^000000"; .@has_skill = 1; }
+	if (getskilllv(379) > 0) { mes "^0000FF 0379 ^000000:^990B0B Soul Destroyer ^000000"; .@has_skill = 1; }
+	if (getskilllv(372) > 0) { mes "^0000FF 0372 ^000000:^990B0B Chain Crush Combo ^000000"; .@has_skill = 1; }
+	if (getskilllv(371) > 0) { mes "^0000FF 0371 ^000000:^990B0B Glacier Fist ^000000"; .@has_skill = 1; }
+	if (getskilllv(370) > 0) { mes "^0000FF 0370 ^000000:^990B0B Raging Palm Strike ^000000"; .@has_skill = 1; }
+	if (getskilllv(367) > 0) { mes "^0000FF 0367 ^000000:^990B0B Gloria Domini ^000000"; .@has_skill = 1; }
+	if (getskilllv(365) > 0) { mes "^0000FF 0365 ^000000:^990B0B Stave Crasher ^000000"; .@has_skill = 1; }
+	if (getskilllv(362) > 0) { mes "^0000FF 0362 ^000000:^990B0B Basilica ^000000"; .@has_skill = 1; }
+	if (getskilllv(361) > 0) { mes "^0000FF 0361 ^000000:^990B0B Assumptio ^000000"; .@has_skill = 1; }
+	if (getskilllv(356) > 0) { mes "^0000FF 0356 ^000000:^990B0B Parry ^000000"; .@has_skill = 1; }
+	if (getskilllv(326) > 0) { mes "^0000FF 0326 ^000000:^990B0B Scream ^000000"; .@has_skill = 1; }
+	if (getskilllv(324) > 0) { mes "^0000FF 0324 ^000000:^990B0B Dart Arrow ^000000"; .@has_skill = 1; }
+	if (getskilllv(318) > 0) { mes "^0000FF 0318 ^000000:^990B0B Frost Joker ^000000"; .@has_skill = 1; }
+	if (getskilllv(316) > 0) { mes "^0000FF 0316 ^000000:^990B0B Musical Strike ^000000"; .@has_skill = 1; }
+	if (getskilllv(273) > 0) { mes "^0000FF 0273 ^000000:^990B0B Combo Finish ^000000"; .@has_skill = 1; }
+	if (getskilllv(272) > 0) { mes "^0000FF 0272 ^000000:^990B0B Chain Combo ^000000"; .@has_skill = 1; }
+	if (getskilllv(271) > 0) { mes "^0000FF 0271 ^000000:^990B0B Asura Strike ^000000"; .@has_skill = 1; }
+	if (getskilllv(267) > 0) { mes "^0000FF 0267 ^000000:^990B0B Finger Offensive ^000000"; .@has_skill = 1; }
+	if (getskilllv(266) > 0) { mes "^0000FF 0266 ^000000:^990B0B infiltration ^000000"; .@has_skill = 1; }
+	if (getskilllv(264) > 0) { mes "^0000FF 0264 ^000000:^990B0B Snap ^000000"; .@has_skill = 1; }
+	if (getskilllv(254) > 0) { mes "^0000FF 0254 ^000000:^990B0B Grand Cross ^000000"; .@has_skill = 1; }
+	if (getskilllv(253) > 0) { mes "^0000FF 0253 ^000000:^990B0B Holy Cross ^000000"; .@has_skill = 1; }
+	if (getskilllv(251) > 0) { mes "^0000FF 0251 ^000000:^990B0B Shield Boomerang ^000000"; .@has_skill = 1; }
+	if (getskilllv(250) > 0) { mes "^0000FF 0250 ^000000:^990B0B Shield Charge ^000000"; .@has_skill = 1; }
+	if (getskilllv(230) > 0) { mes "^0000FF 0230 ^000000:^990B0B Acid Terror ^000000"; .@has_skill = 1; }
+	if (getskilllv(219) > 0) { mes "^0000FF 0219 ^000000:^990B0B Intimidate ^000000"; .@has_skill = 1; }
+	if (getskilllv(212) > 0) { mes "^0000FF 0212 ^000000:^990B0B Back Stab ^000000"; .@has_skill = 1; }
+	if (getskilllv(211) > 0) { mes "^0000FF 0211 ^000000:^990B0B Steal Coin ^000000"; .@has_skill = 1; }
+	if (getskilllv(156) > 0) { mes "^0000FF 0156 ^000000:^990B0B Holy Light ^000000"; .@has_skill = 1; }
+	if (getskilllv(153) > 0) { mes "^0000FF 0153 ^000000:^990B0B Cart Revolution ^000000"; .@has_skill = 1; }
+	if (getskilllv(152) > 0) { mes "^0000FF 0152 ^000000:^990B0B Stone Fling ^000000"; .@has_skill = 1; }
+	if (getskilllv(149) > 0) { mes "^0000FF 0149 ^000000:^990B0B Sprinkle Sand ^000000"; .@has_skill = 1; }
+	if (getskilllv(148) > 0) { mes "^0000FF 0148 ^000000:^990B0B Charged Arrow ^000000"; .@has_skill = 1; }
+	if (getskilllv(141) > 0) { mes "^0000FF 0141 ^000000:^990B0B Venom Splasher ^000000"; .@has_skill = 1; }
+	if (getskilllv(140) > 0) { mes "^0000FF 0140 ^000000:^990B0B Venom Dust ^000000"; .@has_skill = 1; }
+	if (getskilllv(136) > 0) { mes "^0000FF 0136 ^000000:^990B0B Sonic Blow ^000000"; .@has_skill = 1; }
+	if (getskilllv(131) > 0) { mes "^0000FF 0131 ^000000:^990B0B Spring Trap ^000000"; .@has_skill = 1; }
+	if (getskilllv(130) > 0) { mes "^0000FF 0130 ^000000:^990B0B Detecting ^000000"; .@has_skill = 1; }
+	if (getskilllv(129) > 0) { mes "^0000FF 0129 ^000000:^990B0B Blitz Beat ^000000"; .@has_skill = 1; }
+	if (getskilllv(125) > 0) { mes "^0000FF 0125 ^000000:^990B0B Talkie Box ^000000"; .@has_skill = 1; }
+	if (getskilllv(123) > 0) { mes "^0000FF 0123 ^000000:^990B0B Claymore Trap ^000000"; .@has_skill = 1; }
+	if (getskilllv(122) > 0) { mes "^0000FF 0122 ^000000:^990B0B Blast Mine ^000000"; .@has_skill = 1; }
+	if (getskilllv(121) > 0) { mes "^0000FF 0121 ^000000:^990B0B Freezing Trap ^000000"; .@has_skill = 1; }
+	if (getskilllv(120) > 0) { mes "^0000FF 0120 ^000000:^990B0B Flasher ^000000"; .@has_skill = 1; }
+	if (getskilllv(119) > 0) { mes "^0000FF 0119 ^000000:^990B0B Sandman ^000000"; .@has_skill = 1; }
+	if (getskilllv(118) > 0) { mes "^0000FF 0118 ^000000:^990B0B Shockwave Trap ^000000"; .@has_skill = 1; }
+	if (getskilllv(117) > 0) { mes "^0000FF 0117 ^000000:^990B0B Ankle Snare ^000000"; .@has_skill = 1; }
+	if (getskilllv(116) > 0) { mes "^0000FF 0116 ^000000:^990B0B Land Mine ^000000"; .@has_skill = 1; }
+	if (getskilllv(115) > 0) { mes "^0000FF 0115 ^000000:^990B0B Skid Trap ^000000"; .@has_skill = 1; }
+	if (getskilllv(92) > 0) { mes "^0000FF 0092 ^000000:^990B0B Quagmire ^000000"; .@has_skill = 1; }
+	if (getskilllv(91) > 0) { mes "^0000FF 0091 ^000000:^990B0B Heaven's Drive ^000000"; .@has_skill = 1; }
+	if (getskilllv(90) > 0) { mes "^0000FF 0090 ^000000:^990B0B Earth Spike ^000000"; .@has_skill = 1; }
+	if (getskilllv(89) > 0) { mes "^0000FF 0089 ^000000:^990B0B Storm Gust ^000000"; .@has_skill = 1; }
+	if (getskilllv(88) > 0) { mes "^0000FF 0088 ^000000:^990B0B Frost Nova ^000000"; .@has_skill = 1; }
+	if (getskilllv(87) > 0) { mes "^0000FF 0087 ^000000:^990B0B Ice Wall ^000000"; .@has_skill = 1; }
+	if (getskilllv(86) > 0) { mes "^0000FF 0086 ^000000:^990B0B Water Ball ^000000"; .@has_skill = 1; }
+	if (getskilllv(85) > 0) { mes "^0000FF 0085 ^000000:^990B0B Lord of Vermilion ^000000"; .@has_skill = 1; }
+	if (getskilllv(84) > 0) { mes "^0000FF 0084 ^000000:^990B0B Jupitel Thunder ^000000"; .@has_skill = 1; }
+	if (getskilllv(83) > 0) { mes "^0000FF 0083 ^000000:^990B0B Meteor Storm ^000000"; .@has_skill = 1; }
+	if (getskilllv(81) > 0) { mes "^0000FF 0081 ^000000:^990B0B Sightrasher ^000000"; .@has_skill = 1; }
+	if (getskilllv(80) > 0) { mes "^0000FF 0080 ^000000:^990B0B Fire Pillar ^000000"; .@has_skill = 1; }
+	if (getskilllv(79) > 0) { mes "^0000FF 0079 ^000000:^990B0B Magnus Exorcismus ^000000"; .@has_skill = 1; }
+	if (getskilllv(77) > 0) { mes "^0000FF 0077 ^000000:^990B0B Turn Undead ^000000"; .@has_skill = 1; }
+	if (getskilllv(70) > 0) { mes "^0000FF 0070 ^000000:^990B0B Sanctuary ^000000"; .@has_skill = 1; }
+	if (getskilllv(58) > 0) { mes "^0000FF 0058 ^000000:^990B0B Spear Stab ^000000"; .@has_skill = 1; }
+	if (getskilllv(57) > 0) { mes "^0000FF 0057 ^000000:^990B0B Brandish Spear ^000000"; .@has_skill = 1; }
+	if (getskilllv(47) > 0) { mes "^0000FF 0047 ^000000:^990B0B Arrow Shower ^000000"; .@has_skill = 1; }
+	if (getskilllv(46) > 0) { mes "^0000FF 0046 ^000000:^990B0B Double Strafe ^000000"; .@has_skill = 1; }
+	if (getskilllv(42) > 0) { mes "^0000FF 0042 ^000000:^990B0B Mammonite ^000000"; .@has_skill = 1; }
+	if (getskilllv(35) > 0) { mes "^0000FF 0035 ^000000:^990B0B Cure ^000000"; .@has_skill = 1; }
+	if (getskilllv(32) > 0) { mes "^0000FF 0032 ^000000:^990B0B Signum Crucis ^000000"; .@has_skill = 1; }
+	if (getskilllv(21) > 0) { mes "^0000FF 0021 ^000000:^990B0B Thunder Storm ^000000"; .@has_skill = 1; }
+	if (getskilllv(20) > 0) { mes "^0000FF 0020 ^000000:^990B0B Lightening Bolt ^000000"; .@has_skill = 1; }
+	if (getskilllv(19) > 0) { mes "^0000FF 0019 ^000000:^990B0B Fire Bolt ^000000"; .@has_skill = 1; }
+	if (getskilllv(18) > 0) { mes "^0000FF 0018 ^000000:^990B0B Fire Wall ^000000"; .@has_skill = 1; }
+	if (getskilllv(17) > 0) { mes "^0000FF 0017 ^000000:^990B0B Fire Ball ^000000"; .@has_skill = 1; }
+	if (getskilllv(16) > 0) { mes "^0000FF 0016 ^000000:^990B0B Stone Curse ^000000"; .@has_skill = 1; }
+	if (getskilllv(15) > 0) { mes "^0000FF 0015 ^000000:^990B0B Frost Diver ^000000"; .@has_skill = 1; }
+	if (getskilllv(14) > 0) { mes "^0000FF 0014 ^000000:^990B0B Cold Bolt ^000000"; .@has_skill = 1; }
+	if (getskilllv(13) > 0) { mes "^0000FF 0013 ^000000:^990B0B Soul Strike ^000000"; .@has_skill = 1; }
+	if (getskilllv(12) > 0) { mes "^0000FF 0012 ^000000:^990B0B Safety Wall ^000000"; .@has_skill = 1; }
+	if (getskilllv(11) > 0) { mes "^0000FF 0011 ^000000:^990B0B Napalm Beat ^000000"; .@has_skill = 1; }
+	if (getskilllv(7) > 0) { mes "^0000FF 0007 ^000000:^990B0B Magnum Break ^000000"; .@has_skill = 1; }
+	if (getskilllv(6) > 0) { mes "^0000FF 0006 ^000000:^990B0B Provoke ^000000"; .@has_skill = 1; }
+	if (getskilllv(5) > 0) { mes "^0000FF 0005 ^000000:^990B0B Bash ^000000"; .@has_skill = 1; }
+
+
+    if (!.@has_skill) { 
+        mes "^777777ยังไม่มีสกิลที่สามารถใช้งานได้^000000"; 
+    }
+    return;
+
+// ----------------------------------------------------
+// รายชื่อสกิลบัพ
+// ----------------------------------------------------
+L_SubBuffList:
+    .@has_skill = 0;
+
+	if (getskilllv(5447) > 0) { mes "^0000FF 5447 ^000000:^990B0B Temporary Communion ^000000"; .@has_skill = 1; }
+	if (getskilllv(5444) > 0) { mes "^0000FF 5444 ^000000:^990B0B Colors of Hyunrok ^000000"; .@has_skill = 1; }
+	if (getskilllv(5442) > 0) { mes "^0000FF 5442 ^000000:^990B0B Kisul Rampage ^000000"; .@has_skill = 1; }
+	if (getskilllv(5441) > 0) { mes "^0000FF 5441 ^000000:^990B0B Sandy Festival of Kisul ^000000"; .@has_skill = 1; }
+	if (getskilllv(5440) > 0) { mes "^0000FF 5440 ^000000:^990B0B Marine Festival of Kisul ^000000"; .@has_skill = 1; }
+	if (getskilllv(5439) > 0) { mes "^0000FF 5440 ^000000:^990B0B Kisul Water Spraying ^000000"; .@has_skill = 1; }
+	if (getskilllv(5366) > 0) { mes "^0000FF 5366 ^000000:^990B0B Spell Enchanting ^000000"; .@has_skill = 1; }
+	if (getskilllv(5348) > 0) { mes "^0000FF 5348 ^000000:^990B0B Hell Tree ^000000"; .@has_skill = 1; }
+	if (getskilllv(5347) > 0) { mes "^0000FF 5347 ^000000:^990B0B Research Report ^000000"; .@has_skill = 1; }
+	if (getskilllv(5346) > 0) { mes "^0000FF 5346 ^000000:^990B0B Creeper ^000000"; .@has_skill = 1; }
+	if (getskilllv(5345) > 0) { mes "^0000FF 5345 ^000000:^990B0B Wooden Fairy ^000000"; .@has_skill = 1; }
+	if (getskilllv(5344) > 0) { mes "^0000FF 5344 ^000000:^990B0B Wooden Warrior ^000000"; .@has_skill = 1; }
+	if (getskilllv(5339) > 0) { mes "^0000FF 5339 ^000000:^990B0B Full Shadow Protection ^000000"; .@has_skill = 1; }
+	if (getskilllv(5338) > 0) { mes "^0000FF 5338 ^000000:^990B0B The Whole Protection ^000000"; .@has_skill = 1; }
+	if (getskilllv(5328) > 0) { mes "^0000FF 5328 ^000000:^990B0B Calamity Gale ^000000"; .@has_skill = 1; }
+	if (getskilllv(5318) > 0) { mes "^0000FF 5318 ^000000:^990B0B Abyss Slayer ^000000"; .@has_skill = 1; }
+	if (getskilllv(5317) > 0) { mes "^0000FF 5317 ^000000:^990B0B From the Abyss ^000000"; .@has_skill = 1; }
+	if (getskilllv(5305) > 0) { mes "^0000FF 5305 ^000000:^990B0B ABR: Infinity ^000000"; .@has_skill = 1; }
+	if (getskilllv(5304) > 0) { mes "^0000FF 5304 ^000000:^990B0B ABR: Mother Net ^000000"; .@has_skill = 1; }
+	if (getskilllv(5303) > 0) { mes "^0000FF 5303 ^000000:^990B0B ABR: Dual Cannon ^000000"; .@has_skill = 1; }
+	if (getskilllv(5302) > 0) { mes "^0000FF 5302 ^000000:^990B0B ABR: Battle Warrior ^000000"; .@has_skill = 1; }
+	if (getskilllv(5299) > 0) { mes "^0000FF 5299 ^000000:^990B0B Activate Defense Device ^000000"; .@has_skill = 1; }
+	if (getskilllv(5298) > 0) { mes "^0000FF 5298 ^000000:^990B0B Activate Attack Device ^000000"; .@has_skill = 1; }
+	if (getskilllv(5293) > 0) { mes "^0000FF 5293 ^000000:^990B0B Enchanting Shadow ^000000"; .@has_skill = 1; }
+	if (getskilllv(5290) > 0) { mes "^0000FF 5290 ^000000:^990B0B Potent Venom ^000000"; .@has_skill = 1; }
+	if (getskilllv(5286) > 0) { mes "^0000FF 5286 ^000000:^990B0B Dancing Knife ^000000"; .@has_skill = 1; }
+	if (getskilllv(5285) > 0) { mes "^0000FF 5285 ^000000:^990B0B Shadow Exceed ^000000"; .@has_skill = 1; }
+	if (getskilllv(5282) > 0) { mes "^0000FF 5282 ^000000:^990B0B Benedictum ^000000"; .@has_skill = 1; }
+	if (getskilllv(5281) > 0) { mes "^0000FF 5281 ^000000:^990B0B Religio ^000000"; .@has_skill = 1; }
+	if (getskilllv(5278) > 0) { mes "^0000FF 5278 ^000000:^990B0B Competentia ^000000"; .@has_skill = 1; }
+	if (getskilllv(5275) > 0) { mes "^0000FF 5275 ^000000:^990B0B Presens Acies ^000000"; .@has_skill = 1; }
+	if (getskilllv(5272) > 0) { mes "^0000FF 5272 ^000000:^990B0B Argutus Telum ^000000"; .@has_skill = 1; }
+	if (getskilllv(5271) > 0) { mes "^0000FF 5271 ^000000:^990B0B Argutus Vita ^000000"; .@has_skill = 1; }
+	if (getskilllv(5269) > 0) { mes "^0000FF 5269 ^000000:^990B0B Mediale Votum ^000000"; .@has_skill = 1; }
+	if (getskilllv(5262) > 0) { mes "^0000FF 5262 ^000000:^990B0B Holy Shield ^000000"; .@has_skill = 1; }
+	if (getskilllv(5261) > 0) { mes "^0000FF 5261 ^000000:^990B0B Ultimate Sacrifice ^000000"; .@has_skill = 1; }
+	if (getskilllv(5257) > 0) { mes "^0000FF 5257 ^000000:^990B0B Rebound Shield ^000000"; .@has_skill = 1; }
+	if (getskilllv(5256) > 0) { mes "^0000FF 5256 ^000000:^990B0B Guardian Shield ^000000"; .@has_skill = 1; }
+	if (getskilllv(5254) > 0) { mes "^0000FF 5254 ^000000:^990B0B Third Exorcism Flame ^000000"; .@has_skill = 1; }
+	if (getskilllv(5247) > 0) { mes "^0000FF 5247 ^000000:^990B0B 2nd chapter - Arbiter(Judge) ^000000"; .@has_skill = 1; }
+	if (getskilllv(5246) > 0) { mes "^0000FF 5246 ^000000:^990B0B First Faith Power ^000000"; .@has_skill = 1; }
+	if (getskilllv(5242) > 0) { mes "^0000FF 5242 ^000000:^990B0B Sincere Faith ^000000"; .@has_skill = 1; }
+	if (getskilllv(5239) > 0) { mes "^0000FF 5239 ^000000:^990B0B Firm Faith ^000000"; .@has_skill = 1; }
+	if (getskilllv(5238) > 0) { mes "^0000FF 5238 ^000000:^990B0B Powerful Faith ^000000"; .@has_skill = 1; }
+	if (getskilllv(5232) > 0) { mes "^0000FF 5232 ^000000:^990B0B Climax ^000000"; .@has_skill = 1; }
+	if (getskilllv(5212) > 0) { mes "^0000FF 5212 ^000000:^990B0B Vigor ^000000"; .@has_skill = 1; }
+	if (getskilllv(5206) > 0) { mes "^0000FF 5206 ^000000:^990B0B Charging Pierce ^000000"; .@has_skill = 1; }
+	if (getskilllv(5203) > 0) { mes "^0000FF 5203 ^000000:^990B0B Servant Weapon - Sign ^000000"; .@has_skill = 1; }
+	if (getskilllv(5201) > 0) { mes "^0000FF 5201 ^000000:^990B0B Servant Weapon ^000000"; .@has_skill = 1; }
+	if (getskilllv(5055) > 0) { mes "^0000FF 5055 ^000000:^990B0B Chattering ^000000"; .@has_skill = 1; }
+	if (getskilllv(5053) > 0) { mes "^0000FF 5053 ^000000:^990B0B Meow Meow ^000000"; .@has_skill = 1; }
+	if (getskilllv(5051) > 0) { mes "^0000FF 5051 ^000000:^990B0B Tasty Shrimp Party ^000000"; .@has_skill = 1; }
+	if (getskilllv(5050) > 0) { mes "^0000FF 5050 ^000000:^990B0B Purring ^000000"; .@has_skill = 1; }
+	if (getskilllv(5049) > 0) { mes "^0000FF 5049 ^000000:^990B0B Grooming ^000000"; .@has_skill = 1; }
+	if (getskilllv(5047) > 0) { mes "^0000FF 5047 ^000000:^990B0B Hiss ^000000"; .@has_skill = 1; }
+	if (getskilllv(5041) > 0) { mes "^0000FF 5041 ^000000:^990B0B Frash Shrimp ^000000"; .@has_skill = 1; }
+	if (getskilllv(5040) > 0) { mes "^0000FF 5040 ^000000:^990B0B Bunch of Shrimp ^000000"; .@has_skill = 1; }
+	if (getskilllv(5039) > 0) { mes "^0000FF 5039 ^000000:^990B0B Tuna Party ^000000"; .@has_skill = 1; }
+	if (getskilllv(5038) > 0) { mes "^0000FF 5039 ^000000:^990B0B Tuna Belly ^000000"; .@has_skill = 1; }
+	if (getskilllv(5035) > 0) { mes "^0000FF 5035 ^000000:^990B0B Arclouse Dash ^000000"; .@has_skill = 1; }
+	if (getskilllv(5014) > 0) { mes "^0000FF 5014 ^000000:^990B0B Full Throttle ^000000"; .@has_skill = 1; }
+	if (getskilllv(5013) > 0) { mes "^0000FF 5013 ^000000:^990B0B King's Grace ^000000"; .@has_skill = 1; }
+	if (getskilllv(5012) > 0) { mes "^0000FF 5012 ^000000:^990B0B Intensification ^000000"; .@has_skill = 1; }
+	if (getskilllv(5011) > 0) { mes "^0000FF 5011 ^000000:^990B0B Offertorium ^000000"; .@has_skill = 1; }
+	if (getskilllv(5002) > 0) { mes "^0000FF 5002 ^000000:^990B0B Unlimit ^000000"; .@has_skill = 1; }
+	if (getskilllv(2515) > 0) { mes "^0000FF 2515 ^000000:^990B0B Secrament ^000000"; .@has_skill = 1; }
+	if (getskilllv(2480) > 0) { mes "^0000FF 2480 ^000000:^990B0B Blood Sucker ^000000"; .@has_skill = 1; }
+	if (getskilllv(2478) > 0) { mes "^0000FF 2478 ^000000:^990B0B Cart Boost ^000000"; .@has_skill = 1; }
+	if (getskilllv(2451) > 0) { mes "^0000FF 2451 ^000000:^990B0B Striking ^000000"; .@has_skill = 1; }
+	if (getskilllv(2348) > 0) { mes "^0000FF 2348 ^000000:^990B0B Gentle Touch - Alive ^000000"; .@has_skill = 1; }
+	if (getskilllv(2347) > 0) { mes "^0000FF 2347 ^000000:^990B0B Gentle Touch - Opposite ^000000"; .@has_skill = 1; }
+	if (getskilllv(2338) > 0) { mes "^0000FF 2338 ^000000:^990B0B Rising Dragon ^000000"; .@has_skill = 1; }
+	if (getskilllv(2325) > 0) { mes "^0000FF 2325 ^000000:^990B0B Inspiration ^000000"; .@has_skill = 1; }
+	if (getskilllv(2322) > 0) { mes "^0000FF 2322 ^000000:^990B0B Piety ^000000"; .@has_skill = 1; }
+	if (getskilllv(2319) > 0) { mes "^0000FF 2319 ^000000:^990B0B Banding ^000000"; .@has_skill = 1; }
+	if (getskilllv(2318) > 0) { mes "^0000FF 2318 ^000000:^990B0B Prestige ^000000"; .@has_skill = 1; }
+	if (getskilllv(2316) > 0) { mes "^0000FF 2316 ^000000:^990B0B Exceed Break ^000000"; .@has_skill = 1; }
+	if (getskilllv(2315) > 0) { mes "^0000FF 2315 ^000000:^990B0B Shield Spell ^000000"; .@has_skill = 1; }
+	if (getskilllv(2311) > 0) { mes "^0000FF 2311 ^000000:^990B0B PieReflect Damage Reductionty ^000000"; .@has_skill = 1; }
+	if (getskilllv(2291) > 0) { mes "^0000FF 2291 ^000000:^990B0B Deadly Infection ^000000"; .@has_skill = 1; }
+	if (getskilllv(2274) > 0) { mes "^0000FF 2274 ^000000:^990B0B Stealth Field ^000000"; .@has_skill = 1; }
+	if (getskilllv(2273) > 0) { mes "^0000FF 2273 ^000000:^990B0B Neutral Barrier ^000000"; .@has_skill = 1; }
+	if (getskilllv(2268) > 0) { mes "^0000FF 2268 ^000000:^990B0B Shift Shape ^000000"; .@has_skill = 1; }
+	if (getskilllv(2263) > 0) { mes "^0000FF 2263 ^000000:^990B0B Hover ^000000"; .@has_skill = 1; }
+	if (getskilllv(2262) > 0) { mes "^0000FF 2262 ^000000:^990B0B Acceleration ^000000"; .@has_skill = 1; }
+	if (getskilllv(2234) > 0) { mes "^0000FF 2234 ^000000:^990B0B Fear Breeze ^000000"; .@has_skill = 1; }
+	if (getskilllv(2206) > 0) { mes "^0000FF 2206 ^000000:^990B0B Recognized Spell ^000000"; .@has_skill = 1; }
+	if (getskilllv(2054) > 0) { mes "^0000FF 2054 ^000000:^990B0B Duple Light ^000000"; .@has_skill = 1; }
+	if (getskilllv(2053) > 0) { mes "^0000FF 2053 ^000000:^990B0B Expiatio ^000000"; .@has_skill = 1; }
+	if (getskilllv(2050) > 0) { mes "^0000FF 2050 ^000000:^990B0B Renovatio ^000000"; .@has_skill = 1; }
+	if (getskilllv(2045) > 0) { mes "^0000FF 2045 ^000000:^990B0B Praefatio ^000000"; .@has_skill = 1; }
+	if (getskilllv(2042) > 0) { mes "^0000FF 2042 ^000000:^990B0B Cantocandidus ^000000"; .@has_skill = 1; }
+	if (getskilllv(2041) > 0) { mes "^0000FF 2041 ^000000:^990B0B Clementia ^000000"; .@has_skill = 1; }
+	if (getskilllv(2035) > 0) { mes "^0000FF 2035 ^000000:^990B0B Hallucination Walk ^000000"; .@has_skill = 1; }
+	if (getskilllv(2028) > 0) { mes "^0000FF 2028 ^000000:^990B0B Weapon Blocking ^000000"; .@has_skill = 1; }
+	if (getskilllv(2001) > 0) { mes "^0000FF 2001 ^000000:^990B0B Enchant Blade ^000000"; .@has_skill = 1; }
+	if (getskilllv(486) > 0) { mes "^0000FF 0486 ^000000:^990B0B Power Thrust Max ^000000"; .@has_skill = 1; }
+	if (getskilllv(479) > 0) { mes "^0000FF 0479 ^000000:^990B0B Full Chemical Protection ^000000"; .@has_skill = 1; }
+	if (getskilllv(387) > 0) { mes "^0000FF 0387 ^000000:^990B0B Cart Boost ^000000"; .@has_skill = 1; }
+	if (getskilllv(384) > 0) { mes "^0000FF 0384 ^000000:^990B0B Shattering Strike ^000000"; .@has_skill = 1; }
+	if (getskilllv(383) > 0) { mes "^0000FF 0383 ^000000:^990B0B Wind Walker ^000000"; .@has_skill = 1; }
+	if (getskilllv(380) > 0) { mes "^0000FF 0380 ^000000:^990B0B Falcon Eyes ^000000"; .@has_skill = 1; }
+	if (getskilllv(378) > 0) { mes "^0000FF 0378 ^000000:^990B0B Enchant Deadly Poison ^000000"; .@has_skill = 1; }
+	if (getskilllv(366) > 0) { mes "^0000FF 0366 ^000000:^990B0B Mystical Amplification ^000000"; .@has_skill = 1; }
+	if (getskilllv(361) > 0) { mes "^0000FF 0361 ^000000:^990B0B Assumptio ^000000"; .@has_skill = 1; }
+	if (getskilllv(359) > 0) { mes "^0000FF 0359 ^000000:^990B0B Frenzy ^000000"; .@has_skill = 1; }
+	if (getskilllv(358) > 0) { mes "^0000FF 0358 ^000000:^990B0B Relax ^000000"; .@has_skill = 1; }
+	if (getskilllv(357) > 0) { mes "^0000FF 0357 ^000000:^990B0B Spear Dynamo ^000000"; .@has_skill = 1; }
+	if (getskilllv(355) > 0) { mes "^0000FF 0355 ^000000:^990B0B Aura Blade ^000000"; .@has_skill = 1; }
+	if (getskilllv(283) > 0) { mes "^0000FF 0283 ^000000:^990B0B Seismic Weapon ^000000"; .@has_skill = 1; }
+	if (getskilllv(282) > 0) { mes "^0000FF 0282 ^000000:^990B0B Lightning Loader ^000000"; .@has_skill = 1; }
+	if (getskilllv(281) > 0) { mes "^0000FF 0281 ^000000:^990B0B Frost Weapon ^000000"; .@has_skill = 1; }
+	if (getskilllv(280) > 0) { mes "^0000FF 0280 ^000000:^990B0B Flame Launcher ^000000"; .@has_skill = 1; }
+	if (getskilllv(258) > 0) { mes "^0000FF 0258 ^000000:^990B0B Spear Quicken ^000000"; .@has_skill = 1; }
+	if (getskilllv(257) > 0) { mes "^0000FF 0257 ^000000:^990B0B Defending Aura ^000000"; .@has_skill = 1; }
+	if (getskilllv(256) > 0) { mes "^0000FF 0256 ^000000:^990B0B Divine Providence ^000000"; .@has_skill = 1; }
+	if (getskilllv(252) > 0) { mes "^0000FF 0252 ^000000:^990B0B Reflect Shield ^000000"; .@has_skill = 1; }
+	if (getskilllv(249) > 0) { mes "^0000FF 0249 ^000000:^990B0B Auto Guard ^000000"; .@has_skill = 1; }
+	if (getskilllv(237) > 0) { mes "^0000FF 0237 ^000000:^990B0B Chemical Protection (Helm) ^000000"; .@has_skill = 1; }
+	if (getskilllv(236) > 0) { mes "^0000FF 0236 ^000000:^990B0B Chemical Protection (Armor) ^000000"; .@has_skill = 1; }
+	if (getskilllv(235) > 0) { mes "^0000FF 0235 ^000000:^990B0B Chemical Protection (Shield) ^000000"; .@has_skill = 1; }
+	if (getskilllv(234) > 0) { mes "^0000FF 0234 ^000000:^990B0B Chemical Protection (Weapon) ^000000"; .@has_skill = 1; }
+	if (getskilllv(157) > 0) { mes "^0000FF 0157 ^000000:^990B0B Energy Coat ^000000"; .@has_skill = 1; }
+	if (getskilllv(155) > 0) { mes "^0000FF 0155 ^000000:^990B0B Crazy Uproar ^000000"; .@has_skill = 1; }
+	if (getskilllv(138) > 0) { mes "^0000FF 0138 ^000000:^990B0B Enchant Poison ^000000"; .@has_skill = 1; }
+	if (getskilllv(113) > 0) { mes "^0000FF 0113 ^000000:^990B0B Power Thrust ^000000"; .@has_skill = 1; }
+	if (getskilllv(112) > 0) { mes "^0000FF 0112 ^000000:^990B0B Weapon Perfection ^000000"; .@has_skill = 1; }
+	if (getskilllv(111) > 0) { mes "^0000FF 0111 ^000000:^990B0B Adrenaline Rush ^000000"; .@has_skill = 1; }
+	if (getskilllv(75) > 0) { mes "^0000FF 0075 ^000000:^990B0B Gloria ^000000"; .@has_skill = 1; }
+	if (getskilllv(74) > 0) { mes "^0000FF 0074 ^000000:^990B0B Magnificat ^000000"; .@has_skill = 1; }
+	if (getskilllv(73) > 0) { mes "^0000FF 0073 ^000000:^990B0B Kyrie Eleison ^000000"; .@has_skill = 1; }
+	if (getskilllv(68) > 0) { mes "^0000FF 0068 ^000000:^990B0B Aspersio ^000000"; .@has_skill = 1; }
+	if (getskilllv(67) > 0) { mes "^0000FF 0067 ^000000:^990B0B Suffragium ^000000"; .@has_skill = 1; }
+	if (getskilllv(66) > 0) { mes "^0000FF 0066 ^000000:^990B0B Impositio Manus ^000000"; .@has_skill = 1; }
+	if (getskilllv(60) > 0) { mes "^0000FF 0060 ^000000:^990B0B Two hand Quicken ^000000"; .@has_skill = 1; }
+	if (getskilllv(45) > 0) { mes "^0000FF 0045 ^000000:^990B0B Improve Concentration ^000000"; .@has_skill = 1; }
+	if (getskilllv(34) > 0) { mes "^0000FF 0034 ^000000:^990B0B Blessing ^000000"; .@has_skill = 1; }
+	if (getskilllv(33) > 0) { mes "^0000FF 0033 ^000000:^990B0B Angelus ^000000"; .@has_skill = 1; }
+	if (getskilllv(29) > 0) { mes "^0000FF 0029 ^000000:^990B0B Increase AGI ^000000"; .@has_skill = 1; }
+	if (getskilllv(24) > 0) { mes "^0000FF 0024 ^000000:^990B0B Ruwach ^000000"; .@has_skill = 1; }
+	if (getskilllv(10) > 0) { mes "^0000FF 0010 ^000000:^990B0B Sight ^000000"; .@has_skill = 1; }
+	if (getskilllv(8) > 0) { mes "^0000FF 0008 ^000000:^990B0B Endure ^000000"; .@has_skill = 1; }
+    
+    if (!.@has_skill) {
+        mes "^777777ยังไม่มีสกิลที่สามารถใช้งานได้^000000"; 
+    }
+    return;
+    
+OnPCLoginEvent:
+    // --- ตั้งค่าเริ่มต้น (กรณีผู้เล่นใหม่หรือยังไม่เคยตั้งค่า) ---
+    if (p_bot_tele_sec == 0) p_bot_tele_sec = 2;
+    if (p_bot_stand_range == 0) p_bot_stand_range = 9;
+
+    // Sync ค่าสกิลบัพ
+    for(.@i=0; .@i<5; .@i++) {
+        atcommand "@bot buff " + (.@i+1) + " " + p_bot_buff_id[.@i] + " " + p_bot_buff_lv[.@i] + " " + p_bot_buff_delay[.@i];
+    }
+
+    // Sync ค่าสกิลโจมตีและดีเลย์
+    for(.@i=0; .@i<5; .@i++) {
+        atcommand "@bot skill " + (.@i+1) + " " + p_bot_sk_id[.@i] + " " + p_bot_sk_lv[.@i] + " " + p_bot_sk_delay[.@i];
+    }
+
+    // Sync ค่า Potion
+    if (p_bot_pot_on) {
+        atcommand "@bot potion " + p_bot_hp_id + " " + p_bot_hp_pct + " " + p_bot_sp_id + " " + p_bot_sp_pct;
+    }
+    
+    // Sync ค่า Item Buff
+    for(.@i=0; .@i<5; .@i++) {
+        if (p_bot_itembuff_on) {
+            atcommand "@bot itembuff " + (.@i+1) + " " + p_bot_ibuff_id[.@i] + " " + p_bot_ibuff_delay[.@i];
+        }
+    }
+    
+    // ==========================================
+    // --- [เพิ่มใหม่] Sync ค่าเมินเป้าหมายเข้า C++ ---
+    // ==========================================
+    for(.@i=0; .@i<20; .@i++) {
+        if(p_bot_ignore_id[.@i] > 0) {
+            atcommand "@bot ignore " + p_bot_ignore_id[.@i] + " 1";
+        }
+    }
+    // ==========================================
+    
+    // Sync ค่าเปิด/ปิดโจมตีธรรมดาสลับสกิล
+    atcommand "@bot atk " + p_bot_auto_atk;
+    
+    end;
+    
+// ==========================================
+// --- ฟังก์ชันปิดบอทแบบด่วน ---
+// ==========================================
+OnBotOff:
+    if (@bot_is_on) {
+        atcommand "@bot off";
+        @bot_is_on = 0;
+        dispbottom "[แจ้งเตือน AI] ปิดการทำงานระบบ AI เรียบร้อยแล้ว";
+    } else {
+        dispbottom "[แจ้งเตือน AI] ระบบ AI ปิดการทำงานอยู่แล้ว";
+    }
+    end;
+
+OnInit:
+    // @skon เรียกหน้าต่างเมนูตั้งค่า
+    bindatcmd "skon", "AutoBattleSystem::OnAtcommand", 0, 99;
+    // @skoff สั่งปิดบอททันทีโดยไม่ต้องเข้าเมนู
+    bindatcmd "skoff", "AutoBattleSystem::OnBotOff", 0, 99;
+    end;
+}

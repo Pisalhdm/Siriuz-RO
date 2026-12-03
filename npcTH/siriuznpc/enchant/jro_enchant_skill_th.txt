@@ -1,0 +1,199 @@
+//==========================================================================================================
+//Jro_Enchant_Skill_TH
+//==========================================================================================================
+-	script	Jro_Enchant_Skill_TH	-1,{
+	disable_items;
+	if(.s_only_vip && !vip_status(VIP_STATUS_ACTIVE)){ mes "บริการนี้สำหรับสมาชิก VIP เท่านั้น"; close; }
+	if (BaseLevel < .s_level_min || BaseLevel > .s_level_max){ mes "เลเวลของคุณไม่ผ่านเกณฑ์ที่กำหนด"; close; }
+
+	mes "ฉันสามารถเอนชานให้อุปกรณ์ของคุณได้";
+	next;
+	
+	switch(select("- เอนชาน")){
+		case 1: goto L_Enchant;
+	}
+	
+L_Enchant:
+	mes "เลือกอุปกรณ์ที่จะเอนชาน";
+	next;
+	for(.@i=0; .@i<getarraysize(.s_all$); .@i++) {
+		.@id = getequipid(.s_all_loc[.@i]);
+		
+		// --- วิธีเช็คตำแหน่งแบบ 3 อย่างขึ้นไป ---
+		if(.s_all_loc[.@i] == EQI_HEAD_TOP) .@pos_name$ = "หมวก TOP";
+		else if(.s_all_loc[.@i] == EQI_HEAD_MID) .@pos_name$ = "หมวก MID";
+		else if(.s_all_loc[.@i] == EQI_HEAD_LOW) .@pos_name$ = "หมวก LOW";
+		else .@pos_name$ = " ";
+		
+		.@armor_menu_en$ = .@armor_menu_en$ + .@pos_name$ + " - [ " + (.@id > -1 ? "^0000FF"+getitemname(.@id) : "^D6C4E8ไม่ได้สวมใส่อุปกรณ์") + "^000000 ]:";
+	}
+
+	.@s_all_selected = select(.@armor_menu_en$) - 1;
+	.@target_item = getequipid(.s_all_loc[.@s_all_selected]);
+	
+	if(.@target_item < 0){ mes "^FF0000ไม่พบอุปกรณ์สำหรับเอนชาน^000000"; close; }
+
+	// --- [ส่วนตรวจสอบ Whitelist ID] ---
+	.@found_allowed = 0;
+	for(.@i=0; .@i < getarraysize(.allow_remove_ids); .@i++) {
+		if(.@target_item == .allow_remove_ids[.@i]) {
+			.@found_allowed = 1;
+			break;
+		}
+	}
+	if(!.@found_allowed) {
+		mes "^FF0000อุปกรณ์ชิ้นนี้ไม่สามารถเอนชานได้^000000";
+		close;
+	}
+
+	if (countitem(.@target_item) > 1) {
+		mes "^0000FF" + getitemname(.@target_item) + "^000000";
+		mes "ของคุณในกระเป๋ามีมากกว่า 1 ชิ้น";
+		mes "^FF0000ไม่สามารถเอนชานอุปกรณ์นี้ได้^000000";
+		mes "โปรดนำอุปกรณ์ส่วนเกินไปเก็บไว้";
+		mes "ในคลังของคุณก่อน";
+		close;
+	}
+
+	next;
+	mes "เลือกช่องที่จะทำการเอนชาน";
+	
+	// --- [ส่วนที่ 1: บังคับลำดับ 4 -> 3 -> 2] ---
+	.@slot_menu$ = ""; // ล้างค่าเมนู Slot
+	for(.@i = 3; .@i >= 1; .@i--) { 
+		.@c_id = getequipcardid(.s_all_loc[.@s_all_selected], .@i);
+		
+		// เช็ค Lock: ถ้าจะทำช่องปัจจุบัน ต้องดูว่าช่องที่เลขสูงกว่า (ถัดไป) มีออฟหรือยัง
+		// ยกเว้น Slot 4 (.@i=3) ที่เริ่มทำได้เลย
+		.@is_locked = (.@i < 3 && getequipcardid(.s_all_loc[.@s_all_selected], .@i + 1) == 0) ? 1 : 0;
+
+		if (.@is_locked) {
+			.@slot_menu$ = .@slot_menu$ + "ช่อง "+(.@i+1)+" [ ^FF0000เอนชานช่องบนก่อน^000000 ]:";
+		} else {
+			.@slot_menu$ = .@slot_menu$ + "ช่อง "+(.@i+1)+( .@c_id > 0 ? " [ ^0000FF"+getitemname(.@c_id)+"^000000 ]" : " [ ^6600CCเอนชานได้^000000 ]" ) + ":";
+		}
+	}
+	
+	.@s_choice = select(.@slot_menu$); 
+	
+	// --- [ส่วนที่ 2: คำนวณ Slot จริง] ---
+	// เมนู 1=Slot 4 (Idx 3), 2=Slot 3 (Idx 2), 3=Slot 2 (Idx 1)
+	.@s_slot_selected = 4 - .@s_choice; 
+
+	// เช็คว่าช่องที่เลือกมีออฟอยู่แล้วหรือไม่
+	if (getequipcardid(.s_all_loc[.@s_all_selected], .@s_slot_selected) > 0) {
+		mes "^FF0000ช่องนี้มีเอนชานอยู่แล้ว^000000"; close;
+	}
+	
+	// เช็คกันเหนียวกรณีเลือกช่องที่ Locked
+	if (.@s_slot_selected < 3 && getequipcardid(.s_all_loc[.@s_all_selected], .@s_slot_selected + 1) == 0) {
+		mes "^FF0000คุณต้องเอนชานช่อง " + (.@s_slot_selected + 2) + " ก่อน!^000000"; close;
+	}
+	// --- จบส่วนแก้ไข ---
+
+
+	.@price_zeny = .s_zeny[.@s_slot_selected];
+	.@item_req_var$ = ".req_items_S" + (.@s_slot_selected + 1);
+	
+	next;
+	mes "ช่อง "+(.@s_slot_selected+1)+" มีค่าใช้จ่าย";
+	mes "- ^0000FFZeny^000000 : " + callfunc("F_InsertComma", .@price_zeny);
+	for(.@i=0; .@i<getarraysize(getd(.@item_req_var$)); .@i+=2) {
+		.@item_id = getd(.@item_req_var$+"["+.@i+"]");
+		.@item_amt = getd(.@item_req_var$+"["+(.@i+1)+"]");
+		mes "^3b50ce<ITEM>"+getitemname(.@item_id)+"<INFO>"+.@item_id+"</INFO></ITEM>>^000000 ^FF0000" + .@item_amt + "^000000ชิ้น";
+	}
+	
+	if(select("ยกเลิก:เอนชาน")==1) close;
+
+	if(Zeny < .@price_zeny){ mes "^FF0000คุณมีเงินไม่เพียงพอ^000000"; close; }
+	for(.@i=0; .@i<getarraysize(getd(.@item_req_var$)); .@i+=2) {
+		if(countitem(getd(.@item_req_var$+"["+.@i+"]")) < getd(.@item_req_var$+"["+(.@i+1)+"]")){ mes "^FF0000คุณมีวัตถุดิบไม่เพียงพอ^000000"; close; }
+	}
+
+	.@slot_orb_var$ = "." + .s_all$[.@s_all_selected] + "_S" + (.@s_slot_selected + 1) + "$";
+	if (.slot_random_mode[.@s_slot_selected] == 1) {
+		.@selected_orb_id = getd(.@slot_orb_var$ + "[" + rand(getarraysize(getd(.@slot_orb_var$))) + "]");
+		next; mes "^FF0000นี้คือการสุ่มเอนชาน คุณพร้อมหรือไม่^000000";
+		if(select("ยังไม่พร้อม:พร้อม")==1) close;
+    } else {
+        next; 
+        mes "^0000FFโปรดเลือกเอนชานที่คุณอยากได้^000000";
+        
+        for (set .@i, 0; .@i < getarraysize(getd(.@slot_orb_var$)); set .@i, .@i + 1) {
+            set .@item_id, getd(.@slot_orb_var$ + "[" + .@i + "]");
+            mes "<ITEM>" + getitemname(.@item_id) + "<INFO>" + .@item_id + "</INFO></ITEM>";
+        }
+
+		for(.@i=0; .@i<getarraysize(getd(.@slot_orb_var$)); .@i++)
+			.@orb_list$ = .@orb_list$ + getitemname(atoi(getd(.@slot_orb_var$+"["+.@i+"]"))) + ":";
+		.@selected_orb_id = getd(.@slot_orb_var$ + "[" + (select(.@orb_list$)-1) + "]");
+	}
+
+	close2;
+	set Zeny, Zeny - .@price_zeny;
+	for(.@i=0; .@i<getarraysize(getd(.@item_req_var$)); .@i+=2)
+		delitem getd(.@item_req_var$+"["+.@i+"]"), getd(.@item_req_var$+"["+(.@i+1)+"]");
+
+	if (rand(100) < .success_chanse[.@s_slot_selected]){
+		.@c0 = getequipcardid(.s_all_loc[.@s_all_selected],0); 
+		.@c1 = getequipcardid(.s_all_loc[.@s_all_selected],1);
+		.@c2 = getequipcardid(.s_all_loc[.@s_all_selected],2); 
+		.@c3 = getequipcardid(.s_all_loc[.@s_all_selected],3);
+		
+		// [จุดแก้ไข 3] ใส่เงื่อนไขให้ครบทุก Slot
+		if(.@s_slot_selected == 1) .@c1 = .@selected_orb_id;
+		else if(.@s_slot_selected == 2) .@c2 = .@selected_orb_id;
+		else if(.@s_slot_selected == 3) .@c3 = .@selected_orb_id;
+
+		for(.@i=0; .@i<5; .@i++){
+			.@r_id[.@i] = getequiprandomoption(.s_all_loc[.@s_all_selected],.@i,ROA_ID);
+			.@r_v[.@i] = getequiprandomoption(.s_all_loc[.@s_all_selected],.@i,ROA_VALUE);
+			.@r_p[.@i] = getequiprandomoption(.s_all_loc[.@s_all_selected],.@i,ROA_PARAM);
+		}
+		.@refine = getequiprefinerycnt(.s_all_loc[.@s_all_selected]);
+		delitem .@target_item, 1;
+		getitem3 .@target_item, 1, 1, .@refine, 0, .@c0, .@c1, .@c2, .@c3, .@r_id, .@r_v, .@r_p;
+		specialeffect2 154; dispbottom "เอนชานสำเร็จ!";
+	} else {
+		specialeffect2 155;
+		if (rand(100) < .brack_chance){ delitem .@target_item,1; }
+		dispbottom "^FF0000เอนชานล้มเหลว!^000000";
+	}
+	end;
+
+// --- Label สำหรับให้ตัวหลักเรียกใช้ ---
+OnL_Enchant:
+	goto L_Enchant;
+	end;
+
+	///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////ชื่อกลุ่มใหม่
+OnInit:
+	setarray .s_all$, "Jro_Enchant_Skill_TH","Jro_Enchant_Skill_TH","Jro_Enchant_Skill_TH"; // ชื่อกลุ่มใหม่
+	setarray .s_all_loc, EQI_HEAD_TOP,EQI_HEAD_MID,EQI_HEAD_LOW;
+
+	.s_level_min = 0; .s_level_max = 300;
+	.s_zeny_remove = 10000;
+
+    setarray .allow_remove_ids, 400902,5396,5878,5930,5933,5943,5965,5969,15891,15892,15906,18804,18934,19024,19112,19116,19140,19172,19173,19174,19185,19246,19272,19273,19274,19299,19306,19308,19311,19313,19314,19327,19329,19343,19347,19379,19380,19381,19402,19407,19409,19426,19437,19438,19439,19444,19446,19453,19469,19497,19498,19499,28502,400047,400048,400060,400077,400101,400177,400187,400194,400203,400213,400287,400307,400396,400408,400409,400416,400420,400421,400437,400438,400453,400454,400481,400505,400506,400556,400566,400581,400582,400592,400593,400601,400602,400624,400644,400645,400649,400672,400675,400688,400711,400721,400722,400742,400766,400787,410000,410001,410003,410004,410009,410010,410024,410026,410028,410058,410065,410067,410084,410089,410097,410110,410120,410125,410130,410140,410142,410159,410186,410211,410247,410285,410302,410323,420006,420028,420068,420093,420105,420110,420112,420158,420160,420164,420174,420180,420182,420187,420198,420223,420235,420258,420270,420302,420327,420334,420356,420381,420450,410345;
+
+	// --- โหมดสุ่มแยกช่อง (0=เลือกเอง, 1=สุ่ม) ---
+	// Index 2 = Slot 3 | Index 3 = Slot 4
+	setarray .slot_random_mode, 0, 0, 0, 0;
+	
+	// Orbs สำหรับ Slot 2, 3, 4 (เว้น S1 ไว้ได้เลยเพราะ NPC จะไม่เรียกใช้)
+	setarray .Jro_Enchant_Skill_TH_S2$, 29509,29371; // Orbs ช่อง 2 
+	setarray .Jro_Enchant_Skill_TH_S3$, 310332,312835,311898,312039,312947,312948,313283,313284,310315,312841,311892,312033,312397,312647,312930,312931,313269,313270,313271;
+	setarray .Jro_Enchant_Skill_TH_S4$, 313290,310964,310968,313291,313292,310966,310965,313309;
+	
+	setarray .s_zeny, 0,100000000,50000000,10000000; // Index 1,2,3 คือ Slot 2,3,4
+	setarray .req_items_S2, 3000005,200;    //Item,จำนวน
+	setarray .req_items_S3, 3000005,100;    //Item,จำนวน
+	setarray .req_items_S4, 3000005,50;    //Item,จำนวน
+
+	setarray .success_chanse, 0, 100, 100, 100;
+	.brack_chance = 0;
+	
+	end;
+
+}

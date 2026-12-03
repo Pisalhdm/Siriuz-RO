@@ -1,0 +1,1657 @@
+//==========================================================================================================
+//Shop
+//==========================================================================================================
+-	shop	Item_Buff_1	-1,12208:1000,14592:1000,100906:1000,100233:1000,100232:1000,100231:1000
+-	shop	Item_Use_1	-1,12548:1000,602:1000,23280:10,601:250,23288:1000,610:12000,525:1000,717:1500,716:1500,715:1500,645:1200,656:2200,657:4500,12118:1000,12119:1000,12120:1000,12121:1000,12114:1000,12115:1000,12116:1000,12117:1000,3000014:1000,3000010:1000,3000015:1000,3000016:1000,3000017:1000
+-	shop	Item_Job_1	-1,11513:-1,22540:1000,12727:1000,12730:1000,12731:1000,12726:1000,12732:1000,12725:1000,12728:1000,12733:1000,12729:1000,515:15,11602:15,567:500,678:10000,12717:10000,12718:10000,12719:10000,12720:10000,12721:10000,12722:10000,12723:10000,12724:10000,6128:1000,990:2000,991:2000,992:2000,993:2000,994:3000,995:3000,996:3000,997:3000,1000291:4000,1000292:4000,1000293:4000,1000294:4000,1000295:4000,2139:-1,2800:-1,2801:-1,2802:-1,2803:-1,2805:-1,2806:-1,6186:-1,2808:-1,2807:-1,6124:100000,1000311:100000,1000281:1000,7134:-1,7138:-1,7135:-1,7136:-1,1032:-1,7139:-1,6210:-1,6211:-1,970:-1,7137:-1,6212:-1,1000280:-1,1000281:-1,1000276:-1,1000277:-1,1000278:-1,1000279:-1,23277:-1,100158:-1
+-	marketshop	Ammunition_1	HIDDEN_NPC,1750:-1:-1,1770:-1:-1,1751:-1:-1,1752:-1:-1,1754:-1:-1,1755:-1:-1,1756:-1:-1,1757:-1:-1,1767:-1:-1,1762:-1:-1,1065:-1:-1,7940:-1:-1,13200:-1:-1,13221:-1:-1,13228:-1:-1,13229:-1:-1,13230:-1:-1,13231:-1:-1,13232:-1:-1,13222:-1:-1,13215:-1:-1,13216:-1:-1,13217:-1:-1,13218:-1:-1,13219:-1:-1,13220:-1:-1,7663:-1:-1,7665:15:-1,7664:-1:-1,25187:-1:-1,1000564:-1:-1,1220001:-1:-1,1220002:-1:-1,1220003:30:-1,1220004:-1:-1,13258:-1:-1,13257:-1:-1,13255:-1:-1,13256:-1:-1,13259:-1:-1,13294:-1:-1,6512:-1:-1,6515:-1:-1,6513:-1:-1,6514:-1:-1,13250:-1:-1,13251:-1:-1,13252:-1:-1,13253:-1:-1,13254:-1:-1,7521:-1:-1,7522:-1:-1,7523:-1:-1,7524:-1:-1,1000565:-1:-1,1000566:-1:-1,1000567:-1:-1,1000568:-1:-1,1000569:-1:-1,18000:-1:-1,18003:-1:-1,18001:-1:-1,18002:-1:-1,18004:-1:-1,18005:-1:-1,18006:-1:-1,18007:-1:-1,18008:-1:-1,18009:50:-1,6145:-1:-1,6146:-1:-1,12394:-1:-1,12393:-1:-1,12392:-1:-1,6147:-1:-1,23277:-1:-1,100158:-1:-1,2804:-1:-1,2809:-1:-1,2810:-1:-1,1000563:30:-1,101117:15000:-1
+-	shop	Weapon_Eden	-1,500033:1000,500034:1000,500035:1000,510036:1000,510037:1000,520011:1000,530017:1000,540027:1000,540028:1000,540029:1000,540030:1000,550034:1000,550035:1000,550036:1000,550037:1000,550038:1000,550039:1000,550040:1000,560022:1000,560023:1000,570021:1000,580021:1000,590026:1000,590027:1000,600020:1000,610024:1000,610025:1000,620011:1000,630014:1000,650010:1000,650011:1000,700037:1000,700038:1000,700039:1000,700040:1000,800005:1000,810003:1000,590099:1000,520045:1000
+-	shop	Armor_Eden	-1,400137:1000,400138:1000,450183:1000,450184:1000,470067:1000,470068:1000,480103:1000,480104:1000,490122:1000,490123:1000,490124:1000,490125:1000
+-	shop	pet_shop	-1,502:1000
+-	shop	homun_shop	-1,7140:100000,7142:10000,6104:2000,6108:2000,6115:2000,6112:2000,911:1000,912:1000,910:1000,537:1000
+1@exse,24,65,5	script	ร้านค้า#1@exse1	637,{
+	cutin "aca_ninja_k.bmp",2;
+	mes "ร้านของข้าขายของใช้จำเป็นทุกอย่าง";
+	mes "เจ้าต้องการสิ่งใด";
+	next;
+	switch(select("ขาย:บัฟ:ของใช้:กระสุน:ประจำอาชีพ:ผู้เล่นเริ่มต้น:สัตว์เลี้ยง โฮมุนคูลัส")) {
+		case 1:
+			mes "เจ้ามีของมาขายรึ";
+			mes "เอามาให้ข้าประเมินหน่อย";
+			close2;
+			callshop "Item_Buff_1",2;
+			break;
+			
+		case 2:
+			mes "เจ้าอยากได้ยาเพิ่มพละกำลังรึ";
+			mes "เชิญเลือกได้เลย";
+			close2;
+			callshop "Item_Buff_1",1;
+			break;
+
+		case 3:
+			mes "เจ้าอยากได้ของใช้รึ";
+			mes "เชิญเลือกได้เลย";
+			close2;
+			callshop "Item_Use_1",1;
+			break;
+
+		case 4:
+			mes "เจ้าจะซื้อกระสุนหรือจะแพ็คกระสุนละ";
+			switch(select("กระสุน:แพ็ค")) {
+				case 1:
+					mes "เชิญเลือกได้เลย";
+					close2;
+					callshop "Ammunition_1",1;
+					break;
+				case 2:
+					mes "เจ้าจะข้าแพ็คกระสุนชนิดใดละ";
+					close2;
+					callshop "Package_item_1",1;
+					break;
+			}
+			break;	
+
+		case 5:
+			mes "เจ้าอยากได้ของใช้ประจำอาชีพรึ";
+			mes "เชิญเลือกได้เลย";
+			close2;
+			callshop "Item_Job_1",1;
+			break;
+			
+		case 6:
+			mes "เจ้าคงเป็นมือใหม่สินะ";
+			mes "ข้าพอจะมีของสำหรับมือใหม่อยู่";
+			mes "อยากได้อะไรละ";
+			switch(select("Eden Weapon:Eden Armor")) {
+				case 1:
+					mes "เชิญเลือกได้เลย";
+					close2;
+					callshop "Weapon_Eden",1;
+					break;
+				case 2:
+					mes "เชิญเลือกได้เลย";
+					close2;
+					callshop "Armor_Eden",1;
+					break;
+			}
+			break;
+			
+		case 7:
+			mes "เจ้าอยากได้ของสำหรับสัตว์เลี้ยงและโฮมุนคูลัสรึ";
+			mes "เชิญเลือกได้เลย";
+			switch(select("สัตว์เลี้ยง:โฮมุนคูลัส")) {
+				case 1:
+					close2;
+					callshop "pet_shop",1;
+					break;
+				case 2:
+					close2;
+					callshop "homun_shop",1;
+					break;
+			}
+			break;
+	}
+	end;
+//OnInit:
+//    delwaitingroom; 
+//    waitingroom "      ร้านค้า",0;
+}
+jro_kuma,192,103,5	duplicate(ร้านค้า#1@exse1)	Shop#jro_kuma1	637
+jro_kuma,146,103,3	duplicate(ร้านค้า#1@exse1)	Shop#jro_kuma2	637
+1@ch1a,79,143,5	duplicate(ร้านค้า#1@exse1)	Shop#1@ch1a	31221
+
+//==========================================================================================================
+//Shop Temporal Circlet & Biolabs Headgears
+//==========================================================================================================
+-	shop	Item_Temporal_Circlet_1	-1,19474:1000000,19475:1000000,19484:1000000,19485:1000000,19480:1000000,19481:1000000,19478:1000000,19479:1000000,19476:1000000,19477:1000000,19482:1000000,19483:1000000,19492:1000000,19491:1000000,19488:1000000,19489:1000000,19490:1000000,19486:1000000,19487:1000000
+-	shop	Item_Biolabs_Headgears_1	-1,18971:1000000,18983:1000000,18978:1000000,18980:1000000,18984:1000000,18976:1000000,18981:1000000,18973:1000000,18974:1000000,18977:1000000,18982:1000000,18975:1000000,18972:1000000,18979:1000000
+-	shop	Item_OS_1	-1,25669:1000,25723:20000,1862:1000000,13493:1000000,16088:1000000,16089:1000000,18178:1000000,18179:1000000,18180:1000000,21047:1000000,26151:1000000,26164:1000000,28038:1000000,28136:1000000,28253:1000000,28755:1000000,28629:1000000,32019:1000000
+-	shop	Item_Thanos_1	-1,23676:1000,23677:1000,23678:1000,1438:1000000,1669:1000000,1836:1000000,1933:1000000,1988:1000000,2023:1000000,13093:1000000,13441:1000000,16028:1000000,18119:1000000,21009:1000000,28000:1000000,28100:1000000
+-	shop	Item_Thanos_2	-1,100817:10000000
+-	shop	Item_Patent_1	-1,100412:1000,100413:1000,21058:1000000,500013:1000000,500014:1000000,500017:1000000,510019:1000000,510020:1000000,510022:1000000,510071:1000000,530006:1000000,540010:1000000,540011:1000000,550012:1000000,550013:1000000,550014:1000000,550015:1000000,550081:1000000,560008:1000000,560009:1000000,570009:1000000,580009:1000000,590011:1000000,590012:1000000,600009:1000000,610008:1000000,610009:1000000,620004:1000000,640011:1000000,640012:1000000,650004:1000000,700013:1000000,700018:1000000,700019:1000000,800002:1000000,810001:1000000,820001:1000000,830002:1000000,840001:1000000
+-	shop	Item_Patent_2	-1,100744:10000,100745:10000,100819:10000000,100820:10000000,100834:10000000,100918:10000000,100939:10000000,101190:10000000
+-	shop	Item_Einbech_1	-1,1867:1000000,2058:1000000,13346:1000000,16099:1000000,18190:1000000,21054:1000000,26162:1000000,26215:1000000,28045:1000000,28140:1000000,28635:1000000,28771:1000000,28772:1000000,32026:1000000,32110:1000000,32303:1000000,32352:1000000,550006:1000000
+-	shop	Episode17_shop_1	-1,100169:1000,100166:1000,102559:50000,100354:1000,450127:100000,450128:100000,480020:100000,480021:100000,470022:100000,470023:100000,490024:100000,490025:100000,490026:100000,490027:100000,480451:1000000,420342:4000000
+-	shop	Episode17_shop_2	-1,1000186:10000,1000187:10000,1000188:10000,1000189:10000,1000190:10000,1000191:10000,1000192:10000,1000193:10000,1000194:10000,1000195:10000,1000196:10000,1000197:10000,1000198:10000,1000199:10000,1000200:10000,1000201:10000,1000202:10000,1000169:10000,1000170:10000,1000171:10000,1000172:10000,1000173:10000,1000174:10000,1000175:10000,1000176:10000,1000177:10000,1000178:10000,1000179:10000,1000180:10000,1000181:10000,1000182:10000,1000183:10000,1000184:10000,1000185:10000,1000152:10000,1000153:10000,1000154:10000,1000155:10000,1000156:10000,1000157:10000,1000158:10000,1000159:10000,1000160:10000,1000161:10000,1000162:10000,1000163:10000,1000164:10000,1000165:10000,1000166:10000,1000167:10000,1000168:10000,1000144:10000,1000145:10000,1000146:10000,1000147:10000,1000148:10000,1000149:10000,1000128:10000,1000129:10000,1000130:10000,1000131:10000,1000132:10000,1000133:10000,1000134:10000,1000135:10000,1000136:10000,1000137:10000,1000138:10000,1000139:10000,1000140:10000,1000141:10000,1000142:10000,1000143:10000,1000207:10000,1000208:10000,1000113:10000,1000114:10000,1000115:10000,1000116:10000,1000117:10000,1000118:10000,1000119:10000,1000120:10000,1000121:10000,1000122:10000,1000123:10000,1000124:10000,1000125:10000,1000126:10000,1000127:10000,1000105:10000,1000106:10000,1000107:10000,1000108:10000,1000109:10000,1000110:10000,1000111:10000,1000112:10000
+-	shop	Illusion_shop_1	-1,100341:10000,25669:1000,25723:20000,450147:10000,450148:10000,490075:10000,490074:10000,490073:10000,490072:10000,480062:10000,480063:10000,470054:10000,470055:10000,460004:100000,460014:100000
+-	shop	Booster_Shop_1	-1,100043:10000,100046:10000,100047:10000,100048:10000,100049:10000
+-	shop	Booster_Shop_2	-1,100340:10000,600012:10000,630008:10000,530005:10000,500015:10000,620003:10000,590008:10000,590009:10000,500016:10000,610013:10000,610028:10000,700014:10000,510018:10000,640009:10000,640010:10000,540009:10000,550010:10000,550011:10000,590010:10000,560006:10000,560007:10000,700015:10000,700016:10000,570024:10000,580024:10000,570010:10000,580010:10000,550050:10000,550051:10000,540039:10000,540040:10000,650017:10000,650018:10000,800008:10000,830007:10000,550052:10000,550053:10000,550079:10000,510069:10000,620064:10000,510200:10000
+-	shop	Booster_Shop_3	-1,24584:10000,24585:10000,24586:10000,24587:10000,24588:10000,24589:10000,24590:10000,24591:10000,24592:10000,24593:10000,24594:10000,24595:10000,24596:10000,24597:10000,24598:10000,24599:10000,24600:10000,24684:10000,24739:10000,24740:10000,24741:10000,24742:10000,24743:10000,24744:10000
+-	shop	Costom_1	-1,25924:10000,1000995:10000,440003:100000,440006:100000,440007:100000,440009:100000,20575:100000,20595:100000,20615:100000,20616:100000
+-	shop	Eden_Advanced_Cap	-1,400139:10000,400140:10000,480105:100000,480106:100000,450185:100000,450186:100000,470069:100000,470093:100000,490127:100000,490128:100000,490129:100000,490126:100000
+
+jro_kuma,224,110,3	script	Class 3 Equipment	2193,{
+	mes "สวัสดี! เจ้าต้องการอุปกรณ์ชิ้นไหน";
+	next;
+	
+	switch(select("อาวุธคลาส 3:หมวกคลาส 3:EP17.2:EP17.1:Boosterset:Eden Group Advanced:Costom Shop")) {
+		case 1: 
+			mes "เจ้าต้องการอาวุธซีรี่ไหน";
+			switch(select("Weapon OS:Weapon Thanos:Weapon Patent:Weapon Einbech")) {
+				case 1:
+					mes "เจ้าต้องการอาวุธชิ้นไหน";
+					switch(select("Weapon OS:Weapon OSAD:Enchant OSAD")) {
+						case 1:
+							close2;
+							callshop "Item_OS_1",1;
+							break;
+						case 2:
+							close2;
+							callshop "barter_OS_AD";
+							break;
+						case 3:
+							close2;
+							item_enchant 33;
+							break;
+					}
+					break;			
+				case 2:
+					mes "เจ้าต้องการอาวุธชิ้นไหน";
+					switch(select("Weapon Thanos:Weapon Thanos AD")) {
+						case 1:
+							close2;
+							callshop "Item_Thanos_1",1;
+							break;
+						case 2:
+							close2;
+							callshop "Item_Thanos_2",1;
+							break;
+					}
+					break;
+				case 3:
+					mes "เจ้าต้องการอาวุธชิ้นไหน";
+					switch(select("Weapon Patent:Weapon Patent LT")) {
+						case 1:
+							close2;
+							callshop "Item_Patent_1",1;
+							break;
+						case 2:
+							close2;
+							callshop "Item_Patent_2",1;
+							break;
+					}
+					break;
+				case 4:
+					close2;
+					callshop "Item_Einbech_1",1;
+					break;
+			}
+			break;
+
+		case 2: // เมนูหมวกคลาส 3
+			mes "เจ้าต้องการหมวกซีรี่ไหน";
+			switch(select("Temporal Circlet:Biolabs Headgears")) {
+				case 1:
+					close2;
+					callshop "Item_Temporal_Circlet_1",1;
+					break;
+				case 2:
+					close2;
+					callshop "Item_Biolabs_Headgears_1",1;
+					break;
+			}
+			break;
+			
+		case 3: 
+			mes "^0000FF[Automatic]^000000";
+			mes "แล้วเจ้าอยากได้สิ่งใดละ";
+			switch(select("Armor Automatic:Module Automatic:Enchant Automatic")) {
+				case 1:
+					close2;
+					callshop "Episode17_shop_1",1;
+					break;
+				
+				case 2:
+					close2;
+					callshop "Episode17_shop_2",1;
+					break;
+
+				case 3:
+					next;
+					callfunc "EP17_Enchant_Main";
+					break;
+					
+			}
+			break;
+			
+		case 4: 
+			mes "^0000FF[Illusion]^000000";
+			mes "แล้วเจ้าอยากได้สิ่งใดละ";
+			switch(select("Shop Illusion:Enchant Armor:Enchant Engine Wing:Enchant Leg:Enchant Accessory R:Enchant Accessory L:Enchant Shield:Remove Enchant Shield")) {
+				case 1:
+					close2;
+					callshop "Illusion_shop_1",1;
+					break;
+				
+				case 2:
+					close2;
+					item_enchant 34;
+					break;
+
+				case 3:
+					close2;
+					item_enchant 39;
+					break;
+					
+				case 4:
+					close2;
+					item_enchant 40;
+					break;
+
+				case 5:
+					close2;
+					item_enchant 42;
+					break;
+					
+				case 6:
+					close2;
+					item_enchant 43;
+					break;
+
+				case 7:
+				
+					doevent "illusion_shield_Enchant::OnL_Enchant";
+					close2;
+					break;
+					
+				case 8:
+					doevent "illusion_shield_Enchant::OnL_Remove";
+					close2;
+					break;
+					
+			}
+			break;
+			
+		case 5: 
+			mes "^0000FF[Booster] ^000000";
+			mes "แล้วเจ้าอยากได้สิ่งใดละ";
+			switch(select("Armor Booster:Weapon Booster:Shadow Booster")) {
+				case 1:
+					close2;
+					callshop "Booster_Shop_1",1;
+					break;
+			
+				case 2:
+					close2;
+					callshop "Booster_Shop_2",1;
+					break;
+					
+				case 3:
+					close2;
+					callshop "Booster_Shop_3",1;
+					break;
+			}
+			break;
+
+		case 6: 
+			close2;
+			callshop "Eden_Advanced_Cap",1;
+			break;
+			
+		case 7: 
+			switch(select("Costom Shop:Enchant Costom Helm:Enchant Costom Garment")) {
+				case 1:
+					close2;
+					callshop "Costom_1",1;
+					break;
+			
+				case 2:
+					close2;
+					item_enchant 37; // ใส่ ID Enchant ของหน้า 2
+					break;
+			
+				case 3:
+					close2;
+					item_enchant 38; // ใส่ ID Enchant ของหน้า 3
+					break;
+			
+			}
+			break;
+	}
+	end;
+
+OnInit:
+    delwaitingroom; 
+    waitingroom "Class 3 Equipment",0;
+}
+//==========================================================================================================
+//เรียกร้าน Episode 18
+//==========================================================================================================
+jro_kuma,217,110,3	script	EP18 Shop	2193,{
+	mes "^0000FF[Episode 18] ^000000";
+	mes "แล้วเจ้าอยากได้สิ่งใดละ";
+	next;
+
+	switch(select("Shop EP18:Enchant EP18")) {
+		case 1: 
+			switch(select("Helm of Faith:Gray Wolf:Adulter Weapon:Vivatus Weapon:Other")) {
+				case 1:
+					close2;
+					callshop "barter_Helm_of_Faith"; // ใส่ ID Enchant ของหน้า 1
+					break;
+			
+				case 2:
+					close2;
+					callshop "barter_Gray_Wolf"; // ใส่ ID Enchant ของหน้า 2
+					break;
+			
+				case 3:
+					close2;
+					callshop "barter_Adulter"; // ใส่ ID Enchant ของหน้า 3
+					break;
+			
+				case 4:
+					close2;
+					callshop "barter_Vivatus"; // ใส่ ID Enchant ของหน้า 3
+					break;
+					
+				case 5:
+					close2;
+					callshop "barter_Vivatus_Other"; // ใส่ ID Enchant ของหน้า 3
+					break;
+			}
+			break;
+		case 2:
+			next;
+			callfunc "EP18_Enchant";
+			break;
+	}
+	end;
+OnInit:
+    delwaitingroom; 
+    waitingroom "Episode 18",0;
+}
+
+//==========================================================================================================
+//เรียกร้าน EP19-EP20
+//==========================================================================================================
+
+jro_kuma,210,110,3	script	EP19 EP20 Shop	2193,{
+	mes "^0000FF[Episode 19 & 20] ^000000";
+	mes "แล้วเจ้าอยากได้สิ่งใดละ";
+	next;
+	switch(select("Shop EP19&EP20:Enchant EP19&EP20")) {
+		case 1: 
+			switch(select("Issgard Crown:Glacier Weapon:Snow Flower Armor:Other")) {
+				case 1:
+					close2;
+					callshop "barter_issgard_crown",1;
+					break;
+			
+				case 2:
+					close2;
+					callshop "Glacier_Weapon",1;
+					break;
+					
+				case 3:
+					switch(select("Snow Flower Armor:Snow Flower Materials")) {
+						case 1:
+							close2;
+							callshop "barter_Snowflower",1;
+							break;		
+							
+						case 2:
+							close2;
+							callshop "Snow_Flower_Armor",1;
+							break;
+					}
+					break;	
+				case 4:
+					close2;
+					callshop "barter_EP19_Other"; 
+					break;
+			}
+			break;
+		case 2:
+			next;
+			callfunc "EP19_EP20_Enchant";
+			break;
+	}
+	end;
+OnInit:
+    delwaitingroom; 
+    waitingroom "EP19 & EP20",0;
+}
+-	shop	Snow_Flower_Armor	-1,1000711:1000000,1000712:1000000,1000713:1000000,1000714:1000000,1000715:1000000,1000716:1000000,1000717:1000000,1000718:1000000,1000719:1000000,1000720:1000000,1000721:1000000,1000722:1000000,1000723:1000000,1000724:1000000,1000725:1000000,1000726:1000000,1000727:1000000,1000728:1000000,1000729:1000000,1000730:1000000,1000731:1000000,1000732:1000000,1000733:1000000,1000734:1000000,1000735:1000000,1000736:1000000,1000737:1000000,1000738:1000000,1000739:1000000,1000740:1000000,1000741:1000000,1000742:1000000,1000743:1000000,1000744:1000000,1000745:1000000,1000746:1000000,1000747:1000000,1000748:1000000,1000749:1000000,1000750:1000000,1000751:1000000,1000752:1000000,1000753:1000000,1000754:1000000,1000755:1000000,1000756:1000000,1000757:1000000,1000758:1000000,1000759:1000000,1000760:1000000,1000761:1000000,1000762:1000000,1000763:1000000,1000764:1000000,1000765:1000000,1000766:1000000,1000767:1000000,1000768:1000000,1000769:1000000,1000770:1000000,1000771:1000000,1000772:1000000,1000773:1000000,1000774:1000000,1000775:1000000,1000776:1000000,1000777:1000000,1000778:1000000,1000779:1000000,1000780:1000000,1000781:1000000,1000782:1000000,1000783:1000000,1000784:1000000,1000785:1000000,1000786:1000000,1000787:1000000,1000788:1000000,1000789:1000000,1000790:1000000,1000791:1000000,1000792:1000000,1000793:1000000,1000794:1000000,1000795:1000000,1000796:1000000,1000797:1000000,1000798:1000000,1000799:1000000,1000800:1000000,1000801:1000000,1000802:1000000,1000803:1000000,1000804:1000000,1000805:1000000,1000806:1000000,1000807:1000000,1000808:1000000,1000809:1000000,1000810:1000000
+-	shop	Glacier_Weapon	-1,600027:150000,610037:150000,620017:150000,630018:150000,640033:150000,650025:150000,700052:150000,800014:150000,810010:150000,820008:150000,830013:150000,840009:150000,500049:150000,500050:150000,510061:150000,510062:150000,520017:150000,530025:150000,540049:150000,550069:150000,550070:150000,560032:150000,570029:150000,580030:150000,590038:150000,590039:150000,510190:150000,620056:150000
+//==========================================================================================================
+//เรียกร้าน EP21
+//==========================================================================================================
+jro_kuma,203,110,3	script	EP21 Shop	2193,{
+	mes "^0000FF[Episode 21] ^000000";
+	mes "แล้วเจ้าอยากได้สิ่งใดละ";
+	next;
+	switch(select("Shop EP21:Enchant EP21")) {
+		case 1: 
+			switch(select("Yorscalp Crown:Yorscalp Armor:Card Fragment")) {
+				case 1:
+					close2;
+					callshop "barter_Yorscalp_Crown";
+					break;
+			
+				case 2:
+					close2;
+					callshop "barter_Yorscalp_Armor"; 
+					break;
+			
+				case 3:
+					close2;
+					callshop "barter_Card_Fragment";
+					break;
+			}
+			break;
+		case 2:
+			next;
+			callfunc "EP21_Enchant";
+			break;
+	}
+	end;
+OnInit:
+    delwaitingroom; 
+    waitingroom "Episode 21",0;
+}
+
+//==========================================================================================================
+//เรียกร้าน Shop Good and Evil
+//==========================================================================================================
+jro_kuma,192,110,3	script	Good&Evil Shop	2193,{
+	mes "^0000FF[Good & Evil] ^000000";
+	mes "แล้วเจ้าอยากได้สิ่งใดละ";
+	next;
+
+	switch(select("Shop Good & Evil:Enchant Good & Evil")) {
+		case 1: 
+			switch(select("- Crown Good & Evil:- Weapon Evil:- Weapon Good:- Boots Good & Evil:- Other")) {
+				case 1:
+					close2;
+					callshop "barter_g_e_1"; // ใส่ ID Enchant ของหน้า 1
+					break;
+		
+				case 2:
+					close2;
+					callshop "barter_g_e_3"; // ใส่ ID Enchant ของหน้า 2
+					break;
+		
+				case 3:
+					close2;
+					callshop "barter_g_e_2"; // ใส่ ID Enchant ของหน้า 3
+					break;
+				
+				case 4:
+					close2;
+					callshop "boots_g_e_1"; // ใส่ ID Enchant ของหน้า 3
+					break;
+		
+				case 5:
+					close2;
+					callshop "barter_g_e_Other"; // ใส่ ID Enchant ของหน้า 3
+					break;
+			}
+			break;
+		case 2:
+			next;
+			callfunc "Good_Evil_Enchant";
+			break;
+	}
+	end;
+OnInit:
+    delwaitingroom; 
+    waitingroom "Good & Evil",0;
+}
+
+//==========================================================================================================
+//เรียกร้าน Clocktower Weapon Enchant
+//==========================================================================================================
+jro_kuma,185,110,3	script	Clocktower Weapon	2193,{
+	mes "^0000FF[Clocktower] ^000000";
+	mes "แล้วเจ้าอยากได้สิ่งใดละ";
+	next;
+	switch(select("Shop Clocktower:Enchant Clocktower")) {
+		case 1: 
+			switch(select("Solid Weapon:Precision Weapon:Wicked Weapon:Other")) {
+				case 1:
+					close2;
+					callshop "barter_Clocktower_Solid";
+					break;
+			
+				case 2:
+					close2;
+					callshop "barter_Clocktower_Precision"; 
+					break;
+			
+				case 3:
+					close2;
+					callshop "barter_Clocktower_Wicked";
+					break;
+			
+				case 4:
+					close2;
+					callshop "barter_Clocktower_Other"; 
+					break;
+			}
+			break;
+		case 2:
+			next;
+			callfunc "Clocktower_Enchant";
+			break;
+	}
+	end;
+OnInit:
+    delwaitingroom; 
+    waitingroom "Clocktower",0;
+}
+
+//==========================================================================================================
+//เรียกร้าน Varmundt Biosphere
+//==========================================================================================================
+jro_kuma,173,106,3	script	Varmundt Biosphere	2193,{
+	mes "^0000FF[Varmundt] ^000000";
+	mes "แล้วเจ้าอยากได้สิ่งใดละ";
+	next;
+	switch(select("Varmundt Biosphere:Enchant Varmundt Biosphere:Other")) {
+		case 1: 
+			switch(select("Varmundt:Varmundt Reform:Rune depth:Rune Depth Reform")) {
+				case 1:
+					close2;
+					callshop "Varmundt_Rune";
+					break;
+			
+				case 2:
+					close2;
+					callshop "Varmundt_Rune_Reform"; 
+					break;
+			
+				case 3:
+					close2;
+					callshop "Rune_depth";
+					break;
+			
+				case 4:
+					close2;
+					callshop "Rune_depth_Reform"; 
+					break;
+			}
+			break;
+		case 2:
+			next;
+			callfunc "Varmundt";
+			break;
+		case 3:
+			close2;
+			callshop "Varmundt_Other";
+			break;
+	}
+	end;
+OnInit:
+    delwaitingroom; 
+    waitingroom "Varmundt Biosphere",0;
+}
+
+//==========================================================================================================
+//เรียกร้าน Shop Poenitentia
+//==========================================================================================================
+jro_kuma,180,106,3	script	Poenitentia Shop#prtmk1	2193,{
+	mes "^0000FF[Poenitentia] ^000000";
+	mes "แล้วเจ้าอยากได้สิ่งใดละ";
+	next;
+	// สร้างตัวเลือก 3 หน้า
+	switch(select("Weapon Poenitentia:Other")) {
+		case 1:
+			close2;
+			callshop "barter_poenitentia";
+			break;
+		case 2:
+			close2;
+			callshop "barter_poenitentia_Other";
+			break;
+
+	}
+	end;
+OnInit:
+    delwaitingroom; 
+    waitingroom "Poenitentia",0;
+}
+//==========================================================================================================
+//เรียกร้าน Shop Orrivane
+//==========================================================================================================
+jro_kuma,121,110,3	script	Orrivane Shop#prtmk1	2193,{
+	mes "^0000FF[Orrivane] ^000000";
+	mes "แล้วเจ้าอยากได้สิ่งใดละ";
+	next;
+	// สร้างตัวเลือก 3 หน้า
+	switch(select("Orrivane Crown:Orrivane Weapon:Enchant Orrivane Crown:Other")) {
+		case 1:
+			close2;
+			callshop "barter_orrivane_crown";
+			break;
+		case 2:
+			close2;
+			callshop "barter_orrivane_weapon";
+			break;
+		case 3:
+			close2;
+			item_enchant 336;
+			break;
+		case 4:
+			close2;
+			callshop "barter_orrivane_other";
+			break;
+	}
+	end;
+OnInit:
+    delwaitingroom; 
+    waitingroom "Orrivane",0;
+}
+//==========================================================================================================
+//เรียกร้าน Dimensions & Time Gap
+//==========================================================================================================
+jro_kuma,158,106,3	script	Dimensions & Time Gap	2193,{
+	mes "^0000FF[Dimensions & Time Gap] ^000000";
+	mes "แล้วเจ้าอยากได้สิ่งใดละ";
+	next;
+	switch(select("Dimensions & Time Gap:Enchant Dimensions & Time Gap:Other")) {
+		case 1: 
+			switch(select("Dimensions Crown:Dimensions Weapon:Time Gap Weapons")) {
+				case 1:
+					close2;
+					callshop "Dimensions_Crown";
+					break;
+			
+				case 2:
+					close2;
+					callshop "Dimensions_Weapons"; 
+					break;
+			
+				case 3:
+					close2;
+					callshop "Time_Gap_Weapons";
+					break;
+			}
+			break;
+		case 2:
+			next;
+			callfunc "Dimensions";
+			break;
+		case 3:
+			close2;
+			callshop "Dimensions_Other";
+			break;
+	}
+	end;
+OnInit:
+    delwaitingroom; 
+    waitingroom "Dimensions & Time Gap",0;
+}
+//==========================================================================================================
+//เรียกร้าน Season
+//==========================================================================================================
+jro_kuma,151,106,3	script	Season	2193,{
+	mes "^0000FF[Season] ^000000";
+	mes "แล้วเจ้าอยากได้สิ่งใดละ";
+	next;
+	switch(select("Season:Enchant Season:Other")) {
+		case 1: 
+			switch(select("Manteau of Mystical Beast:Circulation of Life:Signet of Circulation")) {
+				case 1:
+					close2;
+					callshop "Manteau_of_Mystical";
+					break;
+			
+				case 2:
+					close2;
+					callshop "Circul_Of_Life"; 
+					break;
+			
+				case 3:
+					close2;
+					callshop "Signet_of_Circulation";
+					break;
+			}
+			break;
+		case 2:
+			next;
+			callfunc "Season";
+			break;
+		case 3:
+			close2;
+			callshop "Season_Other";
+			break;
+	}
+	end;
+OnInit:
+    delwaitingroom; 
+    waitingroom "Season",0;
+}
+//==========================================================================================================
+//เรียกร้าน Nebula
+//==========================================================================================================
+jro_kuma,146,110,3	script	Nebula	2193,{
+	mes "^0000FF[Nebula] ^000000";
+	mes "แล้วเจ้าอยากได้สิ่งใดละ";
+	next;
+	switch(select("Nebula:Enchant Nebula:Other")) {
+		case 1: 
+			close2;
+			callshop "Nebula_Shop";
+			break;
+		case 2:
+			next;
+			callfunc "Nebula";
+			break;
+		case 3:
+			close2;
+			callshop "Nebula_Other";
+			break;
+	}
+	end;
+OnInit:
+    delwaitingroom; 
+    waitingroom "Nebula",0;
+}
+//==========================================================================================================
+//เรียกร้าน Flush
+//==========================================================================================================
+jro_kuma,139,110,3	script	Flush	2193,{
+	mes "^0000FF[Flush] ^000000";
+	mes "แล้วเจ้าอยากได้สิ่งใดละ";
+	next;
+	switch(select("Flush:Enchant Flush")) {
+		case 1: 
+			close2;
+			callshop "Flush_Shop";
+			break;
+		case 2:
+			close2;
+			item_enchant 63;
+			break;
+	}
+	end;
+OnInit:
+    delwaitingroom; 
+    waitingroom "Flush",0;
+}
+//==========================================================================================================
+//เรียกร้าน Muqaddas
+//==========================================================================================================
+jro_kuma,128,110,3	script	Muqaddas	2193,{
+	mes "^0000FF[Muqaddas] ^000000";
+	mes "แล้วเจ้าอยากได้สิ่งใดละ";
+	next;
+	switch(select("Muqaddas:Enchant Muqaddas:Other")) {
+		case 1: 
+			close2;
+			callshop "Muqaddas_Shop";
+			break;
+		case 2:
+			close2;
+			item_enchant 64;
+			break;
+		case 3:
+			close2;
+			callshop "Muqaddas_Other";
+			break;
+	}
+	end;
+OnInit:
+    delwaitingroom; 
+    waitingroom "Muqaddas",0;
+}
+//==========================================================================================================
+//เรียกร้าน Furious
+//==========================================================================================================
+jro_kuma,114,110,3	script	Furious	2193,{
+	mes "^0000FF[Furious] ^000000";
+	mes "แล้วเจ้าอยากได้สิ่งใดละ";
+	next;
+	switch(select("Furious Crown:Furious Weapon:Furious Boots:Other")) {
+		case 1:
+			switch(select("Furious Crown:Enchant Furious Crown")) {
+				case 1:
+					close2;
+					callshop "Furious_Crown";
+					break;
+				case 2:
+					close2;
+					item_enchant 148;
+					break;
+				}
+			break;
+		case 2:
+			switch(select("Furious Weapon:Enchant Furious Weapon")) {
+				case 1:
+					close2;
+					callshop "Furious_Weapon";
+					break;
+				case 2:
+					close2;
+					item_enchant 147;
+					break;
+				}
+			break;
+		case 3:
+			switch(select("Furious Boots:Enchant Furious Boots")) {
+				case 1:
+					close2;
+					callshop "Furious_Boots";
+					break;
+				case 2:
+					close2;
+					item_enchant 149;
+					break;
+				}
+			break;
+		case 4:
+			close2; callshop "Furious_Other"; break;
+	}
+	end;
+OnInit:
+    delwaitingroom; 
+    waitingroom "Furious",0;
+}
+
+//==========================================================================================================
+//เรียกร้าน Chapter 1
+//==========================================================================================================
+jro_kuma,224,86,3	script	Chapter 1	2193,{
+	mes "^0000FF[Chapter 1] ^000000";
+	mes "แล้วเจ้าอยากได้สิ่งใดละ";
+	next;
+	switch(select("Frontier Crown:Frontier Weapons:Zerolab Weapons:Entwined Armor:Dimension Boots:Other")) {
+		case 1:
+			switch(select("Frontier Crown:Enchant Frontier Crown")) {
+				case 1:
+					close2; callshop "Frontier_Crown"; break;
+				case 2:
+					close2; item_enchant 164; break;
+				}
+			break;
+		case 2:
+			close2; callshop "Frontier_Weapons"; break;
+		case 3:
+			close2; callshop "CH1_Zerolab_Weapons"; break;
+		case 4:
+			switch(select("Entwined Armor:Enchant Entwined Armor")) {
+				case 1:
+					close2; callshop "Entwined_Armor"; break;
+				case 2:
+					switch(select("Entwined Armor:Entwined Garment:Entwined Shoes")) {
+						case 1:
+							close2; item_enchant 160; break;
+						case 2:
+							close2; item_enchant 161; break;
+						case 3:
+							close2; item_enchant 162; break;
+						}
+				}
+			break;
+		case 5:
+			switch(select("Dimension Boots:Enchant Dimension Boots")) {
+				case 1:
+					close2; callshop "Dimension_Boots"; break;
+				case 2:
+					close2; item_enchant 163; break;
+				}
+			break;
+		case 6:
+			close2; callshop "CH1_Other"; break;
+	}
+	end;
+OnInit:
+    delwaitingroom; 
+    waitingroom "    Chapter 1",0;
+}
+
+//==========================================================================================================
+//เรียกร้าน OCP
+//==========================================================================================================
+-	shop	OCP_CASH_STORE	-1,512:100
+
+1@exse,30,69,5	script	OCP Shop#prtmk0	10173,{
+	cutin "pops_nor.bmp",2;
+	mes "[OCP Shop]";
+	mes "คุณมีแคสจำนวน ^0000FF" + callsub(F_Format, #CASHPOINTS)  + "^000000 แคสพอยท์";
+	next;
+
+	switch(select("ร้านค้า OCP:แลก OCP:รางวัลใน OCP:รับซื้อ OCP")) {
+		case 1:
+			cutin "pops_lau.bmp",2;
+			set @MenuType, 1;
+			deletearray @ItemLists[0], getarraysize(@ItemLists);
+			deletearray @ItemCost[0], getarraysize(@ItemCost);
+			
+			setarray @ItemLists, 3000003,3000002,3000004,3000001,3000006;//,3000008,3000007,3000009;
+			setarray @ItemCost, 50,50,50,50,99;//,150,300,100000000;
+			
+			set @Currency$, "#CASHPOINTS";
+			
+			npcshopitem "OCP_CASH_STORE", 512, 100;
+			npcshopdelitem "OCP_CASH_STORE", 512;
+			for(set .@i, 0; .@i < getarraysize(@ItemLists); set .@i, .@i + 1)
+				npcshopadditem "OCP_CASH_STORE", @ItemLists[.@i], @ItemCost[.@i];
+			
+			// --- วิธีแก้ให้กด Enter ได้ ---
+			// ปิดหน้าต่างคำพูด NPC ทันที เพื่อให้คีย์บอร์ดไปโฟกัสที่หน้าต่างร้านค้าแทน
+			close2; 
+			callshop "OCP_CASH_STORE", 1;
+			npcshopattach "OCP_CASH_STORE";
+			end;
+
+		case 2:
+			cutin "pops_lau.bmp",2;
+			set @MenuType, 0;
+			deletearray @ItemLists, getarraysize(@ItemLists);
+			deletearray @ItemCost, getarraysize(@ItemCost);
+			close2;
+			callshop "barter_OCP_", 1;
+			end;
+
+		case 3:
+			cutin "pops_bug.bmp",2;
+			set @MenuType, 0;
+			deletearray @ItemLists, getarraysize(@ItemLists);
+			deletearray @ItemCost, getarraysize(@ItemCost);
+			mes "[OCP Shop]";
+			switch(select("OCP Jro Upper:OCP Jro Middle Lower:OCP Jro Armor:OCP Jro Accessory:OCP TH:OCP TW:OCP US:OCP WP")) {
+				case 1:
+					cutin "pops_sim.bmp",2;
+					mes "OCP Jro Upper";
+					close2;
+					callshop "barter_OCP_JRO_UPPER",1;
+					break;		
+				case 2:
+					cutin "pops_sim.bmp",2;
+					mes "OCP Jro Middle";
+					close2;
+					callshop "barter_OCP_JRO_MID_LOW",1;
+					break;	
+				case 3:
+					cutin "pops_sim.bmp",2;
+					mes "OCP Jro Armot";
+					close2;
+					callshop "barter_OCP_JRO_ARMOR",1;
+					break;
+				case 4:
+					cutin "pops_sim.bmp",2;
+					mes "OCP Jro Accessory";
+					close2;
+					callshop "barter_OCP_JRO_ACCESSORY",1;
+					break;
+				case 5:
+					cutin "pops_sim.bmp",2;
+					mes "OCP TH";
+					close2;
+					callshop "barter_OCP_TH",1;
+					break;
+				case 6:
+					cutin "pops_sim.bmp",2;
+					mes "OCP TW";
+					close2;
+					callshop "barter_OCP_TW",1;
+					break;
+				case 7:
+					cutin "pops_sim.bmp",2;
+					mes "OCP US";
+					close2;
+					callshop "barter_OCP_US",1;
+					break;
+				case 8:
+					cutin "pops_sim.bmp",2;
+					mes "OCP WP";
+					close2;
+					callshop "barter_OCP_WP",1;
+					break;
+			}
+			break;	
+		case 4:
+			doevent "Item_Exchanger::OnL_ItemInfo";
+			close2;
+			break;
+	}
+	end;
+	
+OnBuyItem:
+	if (@MenuType != 1) end;
+
+	set .@TotalCost, 0;
+	for(set .@i, 0; .@i < getarraysize(@bought_nameid); set .@i, .@i + 1) {
+		for(set .@j, 0; .@j < getarraysize(@ItemLists); set .@j, .@j + 1) {
+			if(@ItemLists[.@j] == @bought_nameid[.@i])
+				set .@TotalCost, .@TotalCost + (@ItemCost[.@j] * @bought_quantity[.@i]);
+		}
+	}
+
+	if (getd(@Currency$) < .@TotalCost) { 
+		dispbottom "แคสพอยท์ของคุณมีไม่พอ";
+		end; 
+	}
+
+	set getd(@Currency$), getd(@Currency$) - .@TotalCost;
+	for(set .@i, 0; .@i < getarraysize(@bought_nameid); set .@i, .@i + 1)
+		getitem @bought_nameid[.@i], @bought_quantity[.@i];
+
+	// แจ้งเตือนยอดเงินคงเหลือในช่อง Chat
+	dispbottom "คุณเหลือแคสทั้งหมด " + callsub(F_Format, getd(@Currency$)) + " แคสพอยท์";
+	end;
+
+F_Format:
+	set .@val, getarg(0);
+	if (.@val < 1000) return "" + .@val;
+	if (.@val < 1000000) return (.@val / 1000) + "," + (.@val % 1000 / 100) + (.@val % 100 / 10) + (.@val % 10);
+	return "" + .@val;
+	
+//OnInit:
+//	waitingroom "   ร้านค้า COP", 0;
+//	end;
+}
+jro_kuma,217,120,3	duplicate(OCP Shop#prtmk0)	OCP Shop#prtmk1	10173
+jro_kuma,114,120,5	duplicate(OCP Shop#prtmk0)	OCP Shop#prtmk2	10173
+
+-	pointshop	enchantable_items_Jro_Skill_Upper	-1,OCP Jro Upper,5396:1,5930:1,5943:1,5965:1,5969:1,15891:1,15892:1,15906:1,18804:1,18934:1,19116:1,19140:1,19172:1,19185:1,19272:1,19308:1,19311:1,19329:1,19343:1,19347:1,19379:1,19407:1,19409:1,19426:1,19453:1,19469:1,19497:1,400047:1,400048:1,400060:1,400077:1,400101:1,400177:1,400187:1,400194:1,400203:1,400213:1,400287:1,400307:1,400396:1,400408:1,400409:1,400416:1,400420:1,400421:1,400437:1,400438:1,400453:1,400454:1,400481:1,400505:1,400506:1,400556:1,400566:1,400581:1,400582:1,400592:1,400593:1,400601:1,400602:1,400624:1,400644:1,400645:1,400649:1,400688:1,400711:1,400721:1,400722:1,400742:1,400766:1,400787:1,400902:1;
+-	pointshop	enchantable_items_Jro_Skill_Middle	-1,OCP Jro Middle,5933:1,19273:1,19313:1,19380:1,19437:1,19444:1,19446:1,19498:1,410000:1,410001:1,410003:1,410004:1,410009:1,410010:1,410024:1,410026:1,410028:1,410058:1,410065:1,410067:1,410084:1,410089:1,410097:1,410110:1,410125:1,410130:1,410140:1,410142:1,410159:1,410186:1,410211:1,410247:1,410285:1,410302:1,410323:1,410120:1;
+-	pointshop	enchantable_items_Jro_Skill_Lower	-1,OCP Jro Lower,5878:1,19024:1,19112:1,19173:1,19246:1,19274:1,19299:1,19306:1,19314:1,19327:1,19381:1,19402:1,19438:1,19499:1,28502:1,420006:1,420028:1,420068:1,420093:1,420105:1,420110:1,420112:1,420158:1,420160:1,420164:1,420174:1,420180:1,420182:1,420187:1,420198:1,420223:1,420235:1,420258:1,420270:1,420302:1,420327:1,420334:1,420356:1,420381:1,420450:1;
+-	pointshop	enchantable_items_Jro_Accessory	-1,OCP Jro Accessory,490705:1,2984:1,2998:1,28351:1,28372:1,28377:1,28379:1,28386:1,28394:1,28410:1,28411:1,28429:1,28430:1,28433:1,28434:1,28436:1,28437:1,28438:1,28484:1,28485:1,28491:1,28492:1,28501:1,28503:1,28505:1,28506:1,28507:1,28513:1,28517:1,28518:1,28519:1,28520:1,28521:1,28531:1,28533:1,28551:1,28552:1,28560:1,28561:1,28564:1,28565:1,28573:1,28575:1,28577:1,28578:1,28579:1,28582:1,28585:1,28588:1,28589:1,28590:1,28591:1,28594:1,28596:1,28598:1,32203:1,32204:1,32206:1,32222:1,32227:1,32234:1,32247:1,32253:1,32258:1,32261:1,32262:1,32263:1,32264:1,32265:1,32266:1,32267:1,32293:1,32294:1,32296:1,490009:1,490010:1,490013:1,490016:1,490028:1,490029:1,490031:1,490032:1,490034:1,490035:1,490037:1,490038:1,490041:1,490042:1,490043:1,490068:1,490076:1,490079:1,490083:1,490096:1,490098:1,490102:1,490104:1,490110:1,490113:1,490114:1,490118:1,490130:1,490139:1,490140:1,490141:1,490142:1,490145:1,490146:1,490149:1,490183:1,490193:1,490206:1,490207:1,490243:1,490244:1,490272:1,490290:1,490319:1,490336:1,490337:1,490340:1,490359:1,490367:1,490380:1,490396:1,490410:1,490427:1,490428:1,490429:1,490453:1,490471:1,490481:1,490501:1,490523:1,490524:1,490545:1,490602:1,490640:1,490655:1,490656:1,490678:1,490679:1,490691:1,490708:1,490762:1;
+-	pointshop	enchantable_items_OCP_TH	-1,OCP TH,400791:1,460127:1,470442:1,490966:1,460151:1,410335:1,420601:1,480647:1,480760:1,480640:1,480586:1,480585:1,410553:1,420841:1,460108:1,410643:1,410644:1,490348:1,490610:1,490609:1,490608:1,490607:1,490606:1,490605:1,490665:1,490670:1,490674:1,490658:1,490642:1,490644:1,490676:1,490672:1,490667:1,490660:1,490334:1,490436:1,490400:1,490430:1,490288:1,490418:1,490239:1,490411:1,490221:1,490376:1,490229:1,490394:1,490808:1,490813:1,490816:1,490838:1,490839:1,490841:1,490843:1,490850:1,490851:1,490858:1,490859:1,490861:1,490862:1,490868:1,490870:1,490871:1,490883:1,490887:1,490888:1,490807:1,490812:1,490814:1,490815:1,490837:1,490840:1,490844:1,490849:1,490852:1,490853:1,490856:1,490857:1,490860:1,490869:1,490872:1,490873:1,490874:1,490882:1,490886:1,490741:1,490742:1,490743:1,490744:1,490747:1,490748:1,490749:1,490750:1,490751:1,490752:1,490753:1,490754:1,490767:1,490768:1,490769:1,490770:1,490771:1,490772:1,490773:1,490774:1,490783:1,490784:1,490785:1,490795:1,490796:1,490797:1,490798:1,490800:1,490884:1,490885:1,490907:1,490908:1,490909:1,490910:1,490941:1,490942:1,490943:1,490944:1,490969:1,490970:1,490971:1,490972:1,491009:1,491010:1,491011:1,491012:1,420389:1,420390:1,420391:1,400151:1,400145:1,400142:1,400135:1,470325:1,470326:1,470327:1,470328:1,460144:1,460095:1,460097:1,490809:1,401237:1,450517:1,410561:1,410345:01,410333:1,450589:1,450590:1,450591:1,450592:1;
+-	pointshop	enchantable_items_OCP_TW	-1,OCP TW,490958:1,490974:1,490938:1,490973:1,490959:1,491056:1,491016:1,490865:1,490963:1,490893:1,490960:1,490896:1,490962:1,491015:1,490864:1,490964:1,490897:1,490961:1,490905:1,491055:1,490939:1,490892:1,490965:1,490906:1,490866:1,490867:1,480686:1,480687:1,490823:1,460133:1,490818:1,490811:1,480650:1,480651:1,490804:1,420555:1,480620:1,400957:1,400958:1,470291:1,460119:1,460115:1,490763:1,480602:1,410446:1,420523:1,460113:1,480599:1,470354:1,470353:1,480594:1,470342:1,470341:1,490704:1,480554:1,400759:1,400758:1,490440:1,490595:1,490596:1,490404:1,490374:1,490375:1,490492:1,490452:1,490526:1,490527:1,410256:1,410339:1,420236:1,420323:1,420066:1,420316:1,420343:1,400156:1,400445:1,400152:1,400433:1,400155:1,400154:1,400465:1,400245:1,400547:1,400548:1,400549:1,400550:1,400551:1,400153:1,400699:1,400457:1,400447:1,400482:1,400469:1,400603:1,400625:1,400598:1,450293:1,450294:1,450295:1,450296:1,450297:1,450298:1,450386:1,450387:1,450388:1,450389:1,450391:1,450385:1,450272:1,450299:1,450263:1,480471:1,480312:1,480526:1,480453:1,480338:1,480522:1,480454:1,470265:1,470182:1,470183:1,470283:1,470199:1,470269:1,470094:1,470205:1,460066:1,460078:1,460020:1,460053:1;
+-	pointshop	enchantable_items_OCP_US	-1,OCP US,450535:1,420605:1,490681:1,490720:1,460106:1,490647:1,490646:1,490663:1,410254:1,410342:1,410362:1,420422:1,400697:1,400667:1,450427:1,480540:1,480520:1,480539:1,480504:1,480479:1,470289:1,460096:1;
+-	pointshop	enchantable_items_OCP_WP	-1,OCP WP,700109:1,600055:1;
+//==========================================================================================================
+//เรียกร้าน Cash Shop
+//==========================================================================================================
+-	shop	Cash_Shop_STORE_1	-1,512:100
+-	shop	Cash_Shop_STORE_2	-1,512:100
+-	shop	Cash_Shop_STORE_3	-1,512:100
+1@exse,26,68,5	script	Cash Shop#prtmk0	22162,{
+	mes "คุณมีแคสจำนวน ^0000FF" + callsub(F_Format, #CASHPOINTS)  + "^000000 แคสพอยท์";
+	cutin "vr_pope03.png",2;
+	next;
+	switch(select("ร้านค้าแคส:ร้านค้ากล่อง:ร้านค้าเครื่องราง:คอลเลคชั่น")) {
+		case 1:
+			cutin "vr_pope05.png",2;
+			set @MenuType, 1;
+			deletearray @ItemLists[0], getarraysize(@ItemLists);
+			deletearray @ItemCost[0], getarraysize(@ItemCost);
+			
+			setarray @ItemLists, 3000000,3000024,3000025,3000100,27421,27422,27423,27424,27425,27426;
+			setarray @ItemCost, 1,1000,1000000,100,100,100,100,100,100,100;
+			
+			set @Currency$, "#CASHPOINTS";
+			
+			npcshopitem "Cash_Shop_STORE_1", 512, 100;
+			npcshopdelitem "Cash_Shop_STORE_1", 512;
+			for(set .@i, 0; .@i < getarraysize(@ItemLists); set .@i, .@i + 1)
+				npcshopadditem "Cash_Shop_STORE_1", @ItemLists[.@i], @ItemCost[.@i];
+			
+			// --- วิธีแก้ให้กด Enter ได้ ---
+			// ปิดหน้าต่างคำพูด NPC ทันที เพื่อให้คีย์บอร์ดไปโฟกัสที่หน้าต่างร้านค้าแทน
+			close2; 
+			callshop "Cash_Shop_STORE_1", 1;
+			npcshopattach "Cash_Shop_STORE_1";
+			end;
+
+		case 2:
+			cutin "vr_pope05.png",2;
+			set @MenuType, 1;
+			deletearray @ItemLists[0], getarraysize(@ItemLists);
+			deletearray @ItemCost[0], getarraysize(@ItemCost);
+			
+			setarray @ItemLists, 3000028,3000029,3000030,16811,12922,17289,16268,16267,12901,13997,14000,22668,13710,200001,102742,3000023;
+			setarray @ItemCost, 100,690,2900,20,100,100,100,100,10,10,10,10,900,900,100,100;
+			
+			set @Currency$, "#CASHPOINTS";
+			
+			npcshopitem "Cash_Shop_STORE_2", 512, 100;
+			npcshopdelitem "Cash_Shop_STORE_2", 512;
+			for(set .@i, 0; .@i < getarraysize(@ItemLists); set .@i, .@i + 1)
+				npcshopadditem "Cash_Shop_STORE_2", @ItemLists[.@i], @ItemCost[.@i];
+			
+			// --- วิธีแก้ให้กด Enter ได้ ---
+			// ปิดหน้าต่างคำพูด NPC ทันที เพื่อให้คีย์บอร์ดไปโฟกัสที่หน้าต่างร้านค้าแทน
+			close2; 
+			callshop "Cash_Shop_STORE_2", 1;
+			npcshopattach "Cash_Shop_STORE_2";
+			end;
+			
+		case 3:
+			cutin "vr_pope05.png",2;
+			set @MenuType, 1;
+			deletearray @ItemLists[0], getarraysize(@ItemLists);
+			deletearray @ItemCost[0], getarraysize(@ItemCost);
+			
+			setarray @ItemLists, 3000451,3000452,3000453;
+			setarray @ItemCost, 100,100,100;
+			
+			set @Currency$, "#CASHPOINTS";
+			
+			npcshopitem "Cash_Shop_STORE_3", 512, 100;
+			npcshopdelitem "Cash_Shop_STORE_3", 512;
+			for(set .@i, 0; .@i < getarraysize(@ItemLists); set .@i, .@i + 1)
+				npcshopadditem "Cash_Shop_STORE_3", @ItemLists[.@i], @ItemCost[.@i];
+			
+			// --- วิธีแก้ให้กด Enter ได้ ---
+			// ปิดหน้าต่างคำพูด NPC ทันที เพื่อให้คีย์บอร์ดไปโฟกัสที่หน้าต่างร้านค้าแทน
+			close2; 
+			callshop "Cash_Shop_STORE_3", 1;
+			npcshopattach "Cash_Shop_STORE_3";
+			end;
+
+		case 4:
+			cutin "vr_pope05.png",2;
+			set @MenuType, 0;
+			deletearray @ItemLists, getarraysize(@ItemLists);
+			deletearray @ItemCost, getarraysize(@ItemCost);
+			close2;
+			callshop "Ball_LV", 1;
+			end;
+
+	}
+
+OnBuyItem:
+	if (@MenuType != 1) end;
+
+	set .@TotalCost, 0;
+	for(set .@i, 0; .@i < getarraysize(@bought_nameid); set .@i, .@i + 1) {
+		for(set .@j, 0; .@j < getarraysize(@ItemLists); set .@j, .@j + 1) {
+			if(@ItemLists[.@j] == @bought_nameid[.@i])
+				set .@TotalCost, .@TotalCost + (@ItemCost[.@j] * @bought_quantity[.@i]);
+		}
+	}
+
+	if (getd(@Currency$) < .@TotalCost) { 
+		dispbottom "แคสพอยท์ของคุณมีไม่พอ";
+		end; 
+	}
+
+	set getd(@Currency$), getd(@Currency$) - .@TotalCost;
+	for(set .@i, 0; .@i < getarraysize(@bought_nameid); set .@i, .@i + 1)
+		getitem @bought_nameid[.@i], @bought_quantity[.@i];
+
+	// แจ้งเตือนยอดเงินคงเหลือในช่อง Chat
+	dispbottom "คุณเหลือแคสทั้งหมด " + callsub(F_Format, getd(@Currency$)) + " แคสพอยท์";
+	end;
+
+F_Format:
+	set .@val, getarg(0);
+	if (.@val < 1000) return "" + .@val;
+	if (.@val < 1000000) return (.@val / 1000) + "," + (.@val % 1000 / 100) + (.@val % 100 / 10) + (.@val % 10);
+	return "" + .@val;
+	
+//OnInit:
+//	waitingroom "    ร้านค้าแคส", 0;
+//	end;
+}
+jro_kuma,198,120,5	duplicate(Cash Shop#prtmk0)	Cash Shop#prtmk1	22162
+jro_kuma,133,120,3	duplicate(Cash Shop#prtmk0)	Cash Shop#prtmk2	22162
+//==========================================================================================================
+//เรียกร้าน Enchant OCP JRO
+//==========================================================================================================
+jro_kuma,185,93,5	script	Enchant OCP JRO#prtmk0	10071,{
+	mes "ยินดีต้อนรับ คุณต้องการบริการด้านใด?";
+	next;
+	switch(select("Enchant Jro:Enchant Jro Skill:Enchant Token of Life Accessory ^777777(JRO)^000000:Enchant Frontier Rune Crowns ^777777(JRO)^000000")) {
+		case 1: switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
+				case 1: close2; item_enchant 405; break;
+				case 2: switch(select("- Jro:- Celestial:- Gluttony")){
+						case 1: close2; callshop "barter_items_ocp_jro",1; break;
+						case 2: close2; callshop "barter_items_midgard_jro",1; break;
+						case 3: close2; callshop "barter_items_gluttony_jro",1; break;
+					}
+					break;
+				case 3: close2; callshop "barter_orb2_ocp_jro",1; break;
+				case 4: close2; callshop "barter_orb3_ocp_jro",1; break;
+				case 5: close2; callshop "barter_orb4_ocp_jro",1; break;
+			}
+			break;
+		case 2: switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
+				case 1: close2; item_enchant 406; break;
+				case 2: switch(select("- Jro:- Celestial:- Gluttony")){
+						case 1: close2; callshop "barter_items_jro_skill",1; break;
+						case 2: close2; callshop "barter_items_jro_skill_midgard",1; break;
+						case 3: close2; callshop "barter_items_jro_skill_gluttony",1; break;
+					}
+					break;
+				case 3: close2; callshop "barter_orb2_jro_skill",1; break;
+				case 4: switch(select("Swordman:Magician:Merchant:Thief:Archer:Acolyte:Summoner:Super Novice:Gunslinger:Ninja:TaeKwon:Druid")){
+						case 1: close2; callshop "barter_orb2_jro_skill_sw",1; break;
+						case 2: close2; callshop "barter_orb2_jro_skill_mg",1; break;
+						case 3: close2; callshop "barter_orb2_jro_skill_mc",1; break;
+						case 4: close2; callshop "barter_orb2_jro_skill_th",1; break;
+						case 5: close2; callshop "barter_orb2_jro_skill_ac",1; break;
+						case 6: close2; callshop "barter_orb2_jro_skill_acl",1; break;
+						case 7: close2; callshop "barter_orb2_jro_skill_sm",1; break;
+						case 8: close2; callshop "barter_orb2_jro_skill_sn",1; break;
+						case 9: close2; callshop "barter_orb2_jro_skill_gl",1; break;
+						case 10: close2; callshop "barter_orb2_jro_skill_nj",1; break;
+						case 11: close2; callshop "barter_orb2_jro_skill_tw",1; break;
+						case 12: close2; callshop "barter_orb2_jro_skill_at",1; break;
+				}
+				break;
+				case 5: close2; callshop "barter_orb4_jro_skill",1; break;
+			}
+			break;
+		case 3: switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
+				case 1: close2; item_enchant 407; break;
+				case 2: close2; callshop "barter_OCP_JRO_ACCESSORY",1; break;
+				case 3: close2; callshop "barter_orb2_jro_acc",1; break;
+				case 4: close2; callshop "barter_orb3_jro_acc",1; break;
+				case 5: close2; callshop "barter_orb4_jro_acc",1; break;
+			}
+			break;
+		case 4: switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
+				case 1: close2; item_enchant 601; break;
+				case 2: switch(select("- Celestial:- Gluttony")){
+						case 1: close2; callshop "barter_items_midgard_diadem",1; break;
+						case 2: close2; callshop "barter_items_gluttony_diadem",1; break;
+					}
+				case 3: close2; callshop "barter_orb2_time_dim",1; break;
+				case 4: close2; callshop "barter_orb3_time_dim",1; break;
+				case 5: close2; callshop "barter_orb4_time_dim",1; break;
+			}
+			break;
+	}	
+OnInit:
+    delwaitingroom; 
+    waitingroom "Enchant OCP JRO",0;	
+}
+//1@exse,35,69,5	duplicate(Enchant OCP JRO#prtmk0)	Enchant OCP JRO#1@exse1	10071
+//==========================================================================================================
+//เรียกร้าน Enchant OCP TH
+//==========================================================================================================
+jro_kuma,192,93,5	script	Enchant OCP TH#prtmk1	10072,{
+	mes "ขอให้ฝันเป็นจริง :)";
+	next;
+	switch(select("Enchant Dim Glacier Ring:Enchant Unknown Watch:Enchant 6th Anniversary:Enchant Orrivane Ring:Enchant Nebula Shadow:Enchant Furious Ring:Enchant Temporal Ring-LT:Enchant Exotic Temporal Ring-LT")) {
+		case 1: 
+			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
+				case 1: close2; item_enchant 331; break;
+				case 2: close2; callshop "barter_items_glacier_ring",1; break;
+				case 3: close2; callshop "barter_orb2_glacier_ring",1; break;
+				case 4: close2; callshop "barter_orb3_glacier_ring",1; break;
+				case 5: close2; callshop "barter_orb4_glacier_ring",1; break;
+			}
+			break;
+		case 2:
+			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
+				case 1: close2; item_enchant 330; break;
+				case 2: close2; callshop "barter_items_unknown_watch",1; break;
+				case 3: close2; callshop "barter_orb2_unknown_watch",1; break;
+				case 4: close2; callshop "barter_orb3_unknown_watch",1; break;
+				case 5: close2; callshop "barter_orb4_unknown_watch",1; break;
+			}
+			break;
+		case 3:
+			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
+				case 1: close2; item_enchant 332; break;
+				case 2: close2; callshop "barter_items_6th",1; break;
+				case 3: close2; callshop "barter_orb2_6th",1; break;
+				case 4: close2; callshop "barter_orb3_6th",1; break;
+				case 5: close2; callshop "barter_orb4_6th",1; break;
+			}
+			break;
+		case 4:
+			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
+				case 1: close2; item_enchant 333; break;
+				case 2: close2; callshop "barter_items_orrivane_ring",1; break;
+				case 3: close2; callshop "barter_orb2_orrivane_ring",1; break;
+				case 4: close2; callshop "barter_orb3_orrivane_ring",1; break;
+				case 5: close2; callshop "barter_orb4_orrivane_ring",1; break;
+			}
+			break;
+		case 5:
+			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
+				case 1: close2; item_enchant 334; break;
+				case 2: close2; callshop "barter_items_sd_nebula",1; break;
+				case 3: close2; callshop "barter_orb2_sd_nebula",1; break;
+				case 4: close2; callshop "barter_orb3_sd_nebula",1; break;
+				case 5: close2; callshop "barter_orb4_sd_nebula",1; break;
+			}
+			break;
+		case 6:
+			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
+				case 1: close2; item_enchant 335; break;
+				case 2: close2; callshop "barter_items_furious_ring",1; break;
+				case 3: close2; callshop "barter_orb2_furious_ring",1; break;
+				case 4: close2; callshop "barter_orb3_furious_ring",1; break;
+				case 5: close2; callshop "barter_orb4_furious_ring",1; break;
+			}
+			break;
+		case 7:
+			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
+				case 1: close2; item_enchant 337; break;
+				case 2: close2; callshop "barter_items_temporal_ring_lt",1; break;
+				case 3: close2; callshop "barter_orb2_temporal_ring_lt",1; break;
+				case 4: close2; callshop "barter_orb3_temporal_ring_lt",1; break;
+				case 5: close2; callshop "barter_orb4_temporal_ring_lt",1; break;
+			}
+			break;
+		case 8:
+			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
+				case 1: close2; item_enchant 338; break;
+				case 2: close2; callshop "barter_items_exotic_temporal_ring_lt",1; break;
+				case 3: close2; callshop "barter_orb2_exotic_temporal_ring_lt",1; break;
+				case 4: close2; callshop "barter_orb3_exotic_temporal_ring_lt",1; break;
+				case 5: close2; callshop "barter_orb4_exotic_temporal_ring_lt",1; break;
+			}
+			break;
+	}
+OnInit:
+    delwaitingroom; 
+    waitingroom "Enchant OCP TH",0;	
+}	
+
+//==========================================================================================================
+//เรียกร้าน Enchant OCP Siriuz1
+//==========================================================================================================
+jro_kuma,203,93,3	script	Enchant OCP Siriuz#prtmk1	10074,{
+	mes "ขอให้ฝันเป็นจริง :)";
+	switch(select("Enchant Yorscalp Crown ^777777(TH TW)^000000:Enchant Spirit of Knight Low ^777777(TH TW)^000000:Enchant Nebula Armor ^777777(TH TW)^000000:Enchant Spirit of Knight Garment ^777777(TH TW)^000000:Enchant Yorscalp Boots ^777777(TH TW)^000000:Enchant Shadow Traitl")) {
+		case 1:
+			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
+				case 1: close2; item_enchant 402; break;
+				case 2: close2; callshop "barter_items_top_thtw",1; break;
+				case 3: close2; callshop "barter_orb2_top_thtw",1; break;
+				case 4: close2; callshop "barter_orb3_top_thtw",1; break;
+				case 5: close2; callshop "barter_orb4_top_thtw",1; break;
+			}
+			break;
+		case 2:
+			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
+				case 1: close2; item_enchant 401; break;
+				case 2: close2; callshop "barter_items_low_thtw",1; break;
+				case 3: close2; callshop "barter_orb2_low_thtw",1; break;
+				case 4: close2; callshop "barter_orb3_low_thtw",1; break;
+				case 5: close2; callshop "barter_orb4_low_thtw",1; break;
+			}
+			break;
+		case 3:
+			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
+				case 1: close2; item_enchant 400; break;
+				case 2: close2; callshop "barter_items_armor_thtw",1; break;
+				case 3: close2; callshop "barter_orb2_armor_thtw",1; break;
+				case 4: close2; callshop "barter_orb3_armor_thtw",1; break;
+				case 5: close2; callshop "barter_orb4_armor_thtw",1; break;
+			}
+			break;
+		case 4:
+			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
+				case 1: close2; item_enchant 404; break;
+				case 2: close2; callshop "barter_items_garment_thtw",1; break;
+				case 3: close2; callshop "barter_orb2_garment_thtw",1; break;
+				case 4: close2; callshop "barter_orb3_garment_thtw",1; break;
+				case 5: close2; callshop "barter_orb4_garment_thtw",1; break;
+			}
+			break;
+		case 5:
+			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
+				case 1: close2; item_enchant 403; break;
+				case 2: close2; callshop "barter_items_boots_thtw",1; break;
+				case 3: close2; callshop "barter_orb2_boots_thtw",1; break;
+				case 4: close2; callshop "barter_orb3_boots_thtw",1; break;
+				case 5: close2; callshop "barter_orb4_boots_thtw",1; break;
+			}
+			break;
+		case 6:
+			switch(select("- เอนชาน:- อัพเกรดเอนชาน:- ล้างเอนชาน:- อุปกรณ์ที่เอนชานได้")){
+				case 1:
+					doevent "Shadow_Trait_Enchant::OnL_Enchant";
+					close2;
+					break;
+				case 2:
+					doevent "SD_Trait_upgrader::OnStart";
+					close2;
+					break;
+				case 3:
+					doevent "Shadow_Trait_Enchant::OnL_Remove";
+					close2;
+					break;
+				case 4:
+					doevent "Shadow_Trait_Enchant::OnL_ItemInfo";
+					close2;
+					break;
+			}
+			break;
+	}
+OnInit:
+    delwaitingroom; 
+    waitingroom "Enchant OCP Siriuz",0;	
+}
+
+//==========================================================================================================
+//เรียกร้าน Enchant OCP Siriuz2
+//==========================================================================================================
+jro_kuma,210,93,3	script	Enchant OCP Siriuz#prtmk2	10073,{
+	mes "ขอให้ฝันเป็นจริง :)";
+	switch(select("Enchant Rune Armor ^777777(US)^000000:Enchant Dimensional Boots ^777777(US)^000000:Enchant Black Flame Garment ^777777(US)^000000")) {
+		case 1:
+			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
+				case 1: close2; item_enchant 450; break;
+				case 2: close2; callshop "barter_items_armor_us",1; break;
+				case 3: close2; callshop "barter_orb2_armor_us",1; break;
+				case 4: close2; callshop "barter_orb3_armor_us",1; break;
+				case 5: close2; callshop "barter_orb4_armor_us",1; break;
+			}
+			break;
+		case 2:
+			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
+				case 1: close2; item_enchant 451; break;
+				case 2: close2; callshop "barter_items_boots_us",1; break;
+				case 3: close2; callshop "barter_orb2_boots_us",1; break;
+				case 4: close2; callshop "barter_orb3_boots_us",1; break;
+				case 5: close2; callshop "barter_orb4_boots_us",1; break;
+			}
+			break;
+		case 3:
+			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
+				case 1: close2; item_enchant 452; break;
+				case 2: close2; callshop "barter_items_garment_us",1; break;
+				case 3: close2; callshop "barter_orb2_garment_us",1; break;
+				case 4: close2; callshop "barter_orb3_garment_us",1; break;
+				case 5: close2; callshop "barter_orb4_garment_us",1; break;
+			}
+			break;
+	}
+OnInit:
+    delwaitingroom; 
+    waitingroom "Enchant OCP Siriuz",0;	
+}
+
+//==========================================================================================================
+//Costume
+//==========================================================================================================
+1@exse,55,60,3	script	คอสตูม#1@exse0	10465,{
+    mes "สวัสดีนักเดินทาง ข้ามีชุดสวยๆมากมาย";
+	mes "และสามารถเสริมพลังในชุดพวกนั้น";
+	mes "เจ้าอยากได้บริการไหนละ";
+	next;
+	switch(select("คอสตูม:เอนชาน")) {
+		case 1:
+			next;
+			callfunc "Costume_Shop";
+			break;
+		case 2:
+		switch(select("เอนชานคอสตูม:เอนชานเอฟเฟคคอสตูม")) {
+			case 1:
+				doevent "Costume_Enchant::OnL_Enchant";
+				close2;
+				break;
+			case 2:
+				switch(select("เอนชาน:ล้างเอนชาน:อุปกรณ์ที่เอนชานได้")){
+					case 1:
+						doevent "costome_ef_Enchant::OnL_Enchant";
+						close2;
+						break;
+					case 2:
+						doevent "costome_ef_Enchant::OnL_Remove";
+						close2;
+						break;
+					case 3:
+						doevent "costome_ef_Enchant::OnL_ItemInfo";
+						close2;
+						break;
+				}
+				break;	
+		}
+		break;	
+	}
+	end;
+//OnInit:
+//    delwaitingroom; 
+//    waitingroom "Warp Boss",0;
+}
+
+function	script	Costume_Shop	{
+	cutin "ep19_aurelie02.png",2;
+    mes "เจ้าอยากได้คอสตูมรึ จะเอาส่วนไหนละ";
+    next;
+
+    // เก็บชื่อหมวดหมู่ไว้ใน Array เพื่อความสะดวก
+    setarray .@Type$, "Upper", "Middle", "Lower", "Garment";
+    
+    // เลือกหมวดหมู่
+    .@category = select("ส่วนหัว:ส่วนหู:ส่วนปาก:ส่วนหลัง");
+    .@typeName$ = .@Type$[.@category - 1]; // แปลงเลขที่เลือกเป็นชื่อหมวด
+
+    mes "ข้ามีของมากมายเจ้าเลือกได้ตามสบายเลย";
+    
+    // กำหนดจำนวนร้านค้าของแต่ละหมวด
+    if (.@category == 1) .@count = 16;
+    else if (.@category == 2) .@count = 7;
+    else if (.@category == 3) .@count = 8;
+    else if (.@category == 4) .@count = 4;
+
+    // สร้างเมนูร้านค้าอัตโนมัติ (เช่น Upper 1, Upper 2...)
+    .@menu$ = "";
+    for (.@i = 1; .@i <= .@count; .@i++) {
+        .@menu$ += .@typeName$ + " " + .@i + ":";
+    }
+    
+    // เลือกเลขร้านค้า
+    .@shop_num = select(.@menu$);
+
+	next;
+	cutin "ep19_aurelie04.png",2;
+    mes "ข้ามีของมากมายเจ้าเลือกได้ตามสบายเลย";
+    close2;
+
+    // เรียกใช้ร้านค้าแบบ Dynamic ตามชื่อและลำดับที่เลือก
+    // เช่น Costume_Shop_Upper_1, Costume_Shop_Middle_3 เป็นต้น
+    callshop "Costume_Shop_" + .@typeName$ + "_" + .@shop_num, 1;
+    end;
+
+//OnInit:
+//    // แก้ Error: ลบห้องแชทเดิมก่อนเพื่อป้องกันการสร้างซ้ำ
+//    delwaitingroom; 
+//    waitingroom "Costume Shop", 0;
+    end;
+}
+
+-	shop	Costume_Shop_Upper_1	-1,19602:1000000,18741:1000000,19294:1000000,19507:1000000,19515:1000000,19516:1000000,19517:1000000,19518:1000000,19519:1000000,19520:1000000,19521:1000000,19522:1000000,19523:1000000,19524:1000000,19525:1000000,19526:1000000,19527:1000000,19529:1000000,19537:1000000,19543:1000000,19544:1000000,19545:1000000,19546:1000000,19547:1000000,19548:1000000,19549:1000000,19573:1000000,19575:1000000,19576:1000000,19577:1000000,19585:1000000,19586:1000000,19587:1000000,19590:1000000,19592:1000000,19599:1000000,18740:1000000,19608:1000000,19613:1000000,19618:1000000,19625:1000000,19629:1000000,19630:1000000,19632:1000000,19633:1000000,19635:1000000,19637:1000000,19639:1000000,19643:1000000,19646:1000000,19647:1000000,19650:1000000,19653:1000000,19654:1000000,19655:1000000,19656:1000000,19657:1000000,19659:1000000,19665:1000000,19667:1000000,19677:1000000,19682:1000000,19684:1000000,19694:1000000,19702:1000000,19706:1000000,19712:1000000,19715:1000000,19719:1000000,19721:1000000,19728:1000000,19729:1000000,19731:1000000,19733:1000000,19737:1000000,19738:1000000,19739:1000000,19750:1000000,19758:1000000,19761:1000000,19762:1000000,19771:1000000,19782:1000000,19784:1000000,19786:1000000,19789:1000000,19790:1000000,19795:1000000,19796:1000000,19797:1000000
+-	shop	Costume_Shop_Upper_2	-1,19799:1000000,19800:1000000,19807:1000000,19818:1000000,19824:1000000,19827:1000000,19828:1000000,19829:1000000,19831:1000000,19833:1000000,19835:1000000,19839:1000000,19842:1000000,19843:1000000,19844:1000000,19845:1000000,19847:1000000,19848:1000000,19851:1000000,19852:1000000,19858:1000000,19859:1000000,19860:1000000,19861:1000000,19862:1000000,19863:1000000,19865:1000000,19866:1000000,19874:1000000,19876:1000000,19878:1000000,19883:1000000,19884:1000000,19913:1000000,19931:1000000,19932:1000000,19934:1000000,19935:1000000,19936:1000000,19937:1000000,19939:1000000,19941:1000000,19955:1000000,19977:1000000,19980:1000000,19983:1000000,19984:1000000,20017:1000000,20036:1000000,20046:1000000,20049:1000000,20050:1000000,20057:1000000,20063:1000000,20064:1000000,20073:1000000,20074:1000000,20090:1000000,20092:1000000,20093:1000000,20094:1000000,20095:1000000,20096:1000000,20097:1000000,20114:1000000,20118:1000000,20119:1000000,20120:1000000,20121:1000000,20130:1000000,20133:1000000,20151:1000000,20157:1000000,20158:1000000,20159:1000000,20160:1000000,20161:1000000,20175:1000000,20181:1000000,20182:1000000,20184:1000000,20186:1000000,20197:1000000,20199:1000000,20200:1000000,20203:1000000,20205:1000000,20207:1000000,20208:1000000,20214:1000000
+-	shop	Costume_Shop_Upper_3	-1,20225:1000000,20226:1000000,20231:1000000,20232:1000000,20233:1000000,20238:1000000,20242:1000000,20248:1000000,20249:1000000,20250:1000000,20262:1000000,20266:1000000,20269:1000000,20271:1000000,20272:1000000,20273:1000000,20277:1000000,20283:1000000,20433:1000000,20447:1000000,20452:1000000,20458:1000000,20463:1000000,20464:1000000,20467:1000000,20489:1000000,20491:1000000,31027:1000000,31031:1000000,31040:1000000,31062:1000000,31123:1000000,31125:1000000,31137:1000000,31139:1000000,31147:1000000,31149:1000000,31151:1000000,31158:1000000,31176:1000000,31177:1000000,31180:1000000,31200:1000000,31204:1000000,31249:1000000,31252:1000000,31314:1000000,31318:1000000,31329:1000000,31332:1000000,31582:1000000,31382:1000000,31385:1000000,31396:1000000,31405:1000000,31406:1000000,31407:1000000,31433:1000000,31439:1000000,31440:1000000,31451:1000000,31456:1000000,20227:1000000,31474:1000000,31475:1000000,31481:1000000,31489:1000000,31509:1000000,31529:1000000,31546:1000000,31564:1000000,31565:1000000,31573:1000000,31598:1000000,31624:1000000,5909:1000000,5915:1000000,5980:1000000,5981:1000000,15825:1000000,15836:1000000,15838:1000000,15839:1000000,15841:1000000,15842:1000000
+-	shop	Costume_Shop_Upper_4	-1,15843:1000000,15844:1000000,15846:1000000,15847:1000000,15851:1000000,15853:1000000,15858:1000000,15875:1000000,15876:1000000,15881:1000000,15882:1000000,15888:1000000,15889:1000000,15890:1000000,15893:1000000,15894:1000000,15899:1000000,15904:1000000,15905:1000000,15925:1000000,18743:1000000,18921:1000000,19015:1000000,19288:1000000,19290:1000000,19292:1000000,19403:1000000,19464:1000000,19466:1000000,19472:1000000,19501:1000000,19508:1000000,19530:1000000,19532:1000000,19533:1000000,19535:1000000,19536:1000000,19538:1000000,19557:1000000,19558:1000000,19559:1000000,19560:1000000,19565:1000000,19568:1000000,19569:1000000,19570:1000000,19571:1000000,19572:1000000,19581:1000000,19582:1000000,19588:1000000,19589:1000000,19593:1000000,19594:1000000,19595:1000000,19596:1000000,19597:1000000,19601:1000000,19600:1000000,19607:1000000,19614:1000000,19616:1000000,19617:1000000,19619:1000000,19620:1000000,19622:1000000,19623:1000000,19627:1000000,19628:1000000,19640:1000000,19645:1000000,19648:1000000,19649:1000000,19652:1000000,19658:1000000,19660:1000000,19661:1000000,19662:1000000,19663:1000000,19664:1000000,19670:1000000,19666:1000000,19671:1000000,19673:1000000,19675:1000000,19676:1000000,19685:1000000,19678:1000000,19686:1000000
+-	shop	Costume_Shop_Upper_5	-1,19687:1000000,19688:1000000,19690:1000000,19691:1000000,19693:1000000,19695:1000000,19696:1000000,19697:1000000,19698:1000000,19699:1000000,19700:1000000,19701:1000000,19703:1000000,19704:1000000,19705:1000000,19707:1000000,19708:1000000,19709:1000000,19711:1000000,19717:1000000,19714:1000000,19716:1000000,19718:1000000,19720:1000000,19724:1000000,19723:1000000,19727:1000000,19741:1000000,19730:1000000,19740:1000000,19744:1000000,19745:1000000,19749:1000000,19753:1000000,19751:1000000,19757:1000000,19759:1000000,19763:1000000,19766:1000000,19767:1000000,19768:1000000,19772:1000000,19773:1000000,19774:1000000,19777:1000000,19778:1000000,19779:1000000,19780:1000000,19802:1000000,19803:1000000,19804:1000000,19808:1000000,19809:1000000,19811:1000000,19812:1000000,19813:1000000,19814:1000000,19816:1000000,19825:1000000,19820:1000000,19822:1000000,19832:1000000,19834:1000000,19836:1000000,19841:1000000,19854:1000000,19855:1000000,19856:1000000,19857:1000000,19867:1000000,19868:1000000,19869:1000000,19870:1000000,19873:1000000,19879:1000000,19880:1000000,19890:1000000,19891:1000000,19892:1000000,19893:1000000,19894:1000000,19895:1000000,19896:1000000,19897:1000000,19898:1000000,19899:1000000,19901:1000000,19903:1000000,19904:1000000
+-	shop	Costume_Shop_Upper_6	-1,19906:1000000,19907:1000000,19908:1000000,19909:1000000,19910:1000000,19911:1000000,19914:1000000,19915:1000000,19916:1000000,19917:1000000,19922:1000000,19923:1000000,19926:1000000,19927:1000000,19929:1000000,19930:1000000,19933:1000000,19942:1000000,19945:1000000,19946:1000000,19948:1000000,19949:1000000,19950:1000000,19953:1000000,19956:1000000,19957:1000000,19958:1000000,19959:1000000,19960:1000000,19961:1000000,19962:1000000,19963:1000000,19964:1000000,19965:1000000,19966:1000000,19967:1000000,19968:1000000,19969:1000000,19970:1000000,19971:1000000,19972:1000000,19973:1000000,19974:1000000,19975:1000000,19976:1000000,19978:1000000,19979:1000000,19982:1000000,19985:1000000,19986:1000000,19987:1000000,19988:1000000,19990:1000000,19991:1000000,19994:1000000,19997:1000000,19998:1000000,19999:1000000,20000:1000000,20002:1000000,20003:1000000,20005:1000000,20007:1000000,20008:1000000,20009:1000000,20011:1000000,20012:1000000,20013:1000000,20014:1000000,20016:1000000,20018:1000000,20019:1000000,20020:1000000,20021:1000000,20023:1000000,20024:1000000,20025:1000000,20026:1000000,20027:1000000,20028:1000000,20031:1000000,20032:1000000,20033:1000000,20037:1000000,20038:1000000,20040:1000000,20041:1000000,20042:1000000,20044:1000000
+-	shop	Costume_Shop_Upper_7	-1,20045:1000000,20051:1000000,20053:1000000,20055:1000000,20056:1000000,20060:1000000,20058:1000000,20062:1000000,20065:1000000,20066:1000000,20067:1000000,20068:1000000,20069:1000000,20070:1000000,20072:1000000,20075:1000000,20076:1000000,20078:1000000,20079:1000000,20080:1000000,20081:1000000,20082:1000000,20083:1000000,20084:1000000,20085:1000000,20086:1000000,20087:1000000,20088:1000000,20089:1000000,20098:1000000,20099:1000000,20100:1000000,20101:1000000,20103:1000000,20104:1000000,20105:1000000,20106:1000000,20109:1000000,20110:1000000,20111:1000000,20112:1000000,20113:1000000,20122:1000000,20117:1000000,20127:1000000,20128:1000000,20129:1000000,20134:1000000,20135:1000000,20137:1000000,20138:1000000,20139:1000000,20140:1000000,20148:1000000,20153:1000000,20155:1000000,20165:1000000,20164:1000000,20167:1000000,20170:1000000,20172:1000000,20173:1000000,20174:1000000,20177:1000000,20178:1000000,20179:1000000,20180:1000000,20185:1000000,20187:1000000,20188:1000000,20189:1000000,20190:1000000,20191:1000000,20194:1000000,20196:1000000,20198:1000000,20204:1000000,20212:1000000,20216:1000000,20217:1000000,20218:1000000,20219:1000000,20222:1000000,20224:1000000,20228:1000000,20229:1000000,20236:1000000,20237:1000000,20241:1000000
+-	shop	Costume_Shop_Upper_8	-1,20243:1000000,20245:1000000,20247:1000000,20251:1000000,20252:1000000,20253:1000000,20254:1000000,20256:1000000,20257:1000000,20258:1000000,20260:1000000,20261:1000000,20263:1000000,20265:1000000,20267:1000000,20268:1000000,20274:1000000,20275:1000000,20276:1000000,20278:1000000,20281:1000000,20282:1000000,20284:1000000,20287:1000000,20288:1000000,20290:1000000,20292:1000000,20293:1000000,20294:1000000,20296:1000000,20297:1000000,20301:1000000,20302:1000000,20303:1000000,20304:1000000,20306:1000000,20308:1000000,20316:1000000,20317:1000000,20320:1000000,20322:1000000,20324:1000000,20327:1000000,20329:1000000,20330:1000000,20331:1000000,20332:1000000,20333:1000000,20334:1000000,20338:1000000,20339:1000000,20346:1000000,20347:1000000,20348:1000000,20371:1000000,20372:1000000,20373:1000000,20374:1000000,20375:1000000,20377:1000000,20378:1000000,20380:1000000,20381:1000000,20382:1000000,20383:1000000,20384:1000000,20386:1000000,20387:1000000,20388:1000000,20394:1000000,20395:1000000,20396:1000000,20398:1000000,20401:1000000,20402:1000000,20403:1000000,20408:1000000,20409:1000000,20410:1000000,20411:1000000,20412:1000000,20413:1000000,20414:1000000,20415:1000000,20431:1000000,20432:1000000,20434:1000000,20435:1000000,20436:1000000
+-	shop	Costume_Shop_Upper_9	-1,20437:1000000,20442:1000000,20443:1000000,20444:1000000,20445:1000000,20446:1000000,20449:1000000,20450:1000000,20451:1000000,20454:1000000,20453:1000000,20455:1000000,20456:1000000,20460:1000000,20466:1000000,20469:1000000,20470:1000000,20471:1000000,20472:1000000,20473:1000000,20474:1000000,20475:1000000,20477:1000000,20478:1000000,20480:1000000,20482:1000000,20483:1000000,20484:1000000,20485:1000000,20495:1000000,20490:1000000,20496:1000000,20498:1000000,20499:1000000,20508:1000000,31028:1000000,31032:1000000,31034:1000000,31035:1000000,31036:1000000,31037:1000000,31038:1000000,31039:1000000,31041:1000000,31042:1000000,31043:1000000,31044:1000000,31046:1000000,31048:1000000,31049:1000000,31050:1000000,31051:1000000,31053:1000000,31054:1000000,31058:1000000,31059:1000000,31060:1000000,31061:1000000,31090:1000000,31091:1000000,31092:1000000,31094:1000000,31095:1000000,31097:1000000,31098:1000000,31099:1000000,31100:1000000,31101:1000000,31102:1000000,31103:1000000,31104:1000000,31105:1000000,31108:1000000,31109:1000000,31110:1000000,31111:1000000,31112:1000000,31113:1000000,31114:1000000,31115:1000000,31116:1000000,31119:1000000,31124:1000000,31126:1000000,31127:1000000,31130:1000000,31131:1000000,31132:1000000,31135:1000000
+-	shop	Costume_Shop_Upper_10	-1,31138:1000000,31140:1000000,31141:1000000,31143:1000000,31144:1000000,31145:1000000,31148:1000000,31150:1000000,31153:1000000,31154:1000000,31156:1000000,31157:1000000,31159:1000000,31160:1000000,31163:1000000,31165:1000000,31166:1000000,31169:1000000,31170:1000000,31171:1000000,31173:1000000,31174:1000000,31175:1000000,31179:1000000,31182:1000000,31183:1000000,31185:1000000,31188:1000000,31190:1000000,31191:1000000,31192:1000000,31193:1000000,31194:1000000,31195:1000000,31196:1000000,31197:1000000,31198:1000000,31201:1000000,31202:1000000,31238:1000000,31239:1000000,31240:1000000,31244:1000000,31245:1000000,31246:1000000,31247:1000000,31248:1000000,31253:1000000,31259:1000000,31263:1000000,31290:1000000,31291:1000000,31293:1000000,31294:1000000,31295:1000000,31297:1000000,31298:1000000,31303:1000000,31306:1000000,31307:1000000,31309:1000000,31312:1000000,31317:1000000,31320:1000000,31321:1000000,31322:1000000,31323:1000000,31324:1000000,31326:1000000,31328:1000000,31331:1000000,31357:1000000,31362:1000000,31363:1000000,31364:1000000,31365:1000000,31366:1000000,31367:1000000,31368:1000000,31369:1000000,31370:1000000,31371:1000000,31372:1000000,31373:1000000,31376:1000000,31378:1000000,31379:1000000,31387:1000000,31388:1000000
+-	shop	Costume_Shop_Upper_11	-1,31389:1000000,31390:1000000,31392:1000000,31394:1000000,31397:1000000,31400:1000000,31402:1000000,31408:1000000,31410:1000000,31411:1000000,31412:1000000,31413:1000000,31414:1000000,31417:1000000,31419:1000000,31420:1000000,31430:1000000,31431:1000000,31434:1000000,31435:1000000,31436:1000000,31441:1000000,31443:1000000,31444:1000000,31445:1000000,31447:1000000,31448:1000000,31457:1000000,31459:1000000,31464:1000000,31465:1000000,31466:1000000,31467:1000000,31468:1000000,31471:1000000,31476:1000000,31484:1000000,31485:1000000,31494:1000000,31495:1000000,31496:1000000,31499:1000000,31501:1000000,31502:1000000,31504:1000000,31506:1000000,31507:1000000,31508:1000000,31513:1000000,31516:1000000,31518:1000000,31519:1000000,31520:1000000,31521:1000000,31522:1000000,31523:1000000,31524:1000000,31525:1000000,31526:1000000,31528:1000000,31535:1000000,31530:1000000,31531:1000000,31536:1000000,31537:1000000,31539:1000000,31541:1000000,31543:1000000,31547:1000000,31555:1000000,31556:1000000,31560:1000000,31562:1000000,31571:1000000,31577:1000000,31576:1000000,31579:1000000,31581:1000000,31587:1000000,31588:1000000,31589:1000000,31591:1000000,31592:1000000,31595:1000000,31596:1000000,31597:1000000,31602:1000000,31603:1000000,31604:1000000
+-	shop	Costume_Shop_Upper_12	-1,31605:1000000,31606:1000000,31607:1000000,31610:1000000,31613:1000000,31622:1000000,31623:1000000,31627:1000000,31628:1000000,31631:1000000,31632:1000000,31633:1000000,31634:1000000,31661:1000000,31662:1000000,31663:1000000,31664:1000000,31665:1000000,31666:1000000,31667:1000000,31668:1000000,31674:1000000,31675:1000000,31680:1000000,31681:1000000,31683:1000000,31690:1000000,31696:1000000,31697:1000000,31702:1000000,31703:1000000,31704:1000000,31705:1000000,31707:1000000,31708:1000000,31709:1000000,31710:1000000,31711:1000000,31713:1000000,31714:1000000,31720:1000000,31721:1000000,31722:1000000,31723:1000000,31724:1000000,31725:1000000,31727:1000000,31728:1000000,31733:1000000,31736:1000000,31765:1000000,31766:1000000,31767:1000000,31769:1000000,31770:1000000,31771:1000000,31772:1000000,31773:1000000,31774:1000000,31775:1000000,31776:1000000,31777:1000000,31778:1000000,31779:1000000,31780:1000000,31781:1000000,31783:1000000,31784:1000000,31786:1000000,31788:1000000,31789:1000000,31790:1000000,31792:1000000,31794:1000000,31796:1000000,31799:1000000,31800:1000000,31801:1000000,31802:1000000,31804:1000000,31805:1000000,31806:1000000,31807:1000000,31808:1000000,31809:1000000,31810:1000000,31811:1000000,31812:1000000,31815:1000000
+-	shop	Costume_Shop_Upper_13	-1,31818:1000000,31820:1000000,31821:1000000,31822:1000000,31826:1000000,31829:1000000,31832:1000000,31836:1000000,31837:1000000,31838:1000000,31840:1000000,31841:1000000,31842:1000000,31845:1000000,31848:1000000,31849:1000000,31850:1000000,31866:1000000,31867:1000000,31868:1000000,31869:1000000,31870:1000000,31871:1000000,31872:1000000,31873:1000000,31884:1000000,31886:1000000,31888:1000000,31889:1000000,31890:1000000,31891:1000000,31892:1000000,31893:1000000,31894:1000000,31895:1000000,31896:1000000,31897:1000000,31898:1000000,31899:1000000,31900:1000000,31901:1000000,31903:1000000,31904:1000000,31906:1000000,31907:1000000,31908:1000000,31909:1000000,31912:1000000,31913:1000000,31914:1000000,31918:1000000,31919:1000000,31920:1000000,31925:1000000,31926:1000000,31928:1000000,31929:1000000,31935:1000000,31937:1000000,31939:1000000,31941:1000000,31943:1000000,31945:1000000,31950:1000000,31952:1000000,31955:1000000,31956:1000000,31974:1000000,31976:1000000,31977:1000000,31978:1000000,31979:1000000,31980:1000000,400020:1000000,400046:1000000,400055:1000000,400073:1000000,400074:1000000,400080:1000000,400081:1000000,400091:1000000,400092:1000000,400093:1000000,400115:1000000,400124:1000000,400126:1000000,400128:1000000,400129:1000000
+-	shop	Costume_Shop_Upper_14	-1,400131:1000000,400132:1000000,400133:1000000,400136:1000000,400143:1000000,400144:1000000,400147:1000000,400157:1000000,400158:1000000,400159:1000000,400160:1000000,400161:1000000,400162:1000000,400163:1000000,400165:1000000,400166:1000000,400167:1000000,400168:1000000,400169:1000000,400170:1000000,400172:1000000,400174:1000000,400175:1000000,400176:1000000,400182:1000000,400183:1000000,400184:1000000,400185:1000000,400186:1000000,400188:1000000,400193:1000000,400195:1000000,400196:1000000,400197:1000000,400204:1000000,400205:1000000,400206:1000000,400207:1000000,400208:1000000,400209:1000000,400210:1000000,400211:1000000,400212:1000000,400214:1000000,400221:1000000,400223:1000000,400224:1000000,400225:1000000,400232:1000000,400250:1000000,400251:1000000,400252:1000000,400253:1000000,400256:1000000,400259:1000000,400260:1000000,400269:1000000,400270:1000000,400271:1000000,400272:1000000,400277:1000000,400278:1000000,400280:1000000,400289:1000000,400290:1000000,400292:1000000,400305:1000000,400309:1000000,400310:1000000,400311:1000000,400312:1000000,400313:1000000,400314:1000000,400315:1000000,400319:1000000,400320:1000000,400321:1000000,400325:1000000,400326:1000000,400341:1000000,400342:1000000,400343:1000000,400347:1000000,400348:1000000,400349:1000000,400350:1000000,400351:1000000,400354:1000000,400355:1000000
+-	shop	Costume_Shop_Upper_15	-1,400356:1000000,400357:1000000,400358:1000000,400363:1000000,400365:1000000,400366:1000000,400367:1000000,400370:1000000,400373:1000000,400397:1000000,400398:1000000,400402:1000000,400404:1000000,400405:1000000,400406:1000000,400407:1000000,400414:1000000,400415:1000000,400422:1000000,400424:1000000,400426:1000000,400428:1000000,400429:1000000,400430:1000000,400431:1000000,400432:1000000,400434:1000000,400435:1000000,400436:1000000,400439:1000000,400444:1000000,400446:1000000,400448:1000000,400449:1000000,400450:1000000,400451:1000000,400452:1000000,400458:1000000,400459:1000000,400460:1000000,400461:1000000,400462:1000000,400466:1000000,400471:1000000,400475:1000000,400480:1000000,400484:1000000,400485:1000000,400495:1000000,400496:1000000,400497:1000000,400502:1000000,400503:1000000,400504:1000000,400509:1000000,400510:1000000,400516:1000000,400517:1000000,400518:1000000,400519:1000000,400520:1000000,400557:1000000,400558:1000000,400565:1000000,400567:1000000,400585:1000000,400588:1000000,400594:1000000,400595:1000000,400596:1000000,400599:1000000,400600:1000000,400604:1000000,400605:1000000,400606:1000000,400607:1000000,400633:1000000,400634:1000000,400635:1000000,400656:1000000,400657:1000000,400664:1000000,400682:1000000,400683:1000000,400684:1000000,400692:1000000,400693:1000000,400703:1000000
+-	shop	Costume_Shop_Upper_16	-1,420593:1000000,420594:1000000,400704:1000000,400708:1000000,400709:1000000,400712:1000000,400716:1000000,400717:1000000,400725:1000000,400728:1000000,400729:1000000,400730:1000000,400739:1000000,400741:1000000,400743:1000000,400744:1000000,400745:1000000,400746:1000000,400747:1000000,400748:1000000,400749:1000000,400751:1000000,400752:1000000,400754:1000000,400755:1000000,400760:1000000,410255:1000000,410293:1000000,420015:1000000,440008:1000000,480596:1000000,400914:1000000,401213:1000000,401362:1000000,401314:1000000,401315:1000000,401316:1000000,401303:1000000,401013:1000000,400963:1000000,430010:1000000,440018:1000000,440017:1000000,400930:1000000,400993:1000000,400786:1000000,430025:1000000,430026:1000000,430027:1000000,430028:1000000,430029:1000000,430030:1000000
+
+-	shop	Costume_Shop_Middle_1	-1,18742:1000000,19291:1000000,19509:1000000,19510:1000000,19511:1000000,19512:1000000,19550:1000000,19551:1000000,19603:1000000,19621:1000000,19624:1000000,19734:1000000,19735:1000000,19752:1000000,19755:1000000,19781:1000000,19826:1000000,19830:1000000,19846:1000000,19871:1000000,19885:1000000,19886:1000000,19887:1000000,19888:1000000,19889:1000000,19954:1000000,19989:1000000,20145:1000000,20146:1000000,20147:1000000,20215:1000000,20221:1000000,20255:1000000,20295:1000000,20298:1000000,20318:1000000,20319:1000000,20325:1000000,20399:1000000,20404:1000000,20430:1000000,31047:1000000,31167:1000000,31168:1000000,31183:1000000,31186:1000000,31299:1000000,31302:1000000,31308:1000000,31398:1000000,31437:1000000,31452:1000000,31463:1000000,31472:1000000,31483:1000000,31488:1000000,31512:1000000,31567:1000000,31568:1000000,31574:1000000,31600:1000000,31614:1000000,31673:1000000,31688:1000000,31699:1000000,5911:1000000,5912:1000000,5913:1000000,15840:1000000,15877:1000000,15953:1000000,19289:1000000,18744:1000000,19158:1000000,19293:1000000,19504:1000000,19542:1000000,19583:1000000,19609:1000000,19611:1000000,19644:1000000,19669:1000000,19679:1000000,19722:1000000,19742:1000000,19765:1000000,19769:1000000,19776:1000000,19787:1000000,19788:1000000
+-	shop	Costume_Shop_Middle_2	-1,19810:1000000,19853:1000000,19877:1000000,19900:1000000,19912:1000000,19925:1000000,19995:1000000,20039:1000000,20047:1000000,20077:1000000,20108:1000000,20115:1000000,20116:1000000,20123:1000000,20124:1000000,20125:1000000,20131:1000000,20136:1000000,20141:1000000,20142:1000000,20144:1000000,20149:1000000,20154:1000000,20209:1000000,20213:1000000,20246:1000000,20270:1000000,20286:1000000,20289:1000000,20311:1000000,20312:1000000,20314:1000000,20321:1000000,20335:1000000,20345:1000000,20376:1000000,20379:1000000,20389:1000000,20406:1000000,20439:1000000,20459:1000000,20461:1000000,20465:1000000,20479:1000000,20486:1000000,20488:1000000,20493:1000000,31056:1000000,31089:1000000,31096:1000000,31106:1000000,31107:1000000,31120:1000000,31122:1000000,31133:1000000,31146:1000000,31155:1000000,31184:1000000,31187:1000000,31203:1000000,31234:1000000,31235:1000000,31236:1000000,31243:1000000,31250:1000000,31258:1000000,31260:1000000,31262:1000000,31265:1000000,31266:1000000,31267:1000000,31268:1000000,31269:1000000,31270:1000000,31271:1000000,31272:1000000,31273:1000000,31274:1000000,31275:1000000,31276:1000000,31277:1000000,31278:1000000,31279:1000000,31280:1000000,31281:1000000,31282:1000000,31283:1000000,31284:1000000,31285:1000000,31286:1000000
+-	shop	Costume_Shop_Middle_3	-1,31287:1000000,31288:1000000,31301:1000000,31310:1000000,31327:1000000,31333:1000000,31334:1000000,31335:1000000,31336:1000000,31337:1000000,31338:1000000,31339:1000000,31340:1000000,31341:1000000,31342:1000000,31343:1000000,31344:1000000,31345:1000000,31346:1000000,31347:1000000,31348:1000000,31349:1000000,31350:1000000,31351:1000000,31352:1000000,31353:1000000,31354:1000000,31355:1000000,31356:1000000,31359:1000000,31361:1000000,31375:1000000,31380:1000000,31384:1000000,31391:1000000,31399:1000000,31403:1000000,31416:1000000,31442:1000000,31449:1000000,31461:1000000,31462:1000000,31486:1000000,31480:1000000,31487:1000000,31491:1000000,31497:1000000,31514:1000000,31515:1000000,31517:1000000,31527:1000000,31532:1000000,31534:1000000,31538:1000000,31540:1000000,31542:1000000,31550:1000000,31552:1000000,31553:1000000,31554:1000000,31561:1000000,31563:1000000,31570:1000000,31580:1000000,31601:1000000,31609:1000000,31615:1000000,31617:1000000,31618:1000000,31619:1000000,31620:1000000,31669:1000000,31682:1000000,31686:1000000,31687:1000000,31692:1000000,31706:1000000,31715:1000000,31716:1000000,31718:1000000,31734:1000000,31738:1000000,31739:1000000,31740:1000000,31741:1000000
+-	shop	Costume_Shop_Middle_4	-1,31742:1000000,31743:1000000,31744:1000000,31745:1000000,31746:1000000,31747:1000000,31748:1000000,31749:1000000,31750:1000000,31751:1000000,31752:1000000,31753:1000000,31754:1000000,31755:1000000,31756:1000000,31757:1000000,31758:1000000,31759:1000000,31760:1000000,31761:1000000,31763:1000000,31764:1000000,31785:1000000,31787:1000000,31795:1000000,31798:1000000,31813:1000000,31814:1000000,31823:1000000,31824:1000000,31828:1000000,31830:1000000,31839:1000000,31843:1000000,31847:1000000,31851:1000000,31853:1000000,31854:1000000,31902:1000000,31911:1000000,31923:1000000,31924:1000000,31930:1000000,31931:1000000,31934:1000000,31940:1000000,31942:1000000,31946:1000000,31947:1000000,31948:1000000,31949:1000000,31953:1000000,31954:1000000,31973:1000000,400104:1000000,400149:1000000,400173:1000000,400403:1000000,400491:1000000,400756:1000000,410005:1000000,410006:1000000,410011:1000000,410021:1000000,410022:1000000,410029:1000000,410030:1000000,410031:1000000,410032:1000000,410033:1000000,410034:1000000,410035:1000000,410036:1000000,410037:1000000,410038:1000000,410039:1000000,410040:1000000,410041:1000000,410042:1000000,410043:1000000,410044:1000000,410045:1000000,410046:1000000,410047:1000000,410048:1000000,410049:1000000,410050:1000000,410051:1000000,410053:1000000
+-	shop	Costume_Shop_Middle_5	-1,410054:1000000,410055:1000000,410056:1000000,410059:1000000,410060:1000000,410061:1000000,410062:1000000,410063:1000000,410068:1000000,410069:1000000,410072:1000000,410073:1000000,410074:1000000,410075:1000000,410076:1000000,410077:1000000,410078:1000000,410081:1000000,410082:1000000,410083:1000000,410086:1000000,410087:1000000,410095:1000000,410098:1000000,410099:1000000,410103:1000000,410104:1000000,410105:1000000,410107:1000000,410108:1000000,410111:1000000,410112:1000000,410113:1000000,410114:1000000,410115:1000000,410116:1000000,410117:1000000,410118:1000000,410121:1000000,410122:1000000,410123:1000000,410126:1000000,410127:1000000,410128:1000000,410131:1000000,410132:1000000,410133:1000000,410138:1000000,410143:1000000,410144:1000000,410145:1000000,410146:1000000,410147:1000000,410148:1000000,410149:1000000,410154:1000000,410155:1000000,410156:1000000,410157:1000000,410160:1000000,410167:1000000,410168:1000000,410169:1000000,410170:1000000,410171:1000000,410178:1000000,410179:1000000,410182:1000000,410187:1000000,410188:1000000,410189:1000000,410190:1000000,410191:1000000,410192:1000000,410193:1000000,410194:1000000,410195:1000000,410196:1000000,410198:1000000,410199:1000000,410200:1000000,410201:1000000,410202:1000000,410205:1000000,410206:1000000,410212:1000000,410214:1000000,410217:1000000,410218:1000000:1000000
+-	shop	Costume_Shop_Middle_6	-1,410219:1000000,410220:1000000,410221:1000000,410222:1000000,410223:1000000,410224:1000000,410226:1000000,410228:1000000,410229:1000000,410230:1000000,410231:1000000,410234:1000000,410236:1000000,410238:1000000,410239:1000000,410240:1000000,410241:1000000,410242:1000000,410245:1000000,410248:1000000,410251:1000000,410252:1000000,410253:1000000,410257:1000000,410258:1000000,410261:1000000,410262:1000000,410263:1000000,410264:1000000,410266:1000000,410267:1000000,410268:1000000,410276:1000000,410277:1000000,410278:1000000,410281:1000000,410282:1000000,410283:1000000,410286:1000000,410288:1000000,410289:1000000,410290:1000000,410292:1000000,410295:1000000,410296:1000000,410297:1000000,410300:1000000,410301:1000000,410308:1000000,410309:1000000,410310:1000000,410311:1000000,410312:1000000,410315:1000000,410316:1000000,410317:1000000,410318:1000000,410319:1000000,410324:1000000,410325:1000000,410326:1000000,410328:1000000,410338:1000000,410343:1000000,410350:1000000,410351:1000000,410352:1000000,410353:1000000,410357:1000000,410358:1000000,410359:1000000,410360:1000000,410361:1000000,410363:1000000,410364:1000000,410367:1000000,410370:1000000,410371:1000000,410384:1000000,410385:1000000,410387:1000000,420016:1000000,420242:1000000,420293:1000000,420294:1000000
+-	shop	Costume_Shop_Middle_7	-1,410491:1000000,410474:1000000,420295:1000000,420296:1000000,420297:1000000,420298:1000000,420299:1000000,420300:1000000,420432:1000000,430001:1000000,480200:1000000,400913:1000000,410629:1000000,410608:1000000,410609:1000000,430010:1000000,440018:1000000,440017:1000000,410471:1000000,410439:1000000,430025:1000000,430026:1000000,430027:1000000,430028:1000000,430029:1000000,430030:1000000,410508:1000000,480494:1000000
+
+-	shop	Costume_Shop_Lower_1	-1,19604:1000000,19514:1000000,19528:1000000,19552:1000000,19553:1000000,19566:1000000,19513:1000000,19606:1000000,19634:1000000,19636:1000000,19672:1000000,19783:1000000,19785:1000000,19798:1000000,19902:1000000,20034:1000000,20054:1000000,20071:1000000,20091:1000000,20132:1000000,20169:1000000,20202:1000000,20223:1000000,20239:1000000,20240:1000000,20305:1000000,20340:1000000,20342:1000000,20357:1000000,20358:1000000,20359:1000000,20360:1000000,20361:1000000,20362:1000000,20363:1000000,20364:1000000,20365:1000000,20366:1000000,20367:1000000,20368:1000000,20369:1000000,20370:1000000,20405:1000000,20407:1000000,20429:1000000,20440:1000000,20448:1000000,20462:1000000,20497:1000000,31029:1000000,31045:1000000,31057:1000000,31063:1000000,31064:1000000,31065:1000000,31066:1000000,31067:1000000,31068:1000000,31069:1000000,31070:1000000,31079:1000000,31080:1000000,31081:1000000,31082:1000000,31083:1000000,31084:1000000,31085:1000000,31086:1000000,31178:1000000,31189:1000000,31210:1000000,31211:1000000,31212:1000000,31213:1000000,31214:1000000,31215:1000000,31216:1000000,31217:1000000,31226:1000000,31227:1000000,31228:1000000,31229:1000000,31230:1000000,31231:1000000,31232:1000000,31233:1000000,31251:1000000,31296:1000000,31300:1000000,31315:1000000
+-	shop	Costume_Shop_Lower_2	-1,31330:1000000,31381:1000000,31383:1000000,31393:1000000,31395:1000000,31404:1000000,31432:1000000,31438:1000000,31450:1000000,31453:1000000,31460:1000000,31473:1000000,31490:1000000,31492:1000000,31493:1000000,31498:1000000,31533:1000000,31572:1000000,31586:1000000,31611:1000000,31616:1000000,31625:1000000,31698:1000000,5914:1000000,5977:1000000,5979:1000000,15954:1000000,19287:1000000,19459:1000000,19505:1000000,19541:1000000,19584:1000000,19605:1000000,19651:1000000,19683:1000000,19692:1000000,19713:1000000,19726:1000000,19764:1000000,19770:1000000,19805:1000000,19817:1000000,19940:1000000,19947:1000000,19952:1000000,19981:1000000,19992:1000000,19993:1000000,20015:1000000,20022:1000000,20029:1000000,20030:1000000,20035:1000000,20043:1000000,20061:1000000,20107:1000000,20143:1000000,20150:1000000,20156:1000000,20192:1000000,20193:1000000,20201:1000000,20235:1000000,20259:1000000,20264:1000000,20279:1000000,20280:1000000,20285:1000000,20307:1000000,20310:1000000,20313:1000000,20315:1000000,20323:1000000,20326:1000000,20328:1000000,20336:1000000,20341:1000000,20344:1000000,20349:1000000,20350:1000000,20351:1000000,20352:1000000,20353:1000000,20354:1000000,20355:1000000,20356:1000000,20400:1000000,20416:1000000,20417:1000000,20418:1000000
+-	shop	Costume_Shop_Lower_3	-1,20419:1000000,20420:1000000,20421:1000000,20422:1000000,20423:1000000,20424:1000000,20425:1000000,20426:1000000,20427:1000000,20428:1000000,20438:1000000,20441:1000000,20457:1000000,20476:1000000,20487:1000000,20492:1000000,31055:1000000,20798:1000000,31093:1000000,31121:1000000,31134:1000000,31142:1000000,31152:1000000,31071:1000000,31072:1000000,31073:1000000,31074:1000000,31075:1000000,31076:1000000,31077:1000000,31078:1000000,31087:1000000,31162:1000000,31164:1000000,31181:1000000,31199:1000000,31208:1000000,31209:1000000,31218:1000000,31219:1000000,31220:1000000,31221:1000000,31222:1000000,31223:1000000,31224:1000000,31225:1000000,31237:1000000,31241:1000000,31257:1000000,31261:1000000,31264:1000000,31289:1000000,31292:1000000,31304:1000000,31305:1000000,31316:1000000,31319:1000000,31360:1000000,31374:1000000,31377:1000000,31386:1000000,31418:1000000,31421:1000000,31422:1000000,31423:1000000,31424:1000000,31425:1000000,31426:1000000,31427:1000000,31428:1000000,31429:1000000,31446:1000000,31454:1000000,31458:1000000,31469:1000000,31470:1000000,31474:1000000,31477:1000000,31478:1000000,31479:1000000,31482:1000000,31500:1000000,31503:1000000,31510:1000000,31511:1000000
+-	shop	Costume_Shop_Lower_4	-1,31544:1000000,31545:1000000,31548:1000000,31549:1000000,31551:1000000,31559:1000000,31566:1000000,31567:1000000,31569:1000000,31575:1000000,31583:1000000,31584:1000000,31585:1000000,31590:1000000,31593:1000000,31594:1000000,31599:1000000,31626:1000000,31630:1000000,31635:1000000,31636:1000000,31637:1000000,31638:1000000,31639:1000000,31640:1000000,31641:1000000,31642:1000000,31643:1000000,31644:1000000,31645:1000000,31646:1000000,31647:1000000,31648:1000000,31649:1000000,31650:1000000,31651:1000000,31652:1000000,31653:1000000,31654:1000000,31655:1000000,31656:1000000,31657:1000000,31658:1000000,31659:1000000,31660:1000000,31670:1000000,31671:1000000,31672:1000000,31676:1000000,31677:1000000,31678:1000000,31679:1000000,31684:1000000,31685:1000000,31689:1000000,31691:1000000,31693:1000000,31694:1000000,31695:1000000,31700:1000000,31701:1000000,31712:1000000,31717:1000000,31719:1000000,31726:1000000,31729:1000000,31730:1000000,31731:1000000,31732:1000000,31735:1000000,31762:1000000,31768:1000000,31791:1000000,31793:1000000,31797:1000000,31803:1000000,31816:1000000,31817:1000000,31819:1000000,31825:1000000,31827:1000000,31831:1000000,31833:1000000,31834:1000000,31835:1000000,31844:1000000,31846:1000000,31852:1000000,31855:1000000
+-	shop	Costume_Shop_Lower_5	-1,31856:1000000,31857:1000000,31858:1000000,31859:1000000,31860:1000000,31861:1000000,31862:1000000,31863:1000000,31864:1000000,31865:1000000,31874:1000000,31875:1000000,31876:1000000,31877:1000000,31878:1000000,31879:1000000,31880:1000000,31881:1000000,31882:1000000,31883:1000000,31885:1000000,31887:1000000,31905:1000000,31910:1000000,31915:1000000,31916:1000000,31921:1000000,31922:1000000,31927:1000000,31932:1000000,31933:1000000,31936:1000000,31938:1000000,31944:1000000,31951:1000000,31957:1000000,31958:1000000,31959:1000000,31960:1000000,31961:1000000,31962:1000000,31963:1000000,31964:1000000,31965:1000000,31966:1000000,31967:1000000,31968:1000000,31969:1000000,31970:1000000,31971:1000000,31972:1000000,31975:1000000,400056:1000000,400057:1000000,400076:1000000,400100:1000000,400148:1000000,400258:1000000,400327:1000000,400423:1000000,400425:1000000,400427:1000000,400655:1000000,400757:1000000,400767:1000000,410265:1000000,410279:1000000,410320:1000000,420010:1000000,420011:1000000,420014:1000000,420023:1000000,420024:1000000,420025:1000000,420026:1000000,420027:1000000,420029:1000000,420033:1000000,420034:1000000,420035:1000000,420036:1000000,420037:1000000,420038:1000000,420039:1000000,420040:1000000,420041:1000000,420042:1000000,420043:1000000,420044:1000000
+-	shop	Costume_Shop_Lower_6	-1,420046:1000000,420047:1000000,420048:1000000,420050:1000000,420051:1000000,420052:1000000,420053:1000000,420054:1000000,420056:1000000,420057:1000000,420058:1000000,420059:1000000,420060:1000000,420061:1000000,420062:1000000,420063:1000000,420067:1000000,420069:1000000,420070:1000000,420071:1000000,420072:1000000,420073:1000000,420075:1000000,420077:1000000,420078:1000000,420079:1000000,420081:1000000,420082:1000000,420083:1000000,420084:1000000,420085:1000000,420086:1000000,420088:1000000,420091:1000000,420092:1000000,420094:1000000,420095:1000000,420096:1000000,420097:1000000,420098:1000000,420099:1000000,420100:1000000,420101:1000000,420102:1000000,420103:1000000,420104:1000000,420107:1000000,420108:1000000,420109:1000000,420111:1000000,420113:1000000,420114:1000000,420115:1000000,420116:1000000,420117:1000000,420118:1000000,420119:1000000,420120:1000000,420121:1000000,420122:1000000,420123:1000000,420124:1000000,420125:1000000,420126:1000000,420127:1000000,420128:1000000,420132:1000000,420133:1000000,420140:1000000,420150:1000000,420151:1000000,420152:1000000,420156:1000000,420159:1000000,420161:1000000,420162:1000000,420163:1000000,420165:1000000,420168:1000000,420169:1000000,420170:1000000,420171:1000000,420172:1000000,420177:1000000,420181:1000000,420185:1000000,420190:1000000,420191:1000000,420192:1000000
+-	shop	Costume_Shop_Lower_7	-1,420193:1000000,420195:1000000,420196:1000000,420197:1000000,420204:1000000,420205:1000000,420206:1000000,420207:1000000,420208:1000000,420209:1000000,420211:1000000,420212:1000000,420214:1000000,420218:1000000,420219:1000000,420221:1000000,420222:1000000,420224:1000000,420232:1000000,420233:1000000,420237:1000000,420240:1000000,420241:1000000,420244:1000000,420254:1000000,420255:1000000,420264:1000000,420271:1000000,420273:1000000,420274:1000000,420275:1000000,420276:1000000,420277:1000000,420278:1000000,420279:1000000,420280:1000000,420281:1000000,420282:1000000,420283:1000000,420284:1000000,420285:1000000,420286:1000000,420287:1000000,420288:1000000,420289:1000000,420290:1000000,420291:1000000,420292:1000000,420303:1000000,420304:1000000,420305:1000000,420307:1000000,420317:1000000,420319:1000000,420320:1000000,420321:1000000,420325:1000000,420333:1000000,420335:1000000,420336:1000000,420338:1000000,420340:1000000,420341:1000000,420344:1000000,420345:1000000,420346:1000000,420347:1000000,420349:1000000,420350:1000000,420353:1000000,420354:1000000,420359:1000000,420360:1000000,420365:1000000,420366:1000000,420367:1000000,420376:1000000,420377:1000000,420382:1000000,420383:1000000,420385:1000000,420393:1000000,420394:1000000,420395:1000000,420396:1000000,420397:1000000,420398:1000000,420399:1000000,420400:1000000
+-	shop	Costume_Shop_Lower_8	-1,420532:1000000,420595:1000000,420618:1000000,420576:1000000,410280:1000000,420401:1000000,420402:1000000,420403:1000000,420404:1000000,420405:1000000,420406:1000000,420407:1000000,420408:1000000,420409:1000000,420410:1000000,420411:1000000,420412:1000000,420413:1000000,420414:1000000,420415:1000000,420416:1000000,420417:1000000,420418:1000000,420419:1000000,420420:1000000,420421:1000000,420423:1000000,420424:1000000,420426:1000000,420429:1000000,420430:1000000,420440:1000000,420451:1000000,410440:1000000,19513:1000000,420855:1000000,420826:1000000,420775:1000000,420776:1000000,420774:1000000,420791:1000000,420875:1000000,420553:1000000,420554:1000000,440018:1000000,440017:1000000,420570:1000000,420571:1000000,420545:1000000,420546:1000000,420524:1000000,420525:1000000,420514:1000000,420515:1000000,420499:1000000,420500:1000000,420729:1000000,420730:1000000,420760:1000000,420508:1000000
+
+-	shop	Costume_Shop_Garment_1	-1,20502:1000000,20504:1000000,20505:1000000,20506:1000000,20507:1000000,20509:1000000,20510:1000000,20511:1000000,20727:1000000,20737:1000000,20746:1000000,20761:1000000,20762:1000000,20763:1000000,20764:1000000,20765:1000000,15926:1000000,20500:1000000,20501:1000000,20512:1000000,20503:1000000,20513:1000000,20514:1000000,20515:1000000,20516:1000000,20517:1000000,20518:1000000,20519:1000000,20520:1000000,20521:1000000,20522:1000000,20523:1000000,20524:1000000,20525:1000000,20526:1000000,20527:1000000,20528:1000000,20529:1000000,20530:1000000,20531:1000000,20532:1000000,20533:1000000,20534:1000000,20535:1000000,20536:1000000,20537:1000000,20538:1000000,20540:1000000,20541:1000000,20543:1000000,20544:1000000,20545:1000000,20546:1000000,20547:1000000,20548:1000000,20549:1000000,20550:1000000,20551:1000000,20552:1000000,20553:1000000,20554:1000000,20555:1000000,20556:1000000,20557:1000000,20558:1000000,20559:1000000,20560:1000000,20561:1000000,20562:1000000,20563:1000000,20564:1000000,20565:1000000,20566:1000000,20567:1000000,20568:1000000,20569:1000000,20570:1000000,20571:1000000,20572:1000000,20573:1000000,20574:1000000,20575:1000000,20576:1000000,20577:1000000,20578:1000000,20579:1000000,20580:1000000,20581:1000000
+-	shop	Costume_Shop_Garment_2	-1,20582:1000000,20583:1000000,20584:1000000,20585:1000000,20586:1000000,20587:1000000,20588:1000000,20589:1000000,20590:1000000,20591:1000000,20592:1000000,20593:1000000,20594:1000000,20595:1000000,20596:1000000,20597:1000000,20598:1000000,20599:1000000,20601:1000000,20602:1000000,20603:1000000,20604:1000000,20605:1000000,20606:1000000,20607:1000000,20608:1000000,20609:1000000,20610:1000000,20611:1000000,20612:1000000,20613:1000000,20614:1000000,20615:1000000,20616:1000000,20617:1000000,20618:1000000,20619:1000000,20620:1000000,20621:1000000,20622:1000000,20623:1000000,20624:1000000,20625:1000000,20626:1000000,20627:1000000,20628:1000000,20629:1000000,20985:1000000,20987:1000000,20988:1000000,20989:1000000,20990:1000000,20992:1000000,31737:1000000,31917:1000000,400171:1000000,410287:1000000,420230:1000000,420234:1000000,420272:1000000,420306:1000000,420352:1000000,420384:1000000,420427:1000000,480052:1000000,480055:1000000,480056:1000000,480058:1000000,480069:1000000,480071:1000000,480082:1000000,480086:1000000,480092:1000000,480093:1000000,480095:1000000,480096:1000000,480097:1000000,480107:1000000,480108:1000000,480110:1000000,480111:1000000,480117:1000000,480118:1000000,480119:1000000,480121:1000000,480122:1000000,480123:1000000,480126:1000000,480127:1000000
+-	shop	Costume_Shop_Garment_3	-1,480129:1000000,480130:1000000,480131:1000000,480137:1000000,480152:1000000,480158:1000000,480167:1000000,480168:1000000,480169:1000000,480176:1000000,480177:1000000,480181:1000000,480187:1000000,480189:1000000,480199:1000000,480201:1000000,480202:1000000,480203:1000000,480204:1000000,480205:1000000,480207:1000000,480221:1000000,480222:1000000,480223:1000000,480235:1000000,480236:1000000,480237:1000000,480239:1000000,480243:1000000,480244:1000000,480246:1000000,480247:1000000,480252:1000000,480258:1000000,480279:1000000,480280:1000000,480286:1000000,480288:1000000,480289:1000000,480290:1000000,480295:1000000,480296:1000000,480297:1000000,480298:1000000,480310:1000000,480311:1000000,480315:1000000,480316:1000000,480318:1000000,480320:1000000,480321:1000000,480329:1000000,480330:1000000,480335:1000000,480336:1000000,480337:1000000,480344:1000000,480360:1000000,480361:1000000,480362:1000000,480363:1000000,480364:1000000,480368:1000000,480376:1000000,480393:1000000,480405:1000000,480406:1000000,480407:1000000,480408:1000000,480411:1000000,480419:1000000,480420:1000000,480421:1000000,480422:1000000,480423:1000000,480429:1000000,480430:1000000,480431:1000000,480432:1000000
+-	shop	Costume_Shop_Garment_4	-1,480488:1000000,3000350:1000000,3000351:1000000,3000352:1000000,3000353:1000000,3000354:1000000,3000355:1000000,3000356:1000000,3000357:1000000,3000358:1000000,3000359:1000000,3000360:1000000,3000361:1000000,3000362:1000000,3000363:1000000,3000364:1000000,3000365:1000000,480611:1000000,480566:1000000,480664:1000000,480658:1000000,480659:1000000,480632:1000000,480433:1000000,480436:1000000,480437:1000000,480438:1000000,480444:1000000,480445:1000000,480450:1000000,480456:1000000,480457:1000000,480458:1000000,480459:1000000,480460:1000000,480461:1000000,480462:1000000,480470:1000000,480472:1000000,480473:1000000,480476:1000000,480477:1000000,480478:1000000,480486:1000000,480487:1000000,480492:1000000,480493:1000000,480501:1000000,480503:1000000,480505:1000000,480506:1000000,480507:1000000,480508:1000000,480515:1000000,480517:1000000,480521:1000000,480523:1000000,480541:1000000,480565:1000000,480595:1000000,480810:1000000,480772:1000000,480780:1000000,480773:1000000,480747:1000000,480864:1000000,20630:1000000,480608:1000000,480665:1000000,480666:1000000,480629:1000000,480630:1000000,480631:1000000,480609:1000000,480603:1000000,480484:1000000,480591:1000000
+
+prontera,144,172,5	duplicate(คอสตูม#1@exse0)	คอสตูม#1@exse1	10465
+//==========================================================================================================
+//เรียกร้านกิจกรรม
+//==========================================================================================================
+1@exse,30,58,5	script	ร้านกิจกรรม	22379,{
+//1@exse,30,58,5	script	ร้านกิจกรรม	20701,{
+	mes "[ร้านกิจกรรม]";
+	mes "แล้วเจ้าอยากได้สิ่งใดละ";
+	next;
+	switch(select("Corridor of Phantoms:Endless Tower:Nightmare Boss:Frenzy Challenge")) {
+	//switch(select("Corridor of Phantoms:Endless Tower:Nightmare Boss:Frenzy Challenge:Etel Dust")) {
+		case 1:
+			close2;
+			callshop "barter_cop";
+			break;
+		case 2: 
+			switch(select("Endless Tower:Shodow Elite:Shodow Legend")) {
+				case 1:
+					close2;
+					callshop "barter_shadow_0";
+					break;
+				case 2:
+					switch(select("Shodow Elite 1:Shodow Elite 2:Shodow Elite 3")) {
+						case 1:
+							close2;
+							callshop "barter_shadow_1";
+							break;
+						case 2:
+							close2;
+							callshop "barter_shadow_2";
+							break;
+						case 3:
+							close2;
+							callshop "barter_shadow_3";
+							break;
+					}
+					break;
+				case 3:
+					close2;
+					callshop "barter_shadow_5";
+					break;
+			}
+			break;
+		case 3:
+			close2;
+			callshop "barter_nightmare_boss";
+			break;
+		case 4: 
+			switch(select("Frenzy Challenge Shop:Frenzy Challenge Collection")) {
+				case 1:
+					close2;
+					callshop "Frenzy_Shop";
+					break;
+				case 2:
+					close2;
+					callshop "Frenzy_Collection";
+					break;
+			}	
+			break;
+		case 5:
+			close2;
+			callshop "Shop_Etel_Dust";
+			break;
+	}
+	end;
+//OnInit:
+//    delwaitingroom; 
+//    waitingroom "ร้านกิจกรรม",0;
+}
+
+jro_kuma,182,100,5	duplicate(ร้านกิจกรรม)	ร้านกิจกรรม#prtmk1	22379

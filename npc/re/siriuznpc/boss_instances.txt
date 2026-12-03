@@ -1,0 +1,113 @@
+// --------------------------------------------------
+//	วาป Boss instances
+// --------------------------------------------------
+guild_vs3,63,35,3	script	Summoner	22171,{
+
+    mes "สวัสดีท่านผู้กล้า";
+    mes "ท่านต้องการให้ข้าอัญเชิญอสูรกายตัวใด";
+    next;
+
+    .@name$ = strcharinfo(0);
+    .@now = gettimetick(2);
+
+    // --- ส่วนตั้งค่าบอส (แก้ไขเพิ่มตรงนี้ได้เลย) ---
+    setarray .@mobs[0], 20994,21981,21361,21360,22373,20893,20892;    // ใส่ Monster ID
+    setarray .@mNames$[0], "Betelgeuse","Demigod Lasgand","Demi Freyja","Schulang","Encroached Tan","Princess Tiara","Sakray"; // ใส่ชื่อเรียก
+    setarray .@mCD[0], 180, 180, 180, 180, 180, 180, 180, 180;    // ใส่เวลา Cooldown (วินาที)
+    
+    .@costItem = 3000005; // ไอเทมที่ใช้ 
+    .@costAmt = 10;   // จำนวนที่ใช้
+
+    // สร้างเมนูเลือกบอสจาก Array
+    .@menu$ = "";
+    for (.@i = 0; .@i < getarraysize(.@mobs); .@i++) {
+        .@menu$ += "อัญเชิญ ^0000FF" + .@mNames$[.@i] + "^000000:";
+    }
+    .@s = select(.@menu$ + "ยังก่อน") - 1;
+
+    // ถ้าเลือก Cancel
+    if (.@s >= getarraysize(.@mobs)) {
+        mes "เลือกได้อย่างชาญฉลาดแล้วท่าน";
+        mes "รักษาตัวรอดเป็นยอดดี";
+        close;
+    }
+
+    // --- เช็ค Cooldown แบบ Dynamic ---
+    // ใช้ตัวแปรชื่อ Boss_CD_<ID_Monster> เพื่อแยกกันถาวร
+    .@varName$ = "Boss_CD_" + .@mobs[.@s];
+    if (getd(.@varName$) > .@now) {
+        .@left = getd(.@varName$) - .@now;
+        mes "ท่านต้องรอเวลาอีก ^FF0000" + (.@left / 3600) + "ชั่วโมง " + ((.@left % 3600) / 60) + "นาที^000000 ถึงอัญเชิญสูรกาย ^0000FF" + .@mNames$[.@s] + "^000000 ได้อีกครั้ง";
+        close;
+    }
+
+    // --- เช็คไอเทม ---
+    if (countitem(.@costItem) < .@costAmt) {
+       mes "ข้าต้องการ ^3b50ce<<ITEM>" + getitemname(.@costItem) + "<INFO>" + .@costItem + "</INFO></ITEM>>^000000 ^FF0000" + .@costAmt + "^000000ชิ้น เพื่อประกอบพิธีกรรมอัญเชิญสูรกาย";
+        close;
+    }
+
+    // ยืนยันครั้งสุดท้าย
+    mes "ถ้าท่านจะให้ข้าอัญเชิญสูรกายนามว่า"; 
+    mes "^0000FF" + .@mNames$[.@s] + "^000000 ข้าต้องใช้"; 
+    mes "^3b50ce<<ITEM>" + getitemname(.@costItem) + "<INFO>" + .@costItem + "</INFO></ITEM>> ^FF0000" + .@costAmt + "^000000ชิ้น";
+    mes "และใช้เวลาประกอบพิธีกรรมอัญเชิญสูรกาย 5 วินาที ท่านต้องการให้ข้าอัญเชิญสูรกายตัวนั้นเลยหรือไม่";
+    mes "";
+    next;
+
+    if (select("อัญเชิญ:ยังก่อน") == 2) {
+        mes "ท่านยังไม่พร้อมรึ...";
+        close;
+    }
+
+    // หักไอเทมและเริ่มการร่าย
+    delitem .@costItem, .@costAmt;
+    close2;
+
+    message .@name$, "พิธีกรรมสำหรับอัญเชิญสูรกายนามว่า " + .@mNames$[.@s] + " ได้เรื่มขึ้นแล้ว";
+    
+    for (.@i = 5; .@i > 0; .@i--) {
+        message .@name$, "สูรกายนามว่า " +.@mNames$[.@s] + " จะปรากฏตัวในอีก " + .@i + "...";
+        sleep2 1000;
+    }
+    
+    // เสกบอส
+    monster "guild_vs3", 44, 56, .@mNames$[.@s], .@mobs[.@s], 1;
+    
+    // บันทึก Cooldown แบบ Dynamic (ชื่อตัวแปรตาม ID บอส)
+    setd .@varName$, .@now + .@mCD[.@s];
+
+    message .@name$, "สูรกายนามว่า " + .@mNames$[.@s] + " ได้ปรากฏตัวขึ้นมาแล้ว !";
+    end;
+
+OnInit:
+    waitingroom "   Summoner",0; 
+    end;
+}
+
+
+prt_mk,135,135,6	script	Instances Boss#prtmk1	10007,{
+
+	mes "ข้าจะพาท่านไปยังพื้นที่ลึกลับ";
+	mes "ที่นั้นที่แต่ผู้แข็งเกร่งเท่านั้น";
+	mes "ถึงจะยืนหยัดต่อสู้ได้";
+	mes "ท่านสนใจจะไปที่นั้นหรือไม่";
+	next;
+	
+	if (select("ไป:ไม่ไป") == 2) {
+		mes "ท่านคงไม่มีความสามารถมากพอ";
+		mes "ข้าผิดหวังกับท่านจริงๆ";
+		close;
+	}
+
+	mes "โอ้ว! ท่านคือผู้แข็งเกร่งที่ข้าตามหา";
+	mes "ข้าจะส่งท่านไปยังที่นั้นเดียวนี้";
+	close2;
+	
+	// warp "map_name",x,y;
+	warp "guild_vs3",50,30;
+	end;
+OnInit:
+	waitingroom " Instances Boss", 0;
+	end;
+}

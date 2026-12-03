@@ -1,0 +1,9 @@
+Header:
+  Type: STORAGE_DB
+  Version: 1
+
+Body:
+  - Index: 1             
+    Name: Extra Storage
+    Type: Standard        
+    MaxSlot: 600   

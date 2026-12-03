@@ -1,0 +1,123 @@
+//===== rAthena Script =======================================
+//= Turtle Island Monster Spawn Script
+//===== By: ==================================================
+//= Athena (1.0)
+//===== Current Version: =====================================
+//= 1.3
+//===== Compatible With: =====================================
+//= rAthena Project
+//===== Additional Comments: =================================
+//= 1.2 Official kRO 10.1 spawns [Playtester]
+//= 1.3 Correct Spawn by Navigation's mob data. [attackjom]
+//= 1.4 Added Illusion of Turtle. [Capuche]
+//============================================================
+
+//==================================================
+// bl_death - Specimen Environment - Death
+//==================================================
+bl_death,0,0	monster	Lude of Death	21573,35,5000
+bl_death,0,0	monster	Ragged Zombie of Death	21574,30,5000
+bl_death,0,0	monster	Flame Skull of Fire	21576,35,5000
+bl_death,0,0	monster	Ancient Mummy of Death	21572,30,5000
+bl_death,0,0	monster	Wraith of Death	21575,35,5000
+bl_death,0,0	monster	Banshee of Death	21577,45,5000
+bl_death,0,0	monster	Knight of Abyss in Death	21578,15,5000
+bl_death,0,0	boss_monster	Lord of Death	21579,1,216000,0,0
+
+//==================================================
+// bl_lava - Specimen Environment - Death
+//==================================================
+bl_lava,0,0	monster	Explosion of Fire	21556,40,5000
+bl_lava,0,0	monster	Deleter of Fire Sky	21557,40,5000
+bl_lava,0,0	monster	Jakk of Fire	21558,30,5000
+bl_lava,0,0	monster	Majoruros of Fire	21560,30,5000
+bl_lava,0,0	monster	Lava Golem of Fire	21559,35,5000
+bl_lava,0,0	monster	Acidus of Fire	21562,35,5000
+bl_lava,0,0	monster	Hydrolancer of Fire	21561,15,5000
+bl_lava,0,0	boss_monster	Ditardeurs of Fire	21563,1,216000,0,0
+//==================================================
+// bl_grass - Biosphere Environment - Grass
+//==================================================
+bl_grass,0,0	monster	Pinguicula of Prairie	21549,45,5000
+bl_grass,0,0	monster	Savage of Prairie	21552,40,5000
+bl_grass,0,0	monster	Hill Wind of Prairie	21554,45,5000
+bl_grass,0,0	monster	Rocker of Prairie	21551,40,5000
+bl_grass,0,0	monster	Cornus of Prairie	21548,40,5000
+bl_grass,0,0	monster	Flora of Prairie	21553,25,5000
+bl_grass,0,0	monster	Hunter Fly Prairie	21550,25,5000
+bl_grass,0,0	boss_monster	Mistress of Prairie	21555,1,216000,0,0
+//==================================================
+// bl_ice - Biosphere Environment - Ice
+//==================================================
+bl_ice,0,0	monster	Ice Titan of Iceberg	21564,35,5000
+bl_ice,0,0	monster	Siroma of Iceberg	21565,35,5000
+bl_ice,0,0	monster	Centipede of Iceberg	21567,35,5000
+bl_ice,0,0	monster	Aqua Elemental of Ice	21568,45,5000
+bl_ice,0,0	monster	Snowier of Iceberg	21566,35,5000
+bl_ice,0,0	monster	Angelgolt of Iceberg	21569,25,5000
+bl_ice,0,0	monster	Rhyncho of Prairie	21570,15,5000
+bl_ice,0,0	boss_monster	Ktullanux of Iceberg	21571,1,216000,0,0
+//==================================================
+// bl_soul - Biosphere Environment - Soul
+//==================================================
+bl_soul,0,0	monster	Soul Nightmare	21936,35,5000
+bl_soul,0,0	monster	Soul Whisper	21937,35,5000
+bl_soul,0,0	monster	Soul Marionette	21938,35,5000
+bl_soul,0,0	monster	Soul Noxious	21939,10,5000
+bl_soul,0,0	monster	Soul The Paper	21940,25,5000
+bl_soul,0,0	monster	Soul Gajomart	21941,35,5000
+bl_soul,0,0	monster	Soul Odium of Thanatos	21942,35,5000
+bl_ice,0,0	boss_monster	Soul Gloom Under Night	21943,1,216000,0,0
+//==================================================
+// bl_temple - Biosphere Environment - Temple
+//==================================================
+bl_temple,0,0	monster	Temple Rudo	21920,35,5000
+bl_temple,0,0	monster	Temple Arc Angeling	21921,40,5000
+bl_temple,0,0	monster	Temple False Angel	21922,40,5000
+bl_temple,0,0	monster	Temple Plasma	21923,25,5000
+bl_temple,0,0	monster	Temple Solace	21924,40,5000
+bl_temple,0,0	monster	Temple Anopheles	21925,10,5000
+bl_temple,0,0	boss_monster	Temple Valkyrie	21927,1,216000,0,0
+//==================================================
+// bl_venom - Biosphere Environment - Venom
+//==================================================
+bl_venom,0,0	monster	Venom Comodo	21928,30,5000
+bl_venom,0,0	monster	Venom Poison Toad	21929,30,5000
+bl_venom,0,0	monster	Venom Side Winder	21930,20,5000
+bl_venom,0,0	monster	Venom Cramp	21931,30,5000
+bl_venom,0,0	monster	Venom Kukre	21932,30,5000
+bl_venom,0,0	monster	Venom Nephentes	21933,40,5000
+bl_venom,0,0	monster	Venom Angra Mantis	21934,30,5000
+bl_venom,0,0	boss_monster	Venomous Chimera	21935,1,216000,0,0
+//==================================================
+// bl_depth1 - Biosphere Environment - Depth1
+//==================================================
+bl_depth1,0,0	monster	Deep Lava Toad	22143,25,5000
+bl_depth1,0,0	monster	Deep Fire Frilldora	22147,25,5000
+bl_depth1,0,0	monster	Deep Empathizer	22146,25,5000
+bl_depth1,0,0	monster	Deep Pray Giver	22154,25,5000
+bl_depth1,0,0	monster	Deep Anolian	22140,25,5000
+bl_depth1,0,0	monster	Deep Kapha	22150,25,5000
+bl_depth1,0,0	monster	Deep Little Fatum	22144,25,5000
+bl_depth1,0,0	monster	Deep Dragon Tail	22142,25,5000
+bl_depth1,0,0	monster	Deep Holy Frus	22148,25,5000
+bl_depth1,0,0	monster	Deep Holy Skogul	22149,25,5000
+bl_depth1,0,0	monster	Deep Skeleton Archer	22141,25,5000
+bl_depth1,0,0	monster	Deep Skeleton Soldier	22151,25,5000
+bl_depth1,0,0	monster	Deep Dark Pinguicula	22152,25,5000
+bl_depth1,0,0	monster	Deep Pom Spider	22153,25,5000
+bl_depth1,0,0	monster	Deep Sting	22145,25,5000
+bl_depth1,0,0	monster	Deep Wood Goblin	22155,25,5000
+//==================================================
+// bl_depth2 - Biosphere Environment - bl_depth2
+//==================================================
+bl_depth2,0,0	monster	Depth Duneyrr	22252,30,5000
+bl_depth2,0,0	monster	Depth Naga	22253,30,5000
+bl_depth2,0,0	monster	Depth Ancient Tree	22254,30,5000
+bl_depth2,0,0	monster	Depth Dollocaris	22255,30,5000
+bl_depth2,0,0	monster	Depth Frozen Gargoyle	22256,30,5000
+bl_depth2,0,0	monster	Depth Flame Ghost	22257,30,5000
+bl_depth2,0,0	monster	Depth Acidus	22258,30,5000
+bl_depth2,0,0	monster	Depth Morroc	22259,30,5000
+bl_depth2,0,0	monster	Depth Salamander	22260,30,5000
+bl_depth2,0,0	monster	Depth Moskillro	22261,30,5000

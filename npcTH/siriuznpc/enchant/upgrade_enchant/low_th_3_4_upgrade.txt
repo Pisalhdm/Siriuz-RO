@@ -1,0 +1,214 @@
+-	script	L_th_3_4_upgrader	-1,{
+OnStart:
+	mes "ฉันสามารถอัปเกรดเอนชานในอุปกรณ์คุณได้";
+	next;
+
+	// --- 1. เลือกอุปกรณ์ (รองรับการสวมใส่ทั้งสองข้าง) ---
+	.@id_l = getequipid(EQI_HEAD_LOW);
+	//.@id_r = getequipid(EQI_ACC_L);
+	
+	.@menu$ = "";
+	if (.@id_l > -1) .@menu$ = "[หมวก Low] - [ ^0000FF" + getitemname(.@id_l) + "^000000 ]";
+	else .@menu$ = "[หมวก Low] - [ ^D6C4E8ยังไม่ได้สวมใส่อุปกรณ์^000000 ]";
+	
+	//.@menu$ = .@menu$ + ":"; // ตัวคั่นเมนู
+	//if (.@id_r > -1) .@menu$ = .@menu$ + "[ประดับขวา] - [ ^0000FF" + getitemname(.@id_r) + "^000000 ]";
+	//else .@menu$ = .@menu$ + "[ประดับขวา] - [ ^D6C4E8ยังไม่ได้สวมใส่อุปกรณ์^000000 ]";
+
+	.@selection = select(.@menu$);
+	.@target_loc = (.@selection == 1 ? EQI_HEAD_LOW : EQI_ACC_L);
+	.@target_id = getequipid(.@target_loc);
+
+	// ตรวจสอบว่าไอเทมที่เลือกอยู่ในรายการที่อนุญาตหรือไม่
+	.@is_ok = 0;
+	if (.@target_id > -1) {
+		for(.@k=0; .@k<getarraysize(.allowed_items_L_th_3_4); .@k++) {
+			if(.@target_id == .allowed_items_L_th_3_4[.@k]) { .@is_ok = 1; break; }
+		}
+	}
+
+	if(!.@is_ok) { 
+		mes "^FF0000อุปกรณ์ชิ้นนี้ไม่สามารถอัพเกรดได้^000000"; 
+		close; 
+	}
+
+	// --- 2. ตรวจสอบ Enchant ใน Slot 2, 3, 4 ---
+	next;
+	mes "เลือกช่องเพื่ออัปเกรด";
+	.@slot_menu$ = "";
+	deletearray .@slot_val[0], getarraysize(.@slot_val);
+	deletearray .@slot_lvl[0], getarraysize(.@slot_lvl);
+
+	for(.@i=1; .@i<=3; .@i++) {
+		.@current_enchant = getequipcardid(.@target_loc, .@i);
+		.@upgrade_to = 0;
+		.@found_lvl = 0;
+		
+		if (.@current_enchant > 0) {
+			// ค้นหาว่าออฟปัจจุบันอยู่ในเลเวลไหน (ตรวจสอบสูงสุด 20 เลเวล)
+			for(.@lvl=1; .@lvl<=20; .@lvl++) {
+				for(.@idx=0; .@idx<.max_enchant_types; .@idx++) {
+					.@enchant_in_config = getd(".enchant_old_L_th_3_4_" + .@lvl + "[" + .@idx + "]");
+					if (.@enchant_in_config == .@current_enchant) {
+						.@found_lvl = .@lvl;
+						// ดึงไอเทมออฟถัดไปจากเลเวลถัดไป (+1) ในดัชนี (Index) เดียวกัน
+						.@upgrade_to = getd(".enchant_old_L_th_3_4_" + (.@lvl + 1) + "[" + .@idx + "]");
+						break;
+					}
+				}
+				if (.@found_lvl > 0) break;
+			}
+		}
+		
+		// สร้างเมนูแสดงผล
+		if (.@upgrade_to > 0) {
+			.@slot_menu$ = .@slot_menu$ + "ช่อง "+(.@i+1)+" [ ^9400D3"+getitemname(.@current_enchant)+"^000000 > ^9400D3"+getitemname(.@upgrade_to)+"^000000 ]";
+		} else {
+			.@slot_menu$ = .@slot_menu$ + "ช่อง "+(.@i+1)+" [ ^D6C4E8ไม่สามารถอัปเกรดได้^000000 ]";
+		}
+		.@slot_menu$ = .@slot_menu$ + ":";
+		
+		.@slot_val[.@i] = .@upgrade_to;
+		.@slot_lvl[.@i] = .@found_lvl; // บันทึกเลเวลปัจจุบันเอาไว้ดึงค่าใช้จ่าย
+	}
+	
+	.@s = select(.@slot_menu$);
+	next;
+	if(.@slot_val[.@s] == 0) { mes "^FF0000คุณไม่มีเอนชานที่อัพเกรดได้^000000"; close; }
+
+	// --- 3. แสดงค่าใช้จ่ายและโอกาสสำเร็จ ---
+	.@new_orb_id = .@slot_val[.@s];
+	.@lvl = .@slot_lvl[.@s]; // เลเวลเริ่มต้นที่จะอัปเกรด (เช่น เลเวล 1 ไป 2)
+	
+	.@zeny_req = .zeny_cost_L_th_3_4[.@lvl - 1];
+	.@rate_req = .success_rate_L_th_3_4[.@lvl - 1];
+
+	mes "ค่าใช้จ่ายสำหรับอัพเกรดเอนชาน";
+	mes "(เลเวล " + .@lvl + " -> " + (.@lvl + 1) + ")";
+	mes "^0000FFZeny^000000 : " + callfunc("F_InsertComma", .@zeny_req) + " Zeny";
+	mes "โอกาสสำเร็จ : ^FF0000" + (.@rate_req / 100) + "." + (.@rate_req % 100 < 10 ? "0" : "") + (.@rate_req % 100) + "%^000000";
+	mes "รายการวัตถุดิบที่ใช้:";
+	
+	for(.@i=0; ; .@i+=2) {
+		.@item_id = getd(".req_items_L_th_3_4_" + .@lvl + "[" + .@i + "]");
+		if (.@item_id == 0) break; // สิ้นสุดรายการวัตถุดิบของเลเวลนั้นๆ
+		.@item_amt = getd(".req_items_L_th_3_4_" + .@lvl + "[" + (.@i + 1) + "]");
+		mes "- ^FF0000" + .@item_amt + "^000000 ชิ้น : ^3b50ce<ITEM>" + getitemname(.@item_id) + "<INFO>" + .@item_id + "</INFO></ITEM>^000000";
+	}
+	
+	if(select("ยกเลิก:อัพเกรด") == 1) close;
+	next;
+
+	// --- 4. ตรวจสอบเงื่อนไขไอเทมและเงิน ---
+	if(Zeny < .@zeny_req) { mes "^FF0000คุณมีเงินไม่เพียงพอ^000000"; close; }
+	
+	for(.@i=0; ; .@i+=2) {
+		.@item_id = getd(".req_items_L_th_3_4_" + .@lvl + "[" + .@i + "]");
+		if (.@item_id == 0) break;
+		.@item_amt = getd(".req_items_L_th_3_4_" + .@lvl + "[" + (.@i + 1) + "]");
+		if(countitem(.@item_id) < .@item_amt) { 
+			mes "^FF0000คุณมีวัตถุดิบไม่เพียงพอ^000000"; 
+			close; 
+		}
+	}
+
+	// [ระบบความปลอดภัยชั้นที่ 1]: สแกนเช็กไอเทมซ้ำที่ไม่ได้สวมใส่ในกระเป๋า
+	getinventorylist;
+	.@unequiped_count = 0;
+	.@grade = 0;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+		if (@inventorylist_id[.@i] == .@target_id) {
+			if (@inventorylist_equip[.@i] == 0) {
+				.@unequiped_count++; // นับจำนวนไอเทมชนิดเดียวกันที่กองอยู่ในกระเป๋าและไม่ได้ใส่
+			} else {
+				// ถือโอกาสดึงค่าเกรด (Grade) ของชิ้นที่สวมใส่อยู่มาเตรียมไว้เลย
+				.@grade = @inventorylist_enchantgrade[.@i]; 
+				if (.@grade == 0) .@grade = @inventorylist_grade[.@i]; 
+			}
+		}
+	}
+
+	if (.@unequiped_count > 0) {
+		mes "ไอเทมคุณในกระเป๋ามีมากกว่า 1 ชิ้น โปรดนำส่วนเกินไปเก็บในคลังก่อน";
+		close;
+	}
+
+	// --- 5. หักไอเทมและเงินวัตถุดิบ ---
+	Zeny -= .@zeny_req;
+	for(.@i=0; ; .@i+=2) {
+		.@item_id = getd(".req_items_L_th_3_4_" + .@lvl + "[" + .@i + "]");
+		if (.@item_id == 0) break;
+		.@item_amt = getd(".req_items_L_th_3_4_" + .@lvl + "[" + (.@i + 1) + "]");
+		delitem .@item_id, .@item_amt;
+	}
+
+	// --- 6. สุ่มโอกาสสำเร็จ ---
+	if (rand(10000) >= .@rate_req) {
+		// กรณีล้มเหลว (วัตถุดิบหายไป แต่อุปกรณ์และออฟเก่าไม่เสียหาย)
+		specialeffect2 EF_ANVIL;
+		mes "^FF0000การอัปเกรดล้มเหลว! วัตถุดิบและเงิน Zeny สูญหาย แต่อุปกรณ์ของคุณยังปลอดภัย^000000";
+		close;
+	}
+
+	// --- 7. ดำเนินการอัพเกรดเมื่อสำเร็จ (รักษา Option, การตีบวก และ Grade) ---
+	.@refine = getequiprefinerycnt(.@target_loc);
+
+	// ดึงค่าการ์ด/ออฟสล็อตต่างๆ
+	.@c0 = getequipcardid(.@target_loc, 0); 
+	.@c1 = getequipcardid(.@target_loc, 1);
+	.@c2 = getequipcardid(.@target_loc, 2); 
+	.@c3 = getequipcardid(.@target_loc, 3);
+	
+	// สลับเปลี่ยนออฟใหม่ลงในช่องที่ผู้เล่นเลือก
+	if(.@s == 1) .@c1 = .@new_orb_id;
+	else if(.@s == 2) .@c2 = .@new_orb_id;
+	else if(.@s == 3) .@c3 = .@new_orb_id;
+
+	// ดึงค่า Random Option เดิม
+	for(.@i=0; .@i<5; .@i++){
+		.@r_id[.@i] = getequiprandomoption(.@target_loc, .@i, ROA_ID);
+		.@r_v[.@i] = getequiprandomoption(.@target_loc, .@i, ROA_VALUE);
+		.@r_p[.@i] = getequiprandomoption(.@target_loc, .@i, ROA_PARAM);
+	}
+
+	// ลบไอเทมเดิมและสร้างชิ้นใหม่ที่อัปเกรดแล้ว
+	delitem .@target_id, 1;
+	getitem4 .@target_id, 1, 1, .@refine, 0, .@c0, .@c1, .@c2, .@c3, .@grade, .@r_id, .@r_v, .@r_p;
+
+	specialeffect2 EF_REPAIRWEAPON;
+	dispbottom "อัพเกรดเอนชานสำเร็จเรียบร้อย! ได้รับ [ " + getitemname(.@new_orb_id) + " ]";
+	mes "อัพเกรดเอนชานสำเร็จเรียบร้อย!";
+	mes "^3b50ce<ITEM>" + getitemname(.@new_orb_id) + "<INFO>" + .@new_orb_id + "</INFO></ITEM>^000000";
+	close;
+
+OnInit:
+	// --- ตั้งค่าไอเทมที่อนุญาตให้อัปเกรดได้ ---
+	setarray .allowed_items_L_th_3_4, 420832,420316,420066,420523,420236,420323,420555,420425,420601,420841,420389,420390,420391;
+
+	// --- [จำนวนสายของออฟทั้งหมด] ---
+	// ให้ระบุจำนวนช่องสูงสุดของชุดออฟ เพื่อความแม่นยำในการวนลูปค้นหาข้อมูล
+	.max_enchant_types = 6; 
+
+	// --- [ตั้งค่าคู่หินออฟแยกตามเลเวล] ---
+	// ลำดับดัชนี (Index) ของทุกเลเวลต้องตรงกันในแนวตั้ง เช่น ตัวแรกคือสาย Atk ตัวที่สองคือสาย Matk
+	// หากออฟสายไหนในเลเวลถัดไปไม่สามารถไปต่อได้แล้ว (เลเวลตัน) ให้ใส่ค่า 0 ไว้
+	setarray .enchant_old_L_th_3_4_1, 313574, 313575, 313576, 313577, 313578, 313579; // ออฟระดับเลเวล 1
+	setarray .enchant_old_L_th_3_4_2, 314015, 314016, 314017, 314018, 314019, 314020; // ออฟระดับเลเวล 2
+
+
+
+	// --- [วัตถุดิบแยกตามระดับเลเวลที่เริ่มต้นอัปเกรด] (รูปแบบ: ไอดี,จำนวน,ไอดี,จำนวน) ---
+	setarray .req_items_L_th_3_4_1, 1000874,2,25503,10; // วัตถุดิบที่ใช้ในการอัปเกรดจาก เลเวล 1 -> 2
+
+
+	// --- [ราคาเงิน Zeny แยกตามระดับเลเวล] ---
+	// ลำดับที่ 1 = เลเวล 1->2 , ลำดับที่ 2 = เลเวล 2->3 , ลำดับที่ 3 = เลเวล 3->4 , ลำดับที่ 4 = เลเวล 4->5
+	setarray .zeny_cost_L_th_3_4, 0;
+
+	// --- [โอกาสสำเร็จแยกตามระดับเลเวล] ---
+	// ใช้เกณฑ์ฐาน 10000 (10000 = 100% / 1000 = 10% / 100 = 1% / 10 = 0.1% / 1 = 0.01%)
+	setarray .success_rate_L_th_3_4, 10000;
+
+	waitingroom "L_th_3_4 Anniversary", 0;
+	end;
+}

@@ -1,0 +1,117 @@
+1@exse,59,64,3	script	GM Manager	864,{
+
+    setarray .@menu_main$, "ตรวจสอบอัตราเซิร์ฟเวอร์", "ตรวจสอบจำนวนผู้เล่น", "ตรวจสอบผู้เล่นออฟไลน์", "จัดการเรื่องปรับ EXP", "จัดการเรื่องปรับ Drops", "คืนค่า Server";
+    .@selection = select(implode(.@menu_main$, ":"));
+
+    if (.@selection == 1) {
+        atcommand "@rates";
+        end; 
+    }
+	
+    if (.@selection == 2) {
+        atcommand "@who";
+        end; 
+    }
+	
+    if (.@selection == 3) {
+        atcommand "@bot list";
+        end; 
+    }
+
+    if (getgroupid() < 99) {
+        mes "คุณไม่มีสิทธิใช้งานส่วนนี้";
+        close;
+    }
+
+    switch(.@selection) {
+        case 4: // จัดการ EXP
+            mes "จัดการ EXP";
+            mes "เลือกประเภทที่ต้องการปรับ:";
+            .@exp_type = select("Base EXP Rate:Job EXP Rate");
+            
+            .@display_name$ = (.@exp_type == 1) ? "Base EXP Rate" : "Job EXP Rate";
+            .@flag_name$ = (.@exp_type == 1) ? "base_exp_rate" : "job_exp_rate";
+            
+            mes "ปรับอัตรา ^0000FF" + .@display_name$ + "^000000";
+            mes "เลือกอัตราที่ต้องการ:";
+            next;
+            .@rate_idx = select("- 3 เท่า:- 4 เท่า:- 5 เท่า:- 6 เท่า:- 7 เท่า:- 8 เท่า:- 9 เท่า:- 10 เท่า");
+            
+            .@final_val = (2 + .@rate_idx) * 100;
+            .@display_rate = 2 + .@rate_idx;
+            
+            atcommand "@setbattleflag " + .@flag_name$ + " " + .@final_val + " 1";
+            
+            // --- เพิ่มการประกาศ ---
+            announce "ประกาศจาก GM: ปรับเปลี่ยนอัตรา " + .@display_name$ + " เป็น " + .@display_rate + " เท่า เรียบร้อยแล้ว!", bc_all, 0xFFFF00;
+            
+            mes "ปรับค่า ^0000FF" + .@display_name$ + "^000000 เป็น ^FF0000" + .@display_rate + " เท่า^000000 เรียบร้อยแล้ว";
+            close;
+
+        case 5: // จัดการ Drops
+            mes "จัดการ ^0000FFDrops^000000";
+            mes "เลือกกลุ่มมอนสเตอร์:";
+            .@group = select("Normal:Boss:MVP");
+            
+            if (.@group == 1) { .group_name$ = "Normal"; .suffix$ = ""; }
+            else if (.@group == 2) { .group_name$ = "Boss"; .suffix$ = "_boss"; }
+            else { .group_name$ = "MVP"; .suffix$ = "_mvp"; }
+
+            mes "ประเภทไอเทม - ^0000FF" + .group_name$ + "^000000 ";
+            .@drop_type = select("ETC:Heal:Use:Equip:Card");
+            
+            setarray .@display_flags$, "ETC", "Heal", "Use", "Equip", "Card";
+            setarray .@system_flags$, "item_rate_common", "item_rate_heal", "item_rate_use", "item_rate_equip", "item_rate_card";
+            
+            .@display_flag_name$ = .@display_flags$[.@drop_type-1];
+            .@target_flag$ = .@system_flags$[.@drop_type-1] + .suffix$;
+
+            mes "ปรับอัตรากลุ่ม ^0000FF" + .@display_flag_name$ + " (" + .group_name$ + ")^000000 ";
+            mes "เลือกอัตราที่ต้องการ:";
+            next;
+            .@drop_rate_idx = select("- 3 เท่า:- 4 เท่า:- 5 เท่า:- 6 เท่า:- 7 เท่า:- 8 เท่า:- 9 เท่า:- 10 เท่า");
+            
+            .@final_drop_val = (2 + .@drop_rate_idx) * 100;
+            .@display_drop_rate = 2 + .@drop_rate_idx;
+
+            atcommand "@setbattleflag " + .@target_flag$ + " " + .@final_drop_val + " 1";
+
+            // --- เพิ่มการประกาศ ---
+            announce "ประกาศจาก GM: ปรับเปลี่ยนอัตราดรอป " + .@display_flag_name$ + " (" + .group_name$ + ") เป็น " + .@display_drop_rate + " เท่า!", bc_all, 0xFFFF00;
+
+            mes "ปรับค่า ^0000FF" + .@display_flag_name$ + "^000000 เป็น ^FF0000" + .@display_drop_rate + " เท่า^000000 เรียบร้อยแล้ว";
+            close;
+
+        case 6:
+            atcommand "@reloadbattleconf";
+            // --- เพิ่มการประกาศ ---
+            announce "ประกาศจาก GM: ทำการคืนค่า Server อัตราทุกอย่างกลับเป็นปกติ", bc_all, 0xFFFF00;
+            end; 
+    }
+}
+
+
+
+
+//เช็คไอเทมทั้งเซิฟ
+prontera,150,150,4	script	Item Counter	100,{
+    mes "[Item Counter]";
+    mes "กรุณาใส่รหัสไอเทมที่ต้องการเช็ค:";
+    next;
+    input .@item_id;
+
+    // ดึงผลรวมจาก Inventory, Cart, Storage และ Guild Storage
+    .@sql$ = "SELECT SUM(total) FROM ("
+           + "SELECT COALESCE(SUM(amount), 0) AS total FROM `inventory` WHERE `nameid` = " + .@item_id + " UNION ALL "
+           + "SELECT COALESCE(SUM(amount), 0) AS total FROM `cart_inventory` WHERE `nameid` = " + .@item_id + " UNION ALL "
+           + "SELECT COALESCE(SUM(amount), 0) AS total FROM `storage` WHERE `nameid` = " + .@item_id + " UNION ALL "
+           + "SELECT COALESCE(SUM(amount), 0) AS total FROM `guild_storage` WHERE `nameid` = " + .@item_id
+           + ") AS t";
+
+    query_sql(.@sql$, .@total_count);
+
+    mes "[Item Counter]";
+    mes "ไอเทม: ^0000FF" + getitemname(.@item_id) + "^000000 (ID: " + .@item_id + ")";
+    mes "จำนวนรวมทั้งเซิร์ฟเวอร์: ^FF0000" + .@total_count[0] + "^000000 ชิ้น";
+    close;
+}

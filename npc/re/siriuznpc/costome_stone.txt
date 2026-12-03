@@ -1,0 +1,4098 @@
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Costume enchant Top Mid Low
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+prt_mk,206,135,4	script	Enchant Top Mid Low#prt_mk1	3335,{
+	disable_items;
+	mes "[Angeling]";
+	mes "Welcome to Fashion Stone!!";
+	next;
+	mes "[Angeling]";
+	mes "We take various costume items.";
+	next;
+	mes "[Angeling]";
+	mes "If you want cool styling for your costume, please come to me 'Angeling'!";
+	mes "Don't forget to bring ^ff0000your own costume and costume stones^000000~";
+	next;
+	if (select( "Apply enchant.", "End Conversation." ) == 2) {
+		mes "[Angeling]";
+		mes "Please check our other upgrading services~";
+		close;
+	}
+	if (checkweight(1119,3) == 0) {
+		mes "[Angeling]";
+		mes "Kiaaaaach!!!";
+		mes "I hate bulging bags!";
+		mes "No matter how cool your costume looks, that fat bag of yours is a fashion terror you know!";
+		next;
+		mes "[Angeling]";
+		mes "It seems you have too many items on you.";
+		mes "Come back after clearing some inventory space.";
+		close;
+	}
+	.@eq_top = getequipid(EQI_COSTUME_HEAD_TOP);
+	.@eq_mid = getequipid(EQI_COSTUME_HEAD_MID);
+	.@eq_low = getequipid(EQI_COSTUME_HEAD_LOW);
+
+	if (.@eq_top == -1 && .@eq_mid == -1 && .@eq_low == -1) {
+		mes "[Angeling]";
+		mes "You must wear the costume you want to enchant.";
+		mes "Then, I will be able to help you out.";
+		close;
+	}
+	if (.@eq_top > -1) {
+		.@part = EQI_COSTUME_HEAD_TOP;
+		.@equip_id = .@eq_top;
+	}
+	else if (.@eq_mid > -1) {
+		.@part = EQI_COSTUME_HEAD_MID;
+		.@equip_id = .@eq_mid;
+	}
+	else if (.@eq_low > -1) {
+		.@part = EQI_COSTUME_HEAD_LOW;
+		.@equip_id = .@eq_low;
+	}
+
+	switch(.@part) {
+	case EQI_COSTUME_HEAD_TOP:
+		switch(.@equip_id) {
+			// top
+		case 18740:	// C_Hair_Of_The_Strong
+		case 18741:	// C_Will_O_Wisp
+		case 19294:	// C_CatEars_Cyber_HeadP_R
+		case 19507:	// Fine_Sun
+		case 19515:	// Yellow_Hat
+		case 19516:	// Singing_Bird
+		case 19517:	// Cocks_Comb
+		case 19518:	// Rainbow
+		case 19519:	// Lightning_Cloud
+		case 19520:	// Rain_Cloud
+		case 19521:	// Charlie_Hat
+		case 19522:	// Mini_Crown1
+		case 19523:	// Donation_Ribbon
+		case 19524:	// C_Green_Feeler
+		case 19525:	// C_Jack_A_Dandy
+		case 19526:	// C_Helm
+		case 19527:	// C_Sharp_Gear
+		case 19529:	// C_Angelic_Chain
+		case 19537:	// C_Gryphon_Hat
+		case 19543:	// Oliver_Wolf_Hood
+		case 19544:	// C_Tare_Neko_Cru
+		case 19545:	// C_Boys_Cap
+		case 19546:	// C_Valkyrie_Helm
+		case 19547:	// C_Deviruchi_Cap
+		case 19548:	// C_Frog_Cap
+		case 19549:	// C_Magestic_Goat
+		case 19573:	// C_Heart_Wing_Hairband
+		case 19575:	// C_Rising_Black_Dragon
+		case 19576:	// C_Tare_Pope
+		case 19577:	// 10th_Anni_Poring_Hat
+		case 19585:	// C_Feather_Beret
+		case 19586:	// C_Pink_Bunny_Band_J
+		case 19587:	// C_King_Poring_Hat
+		case 19590:	// C_Twin_Ribbon_J
+		case 19592:	// C_Hibiscus_J
+		case 19599:	// C_Imp_Hat
+		case 19602:	// C_Invisible_Cap
+		case 19608:	// C_Chick_Hat
+		case 19613:	// C_Valkyrie_Feather_Band
+		case 19618:	// C_Mask_Of_Fox
+		case 19625:	// C_Bunny_Band
+		case 19629:	// C_Tiara
+		case 19630:	// C_Crown
+		case 19632:	// C_Hat
+		case 19633:	// C_Flower_Hairband
+		case 19635:	// C_Mini_Propeller
+		case 19637:	// C_Nurse_Cap
+		case 19639:	// C_Sahkkat
+		case 19643:	// C_Whikebain_Ears
+		case 19646:	// C_Ramen_Hat
+		case 19647:	// C_Red_Deviruchi_Cap
+		case 19650:	// C_Rainbow_Feather_Deco
+		case 19653:	// C_Marcher_Hat
+		case 19654:	// C_J_Captain_Hat
+		case 19655:	// C_Tiraya_Bonnet
+		case 19656:	// C_Minstrel_Hat
+		case 19657:	// C_Captain_Hat
+		case 19659:	// C_Gray_Fur_Hat
+		case 19665:	// C_Poring_Cake_Cap
+		case 19667:	// C_Helm_Of_Dragoon
+		case 19677:	// C_Soulless_Wing
+		case 19682:	// C_Santa_Poring_Hat
+		case 19684:	// C_Happy_Wig
+		case 19694:	// C_Vane_Hairpin
+		case 19702:	// C_Santa_Hat_1
+		case 19706:	// C_Red_Dress_Hat
+		case 19712:	// C_Little_Angel_Doll
+		case 19715:	// C_Scarf
+		case 19719:	// C_Coronet
+		case 19721:	// C_Darkness_Helm
+		case 19728:	// C_Tare_Zonda
+		case 19729:	// C_Neko_Mimi_Kafra
+		case 19731:	// C_Satanic_Chain
+		case 19733:	// C_Panda_Cap
+		case 19737:	// C_Corsair_K
+		case 19738:	// C_Detective_Hat_K
+		case 19739:	// C_Sleeping_Kitty_Cat
+		case 19750:	// C_Saint_Frill_Ribbon
+		case 19758:	// C_King_Frog_Hat
+		case 19761:	// C_White_Lily
+		case 19762:	// C_Happy_Peace_Proof
+		case 19771:	// C_Butterfly_Hairpin
+		case 19782:	// C_Drooping_Kitty
+		case 19784:	// C_Morrigane's_Helm
+		case 19786:	// C_Mistress_Crown
+		case 19789:	// C_Sweet_Gents
+		case 19790:	// C_Wedding_Veil
+		case 19795:	// C_Lord_Circlet
+		case 19796:	// C_Bone_Helm
+		case 19797:	// C_Apple_Of_Archer
+		case 19799:	// C_Golden_Gear
+		case 19800:	// C_Carnation_Hairband
+		case 19807:	// C_Majestic_Helmet
+		case 19818:	// C_Droop_Morocc_Minion
+		case 19824:	// C_Evil_Druid_Hat
+		case 19827:	// C_Amistr_Cap
+		case 19828:	// C_Fedora
+		case 19829:	// C_Straw_Hat
+		case 19831:	// C_Filir_Hat
+		case 19833:	// C_Fillet
+		case 19835:	// C_Lif_Doll_Hat
+		case 19839:	// C_Vanilmirth_Hat
+		case 19842:	// C_Puppy_Hat
+		case 19843:	// C_Cat_Hairband
+		case 19844:	// C_Turban
+		case 19845:	// C_Hair_Protector
+		case 19847:	// C_Big_Sis_Ribbon
+		case 19848:	// C_Archangeling_Hat
+		case 19851:	// C_Brown_Bear_Cap
+		case 19852:	// C_Galapago_Cap
+		case 19858:	// C_Leaf_Headgear
+		case 19859:	// C_Flying_Angel
+		case 19860:	// C_Cryptura_Hair_Cap
+		case 19861:	// C_Heart_Hair_Pin
+		case 19862:	// C_Horn_Of_Succubus
+		case 19863:	// C_Inccubus_Horn
+		case 19865:	// C_Joker_Jester
+		case 19866:	// C_Blue_Pajamas_Hat
+		case 19874:	// C_Carnival_Circlet
+		case 19876:	// C_Rabbit_Ear_Hat
+		case 19878:	// C_Drooping_Bunny
+		case 19883:	// C_Piamette_Hood
+		case 19884:	// C_Vanargandr_Helm
+		case 19913:	// C_Poo_Poo_Hat
+		case 19931:	// C_Lazy_Raccoon
+		case 19932:	// C_Cap_Of_Concentration
+		case 19934:	// C_10Gallon_Hat_Of_Flame
+		case 19935:	// C_Hunting_Cap_Of_Gust
+		case 19936:	// C_Knit_Cap_Of_Water
+		case 19937:	// C_Silk_Hat_Of_Earth
+		case 19939:	// C_Antler
+		case 19941:	// C_Ear_Mufs
+		case 19955:	// C_Mini_Tree_J
+		case 19977:	// C_Golden_Exclamation
+		case 19980:	// C_Silver_Question
+		case 19983:	// C_Flower_Hairpin
+		case 19984:	// C_Winter_Hat
+		case 20017:	// C_Marionette_Doll
+		case 20036:	// C_Sword_Master_Crown
+		case 20046:	// C_Decoration_bluerose
+		case 20049:	// C_Plaster
+		case 20050:	// C_Ph.D_Hat
+		case 20057:	// C_Feather_Bonnet
+		case 20063:	// C_Yellow_Brain_Hat
+		case 20064:	// Blue_Brain_Hat
+		case 20073:	// C_Hair_Band
+		case 20074:	// C_Biretta
+		case 20090:	// C_Egg_Shell
+		case 20092:	// C_Sales_Signboard
+		case 20093:	// C_Star_Sparkling
+		case 20094:	// C_Fillet_Green
+		case 20095:	// C_Fillet_Red
+		case 20096:	// C_Fillet_Blue
+		case 20097:	// C_Fillet_White
+		case 20114:	// C_Funeral_Costume
+		case 20118:	// C_Hat_Of_Cake
+		case 20119:	// C_Fur_Hat
+		case 20120:	// C_Antenna
+		case 20121:	// C_Lotus_Flower_Hat
+		case 20130:	// C_Whisper_Tall_Hat
+		case 20133:	// C_Poring_Mascot_Costume
+		case 20151:	// C_Poison_Spore_Hat
+		case 20157:	// C_Fish_On_Head
+		case 20158:	// C_Circlet
+		case 20159:	// C_Blue_Hair_Band
+		case 20160:	// C_Fried_Egg
+		case 20161:	// C_Prontera_Army_Cap
+		case 20175:	// C_Diabolic_Headphone
+		case 20181:	// C_Mistic_Rose
+		case 20182:	// C_Mottled_Egg_Shell
+		case 20184:	// C_Party_Hat
+		case 20186:	// C_Magni_Cap
+		case 20197:	// C_Amistr_Beret
+		case 20199:	// C_Evil_Marcher_Hat
+		case 20200:	// C_Rabbit_Head_Dress
+		case 20203:	// C_Bandana
+		case 20205:	// C_Fancy_Flower
+		case 20207:	// C_Stripe_Band
+		case 20208:	// C_Necktie
+		case 20214:	// C_Evil_Marcher_Hat_J
+		case 20225:	// C_Pumpkin_Hat
+		case 20226:	// C_Hair_Brush
+		case 20231:	// C_Snowman_Hat
+		case 20232:	// C_Celines_Ribbon
+		case 20233:	// C_Gold_Angel_Sculpture
+		case 20238:	// C_Blue_Drooping_Kitty
+		case 20242:	// C_Snownow_Hat
+		case 20248:	// C_Black_Strong_Hair
+		case 20249:	// C_Red_Strong_Hair
+		case 20250:	// C_White_Strong_Hair
+		case 20262:	// C_Fox_Ears_Bell_Ribbon
+		case 20266:	// C_Secret_Zipper
+		case 20269:	// C_White_Fox_Ear_Ribbon
+		case 20271:	// C_Sunflower
+		case 20272:	// C_Snowy_Horn
+		case 20273:	// C_Soft_Sheep_Hat
+		case 20277:	// C_Balloon_Hat
+		case 20283:	// C_Over_Protector
+		case 20433:	// C_Louise_Red_Hat
+		case 20447:	// C_Small_Poring_Band
+		case 20452:	// C_berry_Prince_Crown
+		case 20458:	// C_Wild_Poring_Rider
+		case 20463:	// C_Two_Tone_Beret
+		case 20464:	// C_Monochrome_RibbonHat
+		case 20467:	// C_Elemental_Crown
+		case 20489:	// C_Pope_Crown
+		case 20491:	// C_Laser_Of_Eagle
+		case 31027:	// C_Pretty_Bear
+		case 31031:	// C_Tare_Pope_Casual
+		case 31040:	// C_Magical_Feather
+		case 31062:	// C_Eleanor_Wig
+		case 31123:	// C_Angeling_Tall_Hat
+		case 31125:	// C_QueenAnzRevenge
+		case 31137:	// C_Blue_Rose_Ornament
+		case 31139:	// C_White_Rabbit_Ear
+		case 31147:	// C_Tare_Domovoi
+		case 31149:	// C_Nydhog_Wig
+		case 31151:	// C_Chasher_Ear
+		case 31158:	// C_Squirrel_Ear_Hat
+		case 31176:	// C_Looking
+		case 31177:	// C_Tail_Hat
+		case 31180:	// C_Shura_King_Pledge
+		case 31200:	// C_Wrapping_Ribbon
+		case 31204:	// C_Drooping_White_Kitty
+		case 31249:	// C_Rabbit_Hopping
+		case 31252:	// C_Cat_Ear_Hat_White
+		case 31314:	// C_Ghost_Holiday
+		case 31318:	// C_Gerhard_Von_Devi
+		case 31329:	// C_Alice_Wig
+		case 31332:	// Khalitzburg_KN_Helm_BL
+		case 31582:	// C_Jirant_Circlet
+		case 31382:	// C_Cat_Ears_Punkish
+		case 31385:	// C_Gothic_Pumpkin_Head
+		case 31396:	// C_Sorcerer_Hood
+		case 31405:	// C_Eleanor_Wig_YL
+		case 31406:	// C_Nydhog_Wig_WH
+		case 31407:	// C_Alice_Wig_PK
+		case 31433:	// C_Astro_Circle
+		case 31439:	// C_Fluffy_Heart_Earmuffs
+		case 31440:	// C_Snow_Bear_Food
+		case 31451:	// C_Blue_Frill_Ribbon
+		case 31456:	// C_Baby_Leopard_Cat
+		case 20227:	// C_Husky_Hat
+		case 31474:	// C_Straight_Long_BL
+		case 31475:	// C_Black_Fox_Ear_Ribbon
+		case 31481:	// C_CatCoffeeCup_TW
+		case 31489:	// C_Bouquet_Hat
+		case 31509:	// C_Fawn_Ear
+		case 31529:	// C_Happy_Rabbit_Ribbon
+		case 31546:	// C_Clock_Casket_RD
+		case 31564:	// C_Variant_Veil
+		case 31565:	// C_Princess_Ribbon_Crown
+		case 31573:	// C_Mecha_Cat_Ears
+		case 31598:	// C_Forest_Guide
+		case 31624:	// C_HeartOfCat_TW
+		case 5909:
+		case 5915:
+		case 5980:
+		case 5981:
+		case 15825:
+		case 15836:
+		case 15838:
+		case 15839:
+		case 15841:
+		case 15842:
+		case 15843:
+		case 15844:
+		case 15846:
+		case 15847:
+		case 15851:
+		case 15853:
+		case 15858:
+		case 15875:
+		case 15876:
+		case 15881:
+		case 15882:
+		case 15888:
+		case 15889:
+		case 15890:
+		case 15893:
+		case 15894:
+		case 15899:
+		case 15904:
+		case 15905:
+		case 15925:
+		case 18743:
+		case 18921:
+		case 19015:
+		case 19288:
+		case 19290:
+		case 19292:
+		case 19403:
+		case 19464:
+		case 19466:
+		case 19472:
+		case 19501:
+		case 19508:
+		case 19530:
+		case 19532:
+		case 19533:
+		case 19535:
+		case 19536:
+		case 19538:
+		case 19557:
+		case 19558:
+		case 19559:
+		case 19560:
+		case 19565:
+		case 19568:
+		case 19569:
+		case 19570:
+		case 19571:
+		case 19572:
+		case 19581:
+		case 19582:
+		case 19588:
+		case 19589:
+		case 19593:
+		case 19594:
+		case 19595:
+		case 19596:
+		case 19597:
+		case 19601:
+		case 19600:
+		case 19607:
+		case 19614:
+		case 19616:
+		case 19617:
+		case 19619:
+		case 19620:
+		case 19622:
+		case 19623:
+		case 19627:
+		case 19628:
+		case 19640:
+		case 19645:
+		case 19648:
+		case 19649:
+		case 19652:
+		case 19658:
+		case 19660:
+		case 19661:
+		case 19662:
+		case 19663:
+		case 19664:
+		case 19670:
+		case 19666:
+		case 19671:
+		case 19673:
+		case 19675:
+		case 19676:
+		case 19685:
+		case 19678:
+		case 19686:
+		case 19687:
+		case 19688:
+		case 19690:
+		case 19691:
+		case 19693:
+		case 19695:
+		case 19696:
+		case 19697:
+		case 19698:
+		case 19699:
+		case 19700:
+		case 19701:
+		case 19703:
+		case 19704:
+		case 19705:
+		case 19707:
+		case 19708:
+		case 19709:
+		case 19711:
+		case 19717:
+		case 19714:
+		case 19716:
+		case 19718:
+		case 19720:
+		case 19724:
+		case 19723:
+		case 19727:
+		case 19741:
+		case 19730:
+		case 19740:
+		case 19744:
+		case 19745:
+		case 19749:
+		case 19753:
+		case 19751:
+		case 19757:
+		case 19759:
+		case 19763:
+		case 19766:
+		case 19767:
+		case 19768:
+		case 19772:
+		case 19773:
+		case 19774:
+		case 19777:
+		case 19778:
+		case 19779:
+		case 19780:
+		case 19802:
+		case 19803:
+		case 19804:
+		case 19808:
+		case 19809:
+		case 19811:
+		case 19812:
+		case 19813:
+		case 19814:
+		case 19816:
+		case 19825:
+		case 19820:
+		case 19822:
+		case 19832:
+		case 19834:
+		case 19836:
+		case 19841:
+		case 19854:
+		case 19855:
+		case 19856:
+		case 19857:
+		case 19867:
+		case 19868:
+		case 19869:
+		case 19870:
+		case 19873:
+		case 19879:
+		case 19880:
+		case 19890:
+		case 19891:
+		case 19892:
+		case 19893:
+		case 19894:
+		case 19895:
+		case 19896:
+		case 19897:
+		case 19898:
+		case 19899:
+		case 19901:
+		case 19903:
+		case 19904:
+		case 19906:
+		case 19907:
+		case 19908:
+		case 19909:
+		case 19910:
+		case 19911:
+		case 19914:
+		case 19915:
+		case 19916:
+		case 19917:
+		case 19922:
+		case 19923:
+		case 19926:
+		case 19927:
+		case 19929:
+		case 19930:
+		case 19933:
+		case 19942:
+		case 19945:
+		case 19946:
+		case 19948:
+		case 19949:
+		case 19950:
+		case 19953:
+		case 19956:
+		case 19957:
+		case 19958:
+		case 19959:
+		case 19960:
+		case 19961:
+		case 19962:
+		case 19963:
+		case 19964:
+		case 19965:
+		case 19966:
+		case 19967:
+		case 19968:
+		case 19969:
+		case 19970:
+		case 19971:
+		case 19972:
+		case 19973:
+		case 19974:
+		case 19975:
+		case 19976:
+		case 19978:
+		case 19979:
+		case 19982:
+		case 19985:
+		case 19986:
+		case 19987:
+		case 19988:
+		case 19990:
+		case 19991:
+		case 19994:
+		case 19997:
+		case 19998:
+		case 19999:
+		case 20000:
+		case 20002:
+		case 20003:
+		case 20005:
+		case 20007:
+		case 20008:
+		case 20009:
+		case 20011:
+		case 20012:
+		case 20013:
+		case 20014:
+		case 20016:
+		case 20018:
+		case 20019:
+		case 20020:
+		case 20021:
+		case 20023:
+		case 20024:
+		case 20025:
+		case 20026:
+		case 20027:
+		case 20028:
+		case 20031:
+		case 20032:
+		case 20033:
+		case 20037:
+		case 20038:
+		case 20040:
+		case 20041:
+		case 20042:
+		case 20044:
+		case 20045:
+		case 20051:
+		case 20053:
+		case 20055:
+		case 20056:
+		case 20060:
+		case 20058:
+		case 20062:
+		case 20065:
+		case 20066:
+		case 20067:
+		case 20068:
+		case 20069:
+		case 20070:
+		case 20072:
+		case 20075:
+		case 20076:
+		case 20078:
+		case 20079:
+		case 20080:
+		case 20081:
+		case 20082:
+		case 20083:
+		case 20084:
+		case 20085:
+		case 20086:
+		case 20087:
+		case 20088:
+		case 20089:
+		case 20098:
+		case 20099:
+		case 20100:
+		case 20101:
+		case 20103:
+		case 20104:
+		case 20105:
+		case 20106:
+		case 20109:
+		case 20110:
+		case 20111:
+		case 20112:
+		case 20113:
+		case 20122:
+		case 20117:
+		case 20127:
+		case 20128:
+		case 20129:
+		case 20134:
+		case 20135:
+		case 20137:
+		case 20138:
+		case 20139:
+		case 20140:
+		case 20148:
+		case 20153:
+		case 20155:
+		case 20165:
+		case 20164:
+		case 20167:
+		case 20170:
+		case 20172:
+		case 20173:
+		case 20174:
+		case 20177:
+		case 20178:
+		case 20179:
+		case 20180:
+		case 20185:
+		case 20187:
+		case 20188:
+		case 20189:
+		case 20190:
+		case 20191:
+		case 20194:
+		case 20196:
+		case 20198:
+		case 20204:
+		case 20212:
+		case 20216:
+		case 20217:
+		case 20218:
+		case 20219:
+		case 20222:
+		case 20224:
+		case 20228:
+		case 20229:
+		case 20236:
+		case 20237:
+		case 20241:
+		case 20243:
+		case 20245:
+		case 20247:
+		case 20251:
+		case 20252:
+		case 20253:
+		case 20254:
+		case 20256:
+		case 20257:
+		case 20258:
+		case 20260:
+		case 20261:
+		case 20263:
+		case 20265:
+		case 20267:
+		case 20268:
+		case 20274:
+		case 20275:
+		case 20276:
+		case 20278:
+		case 20281:
+		case 20282:
+		case 20284:
+		case 20287:
+		case 20288:
+		case 20290:
+		case 20292:
+		case 20293:
+		case 20294:
+		case 20296:
+		case 20297:
+		case 20301:
+		case 20302:
+		case 20303:
+		case 20304:
+		case 20306:
+		case 20308:
+		case 20316:
+		case 20317:
+		case 20320:
+		case 20322:
+		case 20324:
+		case 20327:
+		case 20329:
+		case 20330:
+		case 20331:
+		case 20332:
+		case 20333:
+		case 20334:
+		case 20338:
+		case 20339:
+		case 20346:
+		case 20347:
+		case 20348:
+		case 20371:
+		case 20372:
+		case 20373:
+		case 20374:
+		case 20375:
+		case 20377:
+		case 20378:
+		case 20380:
+		case 20381:
+		case 20382:
+		case 20383:
+		case 20384:
+		case 20386:
+		case 20387:
+		case 20388:
+		case 20394:
+		case 20395:
+		case 20396:
+		case 20398:
+		case 20401:
+		case 20403:
+		case 20408:
+		case 20409:
+		case 20410:
+		case 20411:
+		case 20412:
+		case 20413:
+		case 20414:
+		case 20415:
+		case 20431:
+		case 20432:
+		case 20434:
+		case 20435:
+		case 20436:
+		case 20437:
+		case 20442:
+		case 20443:
+		case 20444:
+		case 20445:
+		case 20446:
+		case 20449:
+		case 20450:
+		case 20451:
+		case 20454:
+		case 20453:
+		case 20455:
+		case 20456:
+		case 20460:
+		case 20466:
+		case 20469:
+		case 20470:
+		case 20471:
+		case 20472:
+		case 20473:
+		case 20474:
+		case 20475:
+		case 20477:
+		case 20478:
+		case 20480:
+		case 20482:
+		case 20483:
+		case 20484:
+		case 20485:
+		case 20495:
+		case 20490:
+		case 20496:
+		case 20498:
+		case 20499:
+		case 20508:
+		case 31028:
+		case 31032:
+		case 31034:
+		case 31035:
+		case 31036:
+		case 31037:
+		case 31038:
+		case 31039:
+		case 31041:
+		case 31042:
+		case 31043:
+		case 31044:
+		case 31046:
+		case 31048:
+		case 31049:
+		case 31050:
+		case 31051:
+		case 31053:
+		case 31054:
+		case 31058:
+		case 31059:
+		case 31060:
+		case 31061:
+		case 31090:
+		case 31091:
+		case 31092:
+		case 31094:
+		case 31095:
+		case 31097:
+		case 31098:
+		case 31099:
+		case 31100:
+		case 31101:
+		case 31102:
+		case 31103:
+		case 31104:
+		case 31105:
+		case 31108:
+		case 31109:
+		case 31110:
+		case 31111:
+		case 31112:
+		case 31113:
+		case 31114:
+		case 31115:
+		case 31116:
+		case 31119:
+		case 31124:
+		case 31126:
+		case 31127:
+		case 31130:
+		case 31131:
+		case 31132:
+		case 31135:
+		case 31138:
+		case 31140:
+		case 31141:
+		case 31143:
+		case 31144:
+		case 31145:
+		case 31148:
+		case 31150:
+		case 31153:
+		case 31154:
+		case 31156:
+		case 31157:
+		case 31159:
+		case 31160:
+		case 31163:
+		case 31165:
+		case 31166:
+		case 31169:
+		case 31170:
+		case 31171:
+		case 31173:
+		case 31174:
+		case 31175:
+		case 31179:
+		case 31182:
+		case 31183:
+		case 31185:
+		case 31188:
+		case 31190:
+		case 31191:
+		case 31192:
+		case 31193:
+		case 31194:
+		case 31195:
+		case 31196:
+		case 31197:
+		case 31198:
+		case 31201:
+		case 31202:
+		case 31238:
+		case 31239:
+		case 31240:
+		case 31244:
+		case 31245:
+		case 31246:
+		case 31247:
+		case 31248:
+		case 31253:
+		case 31259:
+		case 31263:
+		case 31290:
+		case 31291:
+		case 31293:
+		case 31294:
+		case 31295:
+		case 31297:
+		case 31298:
+		case 31303:
+		case 31306:
+		case 31307:
+		case 31309:
+		case 31312:
+		case 31317:
+		case 31320:
+		case 31321:
+		case 31322:
+		case 31323:
+		case 31324:
+		case 31326:
+		case 31328:
+		case 31331:
+		case 31357:
+		case 31362:
+		case 31363:
+		case 31364:
+		case 31365:
+		case 31366:
+		case 31367:
+		case 31368:
+		case 31369:
+		case 31370:
+		case 31371:
+		case 31372:
+		case 31373:
+		case 31376:
+		case 31378:
+		case 31379:
+		case 31387:
+		case 31388:
+		case 31389:
+		case 31390:
+		case 31392:
+		case 31394:
+		case 31397:
+		case 31400:
+		case 31402:
+		case 31408:
+		case 31410:
+		case 31411:
+		case 31412:
+		case 31413:
+		case 31414:
+		case 31417:
+		case 31419:
+		case 31420:
+		case 31430:
+		case 31431:
+		case 31434:
+		case 31435:
+		case 31436:
+		case 31441:
+		case 31443:
+		case 31444:
+		case 31445:
+		case 31447:
+		case 31448:
+		case 31457:
+		case 31459:
+		case 31464:
+		case 31465:
+		case 31466:
+		case 31467:
+		case 31468:
+		case 31471:
+		case 31476:
+		case 31484:
+		case 31485:
+		case 31494:
+		case 31495:
+		case 31496:
+		case 31499:
+		case 31501:
+		case 31502:
+		case 31504:
+		case 31506:
+		case 31507:
+		case 31508:
+		case 31513:
+		case 31516:
+		case 31518:
+		case 31519:
+		case 31520:
+		case 31521:
+		case 31522:
+		case 31523:
+		case 31524:
+		case 31525:
+		case 31526:
+		case 31528:
+		case 31535:
+		case 31530:
+		case 31531:
+		case 31536:
+		case 31537:
+		case 31539:
+		case 31541:
+		case 31543:
+		case 31547:
+		case 31555:
+		case 31556:
+		case 31560:
+		case 31562:
+		case 31571:
+		case 31577:
+		case 31576:
+		case 31579:
+		case 31581:
+		case 31587:
+		case 31588:
+		case 31589:
+		case 31591:
+		case 31592:
+		case 31595:
+		case 31596:
+		case 31597:
+		case 31602:
+		case 31603:
+		case 31604:
+		case 31605:
+		case 31606:
+		case 31607:
+		case 31610:
+		case 31613:
+		case 31622:
+		case 31623:
+		case 31627:
+		case 31628:
+		case 31631:
+		case 31632:
+		case 31633:
+		case 31634:
+		case 31661:
+		case 31662:
+		case 31663:
+		case 31664:
+		case 31665:
+		case 31666:
+		case 31667:
+		case 31668:
+		case 31674:
+		case 31675:
+		case 31680:
+		case 31681:
+		case 31683:
+		case 31690:
+		case 31696:
+		case 31697:
+		case 31702:
+		case 31703:
+		case 31704:
+		case 31705:
+		case 31707:
+		case 31708:
+		case 31709:
+		case 31710:
+		case 31711:
+		case 31713:
+		case 31714:
+		case 31720:
+		case 31721:
+		case 31722:
+		case 31723:
+		case 31724:
+		case 31725:
+		case 31727:
+		case 31728:
+		case 31733:
+		case 31736:
+		case 31765:
+		case 31766:
+		case 31767:
+		case 31769:
+		case 31770:
+		case 31771:
+		case 31772:
+		case 31773:
+		case 31774:
+		case 31775:
+		case 31776:
+		case 31777:
+		case 31778:
+		case 31779:
+		case 31780:
+		case 31781:
+		case 31783:
+		case 31784:
+		case 31786:
+		case 31788:
+		case 31789:
+		case 31790:
+		case 31792:
+		case 31794:
+		case 31796:
+		case 31799:
+		case 31800:
+		case 31801:
+		case 31802:
+		case 31804:
+		case 31805:
+		case 31806:
+		case 31807:
+		case 31808:
+		case 31809:
+		case 31810:
+		case 31811:
+		case 31812:
+		case 31815:
+		case 31818:
+		case 31820:
+		case 31821:
+		case 31822:
+		case 31826:
+		case 31829:
+		case 31832:
+		case 31836:
+		case 31837:
+		case 31838:
+		case 31840:
+		case 31841:
+		case 31842:
+		case 31845:
+		case 31848:
+		case 31849:
+		case 31850:
+		case 31866:
+		case 31867:
+		case 31868:
+		case 31869:
+		case 31870:
+		case 31871:
+		case 31872:
+		case 31873:
+		case 31884:
+		case 31886:
+		case 31888:
+		case 31889:
+		case 31890:
+		case 31891:
+		case 31892:
+		case 31893:
+		case 31894:
+		case 31895:
+		case 31896:
+		case 31897:
+		case 31898:
+		case 31899:
+		case 31900:
+		case 31901:
+		case 31902:
+		case 31903:
+		case 31904:
+		case 31906:
+		case 31907:
+		case 31908:
+		case 31909:
+		case 31912:
+		case 31913:
+		case 31914:
+		case 31918:
+		case 31919:
+		case 31920:
+		case 31925:
+		case 31926:
+		case 31928:
+		case 31929:
+		case 31935:
+		case 31937:
+		case 31939:
+		case 31941:
+		case 31943:
+		case 31945:
+		case 31950:
+		case 31952:
+		case 31955:
+		case 31956:
+		case 31974:
+		case 31976:
+		case 31977:
+		case 31978:
+		case 31979:
+		case 31980:
+		case 400020:
+		case 400046:
+		case 400055:
+		case 400073:
+		case 400074:
+		case 400080:
+		case 400081:
+		case 400091:
+		case 400092:
+		case 400093:
+		case 400115:
+		case 400124:
+		case 400126:
+		case 400128:
+		case 400129:
+		case 400131:
+		case 400132:
+		case 400133:
+		case 400136:
+		case 400143:
+		case 400144:
+		case 400147:
+		case 400157:
+		case 400158:
+		case 400159:
+		case 400160:
+		case 400161:
+		case 400162:
+		case 400163:
+		case 400165:
+		case 400166:
+		case 400167:
+		case 400168:
+		case 400169:
+		case 400170:
+		case 400172:
+		case 400174:
+		case 400175:
+		case 400176:
+		case 400182:
+		case 400183:
+		case 400184:
+		case 400185:
+		case 400186:
+		case 400188:
+		case 400193:
+		case 400195:
+		case 400196:
+		case 400197:
+		case 400204:
+		case 400205:
+		case 400206:
+		case 400207:
+		case 400208:
+		case 400209:
+		case 400210:
+		case 400211:
+		case 400212:
+		case 400214:
+		case 400221:
+		case 400223:
+		case 400224:
+		case 400225:
+		case 400232:
+		case 400250:
+		case 400251:
+		case 400252:
+		case 400253:
+		case 400256:
+		case 400259:
+		case 400260:
+		case 400269:
+		case 400270:
+		case 400271:
+		case 400272:
+		case 400277:
+		case 400278:
+		case 400280:
+		case 400289:
+		case 400290:
+		case 400292:
+		case 400305:
+		case 400309:
+		case 400310:
+		case 400311:
+		case 400312:
+		case 400313:
+		case 400314:
+		case 400315:
+		case 400319:
+		case 400320:
+		case 400321:
+		case 400325:
+		case 400326:
+		case 400341:
+		case 400342:
+		case 400343:
+		case 400347:
+		case 400348:
+		case 400349:
+		case 400350:
+		case 400351:
+		case 400354:
+		case 400355:
+		case 400356:
+		case 400357:
+		case 400358:
+		case 400363:
+		case 400365:
+		case 400366:
+		case 400367:
+		case 400370:
+		case 400372:
+		case 400373:
+		case 400397:
+		case 400398:
+		case 400402:
+		case 400404:
+		case 400405:
+		case 400406:
+		case 400407:
+		case 400414:
+		case 400415:
+		case 400422:
+		case 400424:
+		case 400426:
+		case 400428:
+		case 400429:
+		case 400430:
+		case 400431:
+		case 400432:
+		case 400434:
+		case 400435:
+		case 400436:
+		case 400439:
+		case 400444:
+		case 400446:
+		case 400448:
+		case 400449:
+		case 400450:
+		case 400451:
+		case 400452:
+		case 400458:
+		case 400459:
+		case 400460:
+		case 400461:
+		case 400462:
+		case 400466:
+		case 400471:
+		case 400475:
+		case 400480:
+		case 400484:
+		case 400485:
+		case 400495:
+		case 400496:
+		case 400497:
+		case 400502:
+		case 400503:
+		case 400504:
+		case 400509:
+		case 400510:
+		case 400516:
+		case 400517:
+		case 400518:
+		case 400519:
+		case 400520:
+		case 400557:
+		case 400558:
+		case 400565:
+		case 400567:
+		case 400585:
+		case 400588:
+		case 400594:
+		case 400595:
+		case 400596:
+		case 400599:
+		case 400600:
+		case 400604:
+		case 400605:
+		case 400606:
+		case 400607:
+		case 400633:
+		case 400634:
+		case 400635:
+		case 400656:
+		case 400657:
+		case 400664:
+		case 400682:
+		case 400683:
+		case 400684:
+		case 400692:
+		case 400693:
+		case 400703:
+		case 400704:
+		case 400708:
+		case 400709:
+		case 400712:
+		case 400716:
+		case 400717:
+		case 400725:
+		case 400727:
+		case 400728:
+		case 400729:
+		case 400730:
+		case 400739:
+		case 400741:
+		case 400743:
+		case 400744:
+		case 400745:
+		case 400746:
+		case 400747:
+		case 400748:
+		case 400749:
+		case 400751:
+		case 400752:
+		case 400754:
+		case 400755:
+		case 400760:
+		case 400788:
+		case 400789:
+		case 400818:
+		case 410255:
+		case 410293:
+		case 420015:
+		case 440008:
+		case 480596:
+		case 400914:
+			// top + mid
+		case 19574:	// C_Lord_of_Death
+		case 19578:	// C_Goggle
+		case 19612:	// C_Headset_OST
+		case 19710:	// C_Wings_Of_Victory
+		case 19775:	// C_Marvelous_Wig
+		case 19823:	// C_White_Cat_Hood
+		case 19864:	// C_Afro_Wig
+		case 20402:	// C_Holy_Klobuk
+		case 31205:	// C_L_Orc_Hero_Helm
+		case 31415:	// C_Wanderer_Sakkat
+			// top + mid + low
+		case 19556:	// C_Kabuki_Mask
+		case 19746:	// C_Cap_Of_Blindness
+		case 19821:	// C_Hyegun_Hat
+		case 19849:	// C_Munak_Turban
+		case 19850:	// C_Bongun_Hat
+		case 20481:	// C_Mask_of_Ifrit
+		case 31409:	// C_Barrel_Helm
+			break;
+		default:
+			mes "[Angeling]";
+			mes "Well...";
+			mes "This costume is currently not available for an upgrade.";
+			close;
+		}
+		break;
+
+	case EQI_COSTUME_HEAD_MID:
+		switch(.@equip_id) {
+			// mid
+		case 18742:	// C_MoonStar_Accessory
+		case 19291:	// C_Shiba_Inu
+		case 19509:	// Butterfly_Wing_Ear
+		case 19510:	// Nut_On_Head
+		case 19511:	// Heart_Eye_Patch1
+		case 19512:	// Heart_Eye_Patch2
+		case 19550:	// C_Blush
+		case 19551:	// C_Elven_Ears
+		case 19603:	// C_Invisible_Sunglasses
+		case 19621:	// C_Ear_Of_Devils_Wing
+		case 19624:	// C_Round_Eyes
+		case 19734:	// C_Binoculars
+		case 19735:	// C_Fin_Helm
+		case 19752:	// C_Shelter_Wing_Ears
+		case 19755:	// C_YinYang_Earring
+		case 19781:	// C_Ear_Of_Angel's_Wing_
+		case 19826:	// C_Ice_Wing_Ear
+		case 19830:	// C_Sunglasses
+		case 19846:	// C_Opera_Ghost_Mask
+		case 19871:	// C_Music_Decoration
+		case 19885:	// C_Blinker
+		case 19886:	// C_Luxury_Sunglasses
+		case 19887:	// C_One_Eyed_Glass
+		case 19888:	// C_Glasses
+		case 19889:	// C_Pair_Of_Red_Ribbon
+		case 19954:	// C_3D_Glasses
+		case 19989:	// C_Mouton_Life
+		case 20145:	// C_Robo_Eye
+		case 20146:	// C_Angel_Spirit
+		case 20147:	// C_Bell_Pigeon
+		case 20215:	// C_Black_Devil_Mask
+		case 20221:	// C_Eyes_Of_Ifrit
+		case 20255:	// C_Love_Cheek
+		case 20295:	// C_Poring_Sunglasses_J
+		case 20298:	// C_Happy_Lunatic_Ear
+		case 20318:	// C_Charleston_Antenna
+		case 20319:	// C_Crimson_Booster
+		case 20325:	// C_Little_Aquarium
+		case 20399:	// C_Crow_Tengu_Mask
+		case 20404:	// C_Blessing_Of_Angels
+		case 20430:	// C_Morocc_Kid_Servant
+		case 31047:	// C_First_Love_Cheek
+		case 31167:	// C_Lunatic_Ear_Black
+		case 31168:	// C_Mouton_Life_BL
+		case 31183:	// C_Fallen_Angel_Blessing
+		case 31186:	// C_Black_Cat
+		case 31299:	// C_White_Rabbit
+		case 31302:	// C_Black_Magenta_Ribbon
+		case 31308:	// C_Protect_Feathers
+		case 31398:	// C_Blinking_Thin_Eyes
+		case 31437:	// C_Baby_Penguin
+		case 31452:	// C_White_Cat
+		case 31463:	// C_Flying_Drone
+		case 31472:	// C_Fairy_Feathers
+		case 31483:	// C_CatEarRibbon_TW
+		case 31488:	// C_Mvp
+		case 31512:	// C_Panda_Rabbit
+		case 31567:	// C_Sheep_Horn
+		case 31568:	// C_Floating_Ball_TW
+		case 31574:	// C_Cyber_Income
+		case 31600:	// C_Kishu_Inu
+		case 31614:	// C_Fox
+		case 31673:	// C_Picnic_Basket
+		case 31688:	// C_Poring_On_Shoulder
+		case 31699:	// C_Smiling_Eyes
+			// mid + low
+		case 19554:	// C_Hahoe_Mask
+		case 19563:	// C_Dragon_Arhat_Mask
+		case 19564:	// C_Tiger_Arhat_Mask
+		case 19638:	// C_Mr_Smile
+		case 19732:	// C_Goblin_Mask_04
+		case 19736:	// C_Gas_Mask
+		case 19791:	// C_Alarm_Mask
+		case 19792:	// C_Goblin_Mask_01
+		case 19793:	// C_Goblin_Mask_02
+		case 19794:	// C_Goblin_Mask_03
+		case 19882:	// C_Flowerpot_Mask
+		case 20166:	// C_Hockey_Mask
+		case 20195:	// C_Scratching_Cat
+		case 20230:	// C_Mask_Of_Bankrupt
+		case 20299:	// C_Face_Crusher
+		case 31505:	// C_Falcon_Mask
+		case 5911:
+		case 5912:
+		case 5913:
+		case 15840:
+		case 15877:
+		case 15953:
+		case 19289:
+		case 18744:
+		case 19158:
+		case 19293:
+		case 19504:
+		case 19542:
+		case 19583:
+		case 19609:
+		case 19611:
+		case 19644:
+		case 19669:
+		case 19679:
+		case 19722:
+		case 19742:
+		case 19765:
+		case 19769:
+		case 19776:
+		case 19787:
+		case 19788:
+		case 19810:
+		case 19853:
+		case 19877:
+		case 19900:
+		case 19912:
+		case 19925:
+		case 19995:
+		case 20039:
+		case 20047:
+		case 20077:
+		case 20108:
+		case 20115:
+		case 20116:
+		case 20123:
+		case 20124:
+		case 20125:
+		case 20131:
+		case 20136:
+		case 20141:
+		case 20142:
+		case 20144:
+		case 20149:
+		case 20154:
+		case 20209:
+		case 20213:
+		case 20246:
+		case 20270:
+		case 20286:
+		case 20289:
+		case 20311:
+		case 20312:
+		case 20314:
+		case 20321:
+		case 20335:
+		case 20345:
+		case 20376:
+		case 20379:
+		case 20389:
+		case 20406:
+		case 20439:
+		case 20459:
+		case 20461:
+		case 20465:
+		case 20479:
+		case 20486:
+		case 20488:
+		case 20493:
+		case 31056:
+		case 31089:
+		case 31096:
+		case 31106:
+		case 31107:
+		case 31120:
+		case 31122:
+		case 31133:
+		case 31146:
+		case 31155:
+		case 31184:
+		case 31187:
+		case 31203:
+		case 31234:
+		case 31235:
+		case 31236:
+		case 31243:
+		case 31250:
+		case 31258:
+		case 31260:
+		case 31262:
+		case 31265:
+		case 31266:
+		case 31267:
+		case 31268:
+		case 31269:
+		case 31270:
+		case 31271:
+		case 31272:
+		case 31273:
+		case 31274:
+		case 31275:
+		case 31276:
+		case 31277:
+		case 31278:
+		case 31279:
+		case 31280:
+		case 31281:
+		case 31282:
+		case 31283:
+		case 31284:
+		case 31285:
+		case 31286:
+		case 31287:
+		case 31288:
+		case 31301:
+		case 31310:
+		case 31327:
+		case 31333:
+		case 31334:
+		case 31335:
+		case 31336:
+		case 31337:
+		case 31338:
+		case 31339:
+		case 31340:
+		case 31341:
+		case 31342:
+		case 31343:
+		case 31344:
+		case 31345:
+		case 31346:
+		case 31347:
+		case 31348:
+		case 31349:
+		case 31350:
+		case 31351:
+		case 31352:
+		case 31353:
+		case 31354:
+		case 31355:
+		case 31356:
+		case 31359:
+		case 31361:
+		case 31375:
+		case 31380:
+		case 31384:
+		case 31391:
+		case 31399:
+		case 31403:
+		case 31416:
+		case 31442:
+		case 31449:
+		case 31461:
+		case 31462:
+		case 31486:
+		case 31480:
+		case 31487:
+		case 31491:
+		case 31497:
+		case 31514:
+		case 31515:
+		case 31517:
+		case 31527:
+		case 31532:
+		case 31534:
+		case 31538:
+		case 31540:
+		case 31542:
+		case 31550:
+		case 31552:
+		case 31553:
+		case 31554:
+		case 31561:
+		case 31563:
+		case 31570:
+		case 31580:
+		case 31601:
+		case 31609:
+		case 31615:
+		case 31617:
+		case 31618:
+		case 31619:
+		case 31620:
+		case 31669:
+		case 31682:
+		case 31686:
+		case 31687:
+		case 31692:
+		case 31706:
+		case 31715:
+		case 31716:
+		case 31718:
+		case 31734:
+		case 31738:
+		case 31739:
+		case 31740:
+		case 31741:
+		case 31742:
+		case 31743:
+		case 31744:
+		case 31745:
+		case 31746:
+		case 31747:
+		case 31748:
+		case 31749:
+		case 31750:
+		case 31751:
+		case 31752:
+		case 31753:
+		case 31754:
+		case 31755:
+		case 31756:
+		case 31757:
+		case 31758:
+		case 31759:
+		case 31760:
+		case 31761:
+		case 31763:
+		case 31764:
+		case 31785:
+		case 31787:
+		case 31795:
+		case 31798:
+		case 31813:
+		case 31814:
+		case 31823:
+		case 31824:
+		case 31828:
+		case 31830:
+		case 31839:
+		case 31843:
+		case 31847:
+		case 31851:
+		case 31853:
+		case 31854:
+		case 31902:
+		case 31911:
+		case 31923:
+		case 31924:
+		case 31930:
+		case 31931:
+		case 31934:
+		case 31940:
+		case 31942:
+		case 31946:
+		case 31947:
+		case 31948:
+		case 31949:
+		case 31953:
+		case 31954:
+		case 31973:
+		case 400104:
+		case 400149:
+		case 400173:
+		case 400403:
+		case 400491:
+		case 400756:
+		case 410005:
+		case 410006:
+		case 410011:
+		case 410021:
+		case 410022:
+		case 410029:
+		case 410030:
+		case 410031:
+		case 410032:
+		case 410033:
+		case 410034:
+		case 410035:
+		case 410036:
+		case 410037:
+		case 410038:
+		case 410039:
+		case 410040:
+		case 410041:
+		case 410042:
+		case 410043:
+		case 410044:
+		case 410045:
+		case 410046:
+		case 410047:
+		case 410048:
+		case 410049:
+		case 410050:
+		case 410051:
+		case 410053:
+		case 410054:
+		case 410055:
+		case 410056:
+		case 410059:
+		case 410060:
+		case 410061:
+		case 410062:
+		case 410063:
+		case 410068:
+		case 410069:
+		case 410072:
+		case 410073:
+		case 410074:
+		case 410075:
+		case 410076:
+		case 410077:
+		case 410078:
+		case 410081:
+		case 410082:
+		case 410083:
+		case 410086:
+		case 410087:
+		case 410095:
+		case 410098:
+		case 410099:
+		case 410103:
+		case 410104:
+		case 410105:
+		case 410107:
+		case 410108:
+		case 410111:
+		case 410112:
+		case 410113:
+		case 410114:
+		case 410115:
+		case 410116:
+		case 410117:
+		case 410118:
+		case 410121:
+		case 410122:
+		case 410123:
+		case 410126:
+		case 410127:
+		case 410128:
+		case 410131:
+		case 410132:
+		case 410133:
+		case 410138:
+		case 410143:
+		case 410144:
+		case 410145:
+		case 410146:
+		case 410147:
+		case 410148:
+		case 410149:
+		case 410154:
+		case 410155:
+		case 410156:
+		case 410157:
+		case 410160:
+		case 410167:
+		case 410168:
+		case 410169:
+		case 410170:
+		case 410171:
+		case 410178:
+		case 410179:
+		case 410182:
+		case 410187:
+		case 410188:
+		case 410189:
+		case 410190:
+		case 410191:
+		case 410192:
+		case 410193:
+		case 410194:
+		case 410195:
+		case 410196:
+		case 410198:
+		case 410199:
+		case 410200:
+		case 410201:
+		case 410202:
+		case 410205:
+		case 410206:
+		case 410212:
+		case 410214:
+		case 410217:
+		case 410218:
+		case 410219:
+		case 410220:
+		case 410221:
+		case 410222:
+		case 410223:
+		case 410224:
+		case 410226:
+		case 410228:
+		case 410229:
+		case 410230:
+		case 410231:
+		case 410232:
+		case 410233:
+		case 410234:
+		case 410236:
+		case 410238:
+		case 410239:
+		case 410240:
+		case 410241:
+		case 410242:
+		case 410245:
+		case 410248:
+		case 410251:
+		case 410252:
+		case 410253:
+		case 410257:
+		case 410258:
+		case 410261:
+		case 410262:
+		case 410263:
+		case 410264:
+		case 410266:
+		case 410267:
+		case 410268:
+		case 410276:
+		case 410277:
+		case 410278:
+		case 410281:
+		case 410282:
+		case 410283:
+		case 410286:
+		case 410288:
+		case 410289:
+		case 410290:
+		case 410292:
+		case 410295:
+		case 410296:
+		case 410297:
+		case 410300:
+		case 410301:
+		case 410308:
+		case 410309:
+		case 410310:
+		case 410311:
+		case 410312:
+		case 410315:
+		case 410316:
+		case 410317:
+		case 410318:
+		case 410319:
+		case 410324:
+		case 410325:
+		case 410326:
+		case 410328:
+		case 410338:
+		case 410343:
+		case 410350:
+		case 410351:
+		case 410352:
+		case 410353:
+		case 410357:
+		case 410358:
+		case 410359:
+		case 410360:
+		case 410361:
+		case 410363:
+		case 410364:
+		case 410367:
+		case 410370:
+		case 410371:
+		case 410384:
+		case 410385:
+		case 410387:
+		case 410392:
+		case 410393:
+		case 420016:
+		case 420242:
+		case 420293:
+		case 420294:
+		case 420295:
+		case 420296:
+		case 420297:
+		case 420298:
+		case 420299:
+		case 420300:
+		case 420432:
+		case 430001:
+		case 480200:
+		case 400913:
+			break;
+		default:
+			mes "[Angeling]";
+			mes "Well...";
+			mes "This costume is currently not available for an upgrade.";
+			close;
+		}
+		break;
+
+	case EQI_COSTUME_HEAD_LOW:
+		switch(.@equip_id) {
+		case 19513:	// Chicken_Beak
+		case 19514:	// Charlie_Beard
+		case 19528:	// C_Iron_Cane
+		case 19552:	// C_Centimental_Flower
+		case 19553:	// C_Assassin_Mask_
+		case 19566:	// C_Samurai_Mask
+		case 19604:	// C_Invisible_Mask
+		case 19606:	// C_Ninja_Scroll
+		case 19634:	// C_Flu_Mask
+		case 19636:	// C_Pierrot_Nose
+		case 19672:	// C_Poring_Letter
+		case 19783:	// C_Granpa_Beard
+		case 19785:	// C_Well_Baked_Toast
+		case 19798:	// C_Angry_Mouth
+		case 19902:	// C_Cigar
+		case 20034:	// C_Jack_Castle_Bat
+		case 20054:	// C_Baby_Pacifier
+		case 20071:	// C_Worg_In_Mouth
+		case 20091:	// C_Smoking_Pipe
+		case 20132:	// C_Subject_Aura
+		case 20169:	// C_Long_Tongue
+		case 20202:	// C_Deviruchi_Balloon
+		case 20223:	// C_Centimental_Leaf
+		case 20239:	// C_Large_Ribbon_Muffler
+		case 20240:	// C_Gift_Of_Snow
+		case 20305:	// C_NettyHeart_BalloonGum
+		case 20340:	// C_Straight_Pony_BL
+		case 20342:	// C_Loose_Wave_Twin_BL
+		case 20357:	// C_Straight_Pony_YL
+		case 20358:	// C_Straight_Pony_GN
+		case 20359:	// C_Straight_Pony_PP
+		case 20360:	// C_Straight_Pony_RD
+		case 20361:	// C_Straight_Pony_OM
+		case 20362:	// C_Straight_Pony_BU
+		case 20363:	// C_Straight_Pony_WH
+		case 20364:	// C_Loose_Wave_Twin_YL
+		case 20365:	// C_Loose_Wave_Twin_GN
+		case 20366:	// C_Loose_Wave_Twin_PP
+		case 20367:	// C_Loose_Wave_Twin_RD
+		case 20368:	// C_Loose_Wave_Twin_OM
+		case 20369:	// C_Loose_Wave_Twin_BU
+		case 20370:	// C_Loose_Wave_Twin_WH
+		case 20405:	// C_Eremes_Scarf
+		case 20407:	// C_Subject_Aura_Red
+		case 20429:	// C_Piamette_BowTie
+		case 20440:	// C_Tone_Of_Gold
+		case 20448:	// C_Cons_Of_Water
+		case 20462:	// C_Cat_Ears_Cape
+		case 20497:	// C_Umbala_Spirit
+		case 31029:	// C_Pig_Nose
+		case 31045:	// C_Blue_Rear_Ribbon
+		case 31057:	// C_Eremes_Scarf_Black
+		case 31063:	// C_Hair_Bun_BU
+		case 31064:	// C_Hair_Bun_RD
+		case 31065:	// C_Hair_Bun_YL
+		case 31066:	// C_Hair_Bun_GN
+		case 31067:	// C_Hair_Bun_BL
+		case 31068:	// C_Hair_Bun_WH
+		case 31069:	// C_Hair_Bun_OM
+		case 31070:	// C_Hair_Bun_PP
+		case 31079:	// C_Long_Pony_BU
+		case 31080:	// C_Long_Pony_RD
+		case 31081:	// C_Long_Pony_YL
+		case 31082:	// C_Long_Pony_GN
+		case 31083:	// C_Long_Pony_BL
+		case 31084:	// C_Long_Pony_WH
+		case 31085:	// C_Long_Pony_OM
+		case 31086:	// C_Long_Pony_PP
+		case 31178:	// C_Flame_Muffler
+		case 31189:	// C_Cat_Ears_Cape_Red
+		case 31210:	// C_Side_Pigtail_BU
+		case 31211:	// C_Side_Pigtail_RD
+		case 31212:	// C_Side_Pigtail_YL
+		case 31213:	// C_Side_Pigtail_GN
+		case 31214:	// C_Side_Pigtail_BL
+		case 31215:	// C_Side_Pigtail_WH
+		case 31216:	// C_Side_Pigtail_OM
+		case 31217:	// C_Side_Pigtail_PP
+		case 31226:	// C_Long_Twin_BU
+		case 31227:	// C_Long_Twin_RD
+		case 31228:	// C_Long_Twin_YL
+		case 31229:	// C_Long_Twin_GN
+		case 31230:	// C_Long_Twin_BL
+		case 31231:	// C_Long_Twin_WH
+		case 31232:	// C_Long_Twin_OM
+		case 31233:	// C_Long_Twin_PP
+		case 31251:	// C_Cat_Mouth
+		case 31296:	// C_Strawberry_In_Mouth
+		case 31300:	// C_Warm_Cat_Muffler
+		case 31315:	// C_Stall_Of_Angel
+		case 31330:	// C_Fallen_Angel_Valletta
+		case 31381:	// C_Diabolic_Lapel
+		case 31383:	// C_Volume_Low_Twin
+		case 31393:	// C_Vajra
+		case 31395:	// C_Book_Of_Magic
+		case 31404:	// C_Poring_Traffic_Light
+		case 31432:	// C_Luwmin_Ice
+		case 31438:	// C_Fluffy_Angel_Cape
+		case 31450:	// C_Lolita_Two_Side_Up
+		case 31453:	// C_L_RibbonMuff_Black
+		case 31460:	// C_Blessing_Sky_Lantern
+		case 31473:	// C_Tipsy
+		case 31490:	// C_Poring_Muffler
+		case 31492:	// C_Cat_Ears_Cape_Brown
+		case 31493:	// C_Volume_Low_Twin_WH
+		case 31498:	// C_Elephangel_TH
+		case 31533:	// C_Warm_Cat_Muffler_BL
+		case 31572:	// C_Mobile_Pursuit_System
+		case 31586:	// C_Poporing_Muffler
+		case 31611:	// C_Dark_Snake_Lord_Stall
+		case 31616:	// C_Sleep_Sheep_TW
+		case 31625:	// C_Protect_Cloth
+		case 31698:	// C_Pigtail_Red_Hood
+		case 5914:
+		case 5977:
+		case 5979:
+		case 15954:
+		case 19287:
+		case 19459:
+		case 19505:
+		case 19541:
+		case 19584:
+		case 19605:
+		case 19651:
+		case 19683:
+		case 19692:
+		case 19713:
+		case 19726:
+		case 19764:
+		case 19770:
+		case 19805:
+		case 19817:
+		case 19940:
+		case 19947:
+		case 19952:
+		case 19981:
+		case 19992:
+		case 19993:
+		case 20015:
+		case 20022:
+		case 20029:
+		case 20030:
+		case 20035:
+		case 20043:
+		case 20061:
+		case 20107:
+		case 20143:
+		case 20150:
+		case 20156:
+		case 20192:
+		case 20193:
+		case 20201:
+		case 20235:
+		case 20259:
+		case 20264:
+		case 20279:
+		case 20280:
+		case 20285:
+		case 20307:
+		case 20310:
+		case 20313:
+		case 20315:
+		case 20323:
+		case 20326:
+		case 20328:
+		case 20336:
+		case 20341:
+		case 20344:
+		case 20349:
+		case 20350:
+		case 20351:
+		case 20352:
+		case 20353:
+		case 20354:
+		case 20355:
+		case 20356:
+		case 20400:
+		case 20416:
+		case 20417:
+		case 20418:
+		case 20419:
+		case 20420:
+		case 20421:
+		case 20422:
+		case 20423:
+		case 20424:
+		case 20425:
+		case 20426:
+		case 20427:
+		case 20428:
+		case 20438:
+		case 20441:
+		case 20457:
+		case 20476:
+		case 20487:
+		case 20492:
+		case 31055:
+		case 20798:
+		case 31093:
+		case 31121:
+		case 31134:
+		case 31142:
+		case 31152:
+		case 31071:
+		case 31072:
+		case 31073:
+		case 31074:
+		case 31075:
+		case 31076:
+		case 31077:
+		case 31078:
+		case 31087:
+		case 31162:
+		case 31164:
+		case 31181:
+		case 31199:
+		case 31208:
+		case 31209:
+		case 31218:
+		case 31219:
+		case 31220:
+		case 31221:
+		case 31222:
+		case 31223:
+		case 31224:
+		case 31225:
+		case 31237:
+		case 31241:
+		case 31257:
+		case 31261:
+		case 31264:
+		case 31289:
+		case 31292:
+		case 31304:
+		case 31305:
+		case 31316:
+		case 31319:
+		case 31360:
+		case 31374:
+		case 31377:
+		case 31386:
+		case 31418:
+		case 31421:
+		case 31422:
+		case 31423:
+		case 31424:
+		case 31425:
+		case 31426:
+		case 31427:
+		case 31428:
+		case 31429:
+		case 31446:
+		case 31454:
+		case 31458:
+		case 31469:
+		case 31470:
+		case 31474:
+		case 31477:
+		case 31478:
+		case 31479:
+		case 31482:
+		case 31500:
+		case 31503:
+		case 31510:
+		case 31511:
+		case 31544:
+		case 31545:
+		case 31548:
+		case 31549:
+		case 31551:
+		case 31559:
+		case 31566:
+		case 31567:
+		case 31569:
+		case 31575:
+		case 31583:
+		case 31584:
+		case 31585:
+		case 31590:
+		case 31593:
+		case 31594:
+		case 31599:
+		case 31626:
+		case 31630:
+		case 31635:
+		case 31636:
+		case 31637:
+		case 31638:
+		case 31639:
+		case 31640:
+		case 31641:
+		case 31642:
+		case 31643:
+		case 31644:
+		case 31645:
+		case 31646:
+		case 31647:
+		case 31648:
+		case 31649:
+		case 31650:
+		case 31651:
+		case 31652:
+		case 31653:
+		case 31654:
+		case 31655:
+		case 31656:
+		case 31657:
+		case 31658:
+		case 31659:
+		case 31660:
+		case 31670:
+		case 31671:
+		case 31672:
+		case 31676:
+		case 31677:
+		case 31678:
+		case 31679:
+		case 31684:
+		case 31685:
+		case 31689:
+		case 31691:
+		case 31693:
+		case 31694:
+		case 31695:
+		case 31700:
+		case 31701:
+		case 31712:
+		case 31717:
+		case 31719:
+		case 31726:
+		case 31729:
+		case 31730:
+		case 31731:
+		case 31732:
+		case 31735:
+		case 31762:
+		case 31768:
+		case 31791:
+		case 31793:
+		case 31797:
+		case 31803:
+		case 31816:
+		case 31817:
+		case 31819:
+		case 31825:
+		case 31827:
+		case 31831:
+		case 31833:
+		case 31834:
+		case 31835:
+		case 31844:
+		case 31846:
+		case 31852:
+		case 31855:
+		case 31856:
+		case 31857:
+		case 31858:
+		case 31859:
+		case 31860:
+		case 31861:
+		case 31862:
+		case 31863:
+		case 31864:
+		case 31865:
+		case 31874:
+		case 31875:
+		case 31876:
+		case 31877:
+		case 31878:
+		case 31879:
+		case 31880:
+		case 31881:
+		case 31882:
+		case 31883:
+		case 31885:
+		case 31887:
+		case 31905:
+		case 31910:
+		case 31915:
+		case 31916:
+		case 31921:
+		case 31922:
+		case 31927:
+		case 31932:
+		case 31933:
+		case 31936:
+		case 31938:
+		case 31944:
+		case 31951:
+		case 31957:
+		case 31958:
+		case 31959:
+		case 31960:
+		case 31961:
+		case 31962:
+		case 31963:
+		case 31964:
+		case 31965:
+		case 31966:
+		case 31967:
+		case 31968:
+		case 31969:
+		case 31970:
+		case 31971:
+		case 31972:
+		case 31975:
+		case 400056:
+		case 400057:
+		case 400076:
+		case 400100:
+		case 400148:
+		case 400258:
+		case 400327:
+		case 400423:
+		case 400425:
+		case 400427:
+		case 400655:
+		case 400757:
+		case 400767:
+		case 410265:
+		case 410279:
+		case 410320:
+		case 420010:
+		case 420011:
+		case 420014:
+		case 420023:
+		case 420024:
+		case 420025:
+		case 420026:
+		case 420027:
+		case 420029:
+		case 420033:
+		case 420034:
+		case 420035:
+		case 420036:
+		case 420037:
+		case 420038:
+		case 420039:
+		case 420040:
+		case 420041:
+		case 420042:
+		case 420043:
+		case 420044:
+		case 420046:
+		case 420047:
+		case 420048:
+		case 420050:
+		case 420051:
+		case 420052:
+		case 420053:
+		case 420054:
+		case 420056:
+		case 420057:
+		case 420058:
+		case 420059:
+		case 420060:
+		case 420061:
+		case 420062:
+		case 420063:
+		case 420067:
+		case 420069:
+		case 420070:
+		case 420071:
+		case 420072:
+		case 420073:
+		case 420075:
+		case 420077:
+		case 420078:
+		case 420079:
+		case 420081:
+		case 420082:
+		case 420083:
+		case 420084:
+		case 420085:
+		case 420086:
+		case 420088:
+		case 420091:
+		case 420092:
+		case 420094:
+		case 420095:
+		case 420096:
+		case 420097:
+		case 420098:
+		case 420099:
+		case 420100:
+		case 420101:
+		case 420102:
+		case 420103:
+		case 420104:
+		case 420107:
+		case 420108:
+		case 420109:
+		case 420111:
+		case 420113:
+		case 420114:
+		case 420115:
+		case 420116:
+		case 420117:
+		case 420118:
+		case 420119:
+		case 420120:
+		case 420121:
+		case 420122:
+		case 420123:
+		case 420124:
+		case 420125:
+		case 420126:
+		case 420127:
+		case 420128:
+		case 420132:
+		case 420133:
+		case 420140:
+		case 420150:
+		case 420151:
+		case 420152:
+		case 420156:
+		case 420159:
+		case 420161:
+		case 420162:
+		case 420163:
+		case 420165:
+		case 420168:
+		case 420169:
+		case 420170:
+		case 420171:
+		case 420172:
+		case 420177:
+		case 420181:
+		case 420185:
+		case 420190:
+		case 420191:
+		case 420192:
+		case 420193:
+		case 420195:
+		case 420196:
+		case 420197:
+		case 420204:
+		case 420205:
+		case 420206:
+		case 420207:
+		case 420208:
+		case 420209:
+		case 420211:
+		case 420212:
+		case 420214:
+		case 420218:
+		case 420219:
+		case 420221:
+		case 420222:
+		case 420224:
+		case 420232:
+		case 420233:
+		case 420237:
+		case 420240:
+		case 420241:
+		case 420244:
+		case 420254:
+		case 420255:
+		case 420264:
+		case 420271:
+		case 420273:
+		case 420274:
+		case 420275:
+		case 420276:
+		case 420277:
+		case 420278:
+		case 420279:
+		case 420280:
+		case 420281:
+		case 420282:
+		case 420283:
+		case 420284:
+		case 420285:
+		case 420286:
+		case 420287:
+		case 420288:
+		case 420289:
+		case 420290:
+		case 420291:
+		case 420292:
+		case 420303:
+		case 420304:
+		case 420305:
+		case 420307:
+		case 420317:
+		case 420319:
+		case 420320:
+		case 420321:
+		case 420325:
+		case 420333:
+		case 420335:
+		case 420336:
+		case 420338:
+		case 420340:
+		case 420341:
+		case 420344:
+		case 420345:
+		case 420346:
+		case 420347:
+		case 420349:
+		case 420350:
+		case 420353:
+		case 420354:
+		case 420359:
+		case 420360:
+		case 420365:
+		case 420366:
+		case 420367:
+		case 420376:
+		case 420377:
+		case 420382:
+		case 420383:
+		case 420385:
+		case 420393:
+		case 420394:
+		case 420395:
+		case 420396:
+		case 420397:
+		case 420398:
+		case 420399:
+		case 420400:
+		case 420401:
+		case 420402:
+		case 420403:
+		case 420404:
+		case 420405:
+		case 420406:
+		case 420407:
+		case 420408:
+		case 420409:
+		case 420410:
+		case 420411:
+		case 420412:
+		case 420413:
+		case 420414:
+		case 420415:
+		case 420416:
+		case 420417:
+		case 420418:
+		case 420419:
+		case 420420:
+		case 420421:
+		case 420423:
+		case 420424:
+		case 420426:
+		case 420429:
+		case 420430:
+		case 420440:
+		case 420451:
+		case 410440:
+			break;
+		default:
+			mes "[Angeling]";
+			mes "Well...";
+			mes "This costume is currently not available for an upgrade.";
+			close;
+		}
+		break;
+
+	default:
+		mes "An unknown error has occurred.";
+		close;
+	}
+
+	.@location = getiteminfo(.@equip_id, ITEMINFO_LOCATIONS);
+	.@equip_refine = getequiprefinerycnt(.@part);
+	setarray .@card[0], getequipcardid(.@part, 0), getequipcardid(.@part, 1), getequipcardid(.@part, 2), getequipcardid(.@part, 3);
+
+	mes "[Angeling]";
+	mes "Wow~ This ^0000FF" + getitemname(.@equip_id) + "^000000!!! looks great on you!!";
+	mes "What kind of stone do you want to use for the upgrade?";
+	next;
+	if (.@part == EQI_COSTUME_HEAD_TOP)
+		.@slot = select( "Upper", "Middle", "Lower", "Cancel" ) - 1;	// the slot enchanted changes according to the location
+	else if (.@part == EQI_COSTUME_HEAD_MID)
+		.@slot = select( "", "Middle", "Lower", "Cancel" ) - 1;
+	else if (.@part == EQI_COSTUME_HEAD_LOW)
+		.@slot = 2;
+
+	switch(.@slot) {
+	case 0:
+		if (!(.@location & EQP_COSTUME_HEAD_TOP)) {
+			mes "[Angeling]";
+			mes "The costume can't be enhanced at this location.";	// custom
+			close;
+		}
+		setarray .@stone_id[0],
+			6636, 4700,	// STRStone_Top	Strength1
+			6637, 4710,	// INTStone_Top	Inteligence1
+			6638, 4730,	// AGIStone_Top	Agility1
+			6639, 4720,	// DEXStone_Top	Dexterity1
+			6640, 4740,	// VITStone_Top	Vitality1
+			6641, 4750,	// LUKStone_Top	Luck1
+			6716, 4926,	// Cri_Stone	Critical1
+			6740, 4930,	// HealStone_Top	HEAL2
+			6741, 4805,	// HealStone2_Top	Heal_Amount2
+			6790, 4936,	// BigStone_Top	ATK_BIG1
+			6791, 4937,	// MediumStone_Top	ATK_MEDIUM1
+			6792, 4938,	// SmallStone_Top	ATK_SMALL1
+			6943, 29028,	// ATKStone_Top	Atk1p_Top
+			6944, 29030,	// MATKStone_Top	Matk1p_Top
+			6999, 29013,	// HPdrainStone_Top	HPdrain3
+			25000, 29032,	// SPdrainStone_Top	SPdrain1_Top
+			25068, 4807,	// ASPDStone_Top	Atk_Speed1
+			25069, 29053,	// ReloadStone_Top	Skill_Delay1_Top
+			25171, 29159,	// EXPStone_Top	EXP2TOP
+			25172, 29156,	// CastingStone_Top	Casting_Top
+			25304, 29359,	// Critical_Stone_Top	Fatal_Top
+			25409, 29423,	// SuraStone_Top	SuraStone_Top_
+			25413, 29428,	// RangerStone_Top	RangerStone_Top_
+			25417, 29432,	// SorcererStone_Top	SorcererStone_Top_
+			25445, 29460,	// RuneknightStone_Top	RuneknightStone_Top_
+			25450, 29464,	// GeneticStone_Top	GeneticStone_Top_
+			25453, 29468,	// WarlockStone_Top	WarlockStone_Top_
+			25490, 29477,	// ShadowchaserStone_Top	ShadowchaserStone_Top_
+			25494, 29481,	// MechanicStone_Top	MechanicStone_Top_
+			25498, 29485,	// WanderMinstrelStone_Top	WanderMinstrelStone_Top_
+			25706, 29513,	// HighpriestStone_Top	HighpriestStone_Top_
+			25710, 29517,	// PaladinStone_Top	PaladinStone_Top_
+			25714, 29521,	// AssacrossStone_Top	AssacrossStone_Top_
+			25800, 29613,	// SuraStone_Top2	SuraStone_Top2_
+			25804, 29617,	// SorcererStone_Top2	SorcererStone_Top2_
+			25808, 29621,	// ShadowchaserStone_Top2	ShadowchaserStone_Top2_
+			25843, 29651,	// SoulLinkerStone_Top	SoulLinkerStone_Top_
+			25846, 29655,	// StarGladiatorStone_Top	StarGladiatorStone_Top_
+			25850, 29659,	// NinjaStone_Top	NinjaStone_Top_
+			25855, 29664,	// GunslingerStone_Top	GunslingerStone_Top_
+			25859, 29668,	// DoramStone_Top	DoramStone_Top_
+			1000008, 310000,	// RangerStone_II_Top	Ranger_Top2
+			1000012, 310004,	// MechanicStone_II_Top	Mechanic_Top2
+			1000016, 310008,	// HighpriestStone_II_Top	Highpriest_Top2
+			1000214, 310181,	// WarlockStone_Top2	Warlock_Top2
+			1000218, 310187,	// RoyalGuardStone_Top2	RoyalGuard_Top2
+			1000222, 310191,	// GuillotineCrossStone_Top2	GuillotineCross_Top2
+			1000297, 310258,	// RuneknightStone_Top2	Runeknight_Top2
+			1000301, 310262,	// GeneticStone_Top2	Genetic_Top2
+			1000305, 310266,	// WanderMinsStone_Top2	WandMinst_Top2
+			1000375, 310325,
+			1000377, 310327,
+			1000528, 310664,
+			1000610, 310881,
+			1000613, 310884,
+			1000616, 310887,
+			1000669, 311008,
+			1000672, 311011,
+			1000666, 311005,
+			1000860, 311359,
+			1000863, 311362,
+			1000968, 311427,
+			1000971, 311430,
+			1000974, 311433,
+			1001044, 311460,
+			1001047, 311463,
+			1001050, 311466,
+			1001159, 311912,
+			1001162, 311915,
+			1001165, 311918,
+			1001168, 311921,
+			1001327, 312403;
+		break;
+	case 1:
+		if (!(.@location & EQP_COSTUME_HEAD_MID)) {
+			mes "[Angeling]";
+			mes "The costume can't be enhanced at this location.";	// custom
+			close;
+		}
+		setarray .@stone_id[0],
+			6642, 4882,	// ATKStone_Middle	Atk1p
+			6643, 4883,	// MATKStone_Middle	Matk1p
+			6717, 4927,	// MaxHP_Stone	HP50
+			6742, 4931,	// HealStone_Middle	HEALHP1
+			6743, 4861,	// HPStone_Middle	MHP1
+			6744, 4929,	// SPStone_Middle	MSP1
+			6945, 4700,	// STRStone_Middle	Strength1
+			6946, 4710,	// INTStone_Middle	Inteligence1
+			6947, 4730,	// AGIStone_Middle	Agility1
+			6948, 4720,	// DEXStone_Middle	Dexterity1
+			6949, 4740,	// VITStone_Middle	Vitality1
+			6950, 4750,	// LUKStone_Middle	Luck1
+			25001, 29026,	// DEFStone_Middle	Def20
+			25002, 29024,	// ChangeLUK_Middle	LUK3STR
+			25003, 29014,	// ChangeSTR_Middle	STR3INT
+			25004, 29022,	// ChangeAGI_Middle	AGI3LUK
+			25005, 29016,	// ChangeINT_Middle	INT3DEX
+			25006, 29020,	// ChangeVIT_Middle	VIT3AGI
+			25007, 29018,	// ChangeDEX_Middle	DEX3VIT
+			25060, 29047,	// Critical_Stone	Fatal0
+			25061, 29048,	// Range_Stone	Expert_Archer0
+			25070, 29054,	// ReloadStone_Middle	Skill_Delay1_Middle
+			25141, 29145,	// EXPStone_Middle	EXP2MIDDLE
+			25173, 29157,	// CastingStone_Middle	Casting_Middle
+			25175, 29155,	// LexAeternaStone_Middle	LexAeterna
+			25410, 29424,	// SuraStone_Middle	SuraStone_Middle_
+			25414, 29429,	// RangerStone_Middle	RangerStone_Middle_
+			25418, 29433,	// SorcererStone_Middle	SorcererStone_Middle_
+			25446, 29461,	// RuneknightStone_Middle	RuneknightStone_Middle_
+			25451, 29465,	// GeneticStone_Middle	GeneticStone_Middle_
+			25454, 29469,	// WarlockStone_Middle	WarlockStone_Middle_
+			25491, 29478,	// ShadowchaseStone_Middle	ShadowchaseStone_Middle_
+			25495, 29482,	// MechanicStone_Middle	MechanicStone_Middle_
+			25499, 29486,	// WanderMinstrelStone_Middle	WanderMinstrelStone_Middle_
+			25707, 29514,	// HighpriestStone_Middle	HighpriestStone_Middle_
+			25711, 29518,	// PaladinStone_Middle	PaladinStone_Middle_
+			25715, 29522,	// AssacrossStone_Middle	AssacrossStone_Middle_
+			25799, 29612,	// SuraStone_Middle2	SuraStone_Middle2_
+			25803, 29616,	// SorcererStone_Middle2	SorcererStone_Middle2_
+			25807, 29620,	// ShadowchasStone_Middle2	ShadowchasStone_Middle2_
+			25844, 29652,	// SoulLinkerStone_Middle	SoulLinkerStone_Middle_
+			25847, 29656,	// StarGladiatorStone_Middle	StarGladiatorStone_Middle_
+			25851, 29660,	// NinjaStone_Middle	NinjaStone_Middle_
+			25856, 29665,	// GunslingerStone_Middle	GunslingerStone_Middle_
+			25860, 29669,	// DoramStone_Middle	DoramStone_Middle_
+			1000009, 310001,	// RangerStone_II_Middle	Ranger_Middle2
+			1000013, 310005,	// MechanicStone_II_Middle	Mechanic_Middle2
+			1000017, 310009,	// HighpriestStone_II_Middle	Highpriest_Middle2
+			1000215, 310182,	// WarlockStone_Middle2	Warlock_Middle2
+			1000219, 310186,	// RoyalGuardStone_Middle2	RoyalGuard_Middle2
+			1000223, 310190,	// GuillotineCrossStone_Middle2	GuillotineCross_Middle2
+			1000298, 310259,	// RuneknightStone_Middle2	Runeknight_Middle2
+			1000302, 310263,	// GeneticStone_Middle2	Genetic_Middle2
+			1000306, 310267,	// WanderMinsStone_Middle2	WandMinst_Mid2
+			1000378, 310328,
+			1000529, 310665,
+			1000611, 310882,
+			1000614, 310885,
+			1000617, 310888,
+			1000670, 311009,
+			1000673, 311012,
+			1000667, 311006,
+			1000861, 311360,
+			1000864, 311363,
+			1000969, 311428,
+			1000972, 311431,
+			1000975, 311434,
+			1001045, 311461,
+			1001048, 311464,
+			1001051, 311467,
+			1001160, 311913,
+			1001163, 311916,
+			1001166, 311919,
+			1001169, 311922,
+			1001328, 312404;
+		break;
+	case 2:
+		if (!(.@location & EQP_COSTUME_HEAD_LOW)) {
+			mes "[Angeling]";
+			mes "The costume can't be enhanced at this location.";	// custom
+			close;
+		}
+		setarray .@stone_id[0],
+			6644, 4884,	// HITStone_Bottom	HIT1
+			6645, 4859,	// FLEEStone_Bottom	Evasion1
+			6718, 4928,	// MaxSP_Stone	SP10
+			6745, 4932,	// HealStone_Bottom	HEALSP1
+			6951, 4861,	// HPStone_Bottom	MHP1
+			25008, 29021,	// ChangeVIT_Bottom	VIT3LUK
+			25009, 29023,	// ChangeAGI_Bottom	AGI3STR
+			25010, 29019,	// ChangeDEX_Bottom	DEX3AGI
+			25011, 29025,	// ChangeLUK_Bottom	LUK3INT
+			25012, 29015,	// ChangeSTR_Bottom	STR3DEX
+			25013, 29017,	// ChangeINT_Bottom	INT3VIT
+			25014, 29033,	// MDEFStone_Bottom	Mdef4_Bottom
+			25015, 29027,	// EXPStone_Bottom	EXP2
+			25016, 29029,	// ATKStone_Bottom	Atk1p_Bottom
+			25017, 29031,	// MATKStone_Bottom	Matk1p_Bottom
+			25062, 29046,	// Greed_Stone	Greed
+			25063, 29049,	// MaxHP2_Stone	HP100_
+			25064, 29050,	// MaxSP2_Stone	SP50_
+			25065, 29051,	// Detoxify_Stone	Detoxify
+			25066, 29052,	// Recovery_Stone	Recovery
+			25071, 29055,	// ReloadStone_Bottom	Skill_Delay1_Bottom
+			25072, 29057,	// Kyrie_Stone	Kyrie
+			25139, 29146,	// Identify_Stone	Identify
+			25174, 29158,	// CastingStone_Bottom	Casting_Bottom
+			25227, 29227,	// Heal_Stone	Heal
+			25228, 29229,	// Teleport_Stone	Teleport
+			25229, 29228,	// Steal_Stone	Steal
+			25305, 29360,	// Critical_Stone_Bottom	Fatal_Bottom
+			25411, 29425,	// SuraStone_Bottom	SuraStone_Bottom_
+			25415, 29430,	// RangerStone_Bottom	RangerStone_Bottom_
+			25419, 29434,	// SorcererStone_Bottom	SorcererStone_Bottom_
+			25447, 29462,	// RuneknightStone_Bottom	RuneknightStone_Bottom_
+			25452, 29466,	// GeneticStone_Bottom	GeneticStone_Bottom_
+			25455, 29470,	// WarlockStone_Bottom	WarlockStone_Bottom_
+			25492, 29479,	// ShadowchaseStone_Bottom	ShadowchaseStone_Bottom_
+			25496, 29483,	// MechanicStone_Bottom	MechanicStone_Bottom_
+			25500, 29487,	// WanderMinstrelStone_Bottom	WanderMinstrelStone_Bottom_
+			25708, 29515,	// HighpriestStone_Bottom	HighpriestStone_Bottom_
+			25712, 29519,	// PaladinStone_Bottom	PaladinStone_Bottom_
+			25716, 29523,	// AssacrossStone_Bottom	AssacrossStone_Bottom_
+			25798, 29611,	// SuraStone_Bottom2	SuraStone_Bottom2_
+			25802, 29615,	// SorcererStone_Bottom2	SorcererStone_Bottom2_
+			25806, 29619,	// ShadowchasStone_Bottom2	ShadowchasStone_Bottom2_
+			25845, 29653,	// SoulLinkerStone_Bottom	SoulLinkerStone_Bottom_
+			25848, 29657,	// StarGladiatorStone_Bottom	StarGladiatorStone_Bottom_
+			25852, 29661,	// NinjaStone_Bottom	NinjaStone_Bottom_
+			25857, 29666,	// GunslingerStone_Bottom	GunslingerStone_Bottom_
+			25861, 29670,	// DoramStone_Bottom	DoramStone_Bottom_
+			1000010, 310002,	// RangerStone_II_Bottom	Ranger_Bottom2
+			1000014, 310006,	// MechanicStone_II_Bottom	Mechanic_Bottom2
+			1000018, 310010,	// HighpriestStone_II_Bottom	Highpriest_Bottom2
+			1000216, 310183,	// WarlockStone_Bottom2	Warlock_Bottom2
+			1000220, 310185,	// RoyalGuardStone_Bottom2	RoyalGuard_Bottom2
+			1000224, 310189,	// GuillotineCrossStone_Bottom2	GuillotineCross_Bottom2
+			1000299, 310260,	// RuneknightStone_Bottom2	Runeknight_Bottom2
+			1000303, 310264,	// GeneticStone_Bottom2	Genetic_Bottom2
+			1000307, 310268,	// WanderMinsStone_Bottom2	WandMinst_Bot2
+			1000376, 310326,
+			1000379, 310329,
+			1000530, 310666,
+			1000612, 310883,
+			1000615, 310886,
+			1000618, 310889,
+			1000671, 311010,
+			1000674, 311013,
+			1000668, 311007,
+			1000862, 311361,
+			1000865, 311364,
+			1000970, 311429,
+			1000973, 311432,
+			1000976, 311435,
+			1001046, 311462,
+			1001049, 311465,
+			1001052, 311468,
+			1001161, 311914,
+			1001164, 311917,
+			1001167, 311920,
+			1001170, 311923,
+			1001329, 312405;
+		break;
+	default:
+		mes "[Angeling]";
+		mes "Please check our other upgrading services~";
+		close;
+	}
+	.@size = getarraysize(.@stone_id);
+	.@max_menu_size = 2000;	// temporary fix the menu length until new data
+	.@i = 0;
+
+	do {
+		.@menu$ = "";
+		.@offset += .@i;
+
+		for ( .@i = .@offset; .@i < .@size; .@i += 2 ) {
+			.@str$ = sprintf( "%d. %s [%d] left:", (.@i/2)+1, getitemname(.@stone_id[.@i]), countitem(.@stone_id[.@i]) );
+			if ((getstrlen(.@menu$ + .@str$) + 4) >= .@max_menu_size) {
+				.@menu$ += "^0000ffNext^000000:";
+				break;
+			}
+			.@menu$ += .@str$;
+		}
+		.@s = (select(.@menu$) - 1) * 2;
+	}
+	while(.@i < .@size && .@i == .@s);
+
+	.@s += .@offset;
+
+	.@stone = .@stone_id[.@s];
+	.@enchant = .@stone_id[.@s+1];
+
+	if (getequipid(.@part) < 0 || countitem(.@stone) < 1) {
+		mes "[Angeling]";
+		mes "Hmm? You are lacking components.";
+		mes "You must have both, the costume and an enchant stone for this upgrade.";
+		close;
+	}
+	mes "^FF0000   !!! Caution !!!^000000";
+	mes "^ff0000This upgrade can fail.^000000";
+	mes "^ff0000If the item already has an enchant, it will be reset and only the costume will be returned.^000000";
+	mes "^FF0000Are you sure about upgrading this item?^000000";
+	next;
+	if (select( "Yes.", "No." ) == 2) {
+		mes "[Angeling]";
+		mes "Please check our other upgrading services~";
+		close;
+	}
+	delitem .@stone, 1;
+
+	// anti-hack
+	if (callfunc("F_IsEquipIDHack", .@part, .@equip_id) || callfunc("F_IsEquipCardHack", .@part, .@card[0], .@card[1], .@card[2], .@card[3]) || callfunc("F_IsEquipRefineHack", .@part, .@equip_refine))
+		close;
+
+	delequip .@part;
+	if (rand(1,100) < 100) {
+		mes "[Angeling]";
+		mes "Wow... Elegance!!";
+		mes "This is perfect... Wow!";
+		.@card[.@slot] = .@enchant;
+	}
+	else {
+		mes "[Angeling]";
+		mes "History is known for failure...";
+		mes "Just like the history of fashion...";
+		mes "Sorry...to disappoint you..~ LoL.";
+		.@card[.@slot] = 0;
+	}
+	getitem2 .@equip_id,1,1,.@equip_refine,0,.@card[0],.@card[1],.@card[2],.@card[3];
+	close;
+OnInit:
+    waitingroom "Costume Enchant Top Mid Low", 0;
+	end;
+}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Costume enchant Garment
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+prt_mk,211,135,4	script	Costume enchant Garment#prt_mk1	3334,{
+	disable_items;
+	mes "[Archangeling]";
+	mes "Welcome to Fashion Stone!!";
+	mes "My name is Archangeling who will make your 'Power Shoulder' dream come true.";
+	next;
+	mes "[Archangeling]";
+	mes "Bring your ^ff0000Costume Garment^000000 and ^ff0000Garment Stone^000000, I will complete the perfect upgrade for you.!";
+	mes "I found this formula while working on my own humble body upgrading!";
+	next;
+	if (select( "Apply enchant.", "End Conversation." ) == 2) {
+		mes "[Archangeling]";
+		mes "Yes? Do you want to keep looking?";
+		close;
+	}
+	if (checkweight(1119,3) == 0) {
+		mes "[Archangeling]";
+		mes "Well... Your heavy shoulder doesn't seem capable for an upgrade...!";
+		mes "Don't be so cruel to your shoulder!";
+		next;
+		mes "It seems you have too many items on you.";
+		mes "Come back after clearing some inventory space.";
+		close;
+	}
+	.@part = EQI_COSTUME_GARMENT;
+	.@equip_id = getequipid(.@part);
+	if (.@equip_id == -1) {
+		mes "[Archangeling]";
+		mes "Put the garment on your shoulder.";
+		mes "I need to have a look at it before I can tell if it's worth to be upgraded..";
+		close;
+	}
+
+	// costume garment list allowed (incomplete)
+	switch(.@equip_id) {
+	case 20502:	// C_Devil_Wing
+	case 20504:	// C_Cupid_Wing_Pink
+	case 20505:	// C_Cupid_Wing_Skyblue
+	case 20506:	// C_Invisible_Manteau
+	case 20507:	// C_Poring_Bag
+	case 20509:	// C_Wings_of_Uriel
+	case 20510:	// C_SwordWing
+	case 20511:	// C_Blue_Fairy_Wing
+	case 20727:	// Brilliant_Golden_Wings
+	case 20737:	// C_Kirin_Wing
+	case 20746:	// C_Rudra_Wing
+	case 20761:	// C_Wing_Of_Happiness
+	case 20762:	// C_GreatDevilWing
+	case 20763:	// C_Amistr_Bag
+	case 20764:	// C_Fallen_Angel_Wing
+	case 20765:	// C_Archangel_Wing
+	case 15926:
+	case 20500:
+	case 20501:
+	case 20512:
+	case 20503:
+	case 20513:
+	case 20514:
+	case 20515:
+	case 20516:
+	case 20517:
+	case 20518:
+	case 20519:
+	case 20520:
+	case 20521:
+	case 20522:
+	case 20523:
+	case 20524:
+	case 20525:
+	case 20526:
+	case 20527:
+	case 20528:
+	case 20529:
+	case 20530:
+	case 20531:
+	case 20532:
+	case 20533:
+	case 20534:
+	case 20535:
+	case 20536:
+	case 20537:
+	case 20538:
+	case 20539:
+	case 20540:
+	case 20541:
+	case 20542:
+	case 20543:
+	case 20544:
+	case 20545:
+	case 20546:
+	case 20547:
+	case 20548:
+	case 20549:
+	case 20550:
+	case 20551:
+	case 20552:
+	case 20553:
+	case 20554:
+	case 20555:
+	case 20556:
+	case 20557:
+	case 20558:
+	case 20559:
+	case 20560:
+	case 20561:
+	case 20562:
+	case 20563:
+	case 20564:
+	case 20565:
+	case 20566:
+	case 20567:
+	case 20568:
+	case 20569:
+	case 20570:
+	case 20571:
+	case 20572:
+	case 20573:
+	case 20574:
+	case 20575:
+	case 20576:
+	case 20577:
+	case 20578:
+	case 20579:
+	case 20580:
+	case 20581:
+	case 20582:
+	case 20583:
+	case 20584:
+	case 20585:
+	case 20586:
+	case 20587:
+	case 20588:
+	case 20589:
+	case 20590:
+	case 20591:
+	case 20592:
+	case 20593:
+	case 20594:
+	case 20595:
+	case 20596:
+	case 20597:
+	case 20598:
+	case 20599:
+	case 20600:
+	case 20601:
+	case 20602:
+	case 20603:
+	case 20604:
+	case 20605:
+	case 20606:
+	case 20607:
+	case 20608:
+	case 20609:
+	case 20610:
+	case 20611:
+	case 20612:
+	case 20613:
+	case 20614:
+	case 20615:
+	case 20616:
+	case 20617:
+	case 20618:
+	case 20619:
+	case 20620:
+	case 20621:
+	case 20622:
+	case 20623:
+	case 20624:
+	case 20625:
+	case 20626:
+	case 20627:
+	case 20628:
+	case 20629:
+	case 20985:
+	case 20987:
+	case 20988:
+	case 20989:
+	case 20990:
+	case 20992:
+	case 31737:
+	case 31917:
+	case 400171:
+	case 410287:
+	case 420230:
+	case 420234:
+	case 420272:
+	case 420306:
+	case 420352:
+	case 420384:
+	case 420427:
+	case 480052:
+	case 480055:
+	case 480056:
+	case 480058:
+	case 480069:
+	case 480071:
+	case 480082:
+	case 480086:
+	case 480092:
+	case 480093:
+	case 480095:
+	case 480096:
+	case 480097:
+	case 480107:
+	case 480108:
+	case 480110:
+	case 480111:
+	case 480117:
+	case 480118:
+	case 480119:
+	case 480121:
+	case 480122:
+	case 480123:
+	case 480126:
+	case 480127:
+	case 480129:
+	case 480130:
+	case 480131:
+	case 480137:
+	case 480152:
+	case 480158:
+	case 480167:
+	case 480168:
+	case 480169:
+	case 480176:
+	case 480177:
+	case 480181:
+	case 480187:
+	case 480189:
+	case 480198:
+	case 480199:
+	case 480201:
+	case 480202:
+	case 480203:
+	case 480204:
+	case 480205:
+	case 480207:
+	case 480221:
+	case 480222:
+	case 480223:
+	case 480235:
+	case 480236:
+	case 480237:
+	case 480239:
+	case 480243:
+	case 480244:
+	case 480246:
+	case 480247:
+	case 480252:
+	case 480258:
+	case 480264:
+	case 480271:
+	case 480272:
+	case 480273:
+	case 480274:
+	case 480279:
+	case 480280:
+	case 480286:
+	case 480288:
+	case 480289:
+	case 480290:
+	case 480295:
+	case 480296:
+	case 480297:
+	case 480298:
+	case 480310:
+	case 480311:
+	case 480315:
+	case 480316:
+	case 480318:
+	case 480320:
+	case 480321:
+	case 480329:
+	case 480330:
+	case 480335:
+	case 480336:
+	case 480337:
+	case 480344:
+	case 480360:
+	case 480361:
+	case 480362:
+	case 480363:
+	case 480364:
+	case 480368:
+	case 480376:
+	case 480393:
+	case 480405:
+	case 480406:
+	case 480407:
+	case 480408:
+	case 480411:
+	case 480419:
+	case 480420:
+	case 480421:
+	case 480422:
+	case 480423:
+	case 480429:
+	case 480430:
+	case 480431:
+	case 480432:
+	case 480433:
+	case 480436:
+	case 480437:
+	case 480438:
+	case 480443:
+	case 480444:
+	case 480445:
+	case 480450:
+	case 480456:
+	case 480457:
+	case 480458:
+	case 480459:
+	case 480460:
+	case 480461:
+	case 480462:
+	case 480470:
+	case 480472:
+	case 480473:
+	case 480476:
+	case 480477:
+	case 480478:
+	case 480486:
+	case 480487:
+	case 480492:
+	case 480493:
+	case 480494:
+	case 480501:
+	case 480503:
+	case 480505:
+	case 480506:
+	case 480507:
+	case 480508:
+	case 480515:
+	case 480517:
+	case 480521:
+	case 480523:
+	case 480541:
+	case 480565:
+	case 480595:
+		break;
+	default:
+		mes "[Archangeling]";
+		mes "I need to have a look at it to check for upgrading posibility..";// custom
+		close;
+	}
+
+	.@equip_refine = getequiprefinerycnt(.@part);
+	setarray .@card[0], getequipcardid(.@part, 0), getequipcardid(.@part, 1), getequipcardid(.@part, 2), getequipcardid(.@part, 3);
+
+	mes "[Archangeling]";
+	mes "Wow a ^0000FF" + getitemname(.@equip_id) + "^000000!!! You got some taste right there, don't you?";
+	mes "Great!! I'm fully ready for this upgrade!!";
+	next;
+	setarray .@data$[0],
+		6908, 4807, "ASPD +1",	// ASPDStone_Robe	Atk_Speed1
+		6963, 4992, "1% chance to absorb 1% physical damage into HP.",	// HPdrainStone_Robe	HPdrain1
+		6964, 4993, "1% chance to absorb 1% physical damage into SP.",	// SPdrainStone_Robe	SPdrain1
+		25067, 29056, "Decreases Fixed Casting Time of all skills by 0.5 seconds.",	// CastingStone_Robe	FixedCasting05
+		25170, 29154, "Decreases Fixed Casting Time of all skills by 0.3 seconds.",	// MinorCastingStone_Robe	FixedCasting03
+		25302, 29362, "Enables the use of Level 3 Double Attack.",	// DoubleAttack_Stone	DoubleAttack
+		25303, 29361, "Increases Critical Damage by 20%.",	// Critical_Stone_Robe	Fatal_Robe
+		25306, 29358, "Decreases Variable Casting Time by 10%.",	// CastStone_Robe	Casting_Robe
+		25412, 29426, "Increases damage of Rampage Blaster by 15%.",	// SuraStone_Robe	SuraStone_Robe_
+		25416, 29431, "Increases damage of Arrow Storm by 10%.",	// RangerStone_Robe	RangerStone_Robe_
+		25420, 29435, "Increases damage of Psychic Wave by 10%.",	// SorcererStone_Robe	SorcererStone_Robe_
+		25448, 29463, "Increases damage of Dragon Breath - Water by 10%.",	// RuneknightStone_Robe	RuneknightStone_Robe_
+		25449, 29467, "Increases damage of Cart Cannon by 10%.",	// GeneticStone_Robe	GeneticStone_Robe_
+		25456, 29471, "Increases damage of Crimson Rock by 10%.",	// WarlockStone_Robe	WarlockStone_Robe_
+		25493, 29480, "Increases damage of Triangle Shot by 15%.",	// ShadowchaserStone_Robe	ShadowchaserStone_Robe_
+		25497, 29484, "Increases damage of Axe Tornado by 15%.",	// MechanicStone_Robe	MechanicStone_Robe_
+		25501, 29488, "Increases damage of Severe Rainstorm by 15%.",	// WanderMinstrelStone_Robe	WanderMinstrelStone_Robe_
+		25709, 29516, "Increases damage of Adoramus by 15%.",	// ArchbishopStone_Robe	ArchbishopStone_Robe_
+		25713, 29520, "Increases damage of Banishing Point by 15%.",	// RoyalguardStone_Robe	RoyalguardStone_Robe_
+		25717, 29524, "Increases damage of Rolling Cutter by 15%.",	// GuillcrossStone_Robe	GuillcrossStone_Robe_
+		25797, 29427, "Increases damage of Knuckle Arrow by 15%.",	// SuraStone_Robe2	SuraStone_Robe2_
+		25801, 29614, "Increases damage of Diamond Dust by 15%.",	// SorcererStone_Robe2	SorcererStone_Robe2_
+		25805, 29618, "Increases damage of Fatal Menace by 15%.",	// ShadowchaserStone_Robe2	ShadowchaserStone_Robe2_
+		25842, 29654, "Increases damage of Eswhoo by 20%.",	// SoulReaperStone_Robe	Soulreaper_Robe
+		25849, 29658, "Increases damage of Falling Star, Solar Burst and Full Moon Kick by 20%.",	// StarEmperorStone_Garment	Staremperor_Robe
+		25853, 29662, "Increases damage of Swirling Petal by 25%.",	// KagerouStone_Robe	KagerouStone_Robe_
+		25854, 29663, "Increases damage of Flaming Petals by 20%.",	// OboroStone_Robe	OboroStone_Robe_
+		25858, 29667, "Increases damage of Hammer of God and Round Trip by 20%.",	// GunslingerStone_Robe	Rebellion_Robe
+		25862, 29671, "Increases damage of Picky Peck and Catnip Meteor by 20%.",	// DoramStone_Robe	DoramStone_Robe_
+		1000011, 310003, "Increases damage of Aimed Bolt by 15%.",	// RangerStone_II_Garment	Ranger_Robe2
+		1000015, 310007, "Increases damage of Arms Cannon by 15%.",	// MechanicStone_II_Garment	Mechanic_Robe2
+		1000019, 310011, "Increases damage of Judex by 15%.",	// ArchbishopStone_II_Garment	Archbishop_Robe2
+		1000213, 310180, "Increases damage of Comet by 15%.",	// WarlockStone_Robe2	Warlock_Robe2
+		1000217, 310184, "Increases damage of Ray of Genesis by 15%.",	// RoyalGuardStone_Robe2	RoyalGuard_Robe2
+		1000221, 310188, "Increases Critical Damage by 15%. Enables Double Attack Level 3 if you have learned Katar Mastery Level 10",	// GuillotineCrossStone_Robe2	GuillotineCross_Robe2
+		1000296, 310257, "Increases damage of Ignition Break by 15%.",	// RuneknightStone_Robe2	Runeknight_Robe2
+		1000300, 310261, "Increases damage of Crazy Weed by 20%.",	// GeneticStone_Robe2	Genetic_Robe2
+		1000304, 310265, "Increases damage of Reverberation by 15%.",	// WanderMinsStone_Robe2	WandMinst_Robe2
+		1001053, 311469, "P.ATK + 3",
+		1001054, 311470, "P.ATK + 3",
+		1000922, 311426, "S.MATK + 3",
+		1001171, 311924, "DEF + 100, MDEF + 25, RES + 20, MRES + 20",
+		1001322, 312398, "Shinkiro Stone (Garment)",
+		1001323, 312399, "Shiranui Stone (Garment)",
+		1001324, 312400, "Shadow Cross Stone (Garment)",
+		1001325, 312401, "Cardinal Stone (Garment)",
+		1001326, 312402, "Super Novice Stone (Garment)",
+		1001419, 312476, "Sky Emperor Stone (Garment)",
+		1001420, 312477, "Elemental Master Stone (Garment)",
+		1001421, 312478, "Meister Stone (Garment)",
+		1001487, 312692, "Abyss Chaser Stone (Garment)",
+		1001488, 312693, "Troubadour & Trouvere Stone (Garment)",
+		1001489, 312694, "Hyper Novice Stone (Garment)",
+		1001604, 313059, "Dragon Knight Stone (Garment)",
+		1001603, 313060, "Imperial Guard Stone (Garment)",
+		1001605, 313061, "Nightwatch Stone (Garment)",
+		1001737, 313324, "Biolo Stone (Garment)",
+		1001738, 313325, "Inquisitor Stone (Garment)",
+		1001739, 313326, "Spirit Handler Stone (Garment)",
+		1001787, 313359, "Arch Mage Stone (Garment)",
+		1001788, 313360, "Windhawk Stone (Garment)",
+		1001789, 313361, "Soul Ascetic Stone (Garment)";
+	.@size = getarraysize(.@data$);
+	.@max_menu_size = 2000; 
+	.@offset = 0;
+
+	do {
+		.@menu$ = "";
+		for ( .@i = .@offset; .@i < .@size; .@i += 3 ) {
+			// สร้างข้อความเมนู: ลำดับ. ชื่อไอเทม (จำนวน)
+			.@str$ = sprintf( "%d. %s (%d) left:", (.@j+1), getitemname(atoi(.@data$[.@i])), countitem(atoi(.@data$[.@i])) );
+			
+			// ถ้าเพิ่มบรรทัดนี้แล้วยาวเกิน 2000 ให้ใส่ปุ่ม Next แล้วหยุด loop นี้
+			if ((getstrlen(.@menu$ + .@str$) + 4) >= .@max_menu_size) {
+				.@menu$ += "^0000ffNext Page^000000:";
+				break;
+			}
+			.@menu$ += .@str$;
+			.@j++;
+		}
+		
+		// เพิ่มตัวเลือกปิดบทสนทนาไว้ท้ายสุดเสมอ
+		if (.@i >= .@size) .@menu$ += "End Conversation.";
+
+		.@selection = select(.@menu$);
+		.@s = (.@selection - 1) * 3;
+
+		// ถ้าเลือก "Next Page" (ตัวเลือกสุดท้ายและไม่ใช่ End Conversation)
+		if (.@i < .@size && .@selection > (.@j - (.@offset/3))) {
+			.@offset = .@i; // เลื่อนจุดเริ่มต้นไปยังตำแหน่งถัดไป
+		} else {
+			// เลือกไอเทม หรือ เลือกปิดเมนู
+			.@s += .@offset;
+			break; 
+		}
+	} while (true);
+
+	// ตรวจสอบว่าเลือก "End Conversation" หรือไม่
+	if (.@s >= .@size) {
+		mes "[Archangeling]";
+		mes "Yes? Do you want to keep looking?";
+		close;
+	}
+	.@id = atoi(.@data$[.@s]);
+	.@enchant = atoi(.@data$[.@s+1]);
+	if (getequipid(.@part) < 0 || countitem(.@id) < 1) {
+		mes "[Archangeling]";
+		mes "You must have both, the costume and an enchant stone for this upgrade.";
+		close;
+	}
+	mes "^FF0000   !!! Caution !!!^000000";
+	mes "^ff0000This upgrade can fail.^000000";
+	mes "^ff0000If the item already has an enchant, it will be reset and only the " + .@data$[.@s+2] + " will be returned.^000000";
+	mes "^ff0000Are you sure about upgrading this item?^000000";
+	next;
+	if (select( "Yes.", "No." ) == 2) {
+		mes "[Archangeling]";
+		mes "Yes? Do you want to keep looking?";
+		close;
+	}
+
+	// anti-hack
+	if (callfunc("F_IsEquipIDHack", .@part, .@equip_id) || callfunc("F_IsEquipCardHack", .@part, .@card[0], .@card[1], .@card[2], .@card[3]) || callfunc("F_IsEquipRefineHack", .@part, .@equip_refine))
+		close;
+
+	delitem .@id, 1;
+	delequip .@part;
+	if (rand(100) < 100) {
+		mes "[Archangeling]";
+		mes "Beautiful!!";
+		mes "Did I really made this myself?!!!";
+		.@card[0] = .@enchant;
+	}
+	else {
+		mes "[Archangeling]";
+		mes "Oh no!";
+		mes "Crash!!!!! I cannot show this failure to the world!!!";
+		.@card[0] = 0;
+	}
+	getitem2 .@equip_id,1,1,.@equip_refine,0,.@card[0],.@card[1],.@card[2],.@card[3];
+	close;
+OnInit:
+    waitingroom "Costume Enchant Garment", 0;
+	end;
+}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Costume enchant Dual
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+prt_mk,216,135,4	script	Costume enchant Dual#dual	3337,{
+	disable_items;
+	mes "[Deviling]";
+	mes "Welcome to Fashion Stone!!";
+	mes "I specialize in the ^ff0000Dual Slot^000000 (Slot 2) upgrade.";
+	next;
+	mes "[Deviling]";
+	mes "Bring your ^ff0000Costume Garment^000000 and ^ff0000Garment Stone^000000.";
+	mes "I will enchant it into the second slot for you!";
+	next;
+	if (select( "Apply Dual enchant.", "End Conversation." ) == 2) {
+		mes "[Deviling]";
+		mes "Yes? Do you want to keep looking?";
+		close;
+	}
+	if (checkweight(1119,3) == 0) {
+		mes "[Deviling]";
+		mes "Your inventory is too heavy!";
+		close;
+	}
+	.@part = EQI_COSTUME_GARMENT;
+	.@equip_id = getequipid(.@part);
+	if (.@equip_id == -1) {
+		mes "[Deviling]";
+		mes "Put the garment on your shoulder first.";
+		close;
+	}
+
+	// List of allowed costumes (Same as original)
+	switch(.@equip_id) {
+	case 20502:	// C_Devil_Wing
+	case 20504:	// C_Cupid_Wing_Pink
+	case 20505:	// C_Cupid_Wing_Skyblue
+	case 20506:	// C_Invisible_Manteau
+	case 20507:	// C_Poring_Bag
+	case 20509:	// C_Wings_of_Uriel
+	case 20510:	// C_SwordWing
+	case 20511:	// C_Blue_Fairy_Wing
+	case 20727:	// Brilliant_Golden_Wings
+	case 20737:	// C_Kirin_Wing
+	case 20746:	// C_Rudra_Wing
+	case 20761:	// C_Wing_Of_Happiness
+	case 20762:	// C_GreatDevilWing
+	case 20763:	// C_Amistr_Bag
+	case 20764:	// C_Fallen_Angel_Wing
+	case 20765:	// C_Archangel_Wing
+	case 15926:
+	case 20500:
+	case 20501:
+	case 20512:
+	case 20503:
+	case 20513:
+	case 20514:
+	case 20515:
+	case 20516:
+	case 20517:
+	case 20518:
+	case 20519:
+	case 20520:
+	case 20521:
+	case 20522:
+	case 20523:
+	case 20524:
+	case 20525:
+	case 20526:
+	case 20527:
+	case 20528:
+	case 20529:
+	case 20530:
+	case 20531:
+	case 20532:
+	case 20533:
+	case 20534:
+	case 20535:
+	case 20536:
+	case 20537:
+	case 20538:
+	case 20539:
+	case 20540:
+	case 20541:
+	case 20542:
+	case 20543:
+	case 20544:
+	case 20545:
+	case 20546:
+	case 20547:
+	case 20548:
+	case 20549:
+	case 20550:
+	case 20551:
+	case 20552:
+	case 20553:
+	case 20554:
+	case 20555:
+	case 20556:
+	case 20557:
+	case 20558:
+	case 20559:
+	case 20560:
+	case 20561:
+	case 20562:
+	case 20563:
+	case 20564:
+	case 20565:
+	case 20566:
+	case 20567:
+	case 20568:
+	case 20569:
+	case 20570:
+	case 20571:
+	case 20572:
+	case 20573:
+	case 20574:
+	case 20575:
+	case 20576:
+	case 20577:
+	case 20578:
+	case 20579:
+	case 20580:
+	case 20581:
+	case 20582:
+	case 20583:
+	case 20584:
+	case 20585:
+	case 20586:
+	case 20587:
+	case 20588:
+	case 20589:
+	case 20590:
+	case 20591:
+	case 20592:
+	case 20593:
+	case 20594:
+	case 20595:
+	case 20596:
+	case 20597:
+	case 20598:
+	case 20599:
+	case 20600:
+	case 20601:
+	case 20602:
+	case 20603:
+	case 20604:
+	case 20605:
+	case 20606:
+	case 20607:
+	case 20608:
+	case 20609:
+	case 20610:
+	case 20611:
+	case 20612:
+	case 20613:
+	case 20614:
+	case 20615:
+	case 20616:
+	case 20617:
+	case 20618:
+	case 20619:
+	case 20620:
+	case 20621:
+	case 20622:
+	case 20623:
+	case 20624:
+	case 20625:
+	case 20626:
+	case 20627:
+	case 20628:
+	case 20629:
+	case 20985:
+	case 20987:
+	case 20988:
+	case 20989:
+	case 20990:
+	case 20992:
+	case 31737:
+	case 31917:
+	case 400171:
+	case 410287:
+	case 420230:
+	case 420234:
+	case 420272:
+	case 420306:
+	case 420352:
+	case 420384:
+	case 420427:
+	case 480052:
+	case 480055:
+	case 480056:
+	case 480058:
+	case 480069:
+	case 480071:
+	case 480082:
+	case 480086:
+	case 480092:
+	case 480093:
+	case 480095:
+	case 480096:
+	case 480097:
+	case 480107:
+	case 480108:
+	case 480110:
+	case 480111:
+	case 480117:
+	case 480118:
+	case 480119:
+	case 480121:
+	case 480122:
+	case 480123:
+	case 480126:
+	case 480127:
+	case 480129:
+	case 480130:
+	case 480131:
+	case 480137:
+	case 480152:
+	case 480158:
+	case 480167:
+	case 480168:
+	case 480169:
+	case 480176:
+	case 480177:
+	case 480181:
+	case 480187:
+	case 480189:
+	case 480198:
+	case 480199:
+	case 480201:
+	case 480202:
+	case 480203:
+	case 480204:
+	case 480205:
+	case 480207:
+	case 480221:
+	case 480222:
+	case 480223:
+	case 480235:
+	case 480236:
+	case 480237:
+	case 480239:
+	case 480243:
+	case 480244:
+	case 480246:
+	case 480247:
+	case 480252:
+	case 480258:
+	case 480264:
+	case 480271:
+	case 480272:
+	case 480273:
+	case 480274:
+	case 480279:
+	case 480280:
+	case 480286:
+	case 480288:
+	case 480289:
+	case 480290:
+	case 480295:
+	case 480296:
+	case 480297:
+	case 480298:
+	case 480310:
+	case 480311:
+	case 480315:
+	case 480316:
+	case 480318:
+	case 480320:
+	case 480321:
+	case 480329:
+	case 480330:
+	case 480335:
+	case 480336:
+	case 480337:
+	case 480344:
+	case 480360:
+	case 480361:
+	case 480362:
+	case 480363:
+	case 480364:
+	case 480368:
+	case 480376:
+	case 480393:
+	case 480405:
+	case 480406:
+	case 480407:
+	case 480408:
+	case 480411:
+	case 480419:
+	case 480420:
+	case 480421:
+	case 480422:
+	case 480423:
+	case 480429:
+	case 480430:
+	case 480431:
+	case 480432:
+	case 480433:
+	case 480436:
+	case 480437:
+	case 480438:
+	case 480443:
+	case 480444:
+	case 480445:
+	case 480450:
+	case 480456:
+	case 480457:
+	case 480458:
+	case 480459:
+	case 480460:
+	case 480461:
+	case 480462:
+	case 480470:
+	case 480472:
+	case 480473:
+	case 480476:
+	case 480477:
+	case 480478:
+	case 480486:
+	case 480487:
+	case 480492:
+	case 480493:
+	case 480494:
+	case 480501:
+	case 480503:
+	case 480505:
+	case 480506:
+	case 480507:
+	case 480508:
+	case 480515:
+	case 480517:
+	case 480521:
+	case 480523:
+	case 480541:
+	case 480565:
+	case 480595:
+		break;
+	default:
+		mes "[Deviling]";
+		mes "This item cannot be upgraded.";
+		close;
+	}
+
+	.@equip_refine = getequiprefinerycnt(.@part);
+	// Load existing cards to preserve Slot 1, 3, and 4
+	setarray .@card[0], getequipcardid(.@part, 0), getequipcardid(.@part, 1), getequipcardid(.@part, 2), getequipcardid(.@part, 3);
+
+	mes "[Deviling]";
+	mes "Target: ^0000FF" + getitemname(.@equip_id) + "^000000";
+	mes "I will target the ^FF0000Second Slot^000000.";
+	next;
+
+	// Stone Data (Same as original)
+	setarray .@data$[0],
+		1000520, 310654, "ASPD + 1",
+		1001055, 311471, "POW + 5",
+		1000921, 311425, "SPL + 5",
+		1000856, 311355, "CON + 5",
+		1000676, 311015, "CRT + 5",
+		1001172, 311925, "STA + 5 , WIS + 5",
+		1000524, 310661, "Melee physical damage + 4%",
+		1000523, 310660, "Long ranged physical damage + 4%",
+		1000527, 310667, "All property magical damage + 4%",
+		1000855, 311354, "Crit damage + 10% , CRI + 10",
+		1000521, 310658, "Fixed casting - 0.1s",
+		1000675, 311014, "Global cooldown - 5%",
+		1000522, 310659, "Variable casting - 5%",
+		1000526, 310662, "Restore 1% damage as HP",
+		1000525, 310663, "Restore 1% damage as SP";
+	.@size = getarraysize(.@data$);
+	for ( .@i = 0; .@i < .@size; .@i += 3 ) {
+		.@id = atoi(.@data$[.@i]);
+		.@menu$ += sprintf( "%d. %s (%d) left:", (.@j+1), getitemname(.@id), countitem(.@id) );
+		.@j++;
+	}
+	.@menu$ += "End Conversation.";
+	.@s = (select(.@menu$) - 1) * 3;
+	if (.@s == .@size) {
+		mes "[Deviling]";
+		mes "Yes? Do you want to keep looking?";
+		close;
+	}
+
+	.@id = atoi(.@data$[.@s]);
+	.@enchant = atoi(.@data$[.@s+1]);
+
+	if (countitem(.@id) < 1) {
+		mes "[Deviling]";
+		mes "You don't have the required stone.";
+		close;
+	}
+
+	mes "^FF0000   !!! Caution !!!^000000";
+	mes "^ff0000This upgrade can fail (100% chance).^000000";
+	mes "^ff0000The stone in SLOT 2 will be overwritten.^000000";
+	mes "Do you want to proceed?";
+	next;
+	if (select( "Yes.", "No." ) == 2) close;
+
+	if (callfunc("F_IsEquipIDHack", .@part, .@equip_id) || callfunc("F_IsEquipCardHack", .@part, .@card[0], .@card[1], .@card[2], .@card[3]) || callfunc("F_IsEquipRefineHack", .@part, .@equip_refine))
+		close;
+
+	delitem .@id, 1;
+	delequip .@part;
+
+	if (rand(100) < 100) {
+		mes "[Deviling]";
+		mes "Success!! Slot 2 has been enchanted.";
+		.@card[1] = .@enchant; // This targets the second slot
+	} else {
+		mes "[Deviling]";
+		mes "Failed!! The stone was destroyed.";
+		.@card[1] = 0; // Slot 2 becomes empty on failure
+	}
+
+	getitem2 .@equip_id,1,1,.@equip_refine,0,.@card[0],.@card[1],.@card[2],.@card[3];
+	close;
+OnInit:
+    waitingroom "Costume Enchant Garment Dual", 0;
+	end;
+}
+
+		//1002395, 314661, "Physical damage by 10% , ATK + 5% , Perfect Hit + 5", dual
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Costume Stone
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+prt_mk,201,135,4	script	Costume Stone#prtmk1	3336,{ 
+    mes "[Ghostring]";
+    next;
+
+    // ตั้งชื่อหมวดหมู่
+    setarray .@Type$, "Upper", "Middle", "Lower", "Garment", "Dual";
+    
+    // เลือกหมวดหลัก
+    .@category = select("Stone Upper:Stone Middle:Stone Lower:Stone Garment:Stone Dual");
+    .@typeName$ = .@Type$[.@category - 1];
+
+    mes "[Ghostring]";
+    
+    // กำหนดจำนวนร้านค้าในแต่ละหมวด (แก้ไขตัวเลขตรงนี้ได้เลยถ้ามีร้านเพิ่ม)
+    if (.@category == 1) .@count = 2;      // Upper มี 2 ร้าน
+    else if (.@category == 2) .@count = 2; // Middle มี 2 ร้าน
+    else if (.@category == 3) .@count = 2; // Lower มี 2 ร้าน
+    else if (.@category == 4) .@count = 2; // Garment มี 2 ร้าน
+    else if (.@category == 5) .@count = 1; // Dual มี 1 ร้าน
+
+    // สร้างเมนูเลือกสาขา/ร้านค้าอัตโนมัติ
+    .@menu$ = "";
+    for (.@i = 1; .@i <= .@count; .@i++) {
+        .@menu$ += "Costume Stone " + .@typeName$ + " " + .@i + ":";
+    }
+    
+    .@shop_num = select(.@menu$);
+
+    mes "Costume Stone " + .@typeName$ + ( .@count > 1 ? " " + .@shop_num : "" );
+    close2;
+
+    // เรียกชื่อร้านค้าแบบ Dynamic เช่น Costume_Stone_Upper_1
+    callshop "Costume_Stone_" + .@typeName$ + "_" + .@shop_num, 1;
+    end;
+
+OnInit:
+    delwaitingroom; // ป้องกัน Error ตอน @reloadscript
+    waitingroom "Costume Stone", 0;
+    end;
+}
+
+-	shop	Costume_Stone_Upper_1	-1,6636:10000000,6637:10000000,6638:10000000,6639:10000000,6640:10000000,6641:10000000,6716:10000000,6740:10000000,6741:10000000,6790:10000000,6791:10000000,6792:10000000,6943:10000000,6944:10000000,6999:10000000,25000:10000000,25068:10000000,25069:10000000,25171:10000000,25172:10000000,25304:10000000,25409:10000000,25413:10000000,25417:10000000,25445:10000000,25450:10000000,25453:10000000,25490:10000000,25494:10000000,25498:10000000,25706:10000000,25710:10000000,25714:10000000,25800:10000000,25804:10000000,25808:10000000,25843:10000000,25846:10000000,25850:10000000,25855:10000000,25859:10000000,1000008:10000000,1000012:10000000,1000016:10000000,1000214:10000000,1000218:10000000,1000222:10000000,1000297:10000000,1000301:10000000,1000305:10000000,1000375:10000000,1000377:10000000,1000528:10000000,1000610:10000000,1000613:10000000,1000616:10000000,1000669:10000000,1000672:10000000,1000666:10000000,1000860:10000000,1000863:10000000,1000968:10000000,1000971:10000000,1000974:10000000,1001044:10000000,1001047:10000000,1001050:10000000,1001159:10000000,1001162:10000000,1001165:10000000,1001168:10000000,1001327:10000000
+-	shop	Costume_Stone_Upper_2	-1,6636:10000000
+
+-	shop	Costume_Stone_Middle_1	-1,6642:10000000,6643:10000000,6717:10000000,6742:10000000,6743:10000000,6744:10000000,6945:10000000,6946:10000000,6947:10000000,6948:10000000,6949:10000000,6950:10000000,25001:10000000,25002:10000000,25003:10000000,25004:10000000,25005:10000000,25006:10000000,25007:10000000,25060:10000000,25061:10000000,25070:10000000,25141:10000000,25173:10000000,25175:10000000,25410:10000000,25414:10000000,25418:10000000,25446:10000000,25451:10000000,25454:10000000,25491:10000000,25495:10000000,25499:10000000,25707:10000000,25711:10000000,25715:10000000,25799:10000000,25803:10000000,25807:10000000,25844:10000000,25847:10000000,25851:10000000,25856:10000000,25860:10000000,1000009:10000000,1000013:10000000,1000017:10000000,1000215:10000000,1000219:10000000,1000223:10000000,1000298:10000000,1000302:10000000,1000306:10000000,1000378:10000000,1000529:10000000,1000611:10000000,1000614:10000000,1000617:10000000,1000670:10000000,1000673:10000000,1000667:10000000,1000861:10000000,1000864:10000000,1000969:10000000,1000972:10000000,1000975:10000000,1001045:10000000,1001048:10000000,1001051:10000000,1001160:10000000,1001163:10000000,1001166:10000000,1001169:10000000,1001328:10000000
+-	shop	Costume_Stone_Middle_2	-1,6636:10000000
+
+-	shop	Costume_Stone_Lower_1	-1,6644:10000000,6645:10000000,6718:10000000,6745:10000000,6951:10000000,25008:10000000,25009:10000000,25010:10000000,25011:10000000,25012:10000000,25013:10000000,25014:10000000,25015:10000000,25016:10000000,25017:10000000,25062:10000000,25063:10000000,25064:10000000,25065:10000000,25066:10000000,25071:10000000,25072:10000000,25139:10000000,25174:10000000,25227:10000000,25228:10000000,25229:10000000,25305:10000000,25411:10000000,25415:10000000,25419:10000000,25447:10000000,25452:10000000,25455:10000000,25492:10000000,25496:10000000,25500:10000000,25708:10000000,25712:10000000,25716:10000000,25798:10000000,25802:10000000,25806:10000000,25845:10000000,25848:10000000,25852:10000000,25857:10000000,25861:10000000,1000010:10000000,1000014:10000000,1000018:10000000,1000216:10000000,1000220:10000000,1000224:10000000,1000299:10000000,1000303:10000000,1000307:10000000,1000376:10000000,1000379:10000000,1000530:10000000,1000612:10000000,1000615:10000000,1000618:10000000,1000671:10000000,1000674:10000000,1000668:10000000,1000862:10000000,1000865:10000000,1000970:10000000,1000973:10000000,1000976:10000000,1001046:10000000,1001049:10000000,1001052:10000000,1001161:10000000,1001164:10000000,1001167:10000000,1001170:10000000,1001329:10000000
+-	shop	Costume_Stone_Lower_2	-1,6636:10000000
+
+-	shop	Costume_Stone_Garment_1	-1,6908:10000000,6963:10000000,6964:10000000,25067:10000000,25170:10000000,25302:10000000,25303:10000000,25306:10000000,25412:10000000,25416:10000000,25420:10000000,25448:10000000,25449:10000000,25456:10000000,25493:10000000,25497:10000000,25501:10000000,25709:10000000,25713:10000000,25717:10000000,25797:10000000,25801:10000000,25805:10000000,25842:10000000,25849:10000000,25853:10000000,25854:10000000,25858:10000000,25862:10000000,1000011:10000000,1000015:10000000,1000019:10000000,1000213:10000000,1000217:10000000,1000221:10000000,1000296:10000000,1000300:10000000,1000304:10000000,1000922:10000000,1001053:10000000,1001054:10000000,1001171:10000000,1001322:10000000,1001323:10000000,1001324:10000000,1001325:10000000,1001326:10000000,1001419:10000000,1001420:10000000,1001421:10000000,1001487:10000000,1001488:10000000,1001489:10000000,1001604:10000000,1001603:10000000,1001605:10000000,1001737:10000000,1001738:10000000,1001739:10000000,1001787:10000000,1001788:10000000,1001789:10000000
+-	shop	Costume_Stone_Garment_2	-1,6636:10000000
+
+-	shop	Costume_Stone_Dual_1	-1,1000520:10000000,1001055:10000000,1000921:10000000,1000856:10000000,1000676:10000000,1001172:10000000,1000524:10000000,1000523:10000000,1000527:10000000,1000855:10000000,1000521:10000000,1000675:10000000,1000522:10000000,1000526:10000000,1000525:10000000
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Costume Shop
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+prt_mk,196,135,4	script	Costume Shop#prtmk1	3333,{ 
+    mes "[Jejeling]";
+    next;
+
+    // เก็บชื่อหมวดหมู่ไว้ใน Array เพื่อความสะดวก
+    setarray .@Type$, "Upper", "Middle", "Lower", "Garment";
+    
+    // เลือกหมวดหมู่
+    .@category = select("Costume Upper:Costume Middle:Costume Lower:Costume Garment");
+    .@typeName$ = .@Type$[.@category - 1]; // แปลงเลขที่เลือกเป็นชื่อหมวด
+
+    mes "[Jejeling]";
+    
+    // กำหนดจำนวนร้านค้าของแต่ละหมวด
+    if (.@category == 1) .@count = 16;
+    else if (.@category == 2) .@count = 7;
+    else if (.@category == 3) .@count = 8;
+    else if (.@category == 4) .@count = 4;
+
+    // สร้างเมนูร้านค้าอัตโนมัติ (เช่น Upper 1, Upper 2...)
+    .@menu$ = "";
+    for (.@i = 1; .@i <= .@count; .@i++) {
+        .@menu$ += .@typeName$ + " " + .@i + ":";
+    }
+    
+    // เลือกเลขร้านค้า
+    .@shop_num = select(.@menu$);
+
+    mes "Costume Shop " + .@typeName$;
+    close2;
+
+    // เรียกใช้ร้านค้าแบบ Dynamic ตามชื่อและลำดับที่เลือก
+    // เช่น Costume_Shop_Upper_1, Costume_Shop_Middle_3 เป็นต้น
+    callshop "Costume_Shop_" + .@typeName$ + "_" + .@shop_num, 1;
+    end;
+
+OnInit:
+    // แก้ Error: ลบห้องแชทเดิมก่อนเพื่อป้องกันการสร้างซ้ำ
+    delwaitingroom; 
+    waitingroom "Costume Shop", 0;
+    end;
+}
+
+-	shop	Costume_Shop_Upper_1	-1,19602:1000000,18741:1000000,19294:1000000,19507:1000000,19515:1000000,19516:1000000,19517:1000000,19518:1000000,19519:1000000,19520:1000000,19521:1000000,19522:1000000,19523:1000000,19524:1000000,19525:1000000,19526:1000000,19527:1000000,19529:1000000,19537:1000000,19543:1000000,19544:1000000,19545:1000000,19546:1000000,19547:1000000,19548:1000000,19549:1000000,19573:1000000,19575:1000000,19576:1000000,19577:1000000,19585:1000000,19586:1000000,19587:1000000,19590:1000000,19592:1000000,19599:1000000,18740:1000000,19608:1000000,19613:1000000,19618:1000000,19625:1000000,19629:1000000,19630:1000000,19632:1000000,19633:1000000,19635:1000000,19637:1000000,19639:1000000,19643:1000000,19646:1000000,19647:1000000,19650:1000000,19653:1000000,19654:1000000,19655:1000000,19656:1000000,19657:1000000,19659:1000000,19665:1000000,19667:1000000,19677:1000000,19682:1000000,19684:1000000,19694:1000000,19702:1000000,19706:1000000,19712:1000000,19715:1000000,19719:1000000,19721:1000000,19728:1000000,19729:1000000,19731:1000000,19733:1000000,19737:1000000,19738:1000000,19739:1000000,19750:1000000,19758:1000000,19761:1000000,19762:1000000,19771:1000000,19782:1000000,19784:1000000,19786:1000000,19789:1000000,19790:1000000,19795:1000000,19796:1000000,19797:1000000
+-	shop	Costume_Shop_Upper_2	-1,19799:1000000,19800:1000000,19807:1000000,19818:1000000,19824:1000000,19827:1000000,19828:1000000,19829:1000000,19831:1000000,19833:1000000,19835:1000000,19839:1000000,19842:1000000,19843:1000000,19844:1000000,19845:1000000,19847:1000000,19848:1000000,19851:1000000,19852:1000000,19858:1000000,19859:1000000,19860:1000000,19861:1000000,19862:1000000,19863:1000000,19865:1000000,19866:1000000,19874:1000000,19876:1000000,19878:1000000,19883:1000000,19884:1000000,19913:1000000,19931:1000000,19932:1000000,19934:1000000,19935:1000000,19936:1000000,19937:1000000,19939:1000000,19941:1000000,19955:1000000,19977:1000000,19980:1000000,19983:1000000,19984:1000000,20017:1000000,20036:1000000,20046:1000000,20049:1000000,20050:1000000,20057:1000000,20063:1000000,20064:1000000,20073:1000000,20074:1000000,20090:1000000,20092:1000000,20093:1000000,20094:1000000,20095:1000000,20096:1000000,20097:1000000,20114:1000000,20118:1000000,20119:1000000,20120:1000000,20121:1000000,20130:1000000,20133:1000000,20151:1000000,20157:1000000,20158:1000000,20159:1000000,20160:1000000,20161:1000000,20175:1000000,20181:1000000,20182:1000000,20184:1000000,20186:1000000,20197:1000000,20199:1000000,20200:1000000,20203:1000000,20205:1000000,20207:1000000,20208:1000000,20214:1000000
+-	shop	Costume_Shop_Upper_3	-1,20225:1000000,20226:1000000,20231:1000000,20232:1000000,20233:1000000,20238:1000000,20242:1000000,20248:1000000,20249:1000000,20250:1000000,20262:1000000,20266:1000000,20269:1000000,20271:1000000,20272:1000000,20273:1000000,20277:1000000,20283:1000000,20433:1000000,20447:1000000,20452:1000000,20458:1000000,20463:1000000,20464:1000000,20467:1000000,20489:1000000,20491:1000000,31027:1000000,31031:1000000,31040:1000000,31062:1000000,31123:1000000,31125:1000000,31137:1000000,31139:1000000,31147:1000000,31149:1000000,31151:1000000,31158:1000000,31176:1000000,31177:1000000,31180:1000000,31200:1000000,31204:1000000,31249:1000000,31252:1000000,31314:1000000,31318:1000000,31329:1000000,31332:1000000,31582:1000000,31382:1000000,31385:1000000,31396:1000000,31405:1000000,31406:1000000,31407:1000000,31433:1000000,31439:1000000,31440:1000000,31451:1000000,31456:1000000,20227:1000000,31474:1000000,31475:1000000,31481:1000000,31489:1000000,31509:1000000,31529:1000000,31546:1000000,31564:1000000,31565:1000000,31573:1000000,31598:1000000,31624:1000000,5909:1000000,5915:1000000,5980:1000000,5981:1000000,15825:1000000,15836:1000000,15838:1000000,15839:1000000,15841:1000000,15842:1000000
+-	shop	Costume_Shop_Upper_4	-1,15843:1000000,15844:1000000,15846:1000000,15847:1000000,15851:1000000,15853:1000000,15858:1000000,15875:1000000,15876:1000000,15881:1000000,15882:1000000,15888:1000000,15889:1000000,15890:1000000,15893:1000000,15894:1000000,15899:1000000,15904:1000000,15905:1000000,15925:1000000,18743:1000000,18921:1000000,19015:1000000,19288:1000000,19290:1000000,19292:1000000,19403:1000000,19464:1000000,19466:1000000,19472:1000000,19501:1000000,19508:1000000,19530:1000000,19532:1000000,19533:1000000,19535:1000000,19536:1000000,19538:1000000,19557:1000000,19558:1000000,19559:1000000,19560:1000000,19565:1000000,19568:1000000,19569:1000000,19570:1000000,19571:1000000,19572:1000000,19581:1000000,19582:1000000,19588:1000000,19589:1000000,19593:1000000,19594:1000000,19595:1000000,19596:1000000,19597:1000000,19601:1000000,19600:1000000,19607:1000000,19614:1000000,19616:1000000,19617:1000000,19619:1000000,19620:1000000,19622:1000000,19623:1000000,19627:1000000,19628:1000000,19640:1000000,19645:1000000,19648:1000000,19649:1000000,19652:1000000,19658:1000000,19660:1000000,19661:1000000,19662:1000000,19663:1000000,19664:1000000,19670:1000000,19666:1000000,19671:1000000,19673:1000000,19675:1000000,19676:1000000,19685:1000000,19678:1000000,19686:1000000
+-	shop	Costume_Shop_Upper_5	-1,19687:1000000,19688:1000000,19690:1000000,19691:1000000,19693:1000000,19695:1000000,19696:1000000,19697:1000000,19698:1000000,19699:1000000,19700:1000000,19701:1000000,19703:1000000,19704:1000000,19705:1000000,19707:1000000,19708:1000000,19709:1000000,19711:1000000,19717:1000000,19714:1000000,19716:1000000,19718:1000000,19720:1000000,19724:1000000,19723:1000000,19727:1000000,19741:1000000,19730:1000000,19740:1000000,19744:1000000,19745:1000000,19749:1000000,19753:1000000,19751:1000000,19757:1000000,19759:1000000,19763:1000000,19766:1000000,19767:1000000,19768:1000000,19772:1000000,19773:1000000,19774:1000000,19777:1000000,19778:1000000,19779:1000000,19780:1000000,19802:1000000,19803:1000000,19804:1000000,19808:1000000,19809:1000000,19811:1000000,19812:1000000,19813:1000000,19814:1000000,19816:1000000,19825:1000000,19820:1000000,19822:1000000,19832:1000000,19834:1000000,19836:1000000,19841:1000000,19854:1000000,19855:1000000,19856:1000000,19857:1000000,19867:1000000,19868:1000000,19869:1000000,19870:1000000,19873:1000000,19879:1000000,19880:1000000,19890:1000000,19891:1000000,19892:1000000,19893:1000000,19894:1000000,19895:1000000,19896:1000000,19897:1000000,19898:1000000,19899:1000000,19901:1000000,19903:1000000,19904:1000000
+-	shop	Costume_Shop_Upper_6	-1,19906:1000000,19907:1000000,19908:1000000,19909:1000000,19910:1000000,19911:1000000,19914:1000000,19915:1000000,19916:1000000,19917:1000000,19922:1000000,19923:1000000,19926:1000000,19927:1000000,19929:1000000,19930:1000000,19933:1000000,19942:1000000,19945:1000000,19946:1000000,19948:1000000,19949:1000000,19950:1000000,19953:1000000,19956:1000000,19957:1000000,19958:1000000,19959:1000000,19960:1000000,19961:1000000,19962:1000000,19963:1000000,19964:1000000,19965:1000000,19966:1000000,19967:1000000,19968:1000000,19969:1000000,19970:1000000,19971:1000000,19972:1000000,19973:1000000,19974:1000000,19975:1000000,19976:1000000,19978:1000000,19979:1000000,19982:1000000,19985:1000000,19986:1000000,19987:1000000,19988:1000000,19990:1000000,19991:1000000,19994:1000000,19997:1000000,19998:1000000,19999:1000000,20000:1000000,20002:1000000,20003:1000000,20005:1000000,20007:1000000,20008:1000000,20009:1000000,20011:1000000,20012:1000000,20013:1000000,20014:1000000,20016:1000000,20018:1000000,20019:1000000,20020:1000000,20021:1000000,20023:1000000,20024:1000000,20025:1000000,20026:1000000,20027:1000000,20028:1000000,20031:1000000,20032:1000000,20033:1000000,20037:1000000,20038:1000000,20040:1000000,20041:1000000,20042:1000000,20044:1000000
+-	shop	Costume_Shop_Upper_7	-1,20045:1000000,20051:1000000,20053:1000000,20055:1000000,20056:1000000,20060:1000000,20058:1000000,20062:1000000,20065:1000000,20066:1000000,20067:1000000,20068:1000000,20069:1000000,20070:1000000,20072:1000000,20075:1000000,20076:1000000,20078:1000000,20079:1000000,20080:1000000,20081:1000000,20082:1000000,20083:1000000,20084:1000000,20085:1000000,20086:1000000,20087:1000000,20088:1000000,20089:1000000,20098:1000000,20099:1000000,20100:1000000,20101:1000000,20103:1000000,20104:1000000,20105:1000000,20106:1000000,20109:1000000,20110:1000000,20111:1000000,20112:1000000,20113:1000000,20122:1000000,20117:1000000,20127:1000000,20128:1000000,20129:1000000,20134:1000000,20135:1000000,20137:1000000,20138:1000000,20139:1000000,20140:1000000,20148:1000000,20153:1000000,20155:1000000,20165:1000000,20164:1000000,20167:1000000,20170:1000000,20172:1000000,20173:1000000,20174:1000000,20177:1000000,20178:1000000,20179:1000000,20180:1000000,20185:1000000,20187:1000000,20188:1000000,20189:1000000,20190:1000000,20191:1000000,20194:1000000,20196:1000000,20198:1000000,20204:1000000,20212:1000000,20216:1000000,20217:1000000,20218:1000000,20219:1000000,20222:1000000,20224:1000000,20228:1000000,20229:1000000,20236:1000000,20237:1000000,20241:1000000
+-	shop	Costume_Shop_Upper_8	-1,20243:1000000,20245:1000000,20247:1000000,20251:1000000,20252:1000000,20253:1000000,20254:1000000,20256:1000000,20257:1000000,20258:1000000,20260:1000000,20261:1000000,20263:1000000,20265:1000000,20267:1000000,20268:1000000,20274:1000000,20275:1000000,20276:1000000,20278:1000000,20281:1000000,20282:1000000,20284:1000000,20287:1000000,20288:1000000,20290:1000000,20292:1000000,20293:1000000,20294:1000000,20296:1000000,20297:1000000,20301:1000000,20302:1000000,20303:1000000,20304:1000000,20306:1000000,20308:1000000,20316:1000000,20317:1000000,20320:1000000,20322:1000000,20324:1000000,20327:1000000,20329:1000000,20330:1000000,20331:1000000,20332:1000000,20333:1000000,20334:1000000,20338:1000000,20339:1000000,20346:1000000,20347:1000000,20348:1000000,20371:1000000,20372:1000000,20373:1000000,20374:1000000,20375:1000000,20377:1000000,20378:1000000,20380:1000000,20381:1000000,20382:1000000,20383:1000000,20384:1000000,20386:1000000,20387:1000000,20388:1000000,20394:1000000,20395:1000000,20396:1000000,20398:1000000,20401:1000000,20402:1000000,20403:1000000,20408:1000000,20409:1000000,20410:1000000,20411:1000000,20412:1000000,20413:1000000,20414:1000000,20415:1000000,20431:1000000,20432:1000000,20434:1000000,20435:1000000,20436:1000000
+-	shop	Costume_Shop_Upper_9	-1,20437:1000000,20442:1000000,20443:1000000,20444:1000000,20445:1000000,20446:1000000,20449:1000000,20450:1000000,20451:1000000,20454:1000000,20453:1000000,20455:1000000,20456:1000000,20460:1000000,20466:1000000,20469:1000000,20470:1000000,20471:1000000,20472:1000000,20473:1000000,20474:1000000,20475:1000000,20477:1000000,20478:1000000,20480:1000000,20482:1000000,20483:1000000,20484:1000000,20485:1000000,20495:1000000,20490:1000000,20496:1000000,20498:1000000,20499:1000000,20508:1000000,31028:1000000,31032:1000000,31034:1000000,31035:1000000,31036:1000000,31037:1000000,31038:1000000,31039:1000000,31041:1000000,31042:1000000,31043:1000000,31044:1000000,31046:1000000,31048:1000000,31049:1000000,31050:1000000,31051:1000000,31053:1000000,31054:1000000,31058:1000000,31059:1000000,31060:1000000,31061:1000000,31090:1000000,31091:1000000,31092:1000000,31094:1000000,31095:1000000,31097:1000000,31098:1000000,31099:1000000,31100:1000000,31101:1000000,31102:1000000,31103:1000000,31104:1000000,31105:1000000,31108:1000000,31109:1000000,31110:1000000,31111:1000000,31112:1000000,31113:1000000,31114:1000000,31115:1000000,31116:1000000,31119:1000000,31124:1000000,31126:1000000,31127:1000000,31130:1000000,31131:1000000,31132:1000000,31135:1000000
+-	shop	Costume_Shop_Upper_10	-1,31138:1000000,31140:1000000,31141:1000000,31143:1000000,31144:1000000,31145:1000000,31148:1000000,31150:1000000,31153:1000000,31154:1000000,31156:1000000,31157:1000000,31159:1000000,31160:1000000,31163:1000000,31165:1000000,31166:1000000,31169:1000000,31170:1000000,31171:1000000,31173:1000000,31174:1000000,31175:1000000,31179:1000000,31182:1000000,31183:1000000,31185:1000000,31188:1000000,31190:1000000,31191:1000000,31192:1000000,31193:1000000,31194:1000000,31195:1000000,31196:1000000,31197:1000000,31198:1000000,31201:1000000,31202:1000000,31238:1000000,31239:1000000,31240:1000000,31244:1000000,31245:1000000,31246:1000000,31247:1000000,31248:1000000,31253:1000000,31259:1000000,31263:1000000,31290:1000000,31291:1000000,31293:1000000,31294:1000000,31295:1000000,31297:1000000,31298:1000000,31303:1000000,31306:1000000,31307:1000000,31309:1000000,31312:1000000,31317:1000000,31320:1000000,31321:1000000,31322:1000000,31323:1000000,31324:1000000,31326:1000000,31328:1000000,31331:1000000,31357:1000000,31362:1000000,31363:1000000,31364:1000000,31365:1000000,31366:1000000,31367:1000000,31368:1000000,31369:1000000,31370:1000000,31371:1000000,31372:1000000,31373:1000000,31376:1000000,31378:1000000,31379:1000000,31387:1000000,31388:1000000
+-	shop	Costume_Shop_Upper_11	-1,31389:1000000,31390:1000000,31392:1000000,31394:1000000,31397:1000000,31400:1000000,31402:1000000,31408:1000000,31410:1000000,31411:1000000,31412:1000000,31413:1000000,31414:1000000,31417:1000000,31419:1000000,31420:1000000,31430:1000000,31431:1000000,31434:1000000,31435:1000000,31436:1000000,31441:1000000,31443:1000000,31444:1000000,31445:1000000,31447:1000000,31448:1000000,31457:1000000,31459:1000000,31464:1000000,31465:1000000,31466:1000000,31467:1000000,31468:1000000,31471:1000000,31476:1000000,31484:1000000,31485:1000000,31494:1000000,31495:1000000,31496:1000000,31499:1000000,31501:1000000,31502:1000000,31504:1000000,31506:1000000,31507:1000000,31508:1000000,31513:1000000,31516:1000000,31518:1000000,31519:1000000,31520:1000000,31521:1000000,31522:1000000,31523:1000000,31524:1000000,31525:1000000,31526:1000000,31528:1000000,31535:1000000,31530:1000000,31531:1000000,31536:1000000,31537:1000000,31539:1000000,31541:1000000,31543:1000000,31547:1000000,31555:1000000,31556:1000000,31560:1000000,31562:1000000,31571:1000000,31577:1000000,31576:1000000,31579:1000000,31581:1000000,31587:1000000,31588:1000000,31589:1000000,31591:1000000,31592:1000000,31595:1000000,31596:1000000,31597:1000000,31602:1000000,31603:1000000,31604:1000000
+-	shop	Costume_Shop_Upper_12	-1,31605:1000000,31606:1000000,31607:1000000,31610:1000000,31613:1000000,31622:1000000,31623:1000000,31627:1000000,31628:1000000,31631:1000000,31632:1000000,31633:1000000,31634:1000000,31661:1000000,31662:1000000,31663:1000000,31664:1000000,31665:1000000,31666:1000000,31667:1000000,31668:1000000,31674:1000000,31675:1000000,31680:1000000,31681:1000000,31683:1000000,31690:1000000,31696:1000000,31697:1000000,31702:1000000,31703:1000000,31704:1000000,31705:1000000,31707:1000000,31708:1000000,31709:1000000,31710:1000000,31711:1000000,31713:1000000,31714:1000000,31720:1000000,31721:1000000,31722:1000000,31723:1000000,31724:1000000,31725:1000000,31727:1000000,31728:1000000,31733:1000000,31736:1000000,31765:1000000,31766:1000000,31767:1000000,31769:1000000,31770:1000000,31771:1000000,31772:1000000,31773:1000000,31774:1000000,31775:1000000,31776:1000000,31777:1000000,31778:1000000,31779:1000000,31780:1000000,31781:1000000,31783:1000000,31784:1000000,31786:1000000,31788:1000000,31789:1000000,31790:1000000,31792:1000000,31794:1000000,31796:1000000,31799:1000000,31800:1000000,31801:1000000,31802:1000000,31804:1000000,31805:1000000,31806:1000000,31807:1000000,31808:1000000,31809:1000000,31810:1000000,31811:1000000,31812:1000000,31815:1000000
+-	shop	Costume_Shop_Upper_13	-1,31818:1000000,31820:1000000,31821:1000000,31822:1000000,31826:1000000,31829:1000000,31832:1000000,31836:1000000,31837:1000000,31838:1000000,31840:1000000,31841:1000000,31842:1000000,31845:1000000,31848:1000000,31849:1000000,31850:1000000,31866:1000000,31867:1000000,31868:1000000,31869:1000000,31870:1000000,31871:1000000,31872:1000000,31873:1000000,31884:1000000,31886:1000000,31888:1000000,31889:1000000,31890:1000000,31891:1000000,31892:1000000,31893:1000000,31894:1000000,31895:1000000,31896:1000000,31897:1000000,31898:1000000,31899:1000000,31900:1000000,31901:1000000,31902:1000000,31903:1000000,31904:1000000,31906:1000000,31907:1000000,31908:1000000,31909:1000000,31912:1000000,31913:1000000,31914:1000000,31918:1000000,31919:1000000,31920:1000000,31925:1000000,31926:1000000,31928:1000000,31929:1000000,31935:1000000,31937:1000000,31939:1000000,31941:1000000,31943:1000000,31945:1000000,31950:1000000,31952:1000000,31955:1000000,31956:1000000,31974:1000000,31976:1000000,31977:1000000,31978:1000000,31979:1000000,31980:1000000,400020:1000000,400046:1000000,400055:1000000,400073:1000000,400074:1000000,400080:1000000,400081:1000000,400091:1000000,400092:1000000,400093:1000000,400115:1000000,400124:1000000,400126:1000000,400128:1000000,400129:1000000
+-	shop	Costume_Shop_Upper_14	-1,400131:1000000,400132:1000000,400133:1000000,400136:1000000,400143:1000000,400144:1000000,400147:1000000,400157:1000000,400158:1000000,400159:1000000,400160:1000000,400161:1000000,400162:1000000,400163:1000000,400165:1000000,400166:1000000,400167:1000000,400168:1000000,400169:1000000,400170:1000000,400172:1000000,400174:1000000,400175:1000000,400176:1000000,400182:1000000,400183:1000000,400184:1000000,400185:1000000,400186:1000000,400188:1000000,400193:1000000,400195:1000000,400196:1000000,400197:1000000,400204:1000000,400205:1000000,400206:1000000,400207:1000000,400208:1000000,400209:1000000,400210:1000000,400211:1000000,400212:1000000,400214:1000000,400221:1000000,400223:1000000,400224:1000000,400225:1000000,400232:1000000,400250:1000000,400251:1000000,400252:1000000,400253:1000000,400256:1000000,400259:1000000,400260:1000000,400269:1000000,400270:1000000,400271:1000000,400272:1000000,400277:1000000,400278:1000000,400280:1000000,400289:1000000,400290:1000000,400292:1000000,400305:1000000,400309:1000000,400310:1000000,400311:1000000,400312:1000000,400313:1000000,400314:1000000,400315:1000000,400319:1000000,400320:1000000,400321:1000000,400325:1000000,400326:1000000,400341:1000000,400342:1000000,400343:1000000,400347:1000000,400348:1000000,400349:1000000,400350:1000000,400351:1000000,400354:1000000,400355:1000000
+-	shop	Costume_Shop_Upper_15	-1,400356:1000000,400357:1000000,400358:1000000,400363:1000000,400365:1000000,400366:1000000,400367:1000000,400370:1000000,400373:1000000,400397:1000000,400398:1000000,400402:1000000,400404:1000000,400405:1000000,400406:1000000,400407:1000000,400414:1000000,400415:1000000,400422:1000000,400424:1000000,400426:1000000,400428:1000000,400429:1000000,400430:1000000,400431:1000000,400432:1000000,400434:1000000,400435:1000000,400436:1000000,400439:1000000,400444:1000000,400446:1000000,400448:1000000,400449:1000000,400450:1000000,400451:1000000,400452:1000000,400458:1000000,400459:1000000,400460:1000000,400461:1000000,400462:1000000,400466:1000000,400471:1000000,400475:1000000,400480:1000000,400484:1000000,400485:1000000,400495:1000000,400496:1000000,400497:1000000,400502:1000000,400503:1000000,400504:1000000,400509:1000000,400510:1000000,400516:1000000,400517:1000000,400518:1000000,400519:1000000,400520:1000000,400557:1000000,400558:1000000,400565:1000000,400567:1000000,400585:1000000,400588:1000000,400594:1000000,400595:1000000,400596:1000000,400599:1000000,400600:1000000,400604:1000000,400605:1000000,400606:1000000,400607:1000000,400633:1000000,400634:1000000,400635:1000000,400656:1000000,400657:1000000,400664:1000000,400682:1000000,400683:1000000,400684:1000000,400692:1000000,400693:1000000,400703:1000000
+-	shop	Costume_Shop_Upper_16	-1,400704:1000000,400708:1000000,400709:1000000,400712:1000000,400716:1000000,400717:1000000,400725:1000000,400728:1000000,400729:1000000,400730:1000000,400739:1000000,400741:1000000,400743:1000000,400744:1000000,400745:1000000,400746:1000000,400747:1000000,400748:1000000,400749:1000000,400751:1000000,400752:1000000,400754:1000000,400755:1000000,400760:1000000,410255:1000000,410293:1000000,420015:1000000,440008:1000000,480596:1000000,400914:1000000
+
+-	shop	Costume_Shop_Middle_1	-1,18742:1000000,19291:1000000,19509:1000000,19510:1000000,19511:1000000,19512:1000000,19550:1000000,19551:1000000,19603:1000000,19621:1000000,19624:1000000,19734:1000000,19735:1000000,19752:1000000,19755:1000000,19781:1000000,19826:1000000,19830:1000000,19846:1000000,19871:1000000,19885:1000000,19886:1000000,19887:1000000,19888:1000000,19889:1000000,19954:1000000,19989:1000000,20145:1000000,20146:1000000,20147:1000000,20215:1000000,20221:1000000,20255:1000000,20295:1000000,20298:1000000,20318:1000000,20319:1000000,20325:1000000,20399:1000000,20404:1000000,20430:1000000,31047:1000000,31167:1000000,31168:1000000,31183:1000000,31186:1000000,31299:1000000,31302:1000000,31308:1000000,31398:1000000,31437:1000000,31452:1000000,31463:1000000,31472:1000000,31483:1000000,31488:1000000,31512:1000000,31567:1000000,31568:1000000,31574:1000000,31600:1000000,31614:1000000,31673:1000000,31688:1000000,31699:1000000,5911:1000000,5912:1000000,5913:1000000,15840:1000000,15877:1000000,15953:1000000,19289:1000000,18744:1000000,19158:1000000,19293:1000000,19504:1000000,19542:1000000,19583:1000000,19609:1000000,19611:1000000,19644:1000000,19669:1000000,19679:1000000,19722:1000000,19742:1000000,19765:1000000,19769:1000000,19776:1000000,19787:1000000,19788:1000000
+-	shop	Costume_Shop_Middle_2	-1,19810:1000000,19853:1000000,19877:1000000,19900:1000000,19912:1000000,19925:1000000,19995:1000000,20039:1000000,20047:1000000,20077:1000000,20108:1000000,20115:1000000,20116:1000000,20123:1000000,20124:1000000,20125:1000000,20131:1000000,20136:1000000,20141:1000000,20142:1000000,20144:1000000,20149:1000000,20154:1000000,20209:1000000,20213:1000000,20246:1000000,20270:1000000,20286:1000000,20289:1000000,20311:1000000,20312:1000000,20314:1000000,20321:1000000,20335:1000000,20345:1000000,20376:1000000,20379:1000000,20389:1000000,20406:1000000,20439:1000000,20459:1000000,20461:1000000,20465:1000000,20479:1000000,20486:1000000,20488:1000000,20493:1000000,31056:1000000,31089:1000000,31096:1000000,31106:1000000,31107:1000000,31120:1000000,31122:1000000,31133:1000000,31146:1000000,31155:1000000,31184:1000000,31187:1000000,31203:1000000,31234:1000000,31235:1000000,31236:1000000,31243:1000000,31250:1000000,31258:1000000,31260:1000000,31262:1000000,31265:1000000,31266:1000000,31267:1000000,31268:1000000,31269:1000000,31270:1000000,31271:1000000,31272:1000000,31273:1000000,31274:1000000,31275:1000000,31276:1000000,31277:1000000,31278:1000000,31279:1000000,31280:1000000,31281:1000000,31282:1000000,31283:1000000,31284:1000000,31285:1000000,31286:1000000
+-	shop	Costume_Shop_Middle_3	-1,31287:1000000,31288:1000000,31301:1000000,31310:1000000,31327:1000000,31333:1000000,31334:1000000,31335:1000000,31336:1000000,31337:1000000,31338:1000000,31339:1000000,31340:1000000,31341:1000000,31342:1000000,31343:1000000,31344:1000000,31345:1000000,31346:1000000,31347:1000000,31348:1000000,31349:1000000,31350:1000000,31351:1000000,31352:1000000,31353:1000000,31354:1000000,31355:1000000,31356:1000000,31359:1000000,31361:1000000,31375:1000000,31380:1000000,31384:1000000,31391:1000000,31399:1000000,31403:1000000,31416:1000000,31442:1000000,31449:1000000,31461:1000000,31462:1000000,31486:1000000,31480:1000000,31487:1000000,31491:1000000,31497:1000000,31514:1000000,31515:1000000,31517:1000000,31527:1000000,31532:1000000,31534:1000000,31538:1000000,31540:1000000,31542:1000000,31550:1000000,31552:1000000,31553:1000000,31554:1000000,31561:1000000,31563:1000000,31570:1000000,31580:1000000,31601:1000000,31609:1000000,31615:1000000,31617:1000000,31618:1000000,31619:1000000,31620:1000000,31669:1000000,31682:1000000,31686:1000000,31687:1000000,31692:1000000,31706:1000000,31715:1000000,31716:1000000,31718:1000000,31734:1000000,31738:1000000,31739:1000000,31740:1000000,31741:1000000
+-	shop	Costume_Shop_Middle_4	-1,31742:1000000,31743:1000000,31744:1000000,31745:1000000,31746:1000000,31747:1000000,31748:1000000,31749:1000000,31750:1000000,31751:1000000,31752:1000000,31753:1000000,31754:1000000,31755:1000000,31756:1000000,31757:1000000,31758:1000000,31759:1000000,31760:1000000,31761:1000000,31763:1000000,31764:1000000,31785:1000000,31787:1000000,31795:1000000,31798:1000000,31813:1000000,31814:1000000,31823:1000000,31824:1000000,31828:1000000,31830:1000000,31839:1000000,31843:1000000,31847:1000000,31851:1000000,31853:1000000,31854:1000000,31902:1000000,31911:1000000,31923:1000000,31924:1000000,31930:1000000,31931:1000000,31934:1000000,31940:1000000,31942:1000000,31946:1000000,31947:1000000,31948:1000000,31949:1000000,31953:1000000,31954:1000000,31973:1000000,400104:1000000,400149:1000000,400173:1000000,400403:1000000,400491:1000000,400756:1000000,410005:1000000,410006:1000000,410011:1000000,410021:1000000,410022:1000000,410029:1000000,410030:1000000,410031:1000000,410032:1000000,410033:1000000,410034:1000000,410035:1000000,410036:1000000,410037:1000000,410038:1000000,410039:1000000,410040:1000000,410041:1000000,410042:1000000,410043:1000000,410044:1000000,410045:1000000,410046:1000000,410047:1000000,410048:1000000,410049:1000000,410050:1000000,410051:1000000,410053:1000000
+-	shop	Costume_Shop_Middle_5	-1,410054:1000000,410055:1000000,410056:1000000,410059:1000000,410060:1000000,410061:1000000,410062:1000000,410063:1000000,410068:1000000,410069:1000000,410072:1000000,410073:1000000,410074:1000000,410075:1000000,410076:1000000,410077:1000000,410078:1000000,410081:1000000,410082:1000000,410083:1000000,410086:1000000,410087:1000000,410095:1000000,410098:1000000,410099:1000000,410103:1000000,410104:1000000,410105:1000000,410107:1000000,410108:1000000,410111:1000000,410112:1000000,410113:1000000,410114:1000000,410115:1000000,410116:1000000,410117:1000000,410118:1000000,410121:1000000,410122:1000000,410123:1000000,410126:1000000,410127:1000000,410128:1000000,410131:1000000,410132:1000000,410133:1000000,410138:1000000,410143:1000000,410144:1000000,410145:1000000,410146:1000000,410147:1000000,410148:1000000,410149:1000000,410154:1000000,410155:1000000,410156:1000000,410157:1000000,410160:1000000,410167:1000000,410168:1000000,410169:1000000,410170:1000000,410171:1000000,410178:1000000,410179:1000000,410182:1000000,410187:1000000,410188:1000000,410189:1000000,410190:1000000,410191:1000000,410192:1000000,410193:1000000,410194:1000000,410195:1000000,410196:1000000,410198:1000000,410199:1000000,410200:1000000,410201:1000000,410202:1000000,410205:1000000,410206:1000000,410212:1000000,410214:1000000,410217:1000000,410218:1000000:1000000
+-	shop	Costume_Shop_Middle_6	-1,410219:1000000,410220:1000000,410221:1000000,410222:1000000,410223:1000000,410224:1000000,410226:1000000,410228:1000000,410229:1000000,410230:1000000,410231:1000000,410232:1000000,410233:1000000,410234:1000000,410236:1000000,410238:1000000,410239:1000000,410240:1000000,410241:1000000,410242:1000000,410245:1000000,410248:1000000,410251:1000000,410252:1000000,410253:1000000,410257:1000000,410258:1000000,410261:1000000,410262:1000000,410263:1000000,410264:1000000,410266:1000000,410267:1000000,410268:1000000,410276:1000000,410277:1000000,410278:1000000,410281:1000000,410282:1000000,410283:1000000,410286:1000000,410288:1000000,410289:1000000,410290:1000000,410292:1000000,410295:1000000,410296:1000000,410297:1000000,410300:1000000,410301:1000000,410308:1000000,410309:1000000,410310:1000000,410311:1000000,410312:1000000,410315:1000000,410316:1000000,410317:1000000,410318:1000000,410319:1000000,410324:1000000,410325:1000000,410326:1000000,410328:1000000,410338:1000000,410343:1000000,410350:1000000,410351:1000000,410352:1000000,410353:1000000,410357:1000000,410358:1000000,410359:1000000,410360:1000000,410361:1000000,410363:1000000,410364:1000000,410367:1000000,410370:1000000,410371:1000000,410384:1000000,410385:1000000,410387:1000000,420016:1000000,420242:1000000,420293:1000000,420294:1000000
+-	shop	Costume_Shop_Middle_7	-1,420295:1000000,420296:1000000,420297:1000000,420298:1000000,420299:1000000,420300:1000000,420432:1000000,430001:1000000,480200:1000000,400913:1000000
+
+-	shop	Costume_Shop_Lower_1	-1,19604:1000000,19514:1000000,19528:1000000,19552:1000000,19553:1000000,19566:1000000,19513:1000000,19606:1000000,19634:1000000,19636:1000000,19672:1000000,19783:1000000,19785:1000000,19798:1000000,19902:1000000,20034:1000000,20054:1000000,20071:1000000,20091:1000000,20132:1000000,20169:1000000,20202:1000000,20223:1000000,20239:1000000,20240:1000000,20305:1000000,20340:1000000,20342:1000000,20357:1000000,20358:1000000,20359:1000000,20360:1000000,20361:1000000,20362:1000000,20363:1000000,20364:1000000,20365:1000000,20366:1000000,20367:1000000,20368:1000000,20369:1000000,20370:1000000,20405:1000000,20407:1000000,20429:1000000,20440:1000000,20448:1000000,20462:1000000,20497:1000000,31029:1000000,31045:1000000,31057:1000000,31063:1000000,31064:1000000,31065:1000000,31066:1000000,31067:1000000,31068:1000000,31069:1000000,31070:1000000,31079:1000000,31080:1000000,31081:1000000,31082:1000000,31083:1000000,31084:1000000,31085:1000000,31086:1000000,31178:1000000,31189:1000000,31210:1000000,31211:1000000,31212:1000000,31213:1000000,31214:1000000,31215:1000000,31216:1000000,31217:1000000,31226:1000000,31227:1000000,31228:1000000,31229:1000000,31230:1000000,31231:1000000,31232:1000000,31233:1000000,31251:1000000,31296:1000000,31300:1000000,31315:1000000
+-	shop	Costume_Shop_Lower_2	-1,31330:1000000,31381:1000000,31383:1000000,31393:1000000,31395:1000000,31404:1000000,31432:1000000,31438:1000000,31450:1000000,31453:1000000,31460:1000000,31473:1000000,31490:1000000,31492:1000000,31493:1000000,31498:1000000,31533:1000000,31572:1000000,31586:1000000,31611:1000000,31616:1000000,31625:1000000,31698:1000000,5914:1000000,5977:1000000,5979:1000000,15954:1000000,19287:1000000,19459:1000000,19505:1000000,19541:1000000,19584:1000000,19605:1000000,19651:1000000,19683:1000000,19692:1000000,19713:1000000,19726:1000000,19764:1000000,19770:1000000,19805:1000000,19817:1000000,19940:1000000,19947:1000000,19952:1000000,19981:1000000,19992:1000000,19993:1000000,20015:1000000,20022:1000000,20029:1000000,20030:1000000,20035:1000000,20043:1000000,20061:1000000,20107:1000000,20143:1000000,20150:1000000,20156:1000000,20192:1000000,20193:1000000,20201:1000000,20235:1000000,20259:1000000,20264:1000000,20279:1000000,20280:1000000,20285:1000000,20307:1000000,20310:1000000,20313:1000000,20315:1000000,20323:1000000,20326:1000000,20328:1000000,20336:1000000,20341:1000000,20344:1000000,20349:1000000,20350:1000000,20351:1000000,20352:1000000,20353:1000000,20354:1000000,20355:1000000,20356:1000000,20400:1000000,20416:1000000,20417:1000000,20418:1000000
+-	shop	Costume_Shop_Lower_3	-1,20419:1000000,20420:1000000,20421:1000000,20422:1000000,20423:1000000,20424:1000000,20425:1000000,20426:1000000,20427:1000000,20428:1000000,20438:1000000,20441:1000000,20457:1000000,20476:1000000,20487:1000000,20492:1000000,31055:1000000,20798:1000000,31093:1000000,31121:1000000,31134:1000000,31142:1000000,31152:1000000,31071:1000000,31072:1000000,31073:1000000,31074:1000000,31075:1000000,31076:1000000,31077:1000000,31078:1000000,31087:1000000,31162:1000000,31164:1000000,31181:1000000,31199:1000000,31208:1000000,31209:1000000,31218:1000000,31219:1000000,31220:1000000,31221:1000000,31222:1000000,31223:1000000,31224:1000000,31225:1000000,31237:1000000,31241:1000000,31257:1000000,31261:1000000,31264:1000000,31289:1000000,31292:1000000,31304:1000000,31305:1000000,31316:1000000,31319:1000000,31360:1000000,31374:1000000,31377:1000000,31386:1000000,31418:1000000,31421:1000000,31422:1000000,31423:1000000,31424:1000000,31425:1000000,31426:1000000,31427:1000000,31428:1000000,31429:1000000,31446:1000000,31454:1000000,31458:1000000,31469:1000000,31470:1000000,31474:1000000,31477:1000000,31478:1000000,31479:1000000,31482:1000000,31500:1000000,31503:1000000,31510:1000000,31511:1000000
+-	shop	Costume_Shop_Lower_4	-1,31544:1000000,31545:1000000,31548:1000000,31549:1000000,31551:1000000,31559:1000000,31566:1000000,31567:1000000,31569:1000000,31575:1000000,31583:1000000,31584:1000000,31585:1000000,31590:1000000,31593:1000000,31594:1000000,31599:1000000,31626:1000000,31630:1000000,31635:1000000,31636:1000000,31637:1000000,31638:1000000,31639:1000000,31640:1000000,31641:1000000,31642:1000000,31643:1000000,31644:1000000,31645:1000000,31646:1000000,31647:1000000,31648:1000000,31649:1000000,31650:1000000,31651:1000000,31652:1000000,31653:1000000,31654:1000000,31655:1000000,31656:1000000,31657:1000000,31658:1000000,31659:1000000,31660:1000000,31670:1000000,31671:1000000,31672:1000000,31676:1000000,31677:1000000,31678:1000000,31679:1000000,31684:1000000,31685:1000000,31689:1000000,31691:1000000,31693:1000000,31694:1000000,31695:1000000,31700:1000000,31701:1000000,31712:1000000,31717:1000000,31719:1000000,31726:1000000,31729:1000000,31730:1000000,31731:1000000,31732:1000000,31735:1000000,31762:1000000,31768:1000000,31791:1000000,31793:1000000,31797:1000000,31803:1000000,31816:1000000,31817:1000000,31819:1000000,31825:1000000,31827:1000000,31831:1000000,31833:1000000,31834:1000000,31835:1000000,31844:1000000,31846:1000000,31852:1000000,31855:1000000
+-	shop	Costume_Shop_Lower_5	-1,31856:1000000,31857:1000000,31858:1000000,31859:1000000,31860:1000000,31861:1000000,31862:1000000,31863:1000000,31864:1000000,31865:1000000,31874:1000000,31875:1000000,31876:1000000,31877:1000000,31878:1000000,31879:1000000,31880:1000000,31881:1000000,31882:1000000,31883:1000000,31885:1000000,31887:1000000,31905:1000000,31910:1000000,31915:1000000,31916:1000000,31921:1000000,31922:1000000,31927:1000000,31932:1000000,31933:1000000,31936:1000000,31938:1000000,31944:1000000,31951:1000000,31957:1000000,31958:1000000,31959:1000000,31960:1000000,31961:1000000,31962:1000000,31963:1000000,31964:1000000,31965:1000000,31966:1000000,31967:1000000,31968:1000000,31969:1000000,31970:1000000,31971:1000000,31972:1000000,31975:1000000,400056:1000000,400057:1000000,400076:1000000,400100:1000000,400148:1000000,400258:1000000,400327:1000000,400423:1000000,400425:1000000,400427:1000000,400655:1000000,400757:1000000,400767:1000000,410265:1000000,410279:1000000,410320:1000000,420010:1000000,420011:1000000,420014:1000000,420023:1000000,420024:1000000,420025:1000000,420026:1000000,420027:1000000,420029:1000000,420033:1000000,420034:1000000,420035:1000000,420036:1000000,420037:1000000,420038:1000000,420039:1000000,420040:1000000,420041:1000000,420042:1000000,420043:1000000,420044:1000000
+-	shop	Costume_Shop_Lower_6	-1,420046:1000000,420047:1000000,420048:1000000,420050:1000000,420051:1000000,420052:1000000,420053:1000000,420054:1000000,420056:1000000,420057:1000000,420058:1000000,420059:1000000,420060:1000000,420061:1000000,420062:1000000,420063:1000000,420067:1000000,420069:1000000,420070:1000000,420071:1000000,420072:1000000,420073:1000000,420075:1000000,420077:1000000,420078:1000000,420079:1000000,420081:1000000,420082:1000000,420083:1000000,420084:1000000,420085:1000000,420086:1000000,420088:1000000,420091:1000000,420092:1000000,420094:1000000,420095:1000000,420096:1000000,420097:1000000,420098:1000000,420099:1000000,420100:1000000,420101:1000000,420102:1000000,420103:1000000,420104:1000000,420107:1000000,420108:1000000,420109:1000000,420111:1000000,420113:1000000,420114:1000000,420115:1000000,420116:1000000,420117:1000000,420118:1000000,420119:1000000,420120:1000000,420121:1000000,420122:1000000,420123:1000000,420124:1000000,420125:1000000,420126:1000000,420127:1000000,420128:1000000,420132:1000000,420133:1000000,420140:1000000,420150:1000000,420151:1000000,420152:1000000,420156:1000000,420159:1000000,420161:1000000,420162:1000000,420163:1000000,420165:1000000,420168:1000000,420169:1000000,420170:1000000,420171:1000000,420172:1000000,420177:1000000,420181:1000000,420185:1000000,420190:1000000,420191:1000000,420192:1000000
+-	shop	Costume_Shop_Lower_7	-1,420193:1000000,420195:1000000,420196:1000000,420197:1000000,420204:1000000,420205:1000000,420206:1000000,420207:1000000,420208:1000000,420209:1000000,420211:1000000,420212:1000000,420214:1000000,420218:1000000,420219:1000000,420221:1000000,420222:1000000,420224:1000000,420232:1000000,420233:1000000,420237:1000000,420240:1000000,420241:1000000,420244:1000000,420254:1000000,420255:1000000,420264:1000000,420271:1000000,420273:1000000,420274:1000000,420275:1000000,420276:1000000,420277:1000000,420278:1000000,420279:1000000,420280:1000000,420281:1000000,420282:1000000,420283:1000000,420284:1000000,420285:1000000,420286:1000000,420287:1000000,420288:1000000,420289:1000000,420290:1000000,420291:1000000,420292:1000000,420303:1000000,420304:1000000,420305:1000000,420307:1000000,420317:1000000,420319:1000000,420320:1000000,420321:1000000,420325:1000000,420333:1000000,420335:1000000,420336:1000000,420338:1000000,420340:1000000,420341:1000000,420344:1000000,420345:1000000,420346:1000000,420347:1000000,420349:1000000,420350:1000000,420353:1000000,420354:1000000,420359:1000000,420360:1000000,420365:1000000,420366:1000000,420367:1000000,420376:1000000,420377:1000000,420382:1000000,420383:1000000,420385:1000000,420393:1000000,420394:1000000,420395:1000000,420396:1000000,420397:1000000,420398:1000000,420399:1000000,420400:1000000
+-	shop	Costume_Shop_Lower_8	-1,420401:1000000,420402:1000000,420403:1000000,420404:1000000,420405:1000000,420406:1000000,420407:1000000,420408:1000000,420409:1000000,420410:1000000,420411:1000000,420412:1000000,420413:1000000,420414:1000000,420415:1000000,420416:1000000,420417:1000000,420418:1000000,420419:1000000,420420:1000000,420421:1000000,420423:1000000,420424:1000000,420426:1000000,420429:1000000,420430:1000000,420440:1000000,420451:1000000,410440:1000000
+
+-	shop	Costume_Shop_Garment_1	-1,20502:1000000,20504:1000000,20505:1000000,20506:1000000,20507:1000000,20509:1000000,20510:1000000,20511:1000000,20727:1000000,20737:1000000,20746:1000000,20761:1000000,20762:1000000,20763:1000000,20764:1000000,20765:1000000,15926:1000000,20500:1000000,20501:1000000,20512:1000000,20503:1000000,20513:1000000,20514:1000000,20515:1000000,20516:1000000,20517:1000000,20518:1000000,20519:1000000,20520:1000000,20521:1000000,20522:1000000,20523:1000000,20524:1000000,20525:1000000,20526:1000000,20527:1000000,20528:1000000,20529:1000000,20530:1000000,20531:1000000,20532:1000000,20533:1000000,20534:1000000,20535:1000000,20536:1000000,20537:1000000,20538:1000000,20539:1000000,20540:1000000,20541:1000000,20542:1000000,20543:1000000,20544:1000000,20545:1000000,20546:1000000,20547:1000000,20548:1000000,20549:1000000,20550:1000000,20551:1000000,20552:1000000,20553:1000000,20554:1000000,20555:1000000,20556:1000000,20557:1000000,20558:1000000,20559:1000000,20560:1000000,20561:1000000,20562:1000000,20563:1000000,20564:1000000,20565:1000000,20566:1000000,20567:1000000,20568:1000000,20569:1000000,20570:1000000,20571:1000000,20572:1000000,20573:1000000,20574:1000000,20575:1000000,20576:1000000,20577:1000000,20578:1000000,20579:1000000,20580:1000000,20581:1000000
+-	shop	Costume_Shop_Garment_2	-1,19513:100000020582:1000000,20583:1000000,20584:1000000,20585:1000000,20586:1000000,20587:1000000,20588:1000000,20589:1000000,20590:1000000,20591:1000000,20592:1000000,20593:1000000,20594:1000000,20595:1000000,20596:1000000,20597:1000000,20598:1000000,20599:1000000,20600:1000000,20601:1000000,20602:1000000,20603:1000000,20604:1000000,20605:1000000,20606:1000000,20607:1000000,20608:1000000,20609:1000000,20610:1000000,20611:1000000,20612:1000000,20613:1000000,20614:1000000,20615:1000000,20616:1000000,20617:1000000,20618:1000000,20619:1000000,20620:1000000,20621:1000000,20622:1000000,20623:1000000,20624:1000000,20625:1000000,20626:1000000,20627:1000000,20628:1000000,20629:1000000,20985:1000000,20987:1000000,20988:1000000,20989:1000000,20990:1000000,20992:1000000,31737:1000000,31917:1000000,400171:1000000,410287:1000000,420230:1000000,420234:1000000,420272:1000000,420306:1000000,420352:1000000,420384:1000000,420427:1000000,480052:1000000,480055:1000000,480056:1000000,480058:1000000,480069:1000000,480071:1000000,480082:1000000,480086:1000000,480092:1000000,480093:1000000,480095:1000000,480096:1000000,480097:1000000,480107:1000000,480108:1000000,480110:1000000,480111:1000000,480117:1000000,480118:1000000,480119:1000000,480121:1000000,480122:1000000,480123:1000000,480126:1000000,480127:1000000
+-	shop	Costume_Shop_Garment_3	-1,480129:1000000,480130:1000000,480131:1000000,480137:1000000,480152:1000000,480158:1000000,480167:1000000,480168:1000000,480169:1000000,480176:1000000,480177:1000000,480181:1000000,480187:1000000,480189:1000000,480198:1000000,480199:1000000,480201:1000000,480202:1000000,480203:1000000,480204:1000000,480205:1000000,480207:1000000,480221:1000000,480222:1000000,480223:1000000,480235:1000000,480236:1000000,480237:1000000,480239:1000000,480243:1000000,480244:1000000,480246:1000000,480247:1000000,480252:1000000,480258:1000000,480264:1000000,480271:1000000,480272:1000000,480273:1000000,480274:1000000,480279:1000000,480280:1000000,480286:1000000,480288:1000000,480289:1000000,480290:1000000,480295:1000000,480296:1000000,480297:1000000,480298:1000000,480310:1000000,480311:1000000,480315:1000000,480316:1000000,480318:1000000,480320:1000000,480321:1000000,480329:1000000,480330:1000000,480335:1000000,480336:1000000,480337:1000000,480344:1000000,480360:1000000,480361:1000000,480362:1000000,480363:1000000,480364:1000000,480368:1000000,480376:1000000,480393:1000000,480405:1000000,480406:1000000,480407:1000000,480408:1000000,480411:1000000,480419:1000000,480420:1000000,480421:1000000,480422:1000000,480423:1000000,480429:1000000,480430:1000000,480431:1000000,480432:1000000
+-	shop	Costume_Shop_Garment_4	-1,480433:1000000,480436:1000000,480437:1000000,480438:1000000,480444:1000000,480445:1000000,480450:1000000,480456:1000000,480457:1000000,480458:1000000,480459:1000000,480460:1000000,480461:1000000,480462:1000000,480470:1000000,480472:1000000,480473:1000000,480476:1000000,480477:1000000,480478:1000000,480486:1000000,480487:1000000,480492:1000000,480493:1000000,480494:1000000,480501:1000000,480503:1000000,480505:1000000,480506:1000000,480507:1000000,480508:1000000,480515:1000000,480517:1000000,480521:1000000,480523:1000000,480541:1000000,480565:1000000,480595:1000000

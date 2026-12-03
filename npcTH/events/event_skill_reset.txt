@@ -1,0 +1,109 @@
+//===== rAthena Script ======================================= 
+//= Official Skill Resetter Event in Juno (kRO & idRO)
+//===== By: ================================================== 
+//= $ephiroth
+//===== Current Version: ===================================== 
+//= 1.02
+//===== Compatible With: ===================================== 
+//= rAthena Project
+//===== Description: ========================================= 
+//= 2006 - Edition Skill Reset NPC
+//= 2006/11/16: 1.0 Release and fully working. [$ephiroth]
+//= 1.01 Checked, fixed typos, now uses MISC_QUEST var [Lupus]
+//= 1.02 Added missing message,comment,etc. [$ephiroth]
+//===== Additional Comments: =================================
+//= Skill Reset with payment, minimum BaseLv.60 to reset skill.
+//= Each 1 BaseLv need 20.000 Zeny, so be careful to use skill.
+//============================================================
+yuno,138,187,4	script	Hypnotist Teacher	124,{
+	set @npcname$,"[^D5A500Hypnotist^000000]";
+	mes @npcname$;
+
+	if(MISC_QUEST & 1024){
+		mes "ฉันบอกคุณไปแล้วว่าคุณสามารถเข้าร่วมกิจกรรมนี้ได้เพียงครั้งเดียวเท่านั้น";
+		close;
+	}
+	if(BaseLevel < 60) {
+		mes "กรุณากลับมาใหม่เมื่อคุณมี BaseLv ตั้งแต่ 60 ขึ้นไป";
+		close;
+	}
+	if(SkillPoint != 0) {
+		mes "คุณจำเป็นต้องใช้แต้มสกิลที่มีอยู่ทั้งหมดให้หมดก่อน หากต้องการให้ฉันดำเนินการต่อ";
+		mes "แล้วกลับมาใหม่ในเร็วๆ นี้นะ!";
+		close;
+	}
+	if(Weight || checkfalcon() || checkcart() || checkriding()) {
+		mes "คุณต้องการจะรีเซ็ตสกิลใช่หรือไม่?";
+		mes "ฉันขอโทษด้วย แต่ว่า...";
+		next;
+		mes @npcname$;
+		if(Weight) {
+			mes "คุณไม่สามารถรีเซ็ตสกิลได้";
+			mes "ในขณะที่ยังถือ";
+			mes "ไอเทมใดๆ อยู่ในตัว";
+		} else if(checkcart())
+			mes "กรุณานำรถเข็น (Cart) ออกก่อน แล้วเราจะดำเนินการกันต่อ";
+		else if(checkfalcon())
+			mes "กรุณาปล่อยนกฟอลคอน (Falcon) ของคุณก่อน แล้วเราจะดำเนินการกันต่อ";
+		else if(checkriding())
+			mes "กรุณาลงจาก PecoPeco ของคุณก่อน แล้วเราจะดำเนินการกันต่อ";
+		next;
+		mes @npcname$;
+		mes "แล้วกลับมาใหม่นะ!";
+		close;
+	}
+	mes "สวัสดี ฉันคือเจ้าหน้าที่รีเซ็ตสกิล (Skill Resetter)";
+	mes "ชื่อของคุณคือ ^0080FF"+strcharinfo(0)+"^000000 สินะ";
+	mes "มีอะไรให้ฉันช่วยไหม?";
+	next;
+	menu "^009500ข้อมูลเกี่ยวกับการรีเซ็ตสกิล^000000",L_Info,"^00B6FFรีเซ็ตสกิล^000000",L_Reset,"^000088ช่างมันเถอะ^000000",-;
+
+	mes @npcname$;
+	mes "คุณรู้ว่าจะหาฉันได้ที่ไหน";
+	mes "ถ้าหากคุณต้องการรีเซ็ตสกิลเมื่อไหร่ก็แวะมาได้เลย!!"; 
+	close;
+
+L_Info:
+	mes @npcname$;
+	mes "การรีเซ็ตสกิลนี้ไม่ได้ทำฟรีๆ นะ!!";
+	mes "ค่าใช้จ่ายในการรีเซ็ตสกิลคือ ^D5A50020,000 Zeny x BaseLv^000000";
+	mes "ใช่แล้ว ...แต่ละ BaseLv จะมีราคา 20,000 Zeny ในการรีเซ็ตสกิล";
+	next;
+	mes @npcname$;
+	mes "โอ้ ใช่แล้ว อีกเรื่องหนึ่ง!";
+	mes "รถเข็น, นกฟอลคอน หรือ PecoPeco ที่คุณใช้งานอยู่";
+	mes "จะถูกถอดออกทันทีหากคุณรีเซ็ตสกิล";
+	next;
+	mes @npcname$;
+	mes "การสลับแต้มสกิลทำได้เพียงครั้งเดียวเท่านั้น";
+	mes "หลังจากนี้จงระมัดระวังในการอัปสกิลของคุณด้วยล่ะ";
+	close;
+	
+L_Reset:
+	mes @npcname$;
+	mes "ก่อนที่จะเริ่มการรีเซ็ตสกิล";
+	mes "คุณจะต้องบอกเลเวลพื้นฐาน (Base Level) ของคุณให้ฉันทราบก่อน"; 
+	next;
+	mes "^D5A500[" + strcharinfo(0) + "]^000000";
+	mes "Base Level ของฉันคือ ^AA00AALevel " + BaseLevel + "BaseLv.^000000"; 
+	next;
+	set @zeny,BaseLevel*20000;
+	mes @npcname$;
+	mes "รวมเงิน Zeny ทั้งหมดที่ต้องใช้ในการรีเซ็ตสกิลคือ ^529DFF" + @zeny + " Zeny^000000 สำหรับค่าบริการรีเซ็ตสกิลในครั้งนี้";
+	next;
+	if(Zeny < @zeny) {
+		mes @npcname$;
+		mes "ดูเหมือนว่าคุณจะมีเงินไม่เพียงพอนะ";
+		mes "เอาไว้เราค่อยรอโอกาสหน้าละกัน";
+		emotion ET_SCRATCH;
+		close;
+	}
+	set Zeny, Zeny-@zeny;
+	set MISC_QUEST,MISC_QUEST | 1024;
+	resetskill;
+	mes @npcname$;
+	mes "ขอบคุณมาก";
+	emotion ET_THANKS;
+//	logmes "SKILL RESET EVENT";
+	close;
+}

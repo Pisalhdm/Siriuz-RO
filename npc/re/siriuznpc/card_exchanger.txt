@@ -1,0 +1,136 @@
+//---------------------------------------------------------
+// NPC Card to Cash Point Exchanger (Blacklist Version)
+//---------------------------------------------------------
+prt_mk,174,154,4	script	Card Exchanger	10372,{
+    mes "คุณต้องการขายการ์ดใบไหน";
+    mes "การ์ดบอสราคา : ^0000FF30 Cash^000000";
+    mes "การ์ดทั่วไปราคา : ^0000FF1 Cash^000000";
+    mes " ";
+    mes "^FF0000*การ์ดในช่องส่วนตัวจะไม่ถูกรับรวม ในรายการขาย^000000";
+    next;
+
+    // 1. Clear temp data
+    deletearray .@temp_id, 128;
+    deletearray .@temp_amt, 128;
+    deletearray .@temp_price, 128;
+    .@menu_txt$ = "";
+    .@menu_count = 0;
+    .@total_all_cash = 0;
+
+    // 2. Scan Inventory
+    getinventorylist;
+    
+    for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+        .@id = @inventorylist_id[.@i];
+        
+        // --- เงื่อนไขการสแกน ---
+        // 1. ต้องเป็น Card (Type 6)
+        // 2. ต้องไม่ใช่ Favorite (@inventorylist_favorite == 0)
+        // 3. ต้องไม่อยู่ใน Blacklist (inarray == -1)
+        if (getiteminfo(.@id, 2) == 6 && @inventorylist_favorite[.@i] == 0 && inarray(.card_blacklist, .@id) == -1) { 
+            
+            // --- แยกกลุ่มราคา ---
+            if (inarray(.card_high_value, .@id) != -1) {
+                .@price = 30; 
+            } else if (inarray(.card_mid_value, .@id) != -1) {
+                .@price = 50;  
+            } else {
+                .@price = 1;   
+            }
+
+            .@temp_id[.@menu_count] = .@id;
+            .@temp_amt[.@menu_count] = @inventorylist_amount[.@i];
+            .@temp_price[.@menu_count] = .@price;
+            .@menu_count++;
+
+            .@total_all_cash += (.@price * @inventorylist_amount[.@i]);
+            .@menu_txt$ = .@menu_txt$ + getitemname(.@id) + " - ^FF0000[" + @inventorylist_amount[.@i] + "]^000000 - ^0000FF[" + .@price + " Cash]^000000:";
+        }
+    }
+    
+    if (.@menu_count == 0) {
+        mes "คุณไม่มีการ์ดในกระเป๋าของคุณ";
+        close;
+    }
+
+    // 3. เมนูหลัก
+    .@selection = select("^FF0000[ขายการ์ดทั้งหมด]^000000 - ^0000FF[" + .@total_all_cash + " Cash]^000000 :" + .@menu_txt$ + "ยกเลิก");
+
+    // --- กรณีเลือกแลกทั้งหมด (Sell All) ---
+    if (.@selection == 1) {
+        mes "[Card Seller]";
+        mes "คุณมีการ์ดทั้งหมด ^FF0000" + .@menu_count + "^000000 ใบ";
+        mes "รวมเป็นเงินทั้งหมด ^0000FF" + .@total_all_cash + " Cash^000000";
+        mes "คุณจะขายหรือไม่";
+        mes "--------------------------------";
+        mes "รายชื่อการ์ดทั้งหมด";
+        
+        for (.@k = 0; .@k < .@menu_count; .@k++) {
+            mes (.@k+1) + ". ^3b50ce<<ITEM>" + getitemname(.@temp_id[.@k]) + "<INFO>" + .@temp_id[.@k] + "</INFO></ITEM>>^000000 ^FF0000" + .@temp_amt[.@k] + "^000000 ใบ";
+        }
+        
+        next;
+        if (select("^0000FFขายทั้งหมด^000000:^FF0000ยกเลิก^000000") == 2) goto L_Cancel;
+
+        for (.@j = 0; .@j < .@menu_count; .@j++) {
+            delitem .@temp_id[.@j], .@temp_amt[.@j];
+        }
+        
+        set #CASHPOINTS, #CASHPOINTS + .@total_all_cash;
+        mes "คุณขายการ์ดทั้งหมดเรียบร้อยแล้ว";
+        mes "รับแคสทั้งหมด ^0000FF" + .@total_all_cash + "^000000 แคสพอยท์";
+        dispbottom "คุณมีแคสทั้งหมด " + #CASHPOINTS + " แคสพอยท์";
+        close;
+    }
+
+    if (.@selection > .@menu_count + 1) goto L_Cancel;
+
+    // --- กรณีเลือกแลกทีละใบ ---
+    .@idx = .@selection - 2; 
+    .@selected_id = .@temp_id[.@idx];
+    .@max_amount = .@temp_amt[.@idx];
+    .@selected_price = .@temp_price[.@idx];
+    
+    mes "การ์ด ^3b50ce<<ITEM>" + getitemname(.@selected_id) + "<INFO>" + .@selected_id + "</INFO></ITEM>>^000000";
+    mes "มีราคา ^0000FF" + .@selected_price + "^000000 พอยท์ต่อใบ";
+    mes "ในกระเป่าของคุณมีจำนวน ^FF0000" + .@max_amount + "^000000 ใบ";
+    mes "คุณจะขายทั้งหมดกี่ใบ";
+    next;
+    
+    input .@input_amount;
+    if (.@input_amount > .@max_amount) .@final_amount = .@max_amount;
+    else if (.@input_amount <= 0) { mes "[Card Seller]"; mes "Invalid amount."; close; }
+    else .@final_amount = .@input_amount;
+
+    .@total_cash = .@final_amount * .@selected_price;
+	
+    mes "ราคาขายการ์ดทั้งหมด ^0000FF" + .@total_cash + "^000000 แคสพอยท์";
+    mes "คุณจะขายการ์ด ^3b50ce<<ITEM>" + getitemname(.@selected_id) + "<INFO>" + .@selected_id + "</INFO></ITEM>>^000000";
+    mes "ทั้งหมดนี้ใช่หรือไม่";
+    next;
+    if (select("^0000FFขายการ์ด^000000:^FF0000ยกเลิก^000000") == 2) goto L_Cancel;
+
+    delitem .@selected_id, .@final_amount;
+    set #CASHPOINTS, #CASHPOINTS + .@total_cash;
+    mes "ราคาขายการ์ดเสร็จสิน!";
+    dispbottom "คุณมีแคสทั้งหมด " + #CASHPOINTS + " แคสพอยท์";
+    close;
+
+L_Cancel:
+    mes "แล้วเจอกัน!";
+    close;
+
+OnInit:
+    // 1. บัญชีดำ (Blacklist): ใส่ ID การ์ดที่ไม่ต้องการให้แลกได้ที่นี่
+    setarray .card_blacklist, 3000101,3000102,3000103,3000104,3000105,3000106,3000107,3000108,3000109,3000110,3000111,3000112,3000113,3000114,3000115,3000116,3000117,3000118,3000119,3000120,3000121,3000122,3000123,3000124,3000125,3000126,3000127,3000128,3000129,3000130,3000131,3000132,3000133,3000134,3000135,3000136,3000137,3000138,3000139,3000140; 
+
+    // 2. กลุ่มราคา MVP 500
+    setarray .card_high_value, 4121,4123,4128,4131,4132,4134,4135,4137,4142,4143,4144,4145,4146,4147,4148,4168,4236,4263,4276,4302,4305,4318,4324,4330,4342,4352,4357,4359,4361,4363,4365,4367,4372,4374,4376,4386,4399,4403,4407,4408,4419,4425,4430,4441,4451,4456,4507,4509,4520,4525,4527,4528,4529,4534,4556,4560,4561,4562,4563,4564,4565,4566,4574,4576,4578,4580,4592,4601,4602,4603,4604,4610,4625,4636,4647,4648,4649,4650,4651,4652,4671,4672,4673,4674,4675,4676,4677,4678,4679,4680,4681,4682,4683,4697,27020,27025,27081,27104,27106,27113,27119,27126,27127,27128,27150,27151,27152,27162,27164,27180,27265,27287,27294,27298,27305,27318,27319,27321,27326,27327,27346,27362,27363,27381,27382,27383,31023,31026,300078,300079,300080,300099,300100,300107,300239,300266; 
+    
+    // 3. กลุ่มราคา 50
+    setarray .card_mid_value, 616, 12246;
+
+    waitingroom "     ขายการ์ด", 0;
+    end;
+}
+

@@ -1,0 +1,359 @@
+1@exse,46,68,3	script	บัฟสุดแกร่ง	10441,{
+	// --- Check if Buff Event is Active ---
+	if ($Buff_End_Timestamp > gettimetick(2)) {
+		.@time_left = $Buff_End_Timestamp - gettimetick(2);
+		
+		.@dun_h = .@time_left / 3600;
+		.@dun_m = (.@time_left / 60) % 60;
+		.@dun_s = .@time_left % 60;
+		
+		.@remaining$ = (.@dun_h < 10 ? "0" : "")+.@dun_h+":"+(.@dun_m < 10 ? "0" : "")+.@dun_m+":"+(.@dun_s < 10 ? "0" : "")+.@dun_s;
+		
+		mes "บัฟสุดแกร่งจะสิ้นสุดลงในอีก ^FF0000" + .@remaining$ + "^000000";
+
+			sc_end SC_STONE;
+			sc_end SC_FREEZE;
+			sc_end SC_STUN;
+			sc_end SC_SLEEP;
+			sc_end SC_POISON;
+			sc_end SC_CURSE;
+			sc_end SC_SILENCE;
+			sc_end SC_CONFUSION;
+			sc_end SC_BLIND;
+			sc_end SC_BLEEDING;
+			sc_end SC_DPOISON;
+			
+			sc_end SC_QUAGMIRE;
+			sc_end SC_AETERNA;
+			sc_end SC_HALLUCINATION;
+			sc_end SC_SLOWDOWN;
+			sc_end SC_BERSERK;
+			sc_end SC_CHANGEUNDEAD;
+			sc_end SC_DECREASEAGI;
+			sc_end SC_ORCISH;
+			sc_end SC_SKE;
+			sc_end SC_SWOO;
+			sc_end SC_SKA;
+			sc_end SC_Mandragora_Flowerpot;
+			
+			sc_end SC_STRIPWEAPON;
+			sc_end SC_STRIPSHIELD;
+			sc_end SC_STRIPARMOR;
+			sc_end SC_STRIPHELM;
+			sc_end SC_Shadow_Strip;
+			sc_end SC_StripAccessory;
+			
+			specialeffect2 EF_HEAL2;
+			specialeffect2 EF_INCAGILITY;
+			specialeffect2 EF_BLESSING;
+			specialeffect2 EF_ANGELUS; sc_start SC_ANGELUS,3600000,10;
+			specialeffect2 EF_SUFFRAGIUM; sc_start SC_SUFFRAGIUM,3600000,3;
+			specialeffect2 EF_IMPOSITIO; sc_start SC_IMPOSITIO,3600000,5;
+			specialeffect2 EF_GLORIA; sc_start SC_GLORIA,3600000,5;
+			specialeffect2 EF_MAGNIFICAT; sc_start SC_MAGNIFICAT,3600000,5;
+			specialeffect2 EF_INCAGILITY; sc_start SC_INCREASEAGI,3600000,10;
+			specialeffect2 EF_BLESSING; sc_start SC_BLESSING,3600000,10;
+			specialeffect2 EF_POTION_BERSERK;
+			specialeffect2 EF_HEAL2; percentheal 100,100;
+				AP = 200;
+				atcommand "@repairall " + strcharinfo(0);
+				atcommand "@identifyall " + strcharinfo(0);
+
+				sc_start2 SC_S_LIFEPOTION,3600000,-5,5;
+				sc_start2 SC_L_LIFEPOTION,3600000,-7,4;
+				sc_start2 SC_M_LIFEPOTION,3600000,-4,3;
+				sc_start2 SC_M_DEFSCROLL,3600000,500,200;
+				sc_start2 SC_S_MANAPOTION,3600000,-5,5;
+				sc_start SC_ALMIGHTY,3600000,30;
+				sc_start SC_INFINITY_DRINK,3600000,0;
+				sc_start SC_FLEEFOOD,3600000,30;
+				sc_start SC_HITFOOD,3600000,30;
+				sc_start SC_ATKPOTION,3600000,20;
+				sc_start SC_MATKPOTION,3600000,20;
+				sc_start4 SC_LIMIT_POWER_BOOSTER,3600000,30,1,5,0;
+				sc_start SC_SPEEDUP0,3600000,25;
+				sc_start SC_POEMBRAGI,3600000,10;
+				sc_start SC_SOULGOLEM,3600000,10;
+				sc_start SC_KYRIE,3600000,10;
+				sc_start SC_ADRENALINE2,3600000,1;
+				sc_start SC_WEAPONPERFECTION,3600000,5;
+				sc_start SC_ENDURE,3600000,10;
+				sc_start SC_CP_WEAPON,3600000,5;
+				sc_start SC_CP_ARMOR,3600000,5;
+				sc_start SC_CP_SHIELD,3600000,5;
+				sc_start SC_CP_HELM,3600000,5;
+				sc_start SC_MEDIALE,3600000,5;
+				sc_start SC_WINDWALK,3600000,10;
+				sc_start SC_AURABLADE,3600000,5;
+				sc_start SC_KAUPE,3600000,3;
+				sc_start SC_KAITE,3600000,7;
+				sc_start SC_STRFOOD,3600000,20;
+				sc_start SC_AGIFOOD,3600000,20;
+				sc_start SC_VITFOOD,3600000,20;
+				sc_start SC_INTFOOD,3600000,20;
+				sc_start SC_DEXFOOD,3600000,20;
+				sc_start SC_LUKFOOD,3600000,20;
+				sc_start SC_SECRAMENT,3600000,5;
+				sc_start SC_EXPIATIO,3600000,5;
+				sc_start SC_RENOVATIO,3600000,5;
+				sc_start SC_ASSUMPTIO,3600000,5;
+				sc_start SC_BENEDICTUM,3600000,5;
+				sc_start SC_RELIGIO,3600000,5;
+				sc_start SC_COMPETENTIA,3600000,5;
+				sc_start SC_MAGICPOWER,3600000,10;
+				//sc_start SC_SPELL_ENCHANTING,3600000,5;
+				sc_start SC_STRIKING,3600000,5;
+				sc_start SC_TWOHANDQUICKEN,3600000,10;
+				//sc_start SC_POTENT_VENOM,3600000,10;
+				//sc_start SC_UNLIMIT,3600000,5;
+				//sc_start SC_PRESTIGE,3600000,5;
+				sc_start SC_ABYSS_SLAYER,3600000,5;
+				sc_start SC_TEMPORARY_COMMUNION,3600000,5;
+				sc_start SC_SPEEDUP1,3600000,50;
+				sc_start SC_SERVICE4U,3600000,50;
+				//sc_start SC_RICHMANKIM,3600000,50;
+				sc_start SC_NIBELUNGEN,3600000,50;
+				
+				
+				specialeffect2 EF_TETRACASTING;
+				specialeffect2 EF_FLASHER;
+			switch (Class) {
+
+			case 18:
+			case 4019:
+			case 4071:
+			case 4078:
+			case 4259:
+				skilleffect "SL_ALCHEMIST",0;
+				sc_start4 SC_SPIRIT,3600000,5,455,0,0;
+				break;
+			case 15:
+			case 4016:
+			case 4070:
+			case 4077:
+			case 4262:
+				skilleffect "SL_MONK",0;
+				sc_start4 SC_SPIRIT,3600000,5,447,0,0;
+				break;
+			case 4047:
+			case 4239:
+			case 4302:
+				skilleffect "SL_STAR",0;
+				sc_start4 SC_SPIRIT,3600000,5,448,0,0;
+				break;
+			case 16:
+			case 4017:
+			case 4067:
+			case 4074:
+			case 4261:
+				skilleffect "SL_SAGE",0;
+				sc_start4 SC_SPIRIT,3600000,5,449,0,0;
+				break;
+			case 14:
+			case 4015:
+			case 4066:
+			case 4073:
+			case 4258:
+				skilleffect "SL_CRUSADER",0;
+				sc_start4 SC_SPIRIT,3600000,5,450,0,0;
+				break;
+			case 23:
+			case 4190:
+			case 4307:
+				skilleffect "SL_SUPERNOVICE",0;
+				sc_start4 SC_SPIRIT,3600000,5,451,0,0;
+				break;
+			case 7:
+			case 4008:
+			case 4054:
+			case 4060:
+			case 4252:
+				skilleffect "SL_KNIGHT",0;
+				sc_start4 SC_SPIRIT,3600000,5,452,0,0; 
+				break;
+			case 9:
+			case 4010:
+			case 4055:
+			case 4061:
+			case 4255:
+				skilleffect "SL_WIZARD",0;
+				sc_start4 SC_SPIRIT,3600000,5,453,0,0;
+				break;
+			case 8:
+			case 4009:
+			case 4057:
+			case 4063:
+			case 4256:
+				skilleffect "SL_PRIEST",0;
+				sc_start4 SC_SPIRIT,3600000,5,454,0,0;
+				break;
+			case 19:
+			case 20:
+			case 4020:
+			case 4021:
+			case 4068:
+			case 4069:
+			case 4075:
+			case 4263:
+			case 4264:
+				skilleffect "SL_BARDDANCER",0;
+				sc_start4 SC_SPIRIT,3600000,5,455,0,0;
+				break;
+			case 17:
+			case 4018:
+			case 4072:
+			case 4079:
+			case 4260:
+				skilleffect "SL_ROGUE",0;
+				sc_start4 SC_SPIRIT,3600000,5,456,0,0;
+				break;
+			case 12:
+			case 4013:
+			case 4059:
+			case 4065:
+			case 4254:
+				skilleffect "SL_ASSASIN",0;
+				sc_start4 SC_SPIRIT,3600000,5,457,0,0;
+				break;
+			case 10:
+			case 4011:
+			case 4058:
+			case 4064:
+			case 4253:
+				skilleffect "SL_BLACKSMITH",0;
+				sc_start4 SC_SPIRIT,3600000,5,458,0,0;
+				break;
+			case 11:
+			case 4012:
+			case 4056:
+			case 4062:
+			case 4257:
+				skilleffect "SL_HUNTER",0;
+				sc_start4 SC_SPIRIT,3600000,5,460,0,0;
+				break;
+			case 4049:
+			case 4240:
+			case 4303:
+				skilleffect "SL_SOULLINKER",0;
+				sc_start4 SC_SPIRIT,3600000,5,461,0,0;
+				break;
+			default:
+				break;
+			}
+		message strcharinfo(0), "บัฟสุดแกร่ง";
+		close;
+	}
+	
+		if (getgroupid() == 4) {
+		mes "ขออภัย ตำแหน่ง Event Manager ไม่สามารถใช้งาน NPC นี้ได้";
+		close;
+	}
+	// *** FIXED: Calculation before display ***
+	.@show_hours = .buff_duration_config / 3600; 
+	mes "บริจาคเพื่อรับบัฟสุดแกร่ง";
+	mes "ยอดปัจจุบัน: ^228B22" + callfunc("F_InsertComma", $tr_zeny) + "^000000 Zeny";
+	mes "ต้องการอีก: ^FF0000" + callfunc("F_InsertComma", .targetdonation - $tr_zeny) + "^000000 Zeny";
+	mes "เป้าหมายสูงสุด: ^0000FF" + callfunc("F_InsertComma", .targetdonation) + "^000000 Zeny";
+	mes "ขอรับบัฟได้: ^DAA520" + .@show_hours + "^000000 ชั่วโมง";
+	next;
+	mes "คุณต้องการบริจาคเงินหรือไม่";
+	next;
+	
+	if (select("บริจาค") == 2) 
+		close;
+
+	Change_Amount:			
+	mes "ใส่จำนวนเงินบริจาค";
+	mes "^0000FF(1 = 1M Zeny)^000000"; // แจ้งให้ผู้เล่นทราบว่า 1 คือ 1M
+	mes "^0000FF(0 = 0 Zeny)^000000";
+	next;
+	input .@input_units; 
+	
+	if (.@input_units < 1) {
+		mes "ยกเลิกบริจาก";
+		close;
+	}
+
+	// --- แปลงจากหน่วยเป็น Zeny (1 หน่วย * 1,000,000) ---
+	.@input_zeny = .@input_units * 1000000;
+	
+	// --- Calculate real amount needed ---
+	.@amount_needed = .targetdonation - $tr_zeny;
+	
+	if (.@input_zeny > .@amount_needed) {
+		.@tr_zeny = .@amount_needed; // Adjust to the exact remaining amount
+	} else {
+		.@tr_zeny = .@input_zeny;
+	}
+	
+	mes "ยอดบริจาคของคุณคือ ^228B22" + callfunc("F_InsertComma", .@tr_zeny) + "^000000 Zeny";
+	if (.@input_zeny > .@amount_needed) {
+		mes " ";
+		mes " ";
+		mes "^FF0000*เมื่อผู้เล่นใส่ยอดเงินเกินจากยอดคงเหลือบริจาก ระบบจะใส่จำนวนสูงสูดที่ยังเหลือแทน^000000";
+	}
+	next;
+	
+	switch(select("ยกเลิกบริจาค:ใส่ยอดบริจาคใหม่:ยืนยันยอดบริจาค")) {
+		case 1: 
+		close;
+		case 2: goto Change_Amount;
+		case 3:
+			if (Zeny < .@tr_zeny) {
+				mes "คุณมีเงินไม่เพียงพอ";
+				close;
+			}
+			
+			Zeny -= .@tr_zeny;      
+			$tr_zeny += .@tr_zeny;  
+			
+			specialeffect2 EF_COIN;
+			specialeffect2 EF_RG_COIN;
+			
+			mes "คุณได้บริจาคเงิน ^228B22" + callfunc("F_InsertComma", .@tr_zeny) + "^000000 Zeny";
+			
+			if ($tr_zeny >= .targetdonation) {
+				$tr_zeny = 0; // Reset for next round
+				$Buff_End_Timestamp = gettimetick(2) + .buff_duration_config; 
+
+				if (.buff_duration_config >= 3600) 
+					.@time_str$ = (.buff_duration_config / 3600) + " ชั่วโมง";
+				else 
+					.@time_str$ = (.buff_duration_config / 60) + " นาที";
+
+				// Dynamic Announcement with Last Donator's name
+				announce "บริการบัฟสุดแกร่ง เปิดใช้งานแล้วเป็นเวลา " + .@time_str$ + "! [โดยคุณ : " + strcharinfo(0) + "]", bc_all|bc_blue, 0xFFFF00;
+			}
+			close;
+	}
+
+OnInit:
+	.targetdonation = 100000000; // ยอดเงินรวมบริจาก
+	.buff_duration_config = 21600; // 3600 = 1H // 7200 = 2H // 14400 = 4H // 21600 = 6H // 259200 = 3D
+	
+	// ตั้งเวลาให้ NPC แสดงข้อความบนหัว (ถ้ามีระบบรองรับ)
+	initnpctimer;
+    //delwaitingroom; 
+    //waitingroom "    บัฟสุดแกร่ง",0;
+    //end;
+
+OnTimer0010:
+	end;
+
+OnMinute00:
+	if ($Buff_End_Timestamp > 0 && gettimetick(2) >= $Buff_End_Timestamp) {
+		$Buff_End_Timestamp = 0;
+		announce "บริการบัฟสุดแกร่ง สิ้นสุดลงแล้ว ขณะนี้เปิดรับการใหม่บริจาคแล้ว", bc_all, 0xFF6060;
+	}
+	end;
+}
+
+// @set $tr_zeny 0
+// @set $Buff_End_Timestamp 0
+
+// Duplicates
+//============================================================
+jro_kuma,167,154,3	duplicate(บัฟสุดแกร่ง)	บัฟสุดแกร่ง#jro_kuma1	10441
+1@ch1a,92,143,3	duplicate(บัฟสุดแกร่ง)	บัฟสุดแกร่ง#1@ch1a	31226
+night_m_05,132,47,3	duplicate(บัฟสุดแกร่ง)	บัฟสุดแกร่ง#night_m_04	10665
+//6@tower,15,95,5	duplicate(บัฟสุดแกร่ง)	บัฟสุดแกร่ง#6@tower	10441

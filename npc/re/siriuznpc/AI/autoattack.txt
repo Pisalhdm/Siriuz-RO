@@ -1,0 +1,200 @@
+-	script	AutoBattleSystem	-1,{
+    OnAtcommand:
+        if (!attachrid(getcharid(3))) end;
+        if (getgroupid() < 99 && .@atccmd$ != "") { dispbottom "GM Only. (Please use via Item)"; end; }
+
+    L_MainMenu:
+        mes "[ Auto Battle System ]";
+        mes "Status: " + ((@auto_skill) ? "^00FF00[ON]^000000" : "^FF0000[OFF]^000000");
+        mes "Teleport: " + ((auto_tele) ? "^00FF00[ON]^000000" : "^FF0000[OFF]^000000");
+        mes "--- Current Skill List ---";
+        for(.@i=0; .@i<5; .@i++) {
+            if (multi_skid[.@i] > 0) mes (.@i+1) + ". ID: ^0000FF" + multi_skid[.@i] + "^000000";
+            else mes (.@i+1) + ". ----------";
+        }
+        next;
+
+        switch(select("1. " + ((@auto_skill) ? "Turn OFF" : "Turn ON") + ":2. Settings (Setup):3. Close")) {
+            case 1:
+                if (@auto_skill) {
+                    @auto_skill = 0;
+                    deltimer "AutoBattleSystem::OnSkillTick";
+                    deltimer "AutoBattleSystem::OnTeleTick";
+                    dispbottom "Auto-Attack: [OFF]";
+                } else {
+                    .@has_sk = 0; for(.@i=0; .@i<5; .@i++) { if(multi_skid[.@i] > 0) .@has_sk = 1; }
+                    if (!.@has_sk) { dispbottom "Please set at least 1 skill!"; goto L_Settings; }
+                    @auto_skill = 1;
+                    @sk_index = 0;
+                    @current_battle_map$ = strcharinfo(3);
+                    dispbottom "Auto-Attack: [ON]";
+                    doevent "AutoBattleSystem::OnSkillTick";
+                    if(auto_tele) doevent "AutoBattleSystem::OnTeleTick";
+                }
+                close;
+            case 2: goto L_Settings;
+            default: close;
+        }
+
+    L_Settings:
+        mes "[ Settings Menu ]";
+        .@job = readparam(Class); 
+        switch(.@job) {
+			//Shadow Cross
+            case 12:
+            case 4013:
+            case 4059:
+            case 4065:
+            case 4254:
+            mes " Attack skills"; 
+            mes "^0000FF 0406 ^000000:^990B0B Meteor Assault ^000000"; 
+            mes "^0000FF 2034 ^000000:^990B0B Phantom Menace ^000000"; 
+            mes "^0000FF 2036 ^000000:^990B0B Rolling Cutter ^000000";
+            mes "^0000FF 5286 ^000000:^990B0B Dancing Knife ^000000";
+            mes "^0000FF 5292 ^000000:^990B0B Impact Crater ^000000";
+			break;
+			//Elemental Master
+            case 16:
+            case 4017:
+            case 4067:
+            case 4074:
+            case 4261:
+            mes " Attack skills"; 
+            mes "^0000FF 0021 ^000000:^990B0B Thunder Storm ^000000"; 
+            mes "^0000FF 0091 ^000000:^990B0B Heaven's Drive ^000000"; 
+            mes "^0000FF 2449 ^000000:^990B0B Psychic Wave ^000000";
+            mes "^0000FF 2447 ^000000:^990B0B Diamond Dust ^000000";
+            mes "^0000FF 2450 ^000000:^990B0B Killing Cloud ^000000";
+            mes "^0000FF 5369 ^000000:^990B0B Diamond Storm ^000000";
+            mes "^0000FF 5370 ^000000:^990B0B Lightning Land ^000000";
+            mes "^0000FF 5371 ^000000:^990B0B Venom Swamp ^000000";
+            mes "^0000FF 5372 ^000000:^990B0B Conflagration ^000000";
+            mes "^0000FF 5373 ^000000:^990B0B Terra Drive ^000000";
+            mes "^0000FF 5380 ^000000:^990B0B Elemental Buster ^000000";
+            break;
+            case 7:
+            case 4008:
+            case 4054:
+            case 4060:
+            case 4252:
+            mes " Attack skills";
+            mes "^0000FF 0007 ^000000:^990B0B Magnum Break ^000000";
+            mes "^0000FF 2002 ^000000:^990B0B Sonic Wave ^000000";
+            mes "^0000FF 2005 ^000000:^990B0B Wind Cutter ^000000";
+            mes "^0000FF 2006 ^000000:^990B0B Ignition Break ^000000";
+            mes "^0000FF 2008 ^000000:^990B0B Dragon Breath ^000000";
+            mes "^0000FF 5004 ^000000:^990B0B Dragon Breath - WATER ^000000";
+            default:   mes "[ Job ID: " + .@job + " ]"; break;
+        }
+        next;
+
+        .@tele_status$ = (auto_tele) ? "^00FF00[ON]^000000" : "^FF0000[OFF]^000000";
+        .@menu$ = "";
+        for(.@i=0; .@i<5; .@i++) { .@menu$ += "- Slot "+(.@i+1)+" [^0000FF"+(multi_skid[.@i] ? multi_skid[.@i]+"^000000" : "^D6C4E8Empty^000000")+"]:"; }
+        .@menu$ += "- Set Skill Delay ["+auto_skdelay+" ms]:- Toggle Teleport "+.@tele_status$+":- Set Tele Delay ["+(auto_tledelay/1000)+" sec]:< ^0000FFBack^000000 ";
+        
+        .@s = select(.@menu$);
+        if (.@s <= 5) {
+            .@idx = .@s - 1;
+            mes "Enter Skill ID for Slot "+.@s+" (0 to Clear):";
+            switch(.@job) {
+                case 12:
+                case 4013:
+                case 4059:
+                case 4065:
+                case 4254:
+                mes " Attack skills"; 
+                mes "^0000FF 0406 ^000000:^990B0B Meteor Assault ^000000"; 
+                mes "^0000FF 2034 ^000000:^990B0B Phantom Menace ^000000"; 
+                mes "^0000FF 2036 ^000000:^990B0B Rolling Cutter ^000000";
+                mes "^0000FF 5286 ^000000:^990B0B Dancing Knife ^000000";
+                mes "^0000FF 5292 ^000000:^990B0B Impact Crater ^000000";
+            	break;
+                case 16:
+                case 4017:
+                case 4067:
+                case 4074:
+                case 4261:
+                mes " Attack skills"; 
+                mes "^0000FF 0021 ^000000:^990B0B Thunder Storm ^000000"; 
+                mes "^0000FF 0091 ^000000:^990B0B Heaven's Drive ^000000"; 
+                mes "^0000FF 2449 ^000000:^990B0B Psychic Wave ^000000";
+                mes "^0000FF 2447 ^000000:^990B0B Diamond Dust ^000000";
+                mes "^0000FF 2450 ^000000:^990B0B Killing Cloud ^000000";
+                mes "^0000FF 5369 ^000000:^990B0B Diamond Storm ^000000";
+                mes "^0000FF 5370 ^000000:^990B0B Lightning Land ^000000";
+                mes "^0000FF 5371 ^000000:^990B0B Venom Swamp ^000000";
+                mes "^0000FF 5372 ^000000:^990B0B Conflagration ^000000";
+                mes "^0000FF 5380 ^000000:^990B0B Elemental Buster ^000000";
+            	break;
+                default:   mes "[ Job ID: " + .@job + " ]"; break;
+            }
+            next;
+            input .@tid;
+            if (.@tid == 0) multi_skid[.@idx] = 0;
+            else if (getskilllv(.@tid) > 0) multi_skid[.@idx] = .@tid;
+            else dispbottom "You don't have this skill!";
+            goto L_Settings;
+        }
+        else if (.@s == 6) { mes "Enter Delay (MS):"; input auto_skdelay; if(auto_skdelay < 100) auto_skdelay = 100; goto L_Settings; }
+        else if (.@s == 7) { auto_tele = (auto_tele) ? 0 : 1; goto L_Settings; }
+        else if (.@s == 8) { mes "Enter Tele Delay (Sec):"; input .@sec; auto_tledelay = (.@sec < 2) ? 2000 : .@sec * 1000; goto L_Settings; }
+        else { goto L_MainMenu; }
+
+    OnSkillTick:
+        if (!@auto_skill || !attachrid(getcharid(3))) { @auto_skill = 0; end; }
+
+        // --- ระบบร่ายสกิล (Multi-Slot) ---
+        .@loop = 0;
+        while (multi_skid[@sk_index] <= 0 && .@loop < 5) {
+            @sk_index = (@sk_index + 1) % 5;
+            .@loop++;
+        }
+        if (multi_skid[@sk_index] > 0) {
+            atcommand "@useskill " + multi_skid[@sk_index] + " " + getskilllv(multi_skid[@sk_index]) + " " + strcharinfo(0);
+            @sk_index = (@sk_index + 1) % 5;
+        }
+
+        addtimer auto_skdelay, "AutoBattleSystem::OnSkillTick";
+        end;
+
+    OnTeleTick:
+        if (!@auto_skill || !auto_tele || !attachrid(getcharid(3))) end;
+        deltimer "AutoBattleSystem::OnTeleTick"; 
+        @current_battle_map$ = strcharinfo(3);
+        warp strcharinfo(3), 0, 0;
+        addtimer auto_tledelay, "AutoBattleSystem::OnTeleTick";
+        end;
+
+    OnPCDieEvent:
+        if (@auto_skill) {
+            @auto_skill = 0;
+            deltimer "AutoBattleSystem::OnSkillTick";
+            deltimer "AutoBattleSystem::OnTeleTick";
+            dispbottom "Auto-Attack: [OFF] (Reason: Died)";
+        }
+        end;
+    	
+    OnPCLoadMapEvent:
+        if (@auto_skill && @current_battle_map$ != strcharinfo(3)) {
+            @auto_skill = 0;
+            deltimer "AutoBattleSystem::OnSkillTick";
+            deltimer "AutoBattleSystem::OnTeleTick";
+            dispbottom "Auto-Attack: [OFF] (Reason: Map Changed)";
+        }
+        end;
+
+    OnInit:
+        bindatcmd "skon", "AutoBattleSystem::OnAtcommand", 99, 99;
+        bindatcmd "skoff", "AutoBattleSystem::OnAtcommand", 99, 99;
+        end;
+}
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// - Id: 30001 # เปลี่ยนเป็น ID ที่คุณต้องการ                                                                           //
+//   Name: Auto_Skill_Scroll                                                                                   //
+//   Type: Etcetera                                                                                            //
+//   Script: |                                                                                                 //
+//     doevent "AutoSkillSystem::OnAtcommand";                                                                 //
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////

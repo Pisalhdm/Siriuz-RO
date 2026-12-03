@@ -1,0 +1,72 @@
+prt_mk,153,154,3	script	Stylist#custom_stylist	10121,{
+
+	// 1. Level Check (เลเวล 100 ขึ้นไปเท่านั้น)
+	if (BaseLevel < 100) {
+		mes "[ Stylist ]";
+		mes "I am sorry, but you need to be at least Base Level 100 to use my services.";
+		close;
+	}
+
+	mes "[ Stylist ]";
+	mes "Welcome! I'm Jovovich, a famous stylist.";
+	mes "How can I help you today?";
+	next;
+
+	// 2. Main Menu (สลับตำแหน่งเมนู 2 และ 3 ตามที่ต้องการ)
+	set .@main_menu, select("- Custom Style (Manual):- Open Stylist UI:- Stylist Shop");
+
+	// --- เมนูที่ 1: Custom Style (ปรับแต่งทีละสเต็ปแบบเดิม) ---
+	if (.@main_menu == 1) {
+		set .@s, select("- Hair style:- Hair color:");
+		
+		setarray .@Styles,
+			getbattleflag("max_cloth_color"),
+			getbattleflag("max_hair_style"),
+			getbattleflag("max_hair_color");
+		setarray .@Look,
+			LOOK_CLOTHES_COLOR,
+			LOOK_HAIR,
+			LOOK_HAIR_COLOR;
+
+		set .@Revert, getlook(.@Look[.@s]);
+		set .@Style, 1;
+
+		while(1) {
+			setlook .@Look[.@s], .@Style;
+			message strcharinfo(0), "Current style: #" + .@Style;
+			
+			set .@menu$, " ~ Next ("+((.@Style!=.@Styles[.@s])?.@Style+1:1)+"): ~ Previous ("+((.@Style!=1)?.@Style-1:.@Styles[.@s])+") : ~ Jump to...: ~ Revert ("+.@Revert+"): ~ Confirm";
+			
+			switch(select(.@menu$)) {
+				case 1: set .@Style, ((.@Style != .@Styles[.@s]) ? .@Style+1 : 1); break;
+				case 2: set .@Style, ((.@Style != 1) ? .@Style-1 : .@Styles[.@s]); break;
+				case 3: input .@Style, 0, .@Styles[.@s]; if (!.@Style) set .@Style, rand(1, .@Styles[.@s]); break;
+				case 4: set .@Style, .@Revert; setlook .@Look[.@s], .@Revert; break;
+				case 5: mes "[ Stylist ]"; mes "Excellent choice!"; close;
+			}
+		}
+	}
+
+	// --- เมนูที่ 2: Open Stylist Window (เปิดหน้าต่าง UI เลือกสี/ผม) ---
+	if (.@main_menu == 2) {
+		close2;
+		openstylist();
+		end;
+	}
+
+	// --- เมนูที่ 3: Stylist Shop (เปิดร้านค้าซื้อไอเทมแต่งตัว) ---
+	if (.@main_menu == 3) {
+		mes "[ Stylist ]";
+		mes "Here is our exclusive collection.";
+		close2;
+		callshop "Stylist_shop",1;
+		end;
+	}
+OnInit:
+    delwaitingroom; 
+    waitingroom "      Stylist",0;
+	end;
+}
+
+// --- ข้อมูลร้านค้า (ใส่ไว้ท้ายไฟล์สคริปต์) ---
+-	shop	Stylist_shop	-1,6707:1000,6959:1000,6287:1000,6046:1000,7622:1000

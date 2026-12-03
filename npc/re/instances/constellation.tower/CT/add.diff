@@ -1,0 +1,138 @@
+diff --git a/src/map/clif.cpp b/src/map/clif.cpp
+index e4185fce4..6b1927e86 100644
+--- a/src/map/clif.cpp
++++ b/src/map/clif.cpp
+@@ -975,6 +975,13 @@ void clif_dropflooritem( struct flooritem_data* fitem, bool canShowEffect ){
+ 		p.showdropeffect = 0;
+ 		p.dropeffectmode = DROPEFFECT_NONE;
+ 	}
++
++	if (next_dropitem_special.drop_effect != -1) {
++		p.showdropeffect = 1;
++		p.dropeffectmode = next_dropitem_special.drop_effect - 1;
++		next_dropitem_special.drop_effect = -1;
++	}
++
+ #endif
+ 	clif_send( &p, sizeof(p), &fitem->bl, IGNORE_DROP );
+ }
+diff --git a/src/map/script.cpp b/src/map/script.cpp
+index 4c7141de9..71414ff23 100644
+--- a/src/map/script.cpp
++++ b/src/map/script.cpp
+@@ -68,6 +68,8 @@
+ 
+ //#include "discord/discord_bot.hpp"
+ 
++s_next_dropitem_special next_dropitem_special;
++
+ using namespace rathena;
+ 
+ const int64 SCRIPT_INT_MIN = INT64_MIN;
+@@ -8158,6 +8160,17 @@ BUILDIN_FUNC(makeitem) {
+ 	else
+ 		item_tmp.identify = itemdb_isidentified(nameid);
+ 
++	if (next_dropitem_special.bound != -1) {
++		item_tmp.bound = cap_value(next_dropitem_special.bound, BOUND_NONE, BOUND_MAX - 1);
++		next_dropitem_special.bound = -1;
++	}
++	if (next_dropitem_special.rent_duration != 0) {
++		item_tmp.expire_time = (unsigned int)(time(NULL) + next_dropitem_special.rent_duration);
++		next_dropitem_special.rent_duration = 0;
++	}
++	// 提示: 在这里无需处理 next_dropitem_special.drop_effect,
++	// 这部分放在了 clif_dropflooritem 进行, 底部的 map_addflooritem 最终会调用它
++
+ 	map_addflooritem(&item_tmp, amount, m, x, y, 0, 0, 0, 4, 0, canShowEffect);
+ 	return SCRIPT_CMD_SUCCESS;
+ }
+@@ -8242,6 +8255,17 @@ BUILDIN_FUNC(makeitem2) {
+ 		item_tmp.card[2] = script_getnum(st,12);
+ 		item_tmp.card[3] = script_getnum(st,13);
+ 
++		if (next_dropitem_special.bound != -1) {
++			item_tmp.bound = cap_value(next_dropitem_special.bound, BOUND_NONE, BOUND_MAX - 1);
++			next_dropitem_special.bound = -1;
++		}
++		if (next_dropitem_special.rent_duration != 0) {
++			item_tmp.expire_time = (unsigned int)(time(NULL) + next_dropitem_special.rent_duration);
++			next_dropitem_special.rent_duration = 0;
++		}
++		// 提示: 在这里无需处理 next_dropitem_special.drop_effect,
++		// 这部分放在了 clif_dropflooritem 进行, 底部的 map_addflooritem 最终会调用它
++
+ 		bool canShowEffect = false;
+ 
+ 		if (funcname[strlen(funcname)-1] == '3' || funcname[strlen(funcname)-1] == '4') {
+@@ -27221,7 +27245,61 @@ BUILDIN_FUNC(unitaura) {
+ 	script_pushint(st, 1);
+ 	return SCRIPT_CMD_SUCCESS;
+ }
++/* ===========================================================
++ * 指令: unitspecialeffect
++ * 描述: 使指定游戏单位可以显示某个特效, 并支持控制特效可见范围
++ * 用法: unitspecialeffect <游戏单位编号>,<特效编号>{,<谁能看见特效>{,<能看见特效的账号编号>}};
++ * 返回: 该指令无论成功与否, 都不会有返回值
++ * 作者: 人鱼姬的思念
++ * -----------------------------------------------------------*/
++BUILDIN_FUNC(unitspecialeffect) {
++	struct block_list* bl = nullptr;
++	int type = script_getnum(st, 3);
++	enum send_target target = AREA;
++
++	bl = map_id2bl(script_getnum(st, 2));
++	if (!bl) {
++		return SCRIPT_CMD_SUCCESS;
++	}
+ 
++	if (script_hasdata(st, 4)) {
++		target = (send_target)script_getnum(st, 4);
++	}
++
++	if (type <= EF_NONE || type >= EF_MAX) {
++		ShowError("buildin_unitspecialeffect: unsupported effect id %d\n", type);
++		return SCRIPT_CMD_FAILURE;
++	}
++
++	if (target != SELF) {
++		clif_specialeffect(bl, type, target);
++		return SCRIPT_CMD_SUCCESS;
++	}
++
++	map_session_data* sd = nullptr;
++	if (!script_mapid2sd(5, sd)) {
++		return SCRIPT_CMD_SUCCESS;
++	}
++
++	if (sd && sd->bl.type == BL_PC) {
++		clif_specialeffect_single(bl, type, sd->fd);
++	}
++	return SCRIPT_CMD_SUCCESS;
++}
++
++/* ===========================================================
++ * 指令: next_dropitem_special
++ * 描述: 对下一个掉落到地面上的物品进行特殊设置
++ * 用法: next_dropitem_special <道具绑定类型>,<租赁时长>,<掉落光柱颜色>;
++ * 返回: 该指令无论成功与否, 都不会有返回值
++ * 作者: Sola丶小克
++ * -----------------------------------------------------------*/
++BUILDIN_FUNC(next_dropitem_special) {
++	next_dropitem_special.bound = cap_value(script_getnum(st, 2), BOUND_NONE, BOUND_MAX - 1);
++	next_dropitem_special.rent_duration = cap_value(script_getnum(st, 3), 0, INT32_MAX);
++	next_dropitem_special.drop_effect = cap_value(script_getnum(st, 4), -1, DROPEFFECT_MAX - 1);
++	return SCRIPT_CMD_SUCCESS;
++}
+ 
+ #include "../custom/script.inc"
+ 
+@@ -28013,6 +28091,8 @@ struct script_function buildin_func[] = {
+ 	//MUH CUSTOM / IMPORTED / PANDAWS
+ 	BUILDIN_DEF(aura, "i?"),
+ 	BUILDIN_DEF(unitaura, "ii"),
++	BUILDIN_DEF(unitspecialeffect, "ii??"),
++	BUILDIN_DEF(next_dropitem_special,"iii"),
+ 
+ #include "../custom/script_def.inc"
+ 

@@ -1,0 +1,830 @@
+##==========================================================================================================
+## Shop Package
+##==========================================================================================================
+Header:
+  Type: BARTER_DB
+  Version: 2
+Body:
+  - Name: Ball_LV
+    Items:
+      - Index: 1
+        Item: Ball_LV1
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Tree_Root
+            Amount: 1000
+          - Index: 2
+            Item: Resin
+            Amount: 1000
+          - Index: 3
+            Item: Single_Cell
+            Amount: 1000
+      - Index: 2
+        Item: Ball_LV2
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Jellopy
+            Amount: 1000
+          - Index: 2
+            Item: Feather
+            Amount: 1000
+          - Index: 3
+            Item: Fluff
+            Amount: 1000
+      - Index: 3
+        Item: Ball_LV3
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Sticky_Webfoot
+            Amount: 1000
+          - Index: 2
+            Item: Grasshopper's_Leg
+            Amount: 1000
+          - Index: 3
+            Item: Scorpion's_Tail
+            Amount: 1000
+      - Index: 4
+        Item: Ball_LV4
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Solid_Shell
+            Amount: 1000
+          - Index: 2
+            Item: Pointed_Scale
+            Amount: 1000
+          - Index: 3
+            Item: Animal's_Skin
+            Amount: 1000
+      - Index: 5
+        Item: Ball_LV5
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Scale_Of_Snakes
+            Amount: 1000
+          - Index: 2
+            Item: Skel_Bone
+            Amount: 1000
+          - Index: 3
+            Item: Mushroom_Spore
+            Amount: 1000
+      - Index: 6
+        Item: Ball_LV6
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Yoyo_Tail
+            Amount: 1000
+          - Index: 2
+            Item: Snail's_Shell
+            Amount: 1000
+          - Index: 3
+            Item: Chrysalis
+            Amount: 1000
+      - Index: 7
+        Item: Ball_LV7
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Sticky_Mucus
+            Amount: 1000
+          - Index: 2
+            Item: Worm_Peelings
+            Amount: 1000
+          - Index: 3
+            Item: Garlet
+            Amount: 1000
+      - Index: 8
+        Item: Ball_LV8
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Rat_Tail
+            Amount: 1000
+          - Index: 2
+            Item: Cactus_Needle
+            Amount: 1000
+          - Index: 3
+            Item: Orcish_Voucher
+            Amount: 1000
+      - Index: 9
+        Item: Ball_LV9
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Tooth_Of_Bat
+            Amount: 1000
+          - Index: 2
+            Item: Cyfar
+            Amount: 1000
+          - Index: 3
+            Item: Scell
+            Amount: 1000
+      - Index: 10
+        Item: Ball_LV10
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Token_of_OrcGeneral
+            Amount: 10
+          - Index: 2
+            Item: Rojerta_Piece
+            Amount: 10
+          - Index: 3
+            Item: Broken_Pharaoh_Symbol
+            Amount: 10
+      - Index: 11
+        Item: Ball_LV11
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Posionous_Canine
+            Amount: 1000
+          - Index: 2
+            Item: Wing_Of_Red_Bat
+            Amount: 1000
+          - Index: 3
+            Item: Mystery_Piece
+            Amount: 1000
+      - Index: 12
+        Item: Ball_LV12
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Turtle_Shell
+            Amount: 1000
+          - Index: 2
+            Item: Horseshoe
+            Amount: 1000
+          - Index: 3
+            Item: Cobold_Hair
+            Amount: 1000
+      - Index: 13
+        Item: Ball_LV13
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Broken_Needle
+            Amount: 1000
+          - Index: 2
+            Item: Red_Scarf
+            Amount: 1000
+          - Index: 3
+            Item: Dragon_Scale
+            Amount: 1000
+      - Index: 14
+        Item: Ball_LV14
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Tangled_Chain
+            Amount: 1000
+          - Index: 2
+            Item: Heart_Hunter_Seal
+            Amount: 1000
+          - Index: 3
+            Item: Feather_Of_Birds
+            Amount: 1000
+      - Index: 15
+        Item: Ball_LV15
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Reptile_Tongue
+            Amount: 1000
+          - Index: 2
+            Item: Anolian_Skin
+            Amount: 1000
+          - Index: 3
+            Item: Tendon
+            Amount: 1000
+      - Index: 16
+        Item: Ball_LV16
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Skull
+            Amount: 1000
+          - Index: 2
+            Item: OldShell
+            Amount: 1000
+          - Index: 3
+            Item: Burnt_Parts
+            Amount: 1000
+      - Index: 17
+        Item: Ball_LV17
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Transparent_Cloth
+            Amount: 1000
+          - Index: 2
+            Item: NasariansSoulstone
+            Amount: 1000
+          - Index: 3
+            Item: Rotten_Meat
+            Amount: 1000
+      - Index: 18
+        Item: Ball_LV18
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Shell_Of_Cognition
+            Amount: 1000
+          - Index: 2
+            Item: Burning_Heart
+            Amount: 1000
+          - Index: 3
+            Item: Fragment_Of_Crystal
+            Amount: 1000
+      - Index: 19
+        Item: Ball_LV19
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Sticky_Poison
+            Amount: 1000
+          - Index: 2
+            Item: Black_Powder
+            Amount: 1000
+          - Index: 3
+            Item: Particles_Of_Energy5
+            Amount: 1000
+      - Index: 20
+        Item: Ball_LV20
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Lip_Of_Ancient_Fish
+            Amount: 1000
+          - Index: 2
+            Item: Old_Steel_Plate
+            Amount: 1000
+          - Index: 3
+            Item: Gemstone
+            Amount: 10
+      - Index: 21
+        Item: Ball_LV21
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Harpy's_Feather
+            Amount: 1000
+          - Index: 2
+            Item: Fin
+            Amount: 1000
+          - Index: 3
+            Item: Dragon_Train
+            Amount: 1000
+      - Index: 22
+        Item: Ball_LV22
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Deep_Sea_Starfish
+            Amount: 1000
+          - Index: 2
+            Item: Ice_Heart
+            Amount: 1000
+          - Index: 3
+            Item: Tatters_Clothes
+            Amount: 1000
+      - Index: 23
+        Item: Ball_LV23
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Coral_Reef
+            Amount: 1000
+          - Index: 2
+            Item: Ep19_Rgan_Core_F
+            Amount: 1000
+          - Index: 3
+            Item: EP19_Bell_Flower
+            Amount: 1000
+      - Index: 24
+        Item: Ball_LV24
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: EP19_Shell_Of_Rgan
+            Amount: 1000
+          - Index: 2
+            Item: EP19_Shiny_Seaweed
+            Amount: 1000
+          - Index: 3
+            Item: Weird_Tentacle
+            Amount: 1000
+      - Index: 25
+        Item: Ball_LV25
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Evil_Minded_Ruby
+            Amount: 1000
+          - Index: 2
+            Item: Cool_Liquid
+            Amount: 1000
+          - Index: 3
+            Item: Dragon_Canine
+            Amount: 1000
+      - Index: 26
+        Item: Ball_LV26
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Ep20_Copo_Egg_Shell
+            Amount: 1000
+          - Index: 2
+            Item: Ep20_Huge_Feather_G
+            Amount: 1000
+          - Index: 3
+            Item: Ep20_Fluor_Cell_Sweet
+            Amount: 1000
+      - Index: 27
+        Item: Ball_LV27
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Ep20_Coral_Bangle
+            Amount: 1000
+          - Index: 2
+            Item: Ep20_Cataphract_Piece
+            Amount: 1000
+          - Index: 3
+            Item: Ep20_Rgan_Core_F
+            Amount: 1000
+      - Index: 28
+        Item: Ball_LV28
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Green_Crystal_Fragment
+            Amount: 1000
+          - Index: 2
+            Item: Turn_Yellow_Leaf
+            Amount: 1000
+          - Index: 3
+            Item: Blaze_Stone
+            Amount: 1000
+      - Index: 29
+        Item: Ball_LV29
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: EP19_CaCalapy
+            Amount: 1000
+          - Index: 2
+            Item: Ep21_Vellelopy
+            Amount: 1000
+          - Index: 3
+            Item: Ep21_Jor_Rosary
+            Amount: 1000
+      - Index: 30
+        Item: Ball_LV30
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: EP19_Unknown_Cell
+            Amount: 1000
+          - Index: 2
+            Item: Ep21_Skipskip_Fin
+            Amount: 1000
+          - Index: 3
+            Item: Buwaya_Doll
+            Amount: 10
+      - Index: 31
+        Item: Ball_LV31
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Powder_Of_Butterfly
+            Amount: 1000
+          - Index: 2
+            Item: Bear's_Foot
+            Amount: 1000
+          - Index: 3
+            Item: Horn
+            Amount: 1000
+      - Index: 32
+        Item: Ball_LV32
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Limb_Of_Mantis
+            Amount: 1000
+          - Index: 2
+            Item: Shoulder_Protection
+            Amount: 1000
+          - Index: 3
+            Item: Talon
+            Amount: 1000
+      - Index: 33
+        Item: Ball_LV33
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Jubilee
+            Amount: 1000
+          - Index: 2
+            Item: Moustache_Of_Mole
+            Amount: 1000
+          - Index: 3
+            Item: Clattering_Skull
+            Amount: 1000
+      - Index: 34
+        Item: Ball_LV34
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: White_Mask
+            Amount: 1000
+          - Index: 2
+            Item: Nail_Of_Mole
+            Amount: 1000
+          - Index: 3
+            Item: Tube
+            Amount: 1000
+      - Index: 35
+        Item: Ball_LV35
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Brigan
+            Amount: 1000
+          - Index: 2
+            Item: Dark_Crystal_Fragment
+            Amount: 1000
+          - Index: 3
+            Item: Thin_N'_Long_Tongue
+            Amount: 1000
+      - Index: 36
+        Item: Ball_LV36
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Ice_Piece
+            Amount: 1000
+          - Index: 2
+            Item: Lab_Staff_Record
+            Amount: 1000
+          - Index: 3
+            Item: Withered_Flower
+            Amount: 1000
+      - Index: 37
+        Item: Ball_LV37
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Armlet_Of_Prisoner
+            Amount: 1000
+          - Index: 2
+            Item: Scropion's_Nipper
+            Amount: 1000
+          - Index: 3
+            Item: Slender_Snake
+            Amount: 1000
+      - Index: 38
+        Item: Ball_LV38
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Petite_DiablOfs_Horn
+            Amount: 1000
+          - Index: 2
+            Item: Sharp_Leaf
+            Amount: 1000
+          - Index: 3
+            Item: Silver_Bracelet
+            Amount: 1000
+      - Index: 39
+        Item: Ball_LV39
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Broken_Farming_Utensil
+            Amount: 1000
+          - Index: 2
+            Item: Suspicious_Hat
+            Amount: 1000
+          - Index: 3
+            Item: Golden_Feather
+            Amount: 1000
+      - Index: 40
+        Item: Ball_LV40
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Spawn
+            Amount: 1000
+          - Index: 2
+            Item: EP19_Calapy
+            Amount: 1000
+          - Index: 3
+            Item: Valhalla_Flower
+            Amount: 10
+      - Index: 41
+        Item: Ball_LV41
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Meteorite_Fragment
+            Amount: 1000
+      - Index: 42
+        Item: Ball_LV42
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: OCP_Jro_Enchant
+            Amount: 1000
+      - Index: 43
+        Item: Ball_LV43
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: OCP_Jro_Enchant
+            Amount: 1000
+      - Index: 44
+        Item: Ball_LV44
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Golden_Meteorites_Fragment
+            Amount: 1000
+      - Index: 45
+        Item: Ball_LV45
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Coin
+            Amount: 1
+          - Index: 1
+            Item: Jasmin
+            Amount: 1000
+  - Name: Frenzy_Collection
+    Items:
+      - Index: 1
+        Item: Collection_Boss_LV1
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Boss_LV0
+            Amount: 10
+          - Index: 1
+            Item: Frenzy_Orb
+            Amount: 100
+          - Index: 2
+            Item: Dea_Staff
+            Amount: 1
+          - Index: 3
+            Item: Anger_Seagod
+            Amount: 10
+          - Index: 4
+            Item: IL_Kraken_Leg
+            Amount: 10
+      - Index: 2
+        Item: Collection_Boss_LV2
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Boss_LV0
+            Amount: 10
+          - Index: 1
+            Item: Frenzy_Orb
+            Amount: 100
+          - Index: 2
+            Item: Golden_Mace
+            Amount: 1
+          - Index: 3
+            Item: ShipsLog
+            Amount: 10
+          - Index: 4
+            Item: EP19_Luminant
+            Amount: 10
+      - Index: 3
+        Item: Collection_Boss_LV3
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Boss_LV0
+            Amount: 10
+          - Index: 1
+            Item: Frenzy_Orb
+            Amount: 100
+          - Index: 2
+            Item: Tidung
+            Amount: 1
+          - Index: 3
+            Item: Butterfly_Hair_Clip
+            Amount: 10
+          - Index: 4
+            Item: Piece_Of_Bone_Armor
+            Amount: 10
+      - Index: 4
+        Item: Collection_Boss_LV4
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Boss_LV0
+            Amount: 10
+          - Index: 1
+            Item: Frenzy_Orb
+            Amount: 100
+          - Index: 2
+            Item: Spring_Material_1
+            Amount: 50
+          - Index: 3
+            Item: Spring_Material_2
+            Amount: 50
+          - Index: 4
+            Item: Spring_Material_3
+            Amount: 50
+          - Index: 5
+            Item: Evt_20th_Dimension
+            Amount: 10
+      - Index: 5
+        Item: Collection_Boss_LV5
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Boss_LV0
+            Amount: 10
+          - Index: 1
+            Item: Frenzy_Orb
+            Amount: 100
+          - Index: 2
+            Item: Summer_Material_1
+            Amount: 50
+          - Index: 3
+            Item: Summer_Material_2
+            Amount: 50
+          - Index: 4
+            Item: Summer_Material_3
+            Amount: 50
+          - Index: 5
+            Item: Evt_20th_Dimension
+            Amount: 10
+      - Index: 6
+        Item: Collection_Boss_LV6
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Boss_LV0
+            Amount: 10
+          - Index: 1
+            Item: Frenzy_Orb
+            Amount: 100
+          - Index: 2
+            Item: Autumn_Material_1
+            Amount: 50
+          - Index: 3
+            Item: Autumn_Material_2
+            Amount: 50
+          - Index: 4
+            Item: Autumn_Material_3
+            Amount: 50
+          - Index: 5
+            Item: Evt_20th_Dimension
+            Amount: 10
+      - Index: 7
+        Item: Collection_Boss_LV7
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Boss_LV0
+            Amount: 10
+          - Index: 1
+            Item: Frenzy_Orb
+            Amount: 100
+          - Index: 2
+            Item: Winter_Material_1
+            Amount: 50
+          - Index: 3
+            Item: Winter_Material_2
+            Amount: 50
+          - Index: 4
+            Item: Winter_Material_3
+            Amount: 50
+          - Index: 5
+            Item: Evt_20th_Dimension
+            Amount: 10
+      - Index: 8
+        Item: Collection_Boss_LV8
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Boss_LV0
+            Amount: 10
+          - Index: 1
+            Item: Frenzy_Orb
+            Amount: 100
+          - Index: 2
+            Item: Hunting_Spear
+            Amount: 1
+          - Index: 3
+            Item: EP17_1_EVT01
+            Amount: 10
+          - Index: 4
+            Item: Test_Reagent
+            Amount: 10
+      - Index: 9
+        Item: Collection_Boss_LV9
+        RequiredItems:
+          - Index: 0
+            Item: Collection_Boss_LV0
+            Amount: 10
+          - Index: 1
+            Item: Frenzy_Orb
+            Amount: 100
+          - Index: 2
+            Item: Moonlight_Sword
+            Amount: 1
+          - Index: 3
+            Item: Crown_Of_Witch
+            Amount: 10
+          - Index: 4
+            Item: Mother's_Nightmare
+            Amount: 10

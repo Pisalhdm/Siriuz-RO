@@ -1,0 +1,23 @@
+//==================================================
+// Snake God Root 1F
+//==================================================
+jor_root1,0,0	monster	Jormungandr Guardian-P	21972,20,5000
+jor_root1,0,0	monster	Jormungandr Guardian-Y	21973,10,5000
+jor_root1,0,0	monster	Superior Rgan Warlock	21985,80,5000
+jor_root1,0,0	monster	Superior Rgan Healer	21986,70,5000
+jor_root1,0,0	monster	Jormungandr Guardian	21989,20,5000
+//==================================================
+// Snake God Root 2F
+//==================================================
+jor_root2,0,0	monster	Jormungandr Guardian-P	21972,5,5000
+jor_root2,0,0	monster	Jormungandr Guardian-Y	21973,15,5000
+jor_root2,0,0	monster	Jormungandr Guardian	21989,60,5000
+jor_root2,0,0	monster	Jormungandr Warlock	21987,40,5000
+jor_root2,0,0	monster	Jormungandr Bishop	21988,30,5000
+//==================================================
+// Deep Root Cave
+//==================================================
+jor_root3,0,0	monster	Bear Bug	21971,30,5000
+jor_root3,0,0	monster	Melibe Slug	21970,110,5000
+jor_root3,0,0	monster	Jormungandr Cleaner	21990,130,5000
+jor_root3,0,0,0,0	boss_monster	Rgan Chief Cleaner	21980,1,3600000,0,0

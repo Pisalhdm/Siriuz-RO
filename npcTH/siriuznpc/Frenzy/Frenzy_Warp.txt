@@ -1,0 +1,122 @@
+//============================================================
+// Frenzy Warp & Daily Rotation System
+//============================================================
+function	script	Frenzy_Area	{
+	mes "ข้าจะพาเจ้าไปยังพื้นที่ลึกลับ";
+	mes "ที่นั้นมีแต่ผู้แข็งแกร่งเท่านั้น"; 
+	mes "ถึงจะยืนหยัดต่อสู้ได้";
+	mes "เจ้าสนใจจะไปที่นั้นหรือไม่";
+	next;
+	
+	if (select("ไป:ไม่ไป") == 2) {
+		mes "เจ้าคงไม่มีความสามารถมากพอ";
+		next;
+		mes "ข้าผิดหวังกับเจ้าจริงๆ";
+		close;
+	}
+
+	mes "โอ้ว! เจ้าคือผู้แข็งแกร่งที่ข้าตามหา";
+	next;
+	mes "ข้าจะส่งเจ้าไปยังที่นั้นเดี๋ยวนี้";
+	close2;
+	
+	warp "1@ch1a",86,137;
+	end;
+OnInit:
+	waitingroom " Frenzy Dungeons", 0;
+	end;
+}
+
+// วาร์ปออกจาก Lobby กลับเมือง
+1@ch1a,86,143,0	warp	Frenzy_Exit_Town	1,1,1@exse,42,55
+
+//============================================================
+// จุดวาร์ปเข้าดันเจี้ยน Frenzy ประจำวัน (หมุนเวียน 7 วัน)
+//============================================================
+1@ch1a,86,127,0	script	#warp_Frenzy_Daily	10558,2,2,{
+
+	if (BaseLevel < 275) {
+		dispbottom "[Frenzy] : เลเวลของคุณไม่ถึง 275 ไม่สามารถเข้าสู่พื้นที่นี้ได้";
+		end;
+	}
+
+	.@day = gettime(4); // 0 = อาทิตย์, 1 = จันทร์, ..., 6 = เสาร์
+
+	announce "[Frenzy] : ผู้เล่น [ " + strcharinfo(0) + " ] ได้เข้าสู่พื้นที่ " + $Frenzy_DailyName$[.@day] + " แล้ว!", bc_all | bc_yellow;
+	warp $Frenzy_DailyMap$[.@day], $Frenzy_DailyX[.@day], $Frenzy_DailyY[.@day];
+	end;
+
+OnInit:
+	// ตั้งค่าแผนที่ประจำวันทั้ง 7 วัน (วันอาทิตย์ = 0 ถึง วันเสาร์ = 6)
+	// เบื้องต้นตั้งค่าเป็น hero_in1 ทุกวันตามที่กำหนด สามารถปรับเปลี่ยนแมพได้ในอนาคต
+
+	// วันอาทิตย์ (0)
+	$Frenzy_DailyMap$[0]  = "hero_in2";
+	$Frenzy_DailyX[0]    = 190;
+	$Frenzy_DailyY[0]    = 29;
+	$Frenzy_DailyName$[0] = "Frenzy Challenge F2";
+
+	// วันจันทร์ (1)
+	$Frenzy_DailyMap$[1]  = "hero_in1";
+	$Frenzy_DailyX[1]    = 190;
+	$Frenzy_DailyY[1]    = 29;
+	$Frenzy_DailyName$[1] = "Frenzy Challenge F1";
+
+	// วันอังคาร (2)
+	$Frenzy_DailyMap$[2]  = "hero_in1";
+	$Frenzy_DailyX[2]    = 190;
+	$Frenzy_DailyY[2]    = 29;
+	$Frenzy_DailyName$[2] = "Frenzy Challenge F1";
+
+	// วันพุธ (3)
+	$Frenzy_DailyMap$[3]  = "hero_in1";
+	$Frenzy_DailyX[3]    = 190;
+	$Frenzy_DailyY[3]    = 29;
+	$Frenzy_DailyName$[3] = "Frenzy Challenge F1";
+
+	// วันพฤหัสบดี (4)
+	$Frenzy_DailyMap$[4]  = "hero_in2";
+	$Frenzy_DailyX[4]    = 190;
+	$Frenzy_DailyY[4]    = 29;
+	$Frenzy_DailyName$[4] = "Frenzy Challenge F2";
+
+	// วันศุกร์ (5)
+	$Frenzy_DailyMap$[5]  = "hero_in1";
+	$Frenzy_DailyX[5]    = 190;
+	$Frenzy_DailyY[5]    = 29;
+	$Frenzy_DailyName$[5] = "Frenzy Challenge F1";
+
+	// วันเสาร์ (6)
+	$Frenzy_DailyMap$[6]  = "hero_in1";
+	$Frenzy_DailyX[6]    = 190;
+	$Frenzy_DailyY[6]    = 29;
+	$Frenzy_DailyName$[6] = "Frenzy Challenge F1";
+	end;
+
+// ทุกวันเวลา 00:00 น. ทำการเปลี่ยนรอบวัน และดีดผู้เล่นที่อยู่ในแมพของเมื่อวานไปยังแมพของวันนี้
+OnClock0000:
+	.@today = gettime(4);
+	.@yesterday = (.@today + 6) % 7;
+	.@yesterday_map$ = $Frenzy_DailyMap$[.@yesterday];
+	.@today_map$     = $Frenzy_DailyMap$[.@today];
+	.@today_x        = $Frenzy_DailyX[.@today];
+	.@today_y        = $Frenzy_DailyY[.@today];
+
+	announce "[Frenzy] : เปลี่ยนรอบดันเจี้ยนประจำวันเป็น " + $Frenzy_DailyName$[.@today] + " เรียบร้อยแล้ว!", bc_all, "0xFFFF00";
+
+	// ดีดผู้เล่นที่อยู่ในแมพของเมื่อวานออกมายังแมพของวันนี้
+	if (.@yesterday_map$ != "") {
+		mapannounce .@yesterday_map$, "[Frenzy] : สิ้นสุดเวลารอบของเมื่อวาน กำลังย้ายผู้เล่นเข้าสู่ดันเจี้ยนประจำวันนี้!", bc_map, "0xFFFF00";
+		sleep 1000;
+		mapwarp .@yesterday_map$, .@today_map$, .@today_x, .@today_y;
+	}
+	end;
+}
+
+//============================================================
+// Mapflags สำหรับห้อง Lobby Frenzy (1@ch1a)
+//============================================================
+1@ch1a	mapflag	nomemo
+1@ch1a	mapflag	noteleport
+1@ch1a	mapflag	skill_damage	all,1,-99,-99,-99,0
+1@ch1a	mapflag	attack_damage	-99

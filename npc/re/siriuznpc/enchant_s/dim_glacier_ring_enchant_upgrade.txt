@@ -1,0 +1,133 @@
+prt_mk,216,144,4	script	Dim Glacier Ring Upgrader	22168,{
+	mes "ฉันสามารถอัปเกรดเอนชานในอุปกรณ์คุณได้";
+	next;
+
+	// --- 1. เลือกอุปกรณ์ (รองรับทั้งข้างขวาและข้างซ้าย) ---
+	.@id_r = getequipid(EQI_ACC_R);
+	.@id_l = getequipid(EQI_ACC_L);
+	
+	// สร้างเมนูแยกบรรทัด
+	.@menu$ = "";
+	// บรรทัดที่ 1: ข้างขวา
+	if (.@id_r > -1) .@menu$ = "[ประดับขวา] - [ ^0000FF" + getitemname(.@id_r) + "^000000 ]";
+	else .@menu$ = "[ประดับขวา] - [ ^D6C4E8ยังไม่ได้ส่วมใส่อุปกรณ์^000000 ]";
+	
+	.@menu$ = .@menu$ + ":"; // ตัวคั่นเมนู
+	
+	// บรรทัดที่ 2: ข้างซ้าย
+	if (.@id_l > -1) .@menu$ = .@menu$ + "[ประดับซ้าย] - [ ^0000FF" + getitemname(.@id_l) + "^000000 ]";
+	else .@menu$ = .@menu$ + "[ประดับซ้าย] - [ ^D6C4E8ยังไม่ได้ส่วมใส่อุปกรณ์^000000 ]";
+
+	.@selection = select(.@menu$);
+	.@target_loc = (.@selection == 1 ? EQI_ACC_R : EQI_ACC_L);
+	.@target_id = getequipid(.@target_loc);
+
+	// ตรวจสอบว่าไอเทมที่เลือกอยู่ในรายการที่อนุญาตหรือไม่
+	.@is_ok = 0;
+	if (.@target_id > -1) {
+		for(.@k=0; .@k<getarraysize(.allowed_items_dim_glacier_ring); .@k++) {
+			if(.@target_id == .allowed_items_dim_glacier_ring[.@k]) { .@is_ok = 1; break; }
+		}
+	}
+
+	if(!.@is_ok) { 
+		mes "^FF0000อุปกรณ์ชิ้นนี้ไม่สามารถอัพเกรดได้^000000"; 
+		close; 
+	}
+
+	// --- 2. ตรวจสอบ Enchant ใน Slot 2, 3, 4 ---
+	next;
+	mes "เลือกช่องเพื่ออัปเกรด";
+	.@slot_menu$ = "";
+	deletearray .@slot_val[0], getarraysize(.@slot_val);
+
+	for(.@i=1; .@i<=3; .@i++) {
+		.@current_enchant = getequipcardid(.@target_loc, .@i);
+		.@upgrade_to = 0;
+		
+		if (.@current_enchant > 0) {
+			for(.@j=0; .@j<getarraysize(.enchant_old_dim_glacier_ring); .@j++) {
+				if(.@current_enchant == .enchant_old_dim_glacier_ring[.@j]) {
+					.@upgrade_to = .enchant_new_dim_glacier_ring[.@j];
+					break;
+				}
+			}
+		}
+		
+		.@slot_menu$ = .@slot_menu$ + "ช่อง "+(.@i+1)+" [ " + ( .@upgrade_to > 0 ? "^9400D3"+getitemname(.@current_enchant)+"^000000 ^000000>^000000 ^9400D3"+getitemname(.@upgrade_to) : "^D6C4E8ไม่สามารถอัปเกรดได้^000000" ) + " ^000000]:";
+		.@slot_val[.@i] = .@upgrade_to;
+	}
+	
+	.@s = select(.@slot_menu$);
+	next;
+	if(.@slot_val[.@s] == 0) { mes "^FF0000คุณไม่มีเอนชานที่อัพเกรดได้^000000"; close; }
+
+	// --- 3. แสดงค่าใช้จ่าย ---
+	.@new_orb_id = .@slot_val[.@s];
+	next;
+	mes "ค่าใช้จ่ายสำหรับอัพเกรดเอนชาน";
+	mes "^0000FFZeny^000000 : " + callfunc("F_InsertComma", .zeny_cost_dim_glacier_ring) + "^000000";
+	for(.@i=0; .@i<getarraysize(.req_items_dim_glacier_ring); .@i+=2) {
+		.@item_id = .req_items_dim_glacier_ring[.@i];
+		.@item_amt = .req_items_dim_glacier_ring[.@i+1];
+		mes "^3b50ce<<ITEM>"+getitemname(.@item_id)+"<INFO>"+.@item_id+"</INFO></ITEM>>^000000 ^FF0000" + .@item_amt + "^000000ชิ้น";
+	}
+	
+	if(select("ยกเลิก:อัพเกรด") == 1) close;
+	next;
+	// --- 4. ตรวจสอบเงื่อนไขไอเทมและเงิน ---
+	if(Zeny < .zeny_cost_dim_glacier_ring) { mes "^FF0000คุณมีเงินไม่เพียงพอ^000000"; close; }
+	for(.@i=0; .@i<getarraysize(.req_items_dim_glacier_ring); .@i+=2) {
+		if(countitem(.req_items_dim_glacier_ring[.@i]) < .req_items_dim_glacier_ring[.@i+1]) { 
+			mes "^FF0000คุณมีวัตถุดิบไม่เพียงพอ^000000"; 
+			close; 
+		}
+	}
+
+	// --- 5. ดำเนินการอัพเกรด (รักษา Option และการตีบวก) ---
+	Zeny -= .zeny_cost_dim_glacier_ring;
+	for(.@i=0; .@i<getarraysize(.req_items_dim_glacier_ring); .@i+=2) {
+		delitem .req_items_dim_glacier_ring[.@i], .req_items_dim_glacier_ring[.@i+1];
+	}
+
+	.@refine = getequiprefinerycnt(.@target_loc);
+	.@c0 = getequipcardid(.@target_loc, 0); 
+	.@c1 = getequipcardid(.@target_loc, 1);
+	.@c2 = getequipcardid(.@target_loc, 2); 
+	.@c3 = getequipcardid(.@target_loc, 3);
+	
+	// เปลี่ยนเฉพาะ Slot ที่เลือก
+	if(.@s == 1) .@c1 = .@new_orb_id;
+	else if(.@s == 2) .@c2 = .@new_orb_id;
+	else if(.@s == 3) .@c3 = .@new_orb_id;
+
+	// เก็บค่า Random Option เดิมไว้
+	for(.@i=0; .@i<5; .@i++){
+		.@r_id[.@i] = getequiprandomoption(.@target_loc, .@i, ROA_ID);
+		.@r_v[.@i] = getequiprandomoption(.@target_loc, .@i, ROA_VALUE);
+		.@r_p[.@i] = getequiprandomoption(.@target_loc, .@i, ROA_PARAM);
+	}
+
+	// ลบของเก่า สร้างของใหม่ (getitem3)
+	delitem .@target_id, 1;
+	getitem3 .@target_id, 1, 1, .@refine, 0, .@c0, .@c1, .@c2, .@c3, .@r_id, .@r_v, .@r_p;
+
+	specialeffect2 EF_REPAIRWEAPON;
+	mes "อัพเกรดเอนชานสำเร็จเรียบร้อย";
+	close;
+
+OnInit:
+	// --- ตั้งค่าไอเทมที่อนุญาต ---
+	setarray .allowed_items_dim_glacier_ring, 490884,490885,490907,490908,490909,490910,490941,490942,490943,490944;
+
+	// --- ตั้งค่าคู่หินออฟ (เก่า -> ใหม่) ---
+	setarray .enchant_old_dim_glacier_ring, 310722,310723,310724,310725, 310717,310718,310719,310720, 310707,310708,310709,310710, 310712,310713,310714,310715, 310702,310703,310704,310705, 310697,310698,310699,310700; 
+	setarray .enchant_new_dim_glacier_ring, 310723,310724,310725,310726, 310718,310719,310720,310721, 310708,310709,310710,310711, 310713,310714,310715,310716, 310703,310704,310705,310706, 310698,310699,310700,310701;
+
+	// --- ตั้งค่าราคาและวัตถุดิบ ---
+	.zeny_cost_dim_glacier_ring = 40000000;
+	setarray .req_items_dim_glacier_ring, 1000442,100, 1000443,100, 1000444,100, 1000445,100, 1000446,100, 1000447,100; 
+	
+    waitingroom "Dim Glacier Ring Upgrader", 0;
+	end;
+}

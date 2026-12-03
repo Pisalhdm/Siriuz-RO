@@ -1,0 +1,173 @@
+//============================================================
+// Mapflags สำหรับ Frenzy Dungeon F1 (hero_in1)
+//============================================================
+hero_in1	mapflag	skill_damage	all,1,-99,-70,-70,0
+hero_in1	mapflag	attack_damage	-70
+hero_in1	mapflag	nomemo
+hero_in1	mapflag	notomb
+hero_in1	mapflag	nosave	1@ch1a,86,130
+
+// วาร์ปออกจากดันเจี้ยนกลับสู่ห้อง Lobby (1@ch1a)
+hero_in1,195,24,0	warp	Frenzy_DungeonsF1_Exit	1,1,1@ch1a,86,130
+
+//============================================================
+// ระบบชุบชีวิตและส่งกลับจุด Lobby อัตโนมัติเมื่อตายใน hero_in1
+//============================================================
+-	script	AutoRespawn_HeroIn1	-1,{
+OnPCDieEvent:
+	if (strcharinfo(3) != "hero_in1") {
+		end;
+	}
+
+	if (killerrid == 0 || killerrid == getcharid(3)) {
+		// ตายจากระบบหรือฆ่าตัวตาย ไม่ประกาศ
+	} else {
+		.@killer_name$ = rid2name(killerrid);
+		if (.@killer_name$ != "") {
+			mapannounce "hero_in1", "ผู้เล่น [" + strcharinfo(0) + "] ถูกสังหารโดย [" + .@killer_name$ + "]", bc_map, "0xFFFF00";
+		} else {
+			mapannounce "hero_in1", "ผู้เล่น [" + strcharinfo(0) + "] พลาดท่าถูกมอนสเตอร์สังหาร!", bc_map, "0xFFFF00";
+		}
+	}
+
+	sleep2 500;
+	atcommand "@alive";
+	warp "1@ch1a",86,130;
+	end;
+}
+
+//============================================================
+// รายการเกิดมอนสเตอร์ Frenzy F1 (hero_in1)
+//============================================================
+hero_in1,0,0,0,0	boss_monster	Frenzy Phreeoni	20198,3,10000,0,"Frenzy_hero_in1_control::OnHeroMiniDead"
+hero_in1,0,0,0,0	boss_monster	Frenzy Orc Hero	20195,3,10000,0,"Frenzy_hero_in1_control::OnHeroMiniDead"
+hero_in1,0,0,0,0	boss_monster	Frenzy Lady Tanee	20238,3,10000,0,"Frenzy_hero_in1_control::OnHeroMiniDead"
+hero_in1,0,0,0,0	boss_monster	Frenzy Eddga	20187,3,10000,0,"Frenzy_hero_in1_control::OnHeroMiniDead"
+hero_in1,0,0,0,0	boss_monster	Frenzy Kraken	20233,3,10000,0,"Frenzy_hero_in1_control::OnHeroMiniDead"
+hero_in1,0,0,0,0	boss_monster	Frenzy Naght Sieger	20208,3,10000,0,"Frenzy_hero_in1_control::OnHeroMiniDead"
+hero_in1,0,0,0,0	boss_monster	Frenzy Cutie	20223,3,10000,0,"Frenzy_hero_in1_control::OnHeroMiniDead"
+hero_in1,0,0,0,0	boss_monster	Frenzy Drake	20186,3,10000,0,"Frenzy_hero_in1_control::OnHeroMiniDead"
+hero_in1,0,0,0,0	boss_monster	Frenzy Randgris	20213,3,10000,0,"Frenzy_hero_in1_control::OnHeroMiniDead"
+hero_in1,0,0,0,0	boss_monster	Frenzy Toxic Chimera	20224,3,10000,0,"Frenzy_hero_in1_control::OnHeroMiniDead"
+
+//============================================================
+// ระบบควบคุมอีเวนต์ดันเจี้ยน hero_in1 (นับยอดกำจัดมอนสเตอร์ & เสกบอส)
+// ทำหน้าที่ส่งคะแนนไปยังศูนย์คะแนนกลาง Frenzy_Score_Center
+//============================================================
+-	script	Frenzy_hero_in1_control	-1,{
+end;
+
+OnInit:
+	if ($Frenzy_hero_in1_KillCount < 0) $Frenzy_hero_in1_KillCount = 0;
+
+	// ตรวจสอบและฟื้นฟูสถานะเมื่อเซิร์ฟเวอร์เปิดขึ้นมาใหม่
+	if ($Frenzy_hero_in1_BossState == 1) {
+		// กรณีเซิร์ฟรีตอนบอสยังอยู่บนแมพ -> สั่งเกิดบอสใหม่
+		setarray .@boss_ids[0], 3286, 3377;
+		.@boss_id = .@boss_ids[rand(getarraysize(.@boss_ids))];
+		monster "hero_in1", 0, 0, "--en--", .@boss_id, 1, "Frenzy_hero_in1_control::OnHeroBossDead";
+	}
+	else if ($Frenzy_hero_in1_BossState == 2) {
+		// กรณีเซิร์ฟรีตอนติด Cooldown -> ตรวจสอบเวลาที่เหลือ
+		if (gettimetick(2) >= $Frenzy_hero_in1_RespawnTime) {
+			$Frenzy_hero_in1_BossState = 0;
+		} else {
+			initnpctimer;
+		}
+	}
+	end;
+
+	// ==========================================
+	// 1. เมื่อมอนสเตอร์สปอนในแมพถูกกำจัด
+	// ==========================================
+OnHeroMiniDead:
+	// ส่งอีเวนต์บันทึกคะแนนมอนสเตอร์ไปยังศูนย์คะแนนกลาง เฉพาะกรณีที่มีผู้เล่นเป็นผู้สังหาร
+	if (playerattached()) {
+		doevent "Frenzy_Score_Center::OnAddMobScore";
+	}
+
+	// หากบอสกำลังเกิดอยู่ (State 1) หรืออยู่ระหว่าง Cooldown 1 ชม. (State 2) จะไม่นับยอดเพิ่ม
+	if ($Frenzy_hero_in1_BossState != 0) end;
+
+	$Frenzy_hero_in1_KillCount++;
+
+	if ($Frenzy_hero_in1_KillCount >= 100) {
+		$Frenzy_hero_in1_BossState = 1; // บันทึกสถานะว่าบอสกำลังอยู่บนแมพ
+		$Frenzy_hero_in1_KillCount = 0;
+
+		setarray .@boss_ids[0], 3286, 3377;
+		.@boss_id = .@boss_ids[rand(getarraysize(.@boss_ids))];
+
+		monster "hero_in1", 0, 0, "--en--", .@boss_id, 1, "Frenzy_hero_in1_control::OnHeroBossDead";
+
+		announce "[Frenzy F1] : บอสระดับสูงได้ปรากฏตัวขึ้นในแผนที่แล้ว!", bc_all, "0xFF6600";
+	}
+	else {
+		.@remaining = 100 - $Frenzy_hero_in1_KillCount;
+
+		if ($Frenzy_hero_in1_KillCount >= 95) {
+			mapannounce "hero_in1", sprintf("[Frenzy F1] : เหลืออีกเพียง %d ตัวบอสระดับสูงจะปรากฏ!", .@remaining), bc_map, "0x00FF99";
+		}
+		else if ($Frenzy_hero_in1_KillCount % 10 == 0) {
+			mapannounce "hero_in1", sprintf("[Frenzy F1] : กำจัดอีก %d ตัวบอสระดับสูงจะปรากฏ", .@remaining), bc_map, "0x00FF99";
+		}
+	}
+	end;
+
+	// ==========================================
+	// 2. เมื่อบอสกิจกรรมถูกกำจัด
+	// ==========================================
+OnHeroBossDead:
+	// ส่งอีเวนต์บันทึกคะแนนบอสไปยังศูนย์คะแนนกลาง เฉพาะกรณีที่มีผู้เล่นเป็นผู้สังหาร
+	if (playerattached()) {
+		doevent "Frenzy_Score_Center::OnAddBossScore";
+	}
+
+	.@killer_name$ = playerattached() ? strcharinfo(0) : "ผู้เล่น";
+
+	$Frenzy_hero_in1_LastKiller$ = .@killer_name$;
+	$Frenzy_hero_in1_LastKillTime$ = sprintf("%02d/%02d/%02d %02d:%02d น.", gettime(5), gettime(6), gettime(4), gettime(3), gettime(2));
+
+	announce sprintf("[Frenzy F1] : บอสระดับสูงถูกกำจัดโดยคุณ [%s] แล้ว สามารถเรียกบอสระดับสูงได้ในอีก 1 ชั่วโมง", .@killer_name$), bc_all, "0xFFFF00";
+
+	killmonster "hero_in1", "Frenzy_hero_in1_control::OnHeroBossDead";
+
+	$Frenzy_hero_in1_BossState = 2; // ติด Cooldown 1 ชั่วโมง
+	$Frenzy_hero_in1_RespawnTime = gettimetick(2) + 3600;
+
+	initnpctimer;
+	end;
+
+	// ==========================================
+	// เช็กการหมดเวลา Cooldown ทุกๆ 1 นาที
+	// ==========================================
+OnTimer60000:
+	if ($Frenzy_hero_in1_BossState == 2) {
+		if (gettimetick(2) >= $Frenzy_hero_in1_RespawnTime) {
+			stopnpctimer;
+			$Frenzy_hero_in1_BossState = 0; // คืนสู่สถานะเปิดสะสมยอดรอบใหม่
+			announce "[Frenzy F1] : เปิดให้สะสมการสังหารมอนสเตอร์เพื่อเรียกบอสระดับสูงรอบใหม่ได้แล้ว!", bc_all, "0xFFFF00";
+		} else {
+			initnpctimer; // วนเช็กต่อ
+		}
+	} else {
+		stopnpctimer;
+	}
+	end;
+
+	// ==========================================
+	// เมนูสั่งรีเซ็ตระบบบอสเฉพาะแมพนี้ (เรียกใช้จาก GM)
+	// ==========================================
+OnResetBossSystem:
+	$Frenzy_hero_in1_KillCount = 0;
+	$Frenzy_hero_in1_BossState = 0;
+	$Frenzy_hero_in1_RespawnTime = 0;
+	$Frenzy_hero_in1_LastKiller$ = "";
+	$Frenzy_hero_in1_LastKillTime$ = "";
+
+	stopnpctimer;
+	killmonster "hero_in1", "Frenzy_hero_in1_control::OnHeroBossDead";
+
+	announce "[Frenzy F1] : [GM] ได้ทำการรีเซ็ตระบบเสกบอสและรายชื่อผู้กำจัดบอสเรียบร้อยแล้ว!", bc_all, "0xFF0000";
+	end;
+}

@@ -1,0 +1,4 @@
+vis_h01	mapflag	pvp
+vis_h02	mapflag	pvp
+vis_h03	mapflag	pvp
+vis_h04	mapflag	pvp

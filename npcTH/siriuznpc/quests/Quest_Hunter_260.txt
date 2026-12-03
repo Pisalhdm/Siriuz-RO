@@ -1,0 +1,406 @@
+// ======================================================
+// Central Quest Manager (Stable & High Performance)
+// ======================================================
+
+//1@exse,57,51,3	script	ภารกิจล่าประจำวัน	10296,{                                                                                       
+-	script	Quest_260	-1,{
+OnL_Start:
+	goto L_Start;
+	end;
+
+L_Start:
+    cutin "se_sun02.bmp",2;
+    mes "วันนี้ท่านต้องการสำรวจพื้นที่ใด";
+    next;
+	
+    .@s = select("- Biosphere Depth 1F:- Biosphere Depth - Abyss:- Niflheim Pumpkin Farm:- Mjolnir Underground Cave:- Power Twisted Plains:- Jormungandr Cult Temple Jorscalf - F1:- Jormungandr Cult Temple Jorscalf - F2:- Ancient Temple Akhet:- Unknown Blue Hole");
+    //.@s = select("- Biosphere Depth 1F:- Biosphere Depth - Abyss:- Niflheim Pumpkin Farm:- Mjolnir Underground Cave:- Power Twisted Plains:- Jormungandr Cult Temple Jorscalf - F1:- Jormungandr Cult Temple Jorscalf - F2:- Ancient Temple Akhet:- Unknown Blue Hole:- Abandoned Lab Amicitia F2:- Issgard Pit F2");
+
+    if (.@s == 1) callsub OnStartQuest, "bl_depth1";
+    if (.@s == 2) callsub OnStartQuest, "bl_depth2";
+    if (.@s == 3) callsub OnStartQuest, "nif_fild03";
+    if (.@s == 4) callsub OnStartQuest, "mjo_wst01";
+    if (.@s == 5) callsub OnStartQuest, "ra_pol01";
+    if (.@s == 6) callsub OnStartQuest, "jor_sklf1";
+    if (.@s == 7) callsub OnStartQuest, "jor_sklf2";
+    if (.@s == 8) callsub OnStartQuest, "moc_akhet";
+    if (.@s == 9) callsub OnStartQuest, "cmd_bhole";
+    //if (.@s == 10) callsub OnStartQuest, "amicitia2";
+    //if (.@s == 11) callsub OnStartQuest, "jor_ab02";
+    close;
+
+OnStartQuest:
+    .@q_key$ = getarg(0);
+
+    // ดึงค่า Config จาก OnInit                                                                                                             /////
+	if (BaseLevel < 260 || BaseLevel > 275) {
+        mes "ขออภัย แต่ภารกิจล่าเหล่านี้มีไว้สำหรับนักเดินทาง";
+        mes "ที่มีเลเวล^FF0000 260 - 275 ^000000เท่านั้น";
+        mes "เลเวลตอนนี้ของท่านคือ ^0000FF" + BaseLevel + "^000000";
+        cutin "",255;
+        return; // ใช้ return เพื่อกลับไปหน้าเมนูหลัก หรือใช้ close เพื่อปิดเลย
+    }
+    if (.@q_key$ == "bl_depth1") {
+        .q_name$ = "Biosphere Depth 1F";
+        .var_p$ = "bl_depth1";
+        .cd_var$ = "q_cd_bl_depth1";
+        cleararray .m_id[0], 0, getarraysize(.m_id);
+        cleararray .m_qty[0], 0, getarraysize(.m_qty);
+        cleararray .m_name$[0], "", getarraysize(.m_name$);
+        copyarray .m_id[0], .bl_depth1id[0], 16;
+        copyarray .m_qty[0], .bl_depth1qty[0], 16;
+        copyarray .m_name$[0], .bl_depth1name$[0], 16;
+        setarray .r_id[0], 1001652, 25503; 
+        setarray .r_qty[0], 50, 200;      
+        .r_zeny = 1000000;    
+        .r_base_exp = 50000000000; 
+        .r_job_exp = 100000000;   
+    } 
+    else if (.@q_key$ == "bl_depth2") {
+        .q_name$ = "Biosphere Depth - Abyss";
+        .var_p$ = "bl_depth2";
+        .cd_var$ = "q_cd_bl_depth2";
+        cleararray .m_id[0], 0, getarraysize(.m_id);
+        cleararray .m_qty[0], 0, getarraysize(.m_qty);
+        cleararray .m_name$[0], "", getarraysize(.m_name$);
+        copyarray .m_id[0], .bl_depth2id[0], 10;
+        copyarray .m_qty[0], .bl_depth2qty[0], 10;
+        copyarray .m_name$[0], .bl_depth2name$[0], 10;
+        setarray .r_id[0], 1001652, 25503; 
+        setarray .r_qty[0], 50, 200;      
+        .r_zeny = 1000000;    
+        .r_base_exp = 50000000000; 
+        .r_job_exp = 100000000; 
+    }
+    else if (.@q_key$ == "nif_fild03") {
+        .q_name$ = "Niflheim Pumpkin Farm";
+        .var_p$ = "nif_fild03";
+        .cd_var$ = "q_cd_sp_nif_fild03";
+        cleararray .m_id[0], 0, getarraysize(.m_id);
+        cleararray .m_qty[0], 0, getarraysize(.m_qty);
+        cleararray .m_name$[0], "", getarraysize(.m_name$);
+        copyarray .m_id[0], .nif_fild03id[0], 5;
+        copyarray .m_qty[0], .nif_fild03qty[0], 5;
+        copyarray .m_name$[0], .nif_fild03name$[0], 5;
+        setarray .r_id[0], 1001652, 25503; 
+        setarray .r_qty[0], 50, 200;      
+        .r_zeny = 1000000;    
+        .r_base_exp = 60000000000; 
+        .r_job_exp = 100000000; 
+    }
+    else if (.@q_key$ == "mjo_wst01") {
+        .q_name$ = "Mjolnir Underground Cave";
+        .var_p$ = "mjo_wst01";
+        .cd_var$ = "q_cd_mjo_wst01";
+        cleararray .m_id[0], 0, getarraysize(.m_id);
+        cleararray .m_qty[0], 0, getarraysize(.m_qty);
+        cleararray .m_name$[0], "", getarraysize(.m_name$);
+        copyarray .m_id[0], .mjo_wst01id[0], 4;
+        copyarray .m_qty[0], .mjo_wst01qty[0], 4;
+        copyarray .m_name$[0], .mjo_wst01name$[0], 4;
+        setarray .r_id[0], 1001652, 25503; 
+        setarray .r_qty[0], 50, 200;      
+        .r_zeny = 1000000;    
+        .r_base_exp = 40000000000; 
+        .r_job_exp = 100000000; 
+    }
+    else if (.@q_key$ == "ra_pol01") {
+        .q_name$ = "Power Twisted Plains";
+        .var_p$ = "ra_pol01";
+        .cd_var$ = "q_cd_ra_pol01";
+        cleararray .m_id[0], 0, getarraysize(.m_id);
+        cleararray .m_qty[0], 0, getarraysize(.m_qty);
+        cleararray .m_name$[0], "", getarraysize(.m_name$);
+        copyarray .m_id[0], .ra_pol01id[0], 7;
+        copyarray .m_qty[0], .ra_pol01qty[0], 7;
+        copyarray .m_name$[0], .ra_pol01name$[0], 7;
+        setarray .r_id[0], 1001652, 25503; 
+        setarray .r_qty[0], 50, 200;      
+        .r_zeny = 1000000;    
+        .r_base_exp = 40000000000; 
+        .r_job_exp = 100000000; 
+    }
+    else if (.@q_key$ == "jor_sklf1") {
+        .q_name$ = "Jormungandr Cult Temple Jorscalf - F1";
+        .var_p$ = "jor_sklf1";
+        .cd_var$ = "q_cd_jor_sklf1";
+        cleararray .m_id[0], 0, getarraysize(.m_id);
+        cleararray .m_qty[0], 0, getarraysize(.m_qty);
+        cleararray .m_name$[0], "", getarraysize(.m_name$);
+        copyarray .m_id[0], .jor_sklf1id[0], 5;
+        copyarray .m_qty[0], .jor_sklf1qty[0], 5;
+        copyarray .m_name$[0], .jor_sklf1name$[0], 5;
+        setarray .r_id[0], 1001652, 25503; 
+        setarray .r_qty[0], 50, 200;    
+        .r_zeny = 1000000;    
+        .r_base_exp = 40000000000; 
+        .r_job_exp = 100000000; 
+    }
+    else if (.@q_key$ == "jor_sklf2") {
+        .q_name$ = "Jormungandr Cult Temple Jorscalf - F2";
+        .var_p$ = "jor_sklf2";
+        .cd_var$ = "q_cd_jor_sklf2";
+        cleararray .m_id[0], 0, getarraysize(.m_id);
+        cleararray .m_qty[0], 0, getarraysize(.m_qty);
+        cleararray .m_name$[0], "", getarraysize(.m_name$);
+        copyarray .m_id[0], .jor_sklf2id[0], 4;
+        copyarray .m_qty[0], .jor_sklf2qty[0], 4;
+        copyarray .m_name$[0], .jor_sklf2name$[0], 4;
+        setarray .r_id[0], 1001652, 25503; 
+        setarray .r_qty[0], 50, 200;    
+        .r_zeny = 1000000;    
+        .r_base_exp = 40000000000; 
+        .r_job_exp = 100000000; 
+    }
+    else if (.@q_key$ == "moc_akhet") {
+        .q_name$ = "Ancient Temple Akhet";
+        .var_p$ = "moc_akhet";
+        .cd_var$ = "q_cd_moc_akhet";
+        cleararray .m_id[0], 0, getarraysize(.m_id);
+        cleararray .m_qty[0], 0, getarraysize(.m_qty);
+        cleararray .m_name$[0], "", getarraysize(.m_name$);
+        copyarray .m_id[0], .moc_akhetid[0], 4;
+        copyarray .m_qty[0], .moc_akhetqty[0], 4;
+        copyarray .m_name$[0], .moc_akhetname$[0], 4;
+        setarray .r_id[0], 1001652, 25503; 
+        setarray .r_qty[0], 50, 200;    
+        .r_zeny = 1000000;    
+        .r_base_exp = 60000000000; 
+        .r_job_exp = 100000000; 
+    }
+    else if (.@q_key$ == "cmd_bhole") {
+        .q_name$ = "Unknown Blue Hole";
+        .var_p$ = "cmd_bhole";
+        .cd_var$ = "q_cd_cmd_bhole";
+        cleararray .m_id[0], 0, getarraysize(.m_id);
+        cleararray .m_qty[0], 0, getarraysize(.m_qty);
+        cleararray .m_name$[0], "", getarraysize(.m_name$);
+        copyarray .m_id[0], .cmd_bholeid[0], 5;
+        copyarray .m_qty[0], .cmd_bholeqty[0], 5;
+        copyarray .m_name$[0], .cmd_bholename$[0], 5;
+        setarray .r_id[0], 1001652, 25503; 
+        setarray .r_qty[0], 50, 200;    
+        .r_zeny = 1000000;    
+        .r_base_exp = 60000000000; 
+        .r_job_exp = 100000000; 
+    }
+    else if (.@q_key$ == "amicitia2") {
+        .q_name$ = "Abandoned Lab Amicitia F2";
+        .var_p$ = "amicitia2";
+        .cd_var$ = "q_cd_amicitia2";
+        cleararray .m_id[0], 0, getarraysize(.m_id);
+        cleararray .m_qty[0], 0, getarraysize(.m_qty);
+        cleararray .m_name$[0], "", getarraysize(.m_name$);
+        copyarray .m_id[0], .amicitia2id[0], 4;
+        copyarray .m_qty[0], .amicitia2qty[0], 4;
+        copyarray .m_name$[0], .amicitia2name$[0], 4;
+        .r_id = 1001652;  // ID ไอเทมรางวัล
+        .r_qty = 10;   // จำนวน
+        .r_base_exp = 10000000000; .r_job_exp = 100000000;
+    }
+    else if (.@q_key$ == "jor_ab02") {
+        .q_name$ = "Abandoned Pit F2";
+        .var_p$ = "jor_ab02";
+        .cd_var$ = "q_cd_jor_ab02";
+        cleararray .m_id[0], 0, getarraysize(.m_id);
+        cleararray .m_qty[0], 0, getarraysize(.m_qty);
+        cleararray .m_name$[0], "", getarraysize(.m_name$);
+        copyarray .m_id[0], .jor_ab02id[0], 4;
+        copyarray .m_qty[0], .jor_ab02qty[0], 4;
+        copyarray .m_name$[0], .jor_ab02name$[0], 4;
+        .r_id = 1001652;  // ID ไอเทมรางวัล
+        .r_qty = 10;   // จำนวน
+        .r_base_exp = 10000000000; .r_job_exp = 100000000;
+    }
+
+    if (getd(.cd_var$) > gettimetick(2)) {
+        .@left = getd(.cd_var$) - gettimetick(2);
+        mes "[" + .q_name$ + "]";
+        mes "ท่านสามารถรับภารกิจล่านี้ได้อีกครั้งในเวลา ^FF0000" + (.@left / 3600) + "ชั่วโมง " + ((.@left % 3600) / 60) + "นาที^000000";
+        cutin "",255;
+        return;
+    }
+
+    // --- [1] ตรวจสอบจำนวนการฆ่า (Dynamic Check) ---
+    .@complete_count = 0;
+    .@target_count = getarraysize(.m_id); // จำนวนมอนสเตอร์ที่ต้องล่าในเควสนั้นๆ
+    
+    for(.@i=0; .@i < .@target_count; .@i++) {
+        if (.m_id[.@i] > 0 && getd(.var_p$+"_kill_"+(.@i+1)) >= .m_qty[.@i]) {
+            .@complete_count++;
+        }
+    }
+
+    // --- [2] เงื่อนไข: ส่งเควสเมื่อทำเสร็จ ---
+    if (getd(.var_p$+"_active") == 1 && .@complete_count >= .@target_count && .@target_count > 0) {
+        mes "^00FF00ภารกิจล่าเสร็จสมบูรณ์^000000";
+        next;
+
+        if (Weight * 100 / MaxWeight >= 90) {
+            mes "น้ำหนักตัวของท่านมากเกินไป (เกิน 90%)";
+            mes "กรุณาไปจัดการสัมภาระให้เรียบร้อยก่อนรับรางวัล";
+            close;
+        }
+		
+        // 1. มอบไอเทมรางวัล (Dynamic)
+        for(.@i=0; .@i < getarraysize(.r_id); .@i++) {
+            if (.r_id[.@i] > 0) getitem .r_id[.@i], .r_qty[.@i];
+        }
+
+        // 2. มอบเงิน Zeny
+        if (.r_zeny > 0) {
+            set Zeny, Zeny + .r_zeny;
+            dispbottom "ได้รับเงิน " + F_InsertComma(.r_zeny) + " Zeny";
+        }
+
+        // 3. มอบ EXP (กลับมาแล้ว!) ??
+        getexp .r_base_exp, .r_job_exp;
+
+        // 4. รีเซ็ตค่าการฆ่า และ ปิดสถานะ Active
+        for(.@i=0; .@i < .@target_count; .@i++) { 
+            setd .var_p$+"_kill_"+(.@i+1), 0; 
+        }
+        setd .var_p$+"_active", 0;
+        Quest_260_FastPass = 0;
+        // 5. ตั้งค่า Cool Down 20 ชม.
+        setd .cd_var$, gettimetick(2) + 72000;
+
+        specialeffect2 EF_MAGNUS;
+        mes "ข้าส่งมอบรางวัลให้ท่านเรียบร้อย แล้วพบกันใหม่พรุ่งนี้";
+        cutin "",255;
+        close; 
+    }
+
+    if (getd(.var_p$+"_active") == 1) {
+        mes "ภารกิจล่าของท่านคือล่ามอนเตอร์ใน";
+        mes "^0000FF<URL>" + .q_name$ + "<INFO>https://www.divine-pride.net/database/map/" + .var_p$ + "</INFO></URL>^000000";
+		dispbottom "[ภารกิจล่า] ล่าในแผนที่ " + .q_name$ + " ยังไม่ครบ";
+        for(.@i=0; .@i < getarraysize(.m_id); .@i++) {
+		mes "- " + .m_name$[.@i] + ": [^FF0000" + getd(.var_p$+"_kill_"+(.@i+1)) + "/" + .m_qty[.@i]+ "^000000] ตัว";
+		cutin "",255;
+		
+        }
+    } else {
+        mes "ภารกิจล่ามอนเตอร์ใน";
+        mes "^0000FF<URL>" + .q_name$ + "<INFO>https://www.divine-pride.net/database/map/" + .var_p$ + "</INFO></URL>^000000";
+        mes "---------------- รายชื่่อมอนเตอร์ ----------------";
+        for(.@i=0; .@i < .@target_count; .@i++) { 
+            if (.m_id[.@i] > 0) mes "- " + .m_name$[.@i] + " [^FF0000" + .m_qty[.@i] + "^000000] ตัว"; 
+        }
+        mes "---------------------- รางวัล ---------------------";
+        
+        // วนลูปแสดงไอเทมรางวัลทั้งหมด
+        for(.@i=0; .@i < getarraysize(.r_id); .@i++) {
+            if (.r_id[.@i] > 0) {
+                mes "^3b50ce<ITEM>" + getitemname(.r_id[.@i]) + "<INFO>" + .r_id[.@i] + "</INFO></ITEM>^000000 [^0000FF" + .r_qty[.@i] + "^000000]";
+            }
+        }
+        
+        if (.r_zeny > 0) mes "เงินรางวัล: ^0000FF" + F_InsertComma(.r_zeny) + "^000000 Zeny";
+        mes "Base EXP: ^0000FF" + F_InsertComma(.r_base_exp) + "^000000";
+        mes "Job EXP: ^0000FF" + F_InsertComma(.r_job_exp) + "^000000";
+        next;
+        if (select("รับภารกิจล่า") == 1) {
+            setd .var_p$+"_active", 1;
+			Quest_260_FastPass = 1;
+            dispbottom "[ภารกิจล่า] รับภารกิจล่าในแผนที่ " + .q_name$ + " เรียบร้อยแล้ว";
+            mes "ขอให้โชคดีนะ นักเดินทาง! ข้าจะรอการกลับมาของท่าน";
+			next;
+			cutin "",255;
+        }
+    }
+    return;
+
+
+OnInit:
+    // โหลดข้อมูลเข้าตัวแปร NPC ไว้ล่วงหน้า (แก้ปัญหา Array ไม่นับเลข)                                                                                   /////
+    setarray .bl_depth1id[0], 22143, 22146, 22140, 22144,22148,22150,22154,22141,22142,22151,22152,22155,22145,22147,22149,22153;
+    setarray .bl_depth1qty[0], 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100;
+    setarray .bl_depth1name$[0], "Deep Lava Toad", "Deep Empathizer", "Deep Anolian", "Deep Little Fatum","Deep Holy Frus","Deep Kapha","Deep Pray Giver","Deep Skeleton Archer","Deep Dragon Tail","Deep Skeleton Soldier","Deep Dark Pinguicula","Deep Wood Goblin","Deep Sting","Deep Fire Frilldora","Deep Holy Skogul","Deep Pom Spider";
+
+    setarray .bl_depth2id[0], 22252, 22253, 22254, 22255,22256,22257,22258,22259,22260,22261;
+    setarray .bl_depth2qty[0], 100, 100, 100, 100, 100, 100, 100, 100, 100, 100;
+    setarray .bl_depth2name$[0], "Depth Duneyrr", "Depth Naga", "Bio Ancient Tree ", "Depth Dollocaris", "Depth Frozen Gargoyle","Depth Flame Ghost","Depth Acidus","Depth Morroc Incarnation","Depth Salamander","Depth Moskillro";
+	
+    setarray .nif_fild03id[0], 22383, 22385, 22387, 22389,22391;
+    setarray .nif_fild03qty[0], 400,400,400,400,400;
+    setarray .nif_fild03name$[0], "Violen", "Spiding", "Garling", "Jackonette", "Liamette";
+
+    setarray .mjo_wst01id[0], 21951, 21953, 21952, 21954;
+    setarray .mjo_wst01qty[0], 600,600,600,600;
+    setarray .mjo_wst01name$[0], "Punch Bug", "Dispol", "Aferde", "Timbers";
+
+    setarray .ra_pol01id[0], 21947, 21948, 21949, 21946;
+    setarray .ra_pol01qty[0], 200,700,700,700;
+    setarray .ra_pol01name$[0], "Deadsera", "Hardrock Titan", "Deadween", "Burning Night";
+
+    setarray .jor_sklf1id[0], 22417, 22418, 22414, 22415,22416;
+    setarray .jor_sklf1qty[0], 400,400,400,400,400;
+    setarray .jor_sklf1name$[0], "Yormi H", "Yormi Missionary H", "Yordos Executor H", "Yordos Judge H", "Yordos Investigator H";
+
+    setarray .jor_sklf2id[0], 22419, 22420, 22412, 22413;
+    setarray .jor_sklf2qty[0], 600,600,600,600;
+    setarray .jor_sklf2name$[0], "Yoscopus Guardian H", "Yoscopus Sorcerer H", "Yortus Bishop H", "Yortus Conjurator H";
+
+    setarray .moc_akhetid[0], 22395, 22401, 22397, 22399;
+    setarray .moc_akhetqty[0], 600,600,600,600;
+    setarray .moc_akhetname$[0], "Medjed", "Heka", "Medjay", "Ophois";
+
+    setarray .cmd_bholeid[0], 22435, 22436, 22431, 22437, 22434;
+    setarray .cmd_bholeqty[0], 400,400,400,400,400;
+    setarray .cmd_bholename$[0], "Hanom", "Sirena", "Tatsi", "Diosa", "Guerrero";
+
+    setarray .amicitia2id[0], 20920, 20921, 20922, 20923;
+    setarray .amicitia2qty[0], 100, 100, 100, 100;
+    setarray .amicitia2name$[0], "Lavaeter", "Fulgor", "Napeo", "Galensis";
+
+    setarray .jor_ab02id[0], 21544, 21542, 21539, 21545;
+    setarray .jor_ab02qty[0], 100, 100, 100, 100;
+    setarray .jor_ab02name$[0], "One Eye Dollocaris", "Hallucigenia", "Discarded Inter Rgan", "Two Eyes Dollocaris";
+
+    end;
+
+OnNPCKillEvent:
+	if (Quest_260_FastPass == 0) end;
+    // 1. ตรวจสอบสถานะเควส (มี { ทั้งหมด 12 จุด)
+    if (getd("bl_depth1_active"))      { .@tag$ = "bl_depth1"; .@count = 16; .@map_name$ = "Biosphere Depth 1F"; }
+    else if (getd("bl_depth2_active"))  { .@tag$ = "bl_depth2";  .@count = 10;  .@map_name$ = "Biosphere Depth - Abyss"; }
+    else if (getd("nif_fild03_active"))   { .@tag$ = "nif_fild03";   .@count = 5;  .@map_name$ = "Niflheim Pumpkin Farm"; }
+    else if (getd("mjo_wst01_active"))  { .@tag$ = "mjo_wst01";  .@count = 4;  .@map_name$ = "Mjolnir Underground Cave"; }
+    else if (getd("ra_pol01_active"))    { .@tag$ = "ra_pol01";    .@count = 4;  .@map_name$ = "Power Twisted Plains"; }
+    else if (getd("jor_sklf1_active"))   { .@tag$ = "jor_sklf1";   .@count = 5;  .@map_name$ = "Jormungandr Cult Temple Jorscalf - F1"; }
+    else if (getd("jor_sklf2_active")) { .@tag$ = "jor_sklf2"; .@count = 4;  .@map_name$ = "Jormungandr Cult Temple Jorscalf - F2"; }
+    else if (getd("moc_akhet_active"))  { .@tag$ = "moc_akhet";  .@count = 4;  .@map_name$ = "Ancient Temple Akhet"; }
+    else if (getd("cmd_bhole_active"))  { .@tag$ = "cmd_bhole";  .@count = 5;  .@map_name$ = "Unknown Blue Hole"; }
+    else if (getd("amicitia2_active")) { .@tag$ = "amicitia2"; .@count = 4;  .@map_name$ = "Abandoned Lab Amicitia F2"; }
+    else if (getd("jor_ab02_active"))  { .@tag$ = "jor_ab02";  .@count = 4;  .@map_name$ = "Issgard Pit F2"; }
+    else if (getd("nif_d_2_active"))   { .@tag$ = "nif_d_2";   .@count = 4;  .@map_name$ = "Nifflheim Dungeon F2"; }
+    else { end; }
+
+    // 2. ระบบนับจำนวนการฆ่า
+    for (.@i = 0; .@i < .@count; .@i++) { // { จุดที่ 13
+        if (killedrid == getd("." + .@tag$ + "id[" + .@i + "]")) { // { จุดที่ 14
+            .@v$ = .@tag$ + "_kill_" + (.@i + 1);
+            .@max_qty = getd("." + .@tag$ + "qty[" + .@i + "]");
+
+            if (getd(.@v$) < .@max_qty) { // { จุดที่ 15
+                setd .@v$, getd(.@v$) + 1;
+                dispbottom "[ภารกิจล่า] " + getd("." + .@tag$ + "name$[" + .@i + "]") + " : " + getd(.@v$) + "/" + .@max_qty;
+                
+                .@is_clear = 1;
+                for (.@j = 0; .@j < .@count; .@j++) { // { จุดที่ 16
+                    if (getd(.@tag$ + "_kill_" + (.@j + 1)) < getd("." + .@tag$ + "qty[" + .@j + "]")) {
+                        .@is_clear = 0;
+                        break;
+                    }
+                } // } ปิด for j
+                
+                if (.@is_clear) {
+                    dispbottom "[ภารกิจล่า] " + .@map_name$ + " เสร็จเรียบร้อยแล้ว!";
+                }
+            } // } ปิด if getd
+            end;
+        } // } ปิด if killedrid
+    } // } ปิด for i
+    end;
+}

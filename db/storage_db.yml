@@ -1,0 +1,3 @@
+Footer:
+  Imports:
+    - Path: db/import/storage_db.yml

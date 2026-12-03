@@ -1,0 +1,575 @@
+// --------------------------------------------------
+//	วาป Boss
+// --------------------------------------------------
+1@exse,56,54,3	script	Warp Event#1@exse1	10295,{
+	if (getgroupid() == 4) {
+		mes "ขออภัย ตำแหน่ง Event Manager ไม่สามารถใช้งาน NPC นี้ได้";
+		close;
+	}
+	//cutin "soul_van01.bmp",2;
+	mes "เจ้าช่างดูแข็งแกร่งยิ้งนัก";
+	mes "คงอยากท้าทายความสามารถของตัวเจ้าสินะ";
+	mes "อยากให้ข้าพาไปในสนามรบแบบไหนละ";
+	mes "เจ้าเลือกมาสิ";
+	next;
+	switch(select("Event Hub")) {
+		//cutin "soul_van02.bmp",2;
+		case 1: 
+			next;
+			callfunc "Frenzy_Area";
+			break;
+	}
+	end;
+//OnInit:
+//    delwaitingroom; 
+//    waitingroom "Warp Boss",0;
+}
+// =========================================================================
+// Nightmare Boss
+// =========================================================================
+1@ch1a,100,134,0	script	#warp_Nightmare	10558,2,2,{
+	mes "เจ้าจะท้าทาย Nightmare Boss สินะ";
+	mes "เลือกมาเลยว่าอยากไปชั้นไหน";
+	//switch(select("Nightmare B1 [Easy]:Nightmare B2 [Normal]:Nightmare B3 [Hard]:Nightmare B4 [Very Hard]")) {
+	switch(select("Nightmare B1 [Easy]:Nightmare B2 [Normal]:Nightmare B3 [Hard]:Nightmare B4 [Very Hard]:Nightmare B5 [Hell]")) {
+		case 1:
+			close2;
+			callfunc "Nightmare_W_B1";
+			break;
+	
+		case 2:
+			close2;
+			callfunc "Nightmare_W_B2";
+			break;
+				
+		case 3:
+			close2;
+			callfunc "Nightmare_W_B3";
+			break;
+				
+		case 4:
+			close2;
+			callfunc "Nightmare_W_B4";
+			break;
+				
+		case 5:
+			close2;
+			callfunc "Nightmare_W_B5";
+			break;
+			
+	}
+	end;
+}
+function	script	Nightmare_W_B1	{
+	announce "[Nightmare] : ผู้เล่น [ " + strcharinfo(0) + " ] ได้เข้าสู่พื้นที่ Nightmare B1 แล้ว!", bc_all | bc_yellow;
+    warp "night_m_01",137,87;
+    end;
+}
+function	script	Nightmare_W_B2	{
+	announce "[Nightmare] : ผู้เล่น [ " + strcharinfo(0) + " ] ได้เข้าสู่พื้นที่ Nightmare B2 แล้ว!", bc_all | bc_yellow;
+    warp "night_m_02",137,87;
+    end;
+}
+function	script	Nightmare_W_B3	{
+	announce "[Nightmare] : ผู้เล่น [ " + strcharinfo(0) + " ] ได้เข้าสู่พื้นที่ Nightmare B3 แล้ว!", bc_all | bc_yellow;
+    warp "night_m_03",137,87;
+    end;
+}
+function	script	Nightmare_W_B4	{
+	announce "[Nightmare] : ผู้เล่น [ " + strcharinfo(0) + " ] ได้เข้าสู่พื้นที่ Nightmare B4 แล้ว!", bc_all | bc_yellow;
+    warp "night_m_04",137,87;
+    end;
+}
+function	script	Nightmare_W_B5	{
+	announce "[Nightmare] : ผู้เล่น [ " + strcharinfo(0) + " ] ได้เข้าสู่พื้นที่ Nightmare B5 แล้ว!", bc_all | bc_yellow;
+    warp "night_m_05",137,87;
+    end;
+}
+
+night_m_01,134,52,5	duplicate(#warp_Nightmare)	#night_m_01	10558
+night_m_02,134,52,5	duplicate(#warp_Nightmare)	#night_m_02	10558
+night_m_03,134,52,5	duplicate(#warp_Nightmare)	#night_m_03	10558
+night_m_04,134,52,5	duplicate(#warp_Nightmare)	#night_m_04	10558
+night_m_05,134,52,5	duplicate(#warp_Nightmare)	#night_m_05	10558
+// =========================================================================
+// 1. Corridor of Phantoms F1 NPC (ตัวจัดการเวลาและประกาศอัตโนมัติ) - ปรับปรุงใหม่เช็คทุก 1 นาที
+// =========================================================================
+-	script	COP_Controller_F1	-1,{
+OnInit:
+	// ----------------------------------------------------
+	// ?? ตั้งค่าเวลาเปิด/ปิด ตรงนี้ (รูปแบบ: ชั่วโมง * 100 + นาที)
+	// ----------------------------------------------------
+	.wd_start = 1800; // เวลาเปิด จันทร์-ศุกร์
+	.wd_end   = 2100; // เวลาปิด จันทร์-ศุกร์
+	
+	.we_start = 1200; // เวลาเปิด เสาร์-อาทิตย์
+	.we_end   = 1500; // เวลาปิด เสาร์-อาทิตย์
+
+	// สั่งให้ NPC เริ่มจับเวลาเพื่อเช็คทุกๆ 60 วินาที (1 นาที)
+	initnpctimer;
+	end;
+
+OnTimer60000:
+	stopnpctimer; // หยุดเวลาชั่วคราวเพื่อคำนวณ
+	
+	.@day = gettime(DT_DAYOFWEEK);
+	.@time = (gettime(DT_HOUR) * 100) + gettime(DT_MINUTE);
+
+	// เช็คป้องกันไม่ให้ประกาศซ้ำรัวๆ ใน 1 นาทีเดียวกัน
+	if (.@time != .last_announce) {
+		
+		// รอบวันธรรมดา (จันทร์ - ศุกร์)
+		if (.@day >= 1 && .@day <= 5) {
+			if (.@time == .wd_start) {
+				announce "Corridor of Phantoms F1 เปิดให้เข้าร่วมแล้ว!", bc_all, 0x00FFFF; // สีฟ้า (Cyan เพื่อให้อ่านง่ายขึ้น)
+				.last_announce = .@time;
+			}
+			else if (.@time == .wd_end) {
+				announce "Corridor of Phantoms F1 ปิดแล้ว!", bc_all, 0xFF0000; // สีแดง
+				.last_announce = .@time;
+			}
+		}
+		// รอบวันหยุด (เสาร์ - อาทิตย์)
+		else {
+			if (.@time == .we_start) {
+				announce "Corridor of Phantoms F1 เปิดให้เข้าร่วมแล้ว!", bc_all, 0x00FFFF; 
+				.last_announce = .@time;
+			}
+			else if (.@time == .we_end) {
+				announce "Corridor of Phantoms F1 ปิดแล้ว!", bc_all, 0xFF0000;
+				.last_announce = .@time;
+			}
+		}
+	}
+	
+	initnpctimer; // สั่งให้นับเวลา 1 นาทีใหม่อีกครั้ง
+	end;
+}
+
+
+// =========================================================================
+// 2. ฟังก์ชัน NPC สำหรับคุยกับผู้เล่น (Dynamic UI)
+// =========================================================================
+1@ch1a,71,134,3	script	 #warp_ocp	10558,2,2,{
+	mes "เจ้าจะท้าทาย Corridor of Phantoms สินะ";
+	mes "เลือกมาเลยว่าอยากไปชั้นไหน";
+	switch(select("Corridor of Phantoms F1:Corridor of Phantoms F2:Corridor of Phantoms F3")) {
+		case 1:
+			close2;
+			callfunc "COP_F1";
+			break;
+	
+		case 2:
+			close2;
+			callfunc "COP_F2";
+			break;
+				
+		case 3:
+			close2;
+			callfunc "COP_F3";
+			break;
+			
+	}
+	end;
+}
+
+function	script	COP_F1	{
+	
+	// ดึงการตั้งค่าเวลาจาก Controller (ทำให้เวลาตรงกันเสมอ)
+	.@wd_start = getvariableofnpc(.wd_start, "COP_Controller_F1");
+	.@wd_end   = getvariableofnpc(.wd_end, "COP_Controller_F1");
+	.@we_start = getvariableofnpc(.we_start, "COP_Controller_F1");
+	.@we_end   = getvariableofnpc(.we_end, "COP_Controller_F1");
+
+	// สร้างข้อความเวลา (Dynamic Text) + เติมเลข 0 ข้างหน้าถ้านาทีต่ำกว่า 10 เช่น 18:00
+	.@wd_str$ = "จันทร์-ศุกร์ (" + (.@wd_start/100) + ":" + ((.@wd_start%100)<10?"0":"") + (.@wd_start%100) + " - " + (.@wd_end/100) + ":" + ((.@wd_end%100)<10?"0":"") + (.@wd_end%100) + ")";
+	.@we_str$ = "เสาร์-อาทิตย์ (" + (.@we_start/100) + ":" + ((.@we_start%100)<10?"0":"") + (.@we_start%100) + " - " + (.@we_end/100) + ":" + ((.@we_end%100)<10?"0":"") + (.@we_end%100) + ")";
+
+	.@day = gettime(DT_DAYOFWEEK);
+	.@time_now = (gettime(DT_HOUR) * 100) + gettime(DT_MINUTE);
+	.@open = 0;
+
+	// ตรวจสอบว่าอยู่ในเวลาทำการหรือไม่
+	if (.@day >= 1 && .@day <= 5) {
+		if (.@time_now >= .@wd_start && .@time_now < .@wd_end) set .@open, 1;
+	} else {
+		if (.@time_now >= .@we_start && .@time_now < .@we_end) set .@open, 1;
+	}
+
+	// ----------------------------------------------------
+	// แสดงผล UI และข้อความ (เขียนรวมกันเพื่อลดความซ้ำซ้อน)
+	// ----------------------------------------------------
+	if (.@open) {
+		//cutin "soul_van04.bmp",2;
+		mes "^0000FFCorridor of Phantoms F1^000000";		
+		mes "^0000FF---------------------- เปิด ----------------------^000000";
+	} else {
+		//cutin "soul_van03.bmp",2;
+		mes "^0000FFCorridor of Phantoms F1^000000";	
+		mes "^FF0000---------------------- ปิด ----------------------^000000";
+	}
+
+	// แสดงเวลาจากค่า Dynamic
+	mes "เปิดวัน " + .@wd_str$;
+	mes "เปิดวัน " + .@we_str$;
+	mes "------------------ พื้นที่พิเศษ ------------------";
+	mes "บอส : ^FF0000รับความเสียหาย 1% จากผู้เล่น^000000";
+	mes "ปกติ : ^FF0000รับความเสียหาย 10% จากผู้เล่น^000000";
+	mes "------------------- ข้อจำกัด -------------------";
+	mes "เลเวลผู้เล่น : ^0000FFLv100 - Lv285^000000";
+	mes "-------------------- รางวัล --------------------";
+	mes "บอสทุกตัวดรอป ^3b50ce<<ITEM>Flower<INFO>25503</INFO></ITEM>>^000000 10%";
+	mes "บอสทุกตัวดรอป ^3b50ce<<ITEM>Jro Stone<INFO>3000005</INFO></ITEM>>^000000 2%";
+	
+	// ถ้าดันเจี้ยนปิด ให้จบสคริปต์ตรงนี้
+	if (!.@open) {
+		next;
+		//cutin "",255;
+		close;
+	}
+
+	next;
+	
+	if (BaseLevel < 100 || BaseLevel > 285) {
+		mes "^F70000เลเวลของเจ้าควรอยู่ระหว่าง Lv100-Lv285^000000";
+		//cutin "",255;
+		close;
+	}
+	
+	if (select("พร้อม:ยัง") == 2) {
+		mes "เจอกันใหม่เมื่อเจ้าพร้อม";
+		//cutin "",255;
+		close;
+	}
+
+	mes "ขอให้โชคดี";
+	//cutin "",255;
+	close2;
+	
+	announce "[COP] : ผู้เล่น [ " + strcharinfo(0) + " ] ได้เข้าสู่พื้นที่ Corridor of Phantoms F1 แล้ว!", bc_all | bc_yellow;
+	
+	warp "vis_h01",203,204;
+	end;
+}
+
+// =========================================================================
+// 1. Corridor of Phantoms F2 NPC (ตัวจัดการเวลาและประกาศอัตโนมัติ) - ปรับปรุงใหม่เช็คทุก 1 นาที
+// =========================================================================
+-	script	COP_Controller_F2	-1,{
+OnInit:
+	// ----------------------------------------------------
+	// ?? ตั้งค่าเวลาเปิด/ปิด ตรงนี้ (รูปแบบ: ชั่วโมง * 100 + นาที)
+	// ----------------------------------------------------
+	.wd_start = 2100; // เวลาเปิด จันทร์-ศุกร์
+	.wd_end   = 2300; // เวลาปิด จันทร์-ศุกร์
+	
+	.we_start = 1500; // เวลาเปิด เสาร์-อาทิตย์
+	.we_end   = 1800; // เวลาปิด เสาร์-อาทิตย์
+
+	// สั่งให้ NPC เริ่มจับเวลาเพื่อเช็คทุกๆ 60 วินาที (1 นาที)
+	initnpctimer;
+	end;
+
+OnTimer60000:
+	stopnpctimer; // หยุดเวลาชั่วคราวเพื่อคำนวณ
+	
+	.@day = gettime(DT_DAYOFWEEK);
+	.@time = (gettime(DT_HOUR) * 100) + gettime(DT_MINUTE);
+
+	// เช็คป้องกันไม่ให้ประกาศซ้ำรัวๆ ใน 1 นาทีเดียวกัน
+	if (.@time != .last_announce) {
+		
+		// รอบวันธรรมดา (จันทร์ - ศุกร์)
+		if (.@day >= 1 && .@day <= 5) {
+			if (.@time == .wd_start) {
+				announce "Corridor of Phantoms F2 เปิดให้เข้าร่วมแล้ว!", bc_all, 0x00FFFF; // สีฟ้า (Cyan เพื่อให้อ่านง่ายขึ้น)
+				.last_announce = .@time;
+			}
+			else if (.@time == .wd_end) {
+				announce "Corridor of Phantoms F2 ปิดแล้ว!", bc_all, 0xFF0000; // สีแดง
+				.last_announce = .@time;
+			}
+		}
+		// รอบวันหยุด (เสาร์ - อาทิตย์)
+		else {
+			if (.@time == .we_start) {
+				announce "Corridor of Phantoms F2 เปิดให้เข้าร่วมแล้ว!", bc_all, 0x00FFFF; 
+				.last_announce = .@time;
+			}
+			else if (.@time == .we_end) {
+				announce "Corridor of Phantoms F2 ปิดแล้ว!", bc_all, 0xFF0000;
+				.last_announce = .@time;
+			}
+		}
+	}
+	
+	initnpctimer; // สั่งให้นับเวลา 1 นาทีใหม่อีกครั้ง
+	end;
+}
+
+// =========================================================================
+// 2. ฟังก์ชัน NPC สำหรับคุยกับผู้เล่น (Dynamic UI)
+// =========================================================================
+function	script	COP_F2	{
+	
+	// ดึงการตั้งค่าเวลาจาก Controller (ทำให้เวลาตรงกันเสมอ)
+	.@wd_start = getvariableofnpc(.wd_start, "COP_Controller_F2");
+	.@wd_end   = getvariableofnpc(.wd_end, "COP_Controller_F2");
+	.@we_start = getvariableofnpc(.we_start, "COP_Controller_F2");
+	.@we_end   = getvariableofnpc(.we_end, "COP_Controller_F2");
+
+	// สร้างข้อความเวลา (Dynamic Text) + เติมเลข 0 ข้างหน้าถ้านาทีต่ำกว่า 10 เช่น 18:00
+	.@wd_str$ = "จันทร์-ศุกร์ (" + (.@wd_start/100) + ":" + ((.@wd_start%100)<10?"0":"") + (.@wd_start%100) + " - " + (.@wd_end/100) + ":" + ((.@wd_end%100)<10?"0":"") + (.@wd_end%100) + ")";
+	.@we_str$ = "เสาร์-อาทิตย์ (" + (.@we_start/100) + ":" + ((.@we_start%100)<10?"0":"") + (.@we_start%100) + " - " + (.@we_end/100) + ":" + ((.@we_end%100)<10?"0":"") + (.@we_end%100) + ")";
+
+	.@day = gettime(DT_DAYOFWEEK);
+	.@time_now = (gettime(DT_HOUR) * 100) + gettime(DT_MINUTE);
+	.@open = 0;
+
+	// ตรวจสอบว่าอยู่ในเวลาทำการหรือไม่
+	if (.@day >= 1 && .@day <= 5) {
+		if (.@time_now >= .@wd_start && .@time_now < .@wd_end) set .@open, 1;
+	} else {
+		if (.@time_now >= .@we_start && .@time_now < .@we_end) set .@open, 1;
+	}
+
+	// ----------------------------------------------------
+	// แสดงผล UI และข้อความ (เขียนรวมกันเพื่อลดความซ้ำซ้อน)
+	// ----------------------------------------------------
+	if (.@open) {
+		//cutin "soul_van04.bmp",2;
+		mes "^0000FFCorridor of Phantoms F2^000000";		
+		mes "^0000FF---------------------- เปิด ----------------------^000000";
+	} else {
+		//cutin "soul_van03.bmp",2;
+		mes "^0000FFCorridor of Phantoms F2^000000";	
+		mes "^FF0000---------------------- ปิด ----------------------^000000";
+	}
+
+	// แสดงเวลาจากค่า Dynamic
+	mes "เปิดวัน " + .@wd_str$;
+	mes "เปิดวัน " + .@we_str$;
+	mes "------------------ พื้นที่พิเศษ ------------------";
+	mes "บอส : ^FF0000รับความเสียหาย 1% จากผู้เล่น^000000";
+	mes "ปกติ : ^FF0000รับความเสียหาย 1% จากผู้เล่น^000000";
+	mes "------------------- ข้อจำกัด -------------------";
+	mes "เลเวลผู้เล่น : ^0000FFLv180 - Lv285^000000";
+	mes "-------------------- รางวัล --------------------";
+	mes "บอสทุกตัวดรอป ^3b50ce<<ITEM>Flower<INFO>25503</INFO></ITEM>>^000000 15%";
+	mes "บอสทุกตัวดรอป ^3b50ce<<ITEM>Jro Stone<INFO>3000005</INFO></ITEM>>^000000 5%";
+	
+	// ถ้าดันเจี้ยนปิด ให้จบสคริปต์ตรงนี้
+	if (!.@open) {
+		next;
+		//cutin "",255;
+		close;
+	}
+
+	next;
+	
+	if (BaseLevel < 180 || BaseLevel > 285) {
+		mes "^F70000เลเวลของเจ้าควรอยู่ระหว่าง Lv180-Lv285^000000";
+		//cutin "",255;
+		close;
+	}
+	
+	if (select("พร้อม:ยัง") == 2) {
+		mes "เจอกันใหม่เมื่อเจ้าพร้อม";
+		//cutin "",255;
+		close;
+	}
+
+	mes "ขอให้โชคดี";
+	//cutin "",255;
+	close2;
+	
+	announce "[COP] : ผู้เล่น [ " + strcharinfo(0) + " ] ได้เข้าสู่พื้นที่ Corridor of Phantoms F2 แล้ว!", bc_all | bc_yellow;
+	
+	warp "vis_h02",203,204;
+	end;
+}
+
+// =========================================================================
+// 1. Corridor of Phantoms F3 NPC (ตัวจัดการเวลาและประกาศอัตโนมัติ) - ปรับปรุงใหม่เช็คทุก 1 นาที
+// =========================================================================
+-	script	COP_Controller_F3	-1,{
+OnInit:
+	// ----------------------------------------------------
+	// ?? ตั้งค่าเวลาเปิด/ปิด ตรงนี้ (รูปแบบ: ชั่วโมง * 100 + นาที)
+	// ----------------------------------------------------
+	.wd_start = 2300; // เวลาเปิด จันทร์-ศุกร์
+	.wd_end   = 2359; // เวลาปิด จันทร์-ศุกร์
+	
+	.we_start = 1800; // เวลาเปิด เสาร์-อาทิตย์
+	.we_end   = 2359; // เวลาปิด เสาร์-อาทิตย์
+
+	// สั่งให้ NPC เริ่มจับเวลาเพื่อเช็คทุกๆ 60 วินาที (1 นาที)
+	initnpctimer;
+	end;
+
+OnTimer60000:
+	stopnpctimer; // หยุดเวลาชั่วคราวเพื่อคำนวณ
+	
+	.@day = gettime(DT_DAYOFWEEK);
+	.@time = (gettime(DT_HOUR) * 100) + gettime(DT_MINUTE);
+
+	// เช็คป้องกันไม่ให้ประกาศซ้ำรัวๆ ใน 1 นาทีเดียวกัน
+	if (.@time != .last_announce) {
+		
+		// รอบวันธรรมดา (จันทร์ - ศุกร์)
+		if (.@day >= 1 && .@day <= 5) {
+			if (.@time == .wd_start) {
+				announce "Corridor of Phantoms F3 เปิดให้เข้าร่วมแล้ว!", bc_all, 0x00FFFF; // สีฟ้า (Cyan เพื่อให้อ่านง่ายขึ้น)
+				.last_announce = .@time;
+			}
+			else if (.@time == .wd_end) {
+				announce "Corridor of Phantoms F3 ปิดแล้ว!", bc_all, 0xFF0000; // สีแดง
+				.last_announce = .@time;
+			}
+		}
+		// รอบวันหยุด (เสาร์ - อาทิตย์)
+		else {
+			if (.@time == .we_start) {
+				announce "Corridor of Phantoms F3 เปิดให้เข้าร่วมแล้ว!", bc_all, 0x00FFFF; 
+				.last_announce = .@time;
+			}
+			else if (.@time == .we_end) {
+				announce "Corridor of Phantoms F3 ปิดแล้ว!", bc_all, 0xFF0000;
+				.last_announce = .@time;
+			}
+		}
+	}
+	
+	initnpctimer; // สั่งให้นับเวลา 1 นาทีใหม่อีกครั้ง
+	end;
+}
+
+// =========================================================================
+// 2. ฟังก์ชัน NPC สำหรับคุยกับผู้เล่น (Dynamic UI)
+// =========================================================================
+function	script	COP_F3	{
+	
+	// ดึงการตั้งค่าเวลาจาก Controller (ทำให้เวลาตรงกันเสมอ)
+	.@wd_start = getvariableofnpc(.wd_start, "COP_Controller_F3");
+	.@wd_end   = getvariableofnpc(.wd_end, "COP_Controller_F3");
+	.@we_start = getvariableofnpc(.we_start, "COP_Controller_F3");
+	.@we_end   = getvariableofnpc(.we_end, "COP_Controller_F3");
+
+	// สร้างข้อความเวลา (Dynamic Text) + เติมเลข 0 ข้างหน้าถ้านาทีต่ำกว่า 10 เช่น 18:00
+	.@wd_str$ = "จันทร์-ศุกร์ (" + (.@wd_start/100) + ":" + ((.@wd_start%100)<10?"0":"") + (.@wd_start%100) + " - " + (.@wd_end/100) + ":" + ((.@wd_end%100)<10?"0":"") + (.@wd_end%100) + ")";
+	.@we_str$ = "เสาร์-อาทิตย์ (" + (.@we_start/100) + ":" + ((.@we_start%100)<10?"0":"") + (.@we_start%100) + " - " + (.@we_end/100) + ":" + ((.@we_end%100)<10?"0":"") + (.@we_end%100) + ")";
+
+	.@day = gettime(DT_DAYOFWEEK);
+	.@time_now = (gettime(DT_HOUR) * 100) + gettime(DT_MINUTE);
+	.@open = 0;
+
+	// ตรวจสอบว่าอยู่ในเวลาทำการหรือไม่
+	if (.@day >= 1 && .@day <= 5) {
+		if (.@time_now >= .@wd_start && .@time_now < .@wd_end) set .@open, 1;
+	} else {
+		if (.@time_now >= .@we_start && .@time_now < .@we_end) set .@open, 1;
+	}
+
+	// ----------------------------------------------------
+	// แสดงผล UI และข้อความ (เขียนรวมกันเพื่อลดความซ้ำซ้อน)
+	// ----------------------------------------------------
+	if (.@open) {
+		//cutin "soul_van04.bmp",2;
+		mes "^0000FFCorridor of Phantoms F3^000000";		
+		mes "^0000FF---------------------- เปิด ----------------------^000000";
+	} else {
+		//cutin "soul_van03.bmp",2;
+		mes "^0000FFCorridor of Phantoms F3^000000";	
+		mes "^FF0000---------------------- ปิด ----------------------^000000";
+	}
+
+	// แสดงเวลาจากค่า Dynamic
+	mes "เปิดวัน " + .@wd_str$;
+	mes "เปิดวัน " + .@we_str$;
+	mes "------------------ พื้นที่พิเศษ ------------------";
+	mes "บอส : ^FF0000รับความเสียหาย 10% จากผู้เล่น^000000";
+	mes "ปกติ : ^FF0000รับความเสียหาย 10% จากผู้เล่น^000000";
+	mes "------------------- ข้อจำกัด -------------------";
+	mes "เลเวลผู้เล่น : ^0000FFLv250 - Lv285^000000";
+	mes "-------------------- รางวัล --------------------";
+	mes "บอสทุกตัวดรอป ^3b50ce<<ITEM>Flower<INFO>25503</INFO></ITEM>>^000000 15%";
+	mes "บอสทุกตัวดรอป ^3b50ce<<ITEM>Jro Stone<INFO>3000005</INFO></ITEM>>^000000 5%";
+	mes "บอสทุกตัวดรอป ^3b50ce<<ITEM>Ancient Flower<INFO>1001652</INFO></ITEM>>^000000 1%";
+	
+	// ถ้าดันเจี้ยนปิด ให้จบสคริปต์ตรงนี้
+	if (!.@open) {
+		next;
+		//cutin "",255;
+		close;
+	}
+
+	next;
+	
+	if (BaseLevel < 250 || BaseLevel > 285) {
+		mes "^F70000เลเวลของเจ้าควรอยู่ระหว่าง Lv250-Lv285^000000";
+		//cutin "",255;
+		close;
+	}
+	
+	if (select("พร้อม:ยัง") == 2) {
+		mes "เจอกันใหม่เมื่อเจ้าพร้อม";
+		//cutin "",255;
+		close;
+	}
+
+	mes "ขอให้โชคดี";
+	//cutin "",255;
+	close2;
+	
+	announce "[COP] : ผู้เล่น [ " + strcharinfo(0) + " ] ได้เข้าสู่พื้นที่ Corridor of Phantoms F3 แล้ว!", bc_all | bc_yellow;
+	
+	warp "vis_h03",203,204;
+	end;
+}
+
+jro_kuma,163,154,4	script	COP4#1	10648,{
+	// ตรวจสอบระดับสิทธิ์ (Id 4 ขึ้นไป)
+	if (getgroupid() < 4 && getgmlevel() < 4) {
+		mes "[ ผู้ดูแลระบบ ]";
+		mes "ขออภัย ประตูวาร์ปนี้สงวนสิทธิ์เฉพาะผู้ทดสอบระบบเท่านั้น";
+		close;
+	}
+
+	mes "[ ประตูวาร์ปพิเศษผู้ทดสอบระบบ ]";
+	mes "ต้องการวาร์ปไปยังพื้นที่ทดสอบ COP4 หรือไม่?";
+	next;
+	if(select("ใช่, วาร์ปเลย:ยกเลิก") == 2) {
+		close;
+	}
+
+	// สั่งวาร์ปไปยังแมพและพิกัดที่ต้องการ
+	warp "vis_h04", 203, 204;
+	end;
+}
+
+vis_h01	mapflag	skill_damage	all,1,0,-99,-99,0
+vis_h01	mapflag	attack_damage	-99
+vis_h02	mapflag	skill_damage	all,1,0,-99,-99,0
+vis_h02	mapflag	attack_damage	-99
+vis_h03	mapflag	skill_damage	all,1,0,0,0,0
+vis_h03	mapflag	attack_damage	-99
+vis_h04	mapflag	skill_damage	all,1,0,-99,-99,-99
+vis_h04	mapflag	attack_damage	-99
+//vis_h04	mapflag	nosave	1@ch1a,86,130
+//2@exds	mapflag	skill_damage	all,1,0,0,0,0
+
+//vis_h01	mapflag	pvp
+vis_h01	mapflag	notomb
+vis_h01	mapflag	nomemo
+vis_h01	mapflag	nosave	1@ch1a,76,138
+//vis_h02	mapflag	pvp
+vis_h02	mapflag	notomb
+vis_h02	mapflag	nomemo
+vis_h02	mapflag	nosave	1@ch1a,76,138
+//vis_h03	mapflag	pvp
+vis_h03	mapflag	notomb
+vis_h03	mapflag	nomemo
+vis_h03	mapflag	nosave	1@ch1a,76,138
+//vis_h04	mapflag	pvp
+vis_h04	mapflag	notomb
+vis_h04	mapflag	nomemo
