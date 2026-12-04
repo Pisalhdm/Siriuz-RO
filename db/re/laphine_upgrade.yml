@@ -6437,3 +6437,57 @@ Body:
       - Item: TornadoBow_Furious
       - Item: Rifle_Furious
       - Item: Gatling_Furious
+  - Item: Special_Enchant1_US
+    RandomOptionGroup: Special_Enchant1_US
+    CardsAllowed: true
+    TargetItems:
+      - Item: Red_Bat_US
+      - Item: True_Gangster_US
+      - Item: Kitten_Shield_US
+      - Item: Cat_FF_Hat
+      - Item: Cat_FF_Hat2
+#      - Item: Miss_Memory_Record
+#      - Item: Recol_Mem_Record
+      - Item: Red_Bat2_US
+      - Item: Love_Ring2_US
+      - Item: Hate_Ring2_US
+      - Item: Love_Ring_US
+      - Item: Hate_Ring_US
+      - Item: Kitten_Shield2_US
+      - Item: Cat_FF_Phys
+      - Item: Cat_FF_Magic
+      - Item: Gangster_Tactician_US
+      - Item: Mintaka_Necklace_US
+      - Item: Dracul_Ear_US
+      - Item: Hunter_Watch_US
+      - Item: S_Luck_Weapon_P_US
+      - Item: S_Luck_Weapon_M_US
+      - Item: S_Luck_Shield_P_US
+      - Item: S_Luck_Shield_M_US
+  - Item: Special_Enchant2_US
+    RandomOptionGroup: Special_Enchant2_US
+    CardsAllowed: true
+    TargetItems:
+      - Item: Red_Bat_US
+      - Item: True_Gangster_US
+      - Item: Kitten_Shield_US
+      - Item: Cat_FF_Hat
+      - Item: Cat_FF_Hat2
+#      - Item: Miss_Memory_Record
+#      - Item: Recol_Mem_Record
+      - Item: Red_Bat2_US
+      - Item: Love_Ring2_US
+      - Item: Hate_Ring2_US
+      - Item: Love_Ring_US
+      - Item: Hate_Ring_US
+      - Item: Kitten_Shield2_US
+      - Item: Cat_FF_Phys
+      - Item: Cat_FF_Magic
+      - Item: Gangster_Tactician_US
+      - Item: Mintaka_Necklace_US
+      - Item: Dracul_Ear_US
+      - Item: Hunter_Watch_US
+      - Item: Abbys_L_H_Armor_LT
+      - Item: Violent_D_S_Armor_LT
+      - Item: Fake_Alloy_Pot_LT
+      - Item: GEMS_DarkBlood_LT

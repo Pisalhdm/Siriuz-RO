@@ -10072,6 +10072,27 @@ Body:
           - Index: 0
             Item: OCP_US_Fragment
             Amount: 10
+      - Index: 145
+        Item: Love_Ring2_US
+        Zeny: 10000000 
+        RequiredItems:
+          - Index: 0
+            Item: OCP_US_Fragment
+            Amount: 10
+      - Index: 146
+        Item: Hate_Ring2_US
+        Zeny: 10000000 
+        RequiredItems:
+          - Index: 0
+            Item: OCP_US_Fragment
+            Amount: 10
+      - Index: 147
+        Item: Mintaka_Necklace_US
+        Zeny: 10000000 
+        RequiredItems:
+          - Index: 0
+            Item: OCP_US_Fragment
+            Amount: 10
 #            OCP_US
   - Name: barter_OCP_WP
     Items:
@@ -15495,6 +15516,30 @@ Body:
           - Index: 0
             Item: Golden_Meteorites_Fragment
             Amount: 20
+      - Index: 50
+        Item: S_Luck_Weapon_P_US
+        RequiredItems:
+          - Index: 0
+            Item: Golden_Meteorites_Fragment
+            Amount: 10
+      - Index: 51
+        Item: S_Luck_Shield_P_US
+        RequiredItems:
+          - Index: 0
+            Item: Golden_Meteorites_Fragment
+            Amount: 10
+      - Index: 52
+        Item: S_Luck_Weapon_M_US
+        RequiredItems:
+          - Index: 0
+            Item: Golden_Meteorites_Fragment
+            Amount: 10
+      - Index: 53
+        Item: S_Luck_Shield_M_US
+        RequiredItems:
+          - Index: 0
+            Item: Golden_Meteorites_Fragment
+            Amount: 10
       - Index: 80
         Item: S_Double_Weapon_P_TW
         RequiredItems:
@@ -15699,6 +15744,18 @@ Body:
           - Index: 0
             Item: Alpha_Star_Crystal
             Amount: 3
+      - Index: 5
+        Item: Special_Enchant1_US
+        RequiredItems:
+          - Index: 0
+            Item: Nightmare_Coin
+            Amount: 1
+      - Index: 6
+        Item: Special_Enchant2_US
+        RequiredItems:
+          - Index: 0
+            Item: Nightmare_Coin
+            Amount: 2
 ##==========================================================================================================
 ## Shop Orrivane
 ##==========================================================================================================

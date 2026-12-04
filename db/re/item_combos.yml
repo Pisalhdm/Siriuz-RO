@@ -70960,7 +70960,7 @@ Body:
           - Fei_Kanabian_Card    # 27263
     Script: |
       bonus bPAtk,15;
-      bonus2 bSkillAtk,"BO_MAYHEMIC_THORNS",50;
+      bonus2 bSkillAtk,"BO_MAYHEMIC_THORNS",100;
       bonus2 bSkillCooldown,"BO_MAYHEMIC_THORNS",-300;
   - Combos:
       - Combo:
@@ -78300,3 +78300,36 @@ Body:
       bonus2 bAddClass,Class_Normal,20;
       bonus2 bAddClass,Class_Boss,20;
       bonus bCritAtkRate,12*.@r;
+  - Combos:
+      - Combo:
+          - Love_Ring2_US    # 491053
+          - Hate_Ring2_US    # 491054
+    Script: |
+      bonus bAllStats,15;
+      bonus bAllTraitStats,15;
+      bonus bSpeedRate,25;
+      bonus2 bDropAddRace,RC_All,25;
+  - Combos:
+      - Combo:
+          - S_Luck_Weapon_P_US    # 1270300
+          - S_Luck_Shield_P_US    # 1270303
+    Script: |
+      bonus bPow,7;
+      bonus bSta,7;
+      .@r = getequiprefinerycnt(EQI_SHADOW_WEAPON) + getequiprefinerycnt(EQI_SHADOW_SHIELD);
+      if (.@r >= 20) {
+        bonus2 bAddEle,Ele_All,15;
+        bonus2 bDropAddRace,RC_All,10;
+      }
+  - Combos:
+      - Combo:
+          - S_Luck_Weapon_M_US    # 1270302
+          - S_Luck_Shield_M_US    # 1270304
+    Script: |
+      bonus bSpl,7;
+      bonus bSta,7;
+      .@r = getequiprefinerycnt(EQI_SHADOW_WEAPON) + getequiprefinerycnt(EQI_SHADOW_SHIELD);
+      if (.@r >= 20) {
+        bonus2 bMagicAddEle,Ele_All,15;
+        bonus2 bDropAddRace,RC_All,10;
+      }

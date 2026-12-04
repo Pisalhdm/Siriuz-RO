@@ -82512,6 +82512,24 @@ Body:
       BuyingStore: true
     Script: |
       laphine_upgrade();
+  - Id: 107006
+    AegisName: Special_Enchant1_US
+    Name: Kafra Point Enchant Stone
+    Type: DelayConsume
+    Weight: 10
+    Flags:
+      BuyingStore: true
+    Script: |
+      laphine_upgrade();
+  - Id: 108630
+    AegisName: Special_Enchant2_US
+    Name: Kafra Point Enchant Stone 2
+    Type: DelayConsume
+    Weight: 10
+    Flags:
+      BuyingStore: true
+    Script: |
+      laphine_upgrade();
   - Id: 108689
     AegisName: Furius_Op_M
     Name: Furious Weapon Orb (Magical)

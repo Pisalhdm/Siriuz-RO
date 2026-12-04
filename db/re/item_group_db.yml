@@ -124177,6 +124177,10 @@ Body:
             Item: aegis_300929
             Rate: 59
             Announced: true
+          - Index: 69
+            Item: aegis_300912
+            Rate: 59
+            Announced: true
           - Index: 70
             Item: aegis_300681
             Rate: 49
@@ -127318,6 +127322,15 @@ Body:
             Rate: 1
           - Index: 140
             Item: Royal_Bios_US
+            Rate: 1
+          - Index: 141
+            Item: Love_Ring2_US
+            Rate: 1
+          - Index: 142
+            Item: Hate_Ring2_US
+            Rate: 1
+          - Index: 143
+            Item: Mintaka_Necklace_US
             Rate: 1
 #            OCP_US
   - Group: OCP_JRO_MIDGARD

@@ -19787,3 +19787,150 @@ Body:
         MinValue: 3
         MaxValue: 12
         Chance: 10000
+  - Id: 193
+    Group: Special_Enchant1_US
+    Slots:
+      - Slot: 1
+        Options:
+          - Option: VAR_POWAMOUNT
+            MinValue: 2
+            MaxValue: 12
+            Chance: 10000
+          - Option: VAR_SPLAMOUNT
+            MinValue: 2
+            MaxValue: 12
+            Chance: 10000
+          - Option: VAR_STAAMOUNT
+            MinValue: 2
+            MaxValue: 12
+            Chance: 10000
+          - Option: VAR_WISAMOUNT
+            MinValue: 2
+            MaxValue: 12
+            Chance: 10000
+          - Option: VAR_CONAMOUNT
+            MinValue: 2
+            MaxValue: 12
+            Chance: 10000
+          - Option: VAR_CRTAMOUNT
+            MinValue: 2
+            MaxValue: 12
+            Chance: 10000
+      - Slot: 2
+        Options:
+          - Option: VAR_MAXHPPERCENT
+            MinValue: 10
+            MaxValue: 25
+            Chance: 10000
+          - Option: VAR_MAXSPPERCENT
+            MinValue: 10
+            MaxValue: 25
+            Chance: 10000
+          - Option: VAR_ATKPERCENT
+            MinValue: 5
+            MaxValue: 20
+            Chance: 5000
+          - Option: VAR_MAGICATKPERCENT
+            MinValue: 5
+            MaxValue: 20
+            Chance: 5000
+          - Option: DAMAGE_CRI_TARGET
+            MinValue: 5
+            MaxValue: 20
+            Chance: 5000
+          - Option: RANGE_ATTACK_DAMAGE_TARGET
+            MinValue: 5
+            MaxValue: 20
+            Chance: 5000
+    MaxRandom: 3
+    Random:
+      - Option: ADDEXPPERCENT_KILLRACE_ALL
+        MinValue: 5
+        MaxValue: 20
+        Chance: 3000
+  - Id: 194
+    Group: Special_Enchant2_US
+    Slots:
+      - Slot: 1
+        Options:
+          - Option: VAR_POWAMOUNT
+            MinValue: 10
+            MaxValue: 25
+            Chance: 10000
+          - Option: VAR_SPLAMOUNT
+            MinValue: 10
+            MaxValue: 25
+            Chance: 10000
+          - Option: VAR_STAAMOUNT
+            MinValue: 10
+            MaxValue: 25
+            Chance: 10000
+          - Option: VAR_WISAMOUNT
+            MinValue: 10
+            MaxValue: 25
+            Chance: 10000
+          - Option: VAR_CONAMOUNT
+            MinValue: 10
+            MaxValue: 25
+            Chance: 10000
+          - Option: VAR_CRTAMOUNT
+            MinValue: 10
+            MaxValue: 25
+            Chance: 10000
+      - Slot: 2
+        Options:
+          - Option: VAR_MAXHPPERCENT
+            MinValue: 20
+            MaxValue: 50
+            Chance: 10000
+          - Option: VAR_MAXSPPERCENT
+            MinValue: 20
+            MaxValue: 50
+            Chance: 10000
+          - Option: VAR_ATKPERCENT
+            MinValue: 10
+            MaxValue: 40
+            Chance: 10000
+          - Option: VAR_MAGICATKPERCENT
+            MinValue: 10
+            MaxValue: 40
+            Chance: 10000
+          - Option: DAMAGE_CRI_TARGET
+            MinValue: 10
+            MaxValue: 40
+            Chance: 10000
+          - Option: RANGE_ATTACK_DAMAGE_TARGET
+            MinValue: 10
+            MaxValue: 40
+            Chance: 10000
+      - Slot: 3
+        Options:
+          - Option: CLASS_DAMAGE_NORMAL_TARGET
+            MinValue: 10
+            MaxValue: 30
+            Chance: 10000
+          - Option: CLASS_DAMAGE_BOSS_TARGET
+            MinValue: 10
+            MaxValue: 30
+            Chance: 10000
+          - Option: CLASS_MDAMAGE_NORMAL
+            MinValue: 10
+            MaxValue: 30
+            Chance: 10000
+          - Option: CLASS_MDAMAGE_BOSS
+            MinValue: 10
+            MaxValue: 30
+    MaxRandom: 4
+    Random:
+      - Option: VAR_PATKAMOUNT
+        MinValue: 10
+        MaxValue: 25
+        Chance: 3000
+      - Option: VAR_SMATKAMOUNT
+        MinValue: 10
+        MaxValue: 25
+        Chance: 3000
+      - Option: DEC_SPELL_DELAY_TIME
+        MinValue: 10
+        MaxValue: 20
+        Chance: 3000

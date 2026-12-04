@@ -56386,10 +56386,11 @@ Body:
          bonus bAllStats,15;
       if (.@r>=10)
          bonus bAllStats,15;
-      if (Class == 4190||Class == 4307){
-         bonus bMaxHPrate,15;
-         bonus2 bAddRace,RC_All,15;
-         bonus2 bMagicAddRace,RC_All,15;
+      .@eac = eaclass();
+      if ((.@eac&EAJL_THIRD) && (.@eac&EAJ_UPPERMASK) == EAJ_SUPER_NOVICE) {
+        bonus bMaxHPrate,15;
+        bonus2 bAddRace,RC_All,15;
+        bonus2 bMagicAddRace,RC_All,15;
       }
   - Id: 300674
     AegisName: aegis_300674
@@ -56409,10 +56410,11 @@ Body:
          bonus bAllStats,15;
       if (.@r>=10)
          bonus bAllStats,15;
-      if (Class == 4218||Class == 4308){
-         bonus bMaxHPrate,15;
-         bonus2 bAddRace,RC_All,15;
-         bonus2 bMagicAddRace,RC_All,15;
+      .@eac = eaclass();
+      if ((.@eac&EAJ_BASEMASK) == EAJ_SUMMONER) {
+        bonus bMaxHPrate,15;
+        bonus2 bAddRace,RC_All,15;
+        bonus2 bMagicAddRace,RC_All,15;
       }
   - Id: 300675
     AegisName: aegis_300675
@@ -56431,10 +56433,11 @@ Body:
          bonus bAllStats,15;
       if (.@r>=10)
          bonus bAllStats,15;
-      if (Class == 4215||Class == 4306){
-         bonus bCritical,20;
-         bonus bLongAtkRate,15;
-         bonus2 bAddRace,RC_All,15;
+      .@eac = eaclass();
+      if ((.@eac&EAJ_UPPERMASK) == EAJ_REBELLION) {
+        bonus bCritical,20;
+        bonus bLongAtkRate,15;
+        bonus2 bAddRace,RC_All,15;
       }
   - Id: 300676
     AegisName: aegis_300676
@@ -56453,10 +56456,11 @@ Body:
          bonus bAllStats,15;
       if (.@r>=10)
          bonus bAllStats,15;
-      if (Class == 4211||Class == 4212||Class == 4304||Class == 4305) {
-         bonus bMaxHPrate,15;
-         bonus bLongAtkRate,15;
-         bonus2 bAddRace,RC_All,15;
+      .@eac = eaclass();
+      if ((.@eac&EAJ_UPPERMASK) == EAJ_KAGEROUOBORO) {
+        bonus bMaxHPrate,15;
+        bonus bLongAtkRate,15;
+        bonus2 bAddRace,RC_All,15;
       }
   - Id: 300677
     AegisName: aegis_300677
@@ -56475,10 +56479,11 @@ Body:
          bonus bAllStats,15;
       if (.@r>=10)
          bonus bAllStats,15;
-      if (Class == 4211||Class == 4212||Class == 4304||Class == 4305) {
-         bonus bMaxHPrate,15;
-         bonus bMatkRate,15;
-         bonus2 bMagicAddRace,RC_All,15;
+      .@eac = eaclass();
+      if ((.@eac&EAJ_UPPERMASK) == EAJ_KAGEROUOBORO) {
+        bonus bMaxHPrate,15;
+        bonus bMatkRate,15;
+        bonus2 bMagicAddRace,RC_All,15;
       }
   - Id: 300678
     AegisName: aegis_300678
@@ -56497,10 +56502,11 @@ Body:
          bonus bAllStats,15;
       if (.@r>=10)
          bonus bAllStats,15;
-      if (Class == 4239||Class == 4302){
-         bonus bCritical,20;
-         bonus bShortAtkRate,15;
-         bonus2 bAddRace,RC_All,15;
+      .@eac = eaclass();
+      if ((.@eac&EAJL_THIRD) && (.@eac&EAJ_UPPERMASK) == EAJ_STAR_GLADIATOR) {
+        bonus bCritical,20;
+        bonus bShortAtkRate,15;
+        bonus2 bAddRace,RC_All,15;
       }
   - Id: 300679
     AegisName: aegis_300679
@@ -56519,10 +56525,11 @@ Body:
          bonus bAllStats,15;
       if (.@r>=10)
          bonus bAllStats,15;
-      if (Class == 4240||Class == 4303){
-         bonus bMaxHPrate,15;
-         bonus bMatkRate,15;
-         bonus2 bMagicAddRace,RC_All,15;
+      .@eac = eaclass();
+      if ((.@eac&EAJL_THIRD) && (.@eac&EAJ_UPPERMASK) == EAJ_SOUL_LINKER) {
+        bonus bMaxHPrate,15;
+        bonus bMatkRate,15;
+        bonus2 bMagicAddRace,RC_All,15;
       }
   - Id: 300680
     AegisName: aegis_300680
@@ -56681,10 +56688,11 @@ Body:
       if (.@r>=10)
          bonus bAllStats,20;
          bonus bAllTraitStats,5;
-      if (Class == 4252){
-         bonus bMaxHPrate,20;
-         bonus bBaseAtk,100;
-         bonus2 bAddRace,RC_All,20;
+      .@eac = eaclass();
+      if ((.@eac&EAJL_FOURTH) && (.@eac&EAJ_UPPERMASK) == EAJ_KNIGHT) {
+        bonus bMaxHPrate,20;
+        bonus bBaseAtk,100;
+        bonus2 bAddRace,RC_All,20;
       }
   - Id: 300758
     AegisName: aegis_300758
@@ -56705,10 +56713,11 @@ Body:
       if (.@r>=10)
          bonus bAllStats,20;
          bonus bAllTraitStats,5;
-      if (Class == 4263||Class == 4264){
-         bonus bMaxHPrate,20;
-         bonus bMatk,100;
-         bonus2 bMagicAddRace,RC_All,20;
+      .@eac = eaclass();
+      if ((.@eac&EAJL_FOURTH) && (.@eac&EAJ_UPPERMASK) == EAJ_BARDDANCER) {
+        bonus bMaxHPrate,20;
+        bonus bMatk,100;
+        bonus2 bMagicAddRace,RC_All,20;
       }
   - Id: 300759
     AegisName: aegis_300759
@@ -56730,12 +56739,13 @@ Body:
       if (.@r>=10)
          bonus bAllStats,20;
          bonus bAllTraitStats,5;
-      if (Class == 4258){
-         bonus bMaxHPrate,20;
-         bonus bBaseAtk,100;
-         bonus bMatk,100;
-         bonus2 bAddRace,RC_All,15;
-         bonus2 bMagicAddRace,RC_All,15;
+      .@eac = eaclass();
+      if ((.@eac&EAJL_FOURTH) && (.@eac&EAJ_UPPERMASK) == EAJ_CRUSADER) {
+        bonus bMaxHPrate,20;
+        bonus bBaseAtk,100;
+        bonus bMatk,100;
+        bonus2 bAddRace,RC_All,15;
+        bonus2 bMagicAddRace,RC_All,15;
       }
   - Id: 300913
     AegisName: aegis_300913
@@ -56756,10 +56766,37 @@ Body:
       if (.@r>=10)
          bonus bAllStats,20;
          bonus bAllTraitStats,5;
-      if (Class == 4261){
-         bonus bMaxHPrate,20;
-         bonus bMatk,100;
-         bonus2 bMagicAddRace,RC_All,20;
+      .@eac = eaclass();
+      if ((.@eac&EAJL_FOURTH) && (.@eac&EAJ_UPPERMASK) == EAJ_SAGE) {
+        bonus bMaxHPrate,20;
+        bonus bMatk,100;
+        bonus2 bMagicAddRace,RC_All,20;
+      }
+  - Id: 300912
+    AegisName: aegis_300912
+    Name: Upgrade Arch Mage Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      DropEffect: CLIENT
+    Script: |
+      .@r = getrefine();
+      bonus2 bMagicAddSize,Size_All,5*(.@r/3);
+      if (BaseLevel>=200)
+         bonus bAllStats,20;
+         bonus bAllTraitStats,5;
+      if (.@r>=10)
+         bonus bAllStats,20;
+         bonus bAllTraitStats,5;
+      if (eaclass() & EAJL_FOURTH) {
+          if (BaseJob == Job_Wizard) {
+              bonus bMaxHPrate,20;
+              bonus bMatk,100;
+              bonus2 bMagicAddRace,RC_All,20;
+          }
       }
   - Id: 300914
     AegisName: aegis_300914
@@ -56780,10 +56817,11 @@ Body:
       if (.@r>=10)
          bonus bAllStats,20;
          bonus bAllTraitStats,5;
-      if (Class == 4253){
-         bonus bMaxHPrate,20;
-         bonus bBaseAtk,100;
-         bonus2 bAddRace,RC_All,20;
+      .@eac = eaclass();
+      if ((.@eac&EAJL_FOURTH) && (.@eac&EAJ_UPPERMASK) == EAJ_BLACKSMITH) {
+        bonus bMaxHPrate,20;
+        bonus bBaseAtk,100;
+        bonus2 bAddRace,RC_All,20;
       }
   - Id: 300917
     AegisName: aegis_300917
@@ -56804,10 +56842,11 @@ Body:
       if (.@r>=10)
          bonus bAllStats,20;
          bonus bAllTraitStats,5;
-      if (Class == 4259){
-         bonus bMaxHPrate,20;
-         bonus bBaseAtk,100;
-         bonus2 bAddRace,RC_All,20;
+      .@eac = eaclass();
+      if ((.@eac&EAJL_FOURTH) && (.@eac&EAJ_UPPERMASK) == EAJ_ALCHEMIST) {
+        bonus bMaxHPrate,20;
+        bonus bBaseAtk,100;
+        bonus2 bAddRace,RC_All,20;
       }
   - Id: 300918
     AegisName: aegis_300918
@@ -56829,12 +56868,13 @@ Body:
       if (.@r>=10)
          bonus bAllStats,20;
          bonus bAllTraitStats,5;
-      if (Class == 4256){
-         bonus bMaxHPrate,20;
-         bonus bBaseAtk,100;
-         bonus bMatk,100;
-         bonus2 bAddRace,RC_All,15;
-         bonus2 bMagicAddRace,RC_All,15;
+      .@eac = eaclass();
+      if ((.@eac&EAJL_FOURTH) && (.@eac&EAJ_UPPERMASK) == EAJ_PRIEST) {
+        bonus bMaxHPrate,20;
+        bonus bBaseAtk,100;
+        bonus bMatk,100;
+        bonus2 bAddRace,RC_All,15;
+        bonus2 bMagicAddRace,RC_All,15;
       }
   - Id: 300919
     AegisName: aegis_300919
@@ -56855,10 +56895,11 @@ Body:
       if (.@r>=10)
          bonus bAllStats,20;
          bonus bAllTraitStats,5;
-      if (Class == 4262){
-         bonus bMaxHPrate,20;
-         bonus bBaseAtk,100;
-         bonus2 bAddRace,RC_All,20;
+      .@eac = eaclass();
+      if ((.@eac&EAJL_FOURTH) && (.@eac&EAJ_UPPERMASK) == EAJ_MONK) {
+        bonus bMaxHPrate,20;
+        bonus bBaseAtk,100;
+        bonus2 bAddRace,RC_All,20;
       }
   - Id: 300920
     AegisName: aegis_300920
@@ -56879,10 +56920,11 @@ Body:
       if (.@r>=10)
          bonus bAllStats,20;
          bonus bAllTraitStats,5;
-      if (Class == 4254){
-         bonus bMaxHPrate,20;
-         bonus bBaseAtk,100;
-         bonus2 bAddRace,RC_All,20;
+      .@eac = eaclass();
+      if ((.@eac&EAJL_FOURTH) && (.@eac&EAJ_UPPERMASK) == EAJ_ASSASSIN) {
+        bonus bMaxHPrate,20;
+        bonus bBaseAtk,100;
+        bonus2 bAddRace,RC_All,20;
       }
   - Id: 300921
     AegisName: aegis_300921
@@ -56904,12 +56946,13 @@ Body:
       if (.@r>=10)
          bonus bAllStats,20;
          bonus bAllTraitStats,5;
-      if (Class == 4260){
-         bonus bMaxHPrate,20;
-         bonus bBaseAtk,100;
-         bonus bMatk,100;
-         bonus2 bAddRace,RC_All,15;
-         bonus2 bMagicAddRace,RC_All,15;
+      .@eac = eaclass();
+      if ((.@eac&EAJL_FOURTH) && (.@eac&EAJ_UPPERMASK) == EAJ_ROGUE) {
+        bonus bMaxHPrate,20;
+        bonus bBaseAtk,100;
+        bonus bMatk,100;
+        bonus2 bAddRace,RC_All,15;
+        bonus2 bMagicAddRace,RC_All,15;
       }
   - Id: 300922
     AegisName: aegis_300922
@@ -56930,10 +56973,11 @@ Body:
       if (.@r>=10)
          bonus bAllStats,20;
          bonus bAllTraitStats,5;
-      if (Class == 4257){
-         bonus bMaxHPrate,20;
-         bonus bBaseAtk,100;
-         bonus2 bAddRace,RC_All,20;
+      .@eac = eaclass();
+      if ((.@eac&EAJL_FOURTH) && (.@eac&EAJ_UPPERMASK) == EAJ_HUNTER) {
+        bonus bMaxHPrate,20;
+        bonus bBaseAtk,100;
+        bonus2 bAddRace,RC_All,20;
       }
   - Id: 300923
     AegisName: aegis_300923
@@ -56954,10 +56998,11 @@ Body:
       if (.@r>=10)
          bonus bAllStats,20;
          bonus bAllTraitStats,5;
-      if (Class == 4263||Class == 4264){
-         bonus bMaxHPrate,20;
-         bonus bBaseAtk,100;
-         bonus2 bAddRace,RC_All,20;
+      .@eac = eaclass();
+      if ((.@eac&EAJL_FOURTH) && (.@eac&EAJ_UPPERMASK) == EAJ_BARDDANCER) {
+        bonus bMaxHPrate,20;
+        bonus bBaseAtk,100;
+        bonus2 bAddRace,RC_All,20;
       }
   - Id: 300924
     AegisName: aegis_300924
@@ -56978,10 +57023,11 @@ Body:
       if (.@r>=10)
          bonus bAllStats,20;
          bonus bAllTraitStats,5;
-      if (Class == 4303){
-         bonus bMaxHPrate,20;
-         bonus bMatk,100;
-         bonus2 bMagicAddRace,RC_All,20;
+      .@eac = eaclass();
+      if ((.@eac&EAJL_FOURTH) && (.@eac&EAJ_UPPERMASK) == EAJ_SOUL_LINKER) {
+        bonus bMaxHPrate,20;
+        bonus bMatk,100;
+        bonus2 bMagicAddRace,RC_All,20;
       }
   - Id: 300925
     AegisName: aegis_300925
@@ -57002,10 +57048,11 @@ Body:
       if (.@r>=10)
          bonus bAllStats,20;
          bonus bAllTraitStats,5;
-      if (Class == 4304||Class == 4305){
-         bonus bMaxHPrate,20;
-         bonus bMatk,100;
-         bonus2 bMagicAddRace,RC_All,20;
+      .@eac = eaclass();
+      if ((.@eac&EAJL_THIRD) && (.@eac&EAJ_UPPERMASK) == EAJ_KAGEROUOBORO && Sex == SEX_FEMALE) {
+        bonus bMaxHPrate,20;
+        bonus bMatk,100;
+        bonus2 bMagicAddRace,RC_All,20;
       }
   - Id: 300926
     AegisName: aegis_300926
@@ -57026,10 +57073,11 @@ Body:
       if (.@r>=10)
          bonus bAllStats,20;
          bonus bAllTraitStats,5;
-      if (Class == 4304||Class == 4305){
-         bonus bMaxHPrate,20;
-         bonus bBaseAtk,100;
-         bonus2 bAddRace,RC_All,20;
+      .@eac = eaclass();
+      if ((.@eac&EAJL_THIRD) && (.@eac&EAJ_UPPERMASK) == EAJ_KAGEROUOBORO && Sex == SEX_MALE) {
+        bonus bMaxHPrate,20;
+        bonus bBaseAtk,100;
+        bonus2 bAddRace,RC_All,20;
       }
   - Id: 300927
     AegisName: aegis_300927
@@ -57050,10 +57098,11 @@ Body:
       if (.@r>=10)
          bonus bAllStats,20;
          bonus bAllTraitStats,5;
-      if (Class == 4306){
-         bonus bMaxHPrate,20;
-         bonus bBaseAtk,100;
-         bonus2 bAddRace,RC_All,20;
+      .@eac = eaclass();
+      if ((.@eac&EAJL_THIRD) && (.@eac&EAJ_UPPERMASK) == EAJ_REBELLION) {
+        bonus bMaxHPrate,20;
+        bonus bBaseAtk,100;
+        bonus2 bAddRace,RC_All,20;
       }
   - Id: 300928
     AegisName: aegis_300928
@@ -57075,12 +57124,13 @@ Body:
       if (.@r>=10)
          bonus bAllStats,20;
          bonus bAllTraitStats,5;
-      if (Class == 4307){
-         bonus bMaxHPrate,20;
-         bonus bBaseAtk,100;
-         bonus bMatk,100;
-         bonus2 bAddRace,RC_All,15;
-         bonus2 bMagicAddRace,RC_All,15;
+      .@eac = eaclass();
+      if ((.@eac&EAJL_FOURTH) && (.@eac&EAJ_UPPERMASK) == EAJ_SUPER_NOVICE) {
+        bonus bMaxHPrate,20;
+        bonus bBaseAtk,100;
+        bonus bMatk,100;
+        bonus2 bAddRace,RC_All,15;
+        bonus2 bMagicAddRace,RC_All,15;
       }
   - Id: 300929
     AegisName: aegis_300929
@@ -57102,12 +57152,13 @@ Body:
       if (.@r>=10)
          bonus bAllStats,20;
          bonus bAllTraitStats,5;
-      if (Class == 4308){
-         bonus bMaxHPrate,20;
-         bonus bBaseAtk,100;
-         bonus bMatk,100;
-         bonus2 bAddRace,RC_All,15;
-         bonus2 bMagicAddRace,RC_All,15;
+      .@eac = eaclass();
+      if ((.@eac&EAJL_2_1) && (.@eac&EAJ_BASEMASK) == EAJ_SUMMONER) {
+        bonus bMaxHPrate,20;
+        bonus bBaseAtk,100;
+        bonus bMatk,100;
+        bonus2 bAddRace,RC_All,15;
+        bonus2 bMagicAddRace,RC_All,15;
       }
   - Id: 300991
     AegisName: LMN_Magical_Card

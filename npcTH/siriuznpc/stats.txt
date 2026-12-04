@@ -1,0 +1,135 @@
+jro_kuma,176,146,4	script	Status Tester	10295,{
+	.@size = getarraysize(.status_name$);
+	if (.@size == 0) {
+		mes "[Status Tester]";
+		mes "ยังไม่มีรายการสถานะในระบบครับ";
+		close;
+	}
+
+	.@per_page = 5;
+	.@page = 0;
+	.@max_page = (.@size + .@per_page - 1) / .@per_page;
+
+	while (1) {
+		clear;
+		mes "[Status Tester]";
+		mes "เลือกสถานะที่ต้องการทดสอบ (หน้า " + (.@page + 1) + "/" + .@max_page + ")";
+
+		.@start = .@page * .@per_page;
+		.@end = .@start + .@per_page;
+		if (.@end > .@size) {
+			.@end = .@size;
+		}
+
+		.@count = .@end - .@start;
+		.@menu$ = "";
+		for (.@i = .@start; .@i < .@end; .@i++) {
+			.@menu$ += .status_name$[.@i] + ":";
+		}
+
+		.@next_opt = 0;
+		.@prev_opt = 0;
+		.@idx = .@count;
+
+		if (.@end < .@size) {
+			.@menu$ += "^0000FFหน้าถัดไป >^000000:";
+			.@idx++;
+			.@next_opt = .@idx;
+		}
+		if (.@page > 0) {
+			.@menu$ += "^777777< ย้อนกลับ^000000:";
+			.@idx++;
+			.@prev_opt = .@idx;
+		}
+		.@menu$ += "^FF0000ยกเลิก^000000";
+
+		.@sel = select(.@menu$);
+
+		if (.@sel <= .@count) {
+			.@choice = .@start + (.@sel - 1);
+			break;
+		} else if (.@sel == .@next_opt) {
+			.@page++;
+		} else if (.@sel == .@prev_opt) {
+			.@page--;
+		} else {
+			close;
+		}
+	}
+
+	// ตรวจสอบช่วงเลเวลที่กำหนดไว้ของสถานะนั้น
+	.@min_lv = .status_min_lv[.@choice];
+	.@max_lv = .status_max_lv[.@choice];
+
+	if (.@min_lv == .@max_lv) {
+		.@lv = .@min_lv;
+	} else {
+		clear;
+		mes "[Status Tester]";
+		mes "สถานะที่เลือก: ^0000FF" + .status_name$[.@choice] + "^000000";
+		mes "กรุณาระบุเลเวลที่ต้องการ";
+		mes "• ขั้นต่ำ Lv." + .@min_lv + " / สูงสุด Lv." + .@max_lv;
+		mes "• พิมพ์ 0 เพื่อยกเลิก";
+		next;
+
+		input .@lv, 0, 9999;
+		if (.@lv == 0) {
+			mes "[Status Tester]";
+			mes "ยกเลิกการทำงานเรียบร้อยครับ";
+			close;
+		}
+
+		if (.@lv < .@min_lv) {
+			.@lv = .@min_lv;
+		} else if (.@lv > .@max_lv) {
+			.@lv = .@max_lv;
+		}
+	}
+
+	// กำหนดระยะเวลา (วินาที)
+	clear;
+	mes "[Status Tester]";
+	mes "สถานะ: ^0000FF" + .status_name$[.@choice] + " (Lv." + .@lv + ")^000000";
+	mes "กรุณาระบุระยะเวลา (วินาที)";
+	mes "• ขั้นต่ำ 5 วินาที / สูงสุด 30 วินาที";
+	mes "• พิมพ์ 0 เพื่อยกเลิก";
+	next;
+
+	input .@sec, 0, 9999;
+	if (.@sec == 0) {
+		mes "[Status Tester]";
+		mes "ยกเลิกการทำงานเรียบร้อยครับ";
+		close;
+	}
+
+	if (.@sec < 5) {
+		.@sec = 5;
+	} else if (.@sec > 30) {
+		.@sec = 30;
+	}
+
+	sc_start .status_id[.@choice], .@sec * 1000, .@lv;
+
+	mes "[Status Tester]";
+	mes "มอบสถานะ ^0000FF" + .status_name$[.@choice] + " (Lv." + .@lv + ")^000000";
+	mes "เป็นเวลา ^FF0000" + .@sec + " วินาที^000000 เรียบร้อยครับ";
+	close;
+
+OnInit:
+	// 1. ชื่อสถานะที่จะแสดงในเมนู
+	setarray .status_name$[0],
+		"All Stat Down";
+
+	// 2. รหัสสถานะ SC_ (เรียงลำดับให้ตรงกับชื่อด้านบน)
+	setarray .status_id[0],
+		SC_ALL_STAT_DOWN;
+
+	// 3. เลเวลต่ำสุดที่เลือกได้ของแต่ละสถานะ
+	setarray .status_min_lv[0],
+		1;
+
+	// 4. เลเวลสูงสุดที่เลือกได้ของแต่ละสถานะ
+	setarray .status_max_lv[0],
+		13;
+	end;
+}

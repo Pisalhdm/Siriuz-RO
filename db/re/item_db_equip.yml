@@ -290663,6 +290663,76 @@ Body:
       if(.@r>=7){
           bonus bMagicAtkEle,3;
       }
+  - Id: 1270300
+    AegisName: S_Luck_Weapon_P_US
+    Name: Triple Luck Shadow Weapon (Physical)
+    Type: ShadowGear
+    Locations:
+      Shadow_Weapon: true
+    EquipLevelMin: 100
+    Refineable: true
+    Script: |
+      bonus bPow,7;
+      bonus bBaseAtk,50;
+      bonus bAtkRate,10;
+      .@r = getrefine();
+      bonus2 bDropAddRace,RC_All,3*(.@r/3);
+      if (.@r >= 7) {
+        bonus bShortAtkRate,12;
+        bonus bLongAtkRate,12;
+      }
+  - Id: 1270302
+    AegisName: S_Luck_Weapon_M_US
+    Name: Triple Luck Shadow Weapon (Magical)
+    Type: ShadowGear
+    Locations:
+      Shadow_Weapon: true
+    EquipLevelMin: 100
+    Refineable: true
+    Script: |
+      bonus bSpl,7;
+      bonus bMatk,50;
+      bonus bMatkRate,10;
+      .@r = getrefine();
+      bonus2 bDropAddRace,RC_All,3*(.@r/3);
+      if (.@r >= 7) {
+        bonus2 bMagicAtkEle,Ele_All,12;
+      }
+  - Id: 1270303
+    AegisName: S_Luck_Shield_P_US
+    Name: Triple Luck Shadow Shield (Physical)
+    Type: ShadowGear
+    Locations:
+      Shadow_Shield: true
+    EquipLevelMin: 100
+    Refineable: true
+    Script: |
+      bonus bPow,7;
+      bonus bBaseAtk,50;
+      bonus bAtkRate,10;
+      .@r = getrefine();
+      bonus2 bDropAddRace,RC_All,3*(.@r/3);
+      if (.@r >= 7) {
+        bonus bShortAtkRate,12;
+        bonus bLongAtkRate,12;
+      }
+  - Id: 1270304
+    AegisName: S_Luck_Shield_M_US
+    Name: Triple Luck Shadow Shield (Magical)
+    Type: ShadowGear
+    Locations:
+      Shadow_Shield: true
+    EquipLevelMin: 100
+    Refineable: true
+    Script: |
+      bonus bSpl,7;
+      bonus bMatk,50;
+      bonus bMatkRate,10;
+      .@r = getrefine();
+      bonus2 bDropAddRace,RC_All,3*(.@r/3);
+      if (.@r >= 7) {
+        bonus2 bMagicAtkEle,Ele_All,12;
+      }
   - Id: 490740
     AegisName: Tetra_Ring_US
     Name: Tetra Ring
@@ -291653,6 +291723,41 @@ Body:
             }
          }
       }
+  - Id: 491053
+    AegisName: Love_Ring2_US
+    Name: Focused Love Ring
+    Type: Armor
+    Buy: 20
+    Slots: 1
+    Locations:
+      Left_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 1
+    Script: |
+      bonus bMaxHPrate,30;
+      bonus bMaxSPrate,30;
+      bonus2 bAddSize,Size_All,30;
+      bonus2 bMagicAddSize,Size_All,30;
+      bonus2 bExpAddRace,RC_All,20;
+      bonus2 bDropAddRace,RC_All,15;
+  - Id: 491054
+    AegisName: Hate_Ring2_US
+    Name: Focused Hatred Ring
+    Type: Armor
+    Buy: 20
+    Weight: 100
+    Slots: 1
+    Locations:
+      Right_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 1
+    Script: |
+      bonus bMaxHPrate,30;
+      bonus bMaxSPrate,30;
+      bonus2 bAddSize,Size_All,30;
+      bonus2 bMagicAddSize,Size_All,30;
+      bonus2 bExpAddRace,RC_All,20;
+      bonus2 bDropAddRace,RC_All,15;
   - Id: 491055
     AegisName: T_Dimension_Ring_SKE
     Name: T Dimension Ring SKE
@@ -293700,6 +293805,24 @@ Body:
       bonus2 bMagicAddClass,Class_Boss,15;
     UnequipScript: |
       sc_end SC_EDP;
+  - Id: 491087
+    AegisName: Mintaka_Necklace_US
+    Name: Necklace of Mintaka
+    Type: Armor
+    Buy: 20
+    Weight: 200
+    Defense: 200
+    Slots: 1
+    Locations:
+      Right_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 1
+    Script: |
+      bonus bMdef,40;
+      bonus bAllTraitStats,25;
+      bonus bDelayrate,-30;
+      bonus2 bAddSize,Size_All,40;
+      bonus2 bMagicAddSize,Size_All,40;
   - Id: 491088
     AegisName: FuriousRing_EM
     Name: Furious Ring (Elemental Master)
