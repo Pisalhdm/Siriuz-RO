@@ -5467,11 +5467,16 @@ uint64 MobDatabase::parseBodyNode(const ryml::NodeRef& node) {
 	}
 	
 	if (this->nodeExists(node, "DamageTaken")) {
-		uint16 damage;
-
-		if (!this->asUInt16Rate(node, "DamageTaken", damage, 100))
+		int16 damage;
+	
+		if (!this->asInt16(node, "DamageTaken", damage))
 			return 0;
-
+	
+		if (damage == 0 || damage < -99 || damage > 100) {
+			this->invalidWarning(node["DamageTaken"], "Node \"DamageTaken\" with value %d must be in range -99..-1 or 1..100.\n", damage);
+			return 0;
+		}
+	
 		mob->damagetaken = damage;
 	}
 

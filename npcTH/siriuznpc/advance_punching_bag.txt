@@ -591,7 +591,90 @@
 //prontera,216,58,0	duplicate(Set Parameters#0)	Set Parameters#3	844
 //prontera,224,58,0	duplicate(Set Parameters#0)	Set Parameters#4	844
 
-jro_kuma,171,143,3	script	ครูฝึก#00	10437,{
+jro_kuma,155,143,3	script	ครูฝึก#00001	10437,{
+	ignoretimeout 1;
+	cutin "ex_se_happycloud01.png",2;
+	mes "Level: 200  Hp: 2,000,000,000";
+	mes "All Stats: 200";
+	mes "Def: 2000  MDef: 2000";
+	mes "Res: 2000  MRes: 2000";
+	mes "ขนาด: ^FF26F5Medium^000000  เผ่า: ^006400Formless^000000";
+	mes "ธาตุ: ^C426FFNeutral Lv1^000000  ประเภท: ^0040B6Boss^000000";
+	next;
+	
+	if (select("- เรียกหุ่นไม้ตัวใหม่:- ยกเลิก") == 1) {
+		killmonster strnpcinfo(4), strnpcinfo(0)+"::OnMyMobDead";
+		donpcevent strnpcinfo(0)+"::OnMyMobDead";
+		cutin "ex_se_happycloud03.png",2;
+		mes "เรียกหุ่นไม้ตัวใหม่เรียบร้อยแล้ว";
+		next;
+		cutin "",255;
+		close;
+	} else {
+		cutin "ex_se_happycloud03.png",2;
+		mes "ขอให้สนุกกับการซ้อมครับ";
+		next;
+		cutin "",255;
+		close;
+	}
+
+OnInit:
+	.target_mob_id = 21086;
+	donpcevent strnpcinfo(0)+"::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	.@dupid = atoi(strnpcinfo(2));
+	
+	// ถ้ามอนสเตอร์ตายเพราะโดนตีจนเลือดหมด (ดาเมจเกิน Max HP ก่อนครบ 3 วิ)
+	if (unitexists(.gid[.@dupid])) {
+		getunitdata(.gid[.@dupid], .@d);
+		.@max_hp = .@d[UMOB_MAXHP];
+		.@current_hp = .@d[UMOB_HP];
+		.@diff = .@max_hp - .@current_hp;
+		
+		// ถ้ามีความเสียหายเกิดขึ้นก่อนตาย ให้ประกาศดาเมจครั้งสุดท้ายทันที
+		if (.@diff > 0) {
+			npctalk "เจ้าทำดาเมจใส่หุ่นไม้ 0.0001% ได้ " + F_InsertComma(.@diff) + " (หุ่นพังทลายลง!)";
+		}
+	}
+
+	// หยุด Timer ตัวเก่าก่อนเพื่อไม่ให้เวลาตีกัน
+	stopnpctimer;
+
+	getunitdata(getnpcid(0), .@d_npc);
+	monster strnpcinfo(4), .@d_npc[UNPC_X] , .@d_npc[UNPC_Y] - 5, "หุ่นไม้ 0.0001%", .target_mob_id, 1, strnpcinfo(0)+"::OnMyMobDead";
+	
+	.gid[.@dupid] = $@mobid[0];
+	setunitdata $@mobid[0], UMOB_LOOKDIR, 3; 
+	
+	// เริ่มจับเวลาใหม่ทุกๆ 3 วินาที
+	initnpctimer;
+	end;
+	
+OnTimer3000:
+	.@dupid = atoi(strnpcinfo(2));
+	if (unitexists(.gid[.@dupid])) {
+		getunitdata(.gid[.@dupid], .@d);
+		
+		.@max_hp = .@d[UMOB_MAXHP];
+		.@current_hp = .@d[UMOB_HP];
+		.@diff = .@max_hp - .@current_hp;
+		
+		if (.@diff > 0) {
+			// ประกาศดาเมจรวมที่ทำได้ภายใน 3 วินาที
+			npctalk "เจ้าทำดาเมจใส่หุ่นไม้ 0.0001% ได้ " + F_InsertComma(.@diff) + " ภายใน 3 วินาที";
+			
+			// รีเซ็ตเลือดมอนสเตอร์ให้กลับมาเต็ม (Max HP) เหมือนเดิม
+			setunitdata .gid[.@dupid], UMOB_HP, .@max_hp;
+			specialeffect EF_HEAL;
+		}
+	}
+	initnpctimer;
+	end;
+}
+
+jro_kuma,163,143,3	script	ครูฝึก#001	10437,{
 	ignoretimeout 1;
 	cutin "ex_se_happycloud01.png",2;
 	mes "Level: 200  Hp: 2,000,000,000";
@@ -635,19 +718,18 @@ OnMyMobDead:
 		
 		// ถ้ามีความเสียหายเกิดขึ้นก่อนตาย ให้ประกาศดาเมจครั้งสุดท้ายทันที
 		if (.@diff > 0) {
-			npctalk "เจ้าทำดาเมจใส่หุ่นไม้ได้ " + F_InsertComma(.@diff) + " (หุ่นพังทลายลง!)";
+			npctalk "เจ้าทำดาเมจใส่หุ่นไม้ 0.01% ได้ " + F_InsertComma(.@diff) + " (หุ่นพังทลายลง!)";
 		}
 	}
 
 	// หยุด Timer ตัวเก่าก่อนเพื่อไม่ให้เวลาตีกัน
 	stopnpctimer;
 
-	// สปอนมอนสเตอร์ ID 21088 ตัวใหม่
 	getunitdata(getnpcid(0), .@d_npc);
-	monster strnpcinfo(4), .@d_npc[UNPC_X] - 5, .@d_npc[UNPC_Y] + 5, "หุ่นไม้ 0.1%", .target_mob_id, 1, strnpcinfo(0)+"::OnMyMobDead";
+	monster strnpcinfo(4), .@d_npc[UNPC_X] , .@d_npc[UNPC_Y] - 5, "หุ่นไม้ 0.01%", .target_mob_id, 1, strnpcinfo(0)+"::OnMyMobDead";
 	
 	.gid[.@dupid] = $@mobid[0];
-	setunitdata $@mobid[0], UMOB_LOOKDIR, 1; 
+	setunitdata $@mobid[0], UMOB_LOOKDIR, 3; 
 	
 	// เริ่มจับเวลาใหม่ทุกๆ 3 วินาที
 	initnpctimer;
@@ -664,7 +746,7 @@ OnTimer3000:
 		
 		if (.@diff > 0) {
 			// ประกาศดาเมจรวมที่ทำได้ภายใน 3 วินาที
-			npctalk "เจ้าทำดาเมจใส่หุ่นไม้ได้ " + F_InsertComma(.@diff) + " ภายใน 3 วินาที";
+			npctalk "เจ้าทำดาเมจใส่หุ่นไม้ 0.01% ได้ " + F_InsertComma(.@diff) + " ภายใน 3 วินาที";
 			
 			// รีเซ็ตเลือดมอนสเตอร์ให้กลับมาเต็ม (Max HP) เหมือนเดิม
 			setunitdata .gid[.@dupid], UMOB_HP, .@max_hp;
@@ -675,7 +757,8 @@ OnTimer3000:
 	end;
 }
 
-jro_kuma,152,143,3	script	ครูฝึก#0	10437,{
+
+jro_kuma,171,143,3	script	ครูฝึก#1	10437,{
 	ignoretimeout 1;
 	cutin "ex_se_happycloud01.png",2;
 	mes "Level: 200  Hp: 2,000,000,000";
@@ -719,19 +802,18 @@ OnMyMobDead:
 		
 		// ถ้ามีความเสียหายเกิดขึ้นก่อนตาย ให้ประกาศดาเมจครั้งสุดท้ายทันที
 		if (.@diff > 0) {
-			npctalk "เจ้าทำดาเมจใส่หุ่นไม้ได้ " + F_InsertComma(.@diff) + " (หุ่นพังทลายลง!)";
+			npctalk "เจ้าทำดาเมจใส่หุ่นไม้ 1% ได้ " + F_InsertComma(.@diff) + " (หุ่นพังทลายลง!)";
 		}
 	}
 
 	// หยุด Timer ตัวเก่าก่อนเพื่อไม่ให้เวลาตีกัน
 	stopnpctimer;
 
-	// สปอนมอนสเตอร์ ID 21087 ตัวใหม่
 	getunitdata(getnpcid(0), .@d_npc);
-	monster strnpcinfo(4), .@d_npc[UNPC_X] + 5, .@d_npc[UNPC_Y] - 5, "หุ่นไม้ 1%", .target_mob_id, 1, strnpcinfo(0)+"::OnMyMobDead";
+	monster strnpcinfo(4), .@d_npc[UNPC_X] , .@d_npc[UNPC_Y] - 5, "หุ่นไม้ 1%", .target_mob_id, 1, strnpcinfo(0)+"::OnMyMobDead";
 	
 	.gid[.@dupid] = $@mobid[0];
-	setunitdata $@mobid[0], UMOB_LOOKDIR, 1; 
+	setunitdata $@mobid[0], UMOB_LOOKDIR, 3; 
 	
 	// เริ่มจับเวลาใหม่ทุกๆ 3 วินาที
 	initnpctimer;
@@ -748,7 +830,7 @@ OnTimer3000:
 		
 		if (.@diff > 0) {
 			// ประกาศดาเมจรวมที่ทำได้ภายใน 3 วินาที
-			npctalk "เจ้าทำดาเมจใส่หุ่นไม้ได้ " + F_InsertComma(.@diff) + " ภายใน 3 วินาที";
+			npctalk "เจ้าทำดาเมจใส่หุ่นไม้ 1% ได้ " + F_InsertComma(.@diff) + " ภายใน 3 วินาที";
 			
 			// รีเซ็ตเลือดมอนสเตอร์ให้กลับมาเต็ม (Max HP) เหมือนเดิม
 			setunitdata .gid[.@dupid], UMOB_HP, .@max_hp;

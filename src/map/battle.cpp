@@ -2075,9 +2075,15 @@ int64 battle_calc_damage(block_list *src,block_list *bl,struct Damage *d,int64 d
 
 	if (bl->type == BL_MOB) { // Reduces damage received for Green Aura MVP
 		mob_data *md = BL_CAST(BL_MOB, bl);
-
-		if (md && md->damagetaken != 100)
-			damage = i64max(damage * md->damagetaken / 100, 1);
+	
+		if (md && md->damagetaken != 100) {
+			if (md->damagetaken < 0) {
+				int32 rate = max(100 + md->damagetaken, 1); // -1 = 0.99% ... -99 = 0.01%
+				damage = i64max(damage * rate / 10000, 1);
+			} else {
+				damage = i64max(damage * md->damagetaken / 100, 1);
+			}
+		}
 	}
 	
 	if (tsc != nullptr && !tsc->empty()) {

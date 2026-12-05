@@ -117966,20 +117966,25 @@ Body:
   - Id: 21086
     AegisName: S_DUMMY_100_UNDEAD2
     Name: Dummy (Undead Lv1)
-    Level: 100
+    Level: 200
     Hp: 2000000000
-    Str: 0
-    Agi: 0
-    Vit: 0
-    Int: 0
-    Dex: 0
-    Luk: 0
+    Defense: 2000
+    MagicDefense: 2000
+    Resistance: 2000
+    MagicResistance: 2000
+    Str: 200
+    Agi: 200
+    Vit: 200
+    Int: 200
+    Dex: 200
+    Luk: 200
     SkillRange: 0
     ChaseRange: 0
     Size: Medium
     Race: Formless
-    Element: Undead
+    Element: Neutral
     ElementLevel: 1
+    DamageTaken: -99
     WalkSpeed: 1000
     ClientAttackMotion: 0
     Ai: 06

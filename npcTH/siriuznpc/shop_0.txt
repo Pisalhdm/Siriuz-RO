@@ -38,16 +38,21 @@
 
 		case 4:
 			mes "เจ้าจะซื้อกระสุนหรือจะแพ็คกระสุนละ";
-			switch(select("กระสุน:แพ็ค")) {
+			switch(select("ร้านค้ากระสุน:ร้านค้ากระสุนแพ็ค:แพ็คกระสุน")) {
 				case 1:
 					mes "เชิญเลือกได้เลย";
 					close2;
 					callshop "Ammunition_1",1;
 					break;
 				case 2:
-					mes "เจ้าจะข้าแพ็คกระสุนชนิดใดละ";
+					mes "เชิญเลือกได้เลย";
 					close2;
 					callshop "Package_item_1",1;
+					break;
+				case 3:
+					mes "เจ้าจะข้าแพ็คกระสุนชนิดใดละ";
+					close2;
+					callshop "Package_item_2",1;
 					break;
 			}
 			break;	

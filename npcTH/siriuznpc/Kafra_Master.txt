@@ -396,11 +396,9 @@ jro_kuma,197,137	boss_monster	test1	23841,1,10000,0,0
 
 1@exse,38,40	boss_monster	Neutral Lv1	21077,1,5000,0,0
 1@exse,38,34	boss_monster	Poison Lv1	21082,1,5000,0,0
-1@exse,38,28	boss_monster	Ghost Lv1	21085,1,5000,0,0
 
 1@exse,55,40	boss_monster	Holy Lv1	21083,1,5000,0,0
 1@exse,55,34	boss_monster	Dark Lv1	21084,1,5000,0,0
-1@exse,55,28	boss_monster	Undead Lv1	21086,1,5000,0,0
 
 
 

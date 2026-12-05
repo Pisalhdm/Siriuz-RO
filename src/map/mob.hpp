@@ -277,7 +277,7 @@ struct s_mob_db {
 	view_data vd;
 	uint32 option;
 	std::vector<std::shared_ptr<s_mob_skill>> skill;
-	uint16 damagetaken;
+	int16 damagetaken;
 	int32 group_id;
 	std::string title;
 
@@ -397,7 +397,7 @@ struct mob_data : public block_list {
 	 * MvP Tombstone NPC ID
 	 **/
 	int32 tomb_nid;
-	uint16 damagetaken;
+	int16 damagetaken;
 
 	e_mob_bosstype get_bosstype() const;
 	map_session_data* get_mvp_player(map_session_data* first_sd);

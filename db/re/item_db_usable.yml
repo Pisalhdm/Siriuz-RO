@@ -87255,8 +87255,6 @@ Body:
     AegisName: Charm_Exp_12_H
     Name: Charm Exp 100 12 H
     Type: Cash
-    Delay:
-      Duration: 10000
     Flags:
       Container: true
     Trade:
@@ -87268,8 +87266,6 @@ Body:
     AegisName: Charm_Drop_12_H
     Name: Charm Drop 100 12 H
     Type: Cash
-    Delay:
-      Duration: 10000
     Flags:
       Container: true
     Trade:
@@ -87281,8 +87277,6 @@ Body:
     AegisName: Charm_Zeny_12_H
     Name: Charm Zeny 100 12 H
     Type: Cash
-    Delay:
-      Duration: 10000
     Flags:
       Container: true
     Trade:
