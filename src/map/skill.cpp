@@ -5252,6 +5252,14 @@ TIMER_FUNC(skill_castend_id){
 								add_ap += 2;
 							}
 							break;
+						case WH_SOLIDTRAP_ATK:
+						case WH_DEEPBLINDTRAP_ATK:
+						case WH_SWIFTTRAP_ATK:
+						case WH_FLAMETRAP_ATK:
+							if (pc_checkskill(sd, WH_ADVANCED_TRAP) > 0) {
+								add_ap += 1;
+							}
+							break;
 						case SH_HYUN_ROK_CANNON:
 							if( pc_checkskill( sd, SH_COMMUNE_WITH_HYUN_ROK ) > 0 || ( sc != nullptr && sc->getSCE( SC_TEMPORARY_COMMUNION ) != nullptr ) )
 								add_ap += 1;
@@ -5642,6 +5650,7 @@ int32 skill_castend_pos2(block_list* src, int32 x, int32 y, uint16 skill_id, uin
 		case NPC_RAINOFMETEOR:
 		case HN_METEOR_STORM_BUSTER:
 		case NW_GRENADES_DROPPING:
+		case NW_TACTICAL_REPOSITIONING:
 			break; //Effect is displayed on respective switch case.
 		default:
 			if(skill_get_inf(skill_id)&INF_SELF_SKILL)
@@ -9238,11 +9247,43 @@ bool skill_check_condition_castbegin( map_session_data& sd, uint16 skill_id, uin
 			}
 			break;
 		case SOA_CIRCLE_OF_DIRECTIONS_AND_ELEMENTALS:
+		case SOA_FIELD_OF_KIRIN:
 			if (!(sc != nullptr && (sc->getSCE(SC_T_FOURTH_GOD) != nullptr || sc->getSCE(SC_T_FIFTH_GOD) != nullptr))) {
 				clif_skill_fail(sd,skill_id,USESKILL_FAIL_CONDITION,0);
 				return false;
 			}
 			break;
+		case NW_TACTICAL_REPOSITIONING:
+			if (!(sc != nullptr && sc->getSCE(SC_INTENSIVE_AIM) != nullptr && sc->getSCE(SC_INTENSIVE_AIM_COUNT) != nullptr && sc->getSCE(SC_INTENSIVE_AIM_COUNT)->val1 >= 1)) {
+				clif_skill_fail(sd, skill_id, USESKILL_FAIL_CONDITION, 0);
+				return false;
+			}
+			break;
+		case SS_NOBORU: {
+			int32 mirage_count = 0;
+			for (const std::shared_ptr<s_skill_unit_group>& sug : sd.ud.skillunits) {
+				if (sug->skill_id == SS_SHINKIROU && sug->unit != nullptr && sug->unit->alive) {
+					mirage_count++;
+				}
+			}
+			if (mirage_count < 3) {
+				clif_skill_fail(sd, skill_id, USESKILL_FAIL_CONDITION, 0);
+				return false;
+			}
+			break;
+		}
+		case SS_SHINKIROU_GUNSHU: {
+			static constexpr int16 kMirageOffsets[3][2] = { { 0, 2 }, { -2, -1 }, { 2, -1 } };
+			for (const auto& off : kMirageOffsets) {
+				int16 mx = sd.x + off[0];
+				int16 my = sd.y + off[1];
+				if (map_getcell(sd.m, mx, my, CELL_CHKNOPASS) || !path_search(nullptr, sd.m, sd.x, sd.y, mx, my, 1, CELL_CHKNOREACH)) {
+					clif_skill_fail(sd, skill_id);
+					return false;
+				}
+			}
+			break;
+		}
 		case SH_TEMPORARY_COMMUNION:
 			if (pc_checkskill(&sd, SH_COMMUNE_WITH_CHUL_HO) == 0 && pc_checkskill(&sd, SH_COMMUNE_WITH_HYUN_ROK) == 0 && pc_checkskill(&sd, SH_COMMUNE_WITH_KI_SUL) == 0) {
 				clif_skill_fail( sd, skill_id, USESKILL_FAIL_SH_TEMPORARY_COMMUNION );

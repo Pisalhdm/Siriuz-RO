@@ -1,4 +1,4 @@
-jro_kuma,176,146,4	script	Status Tester	10295,{
+jro_kuma,176,145,3	script	Status Tester	10343,{
 	.@size = getarraysize(.status_name$);
 	if (.@size == 0) {
 		mes "[Status Tester]";
@@ -11,7 +11,6 @@ jro_kuma,176,146,4	script	Status Tester	10295,{
 	.@max_page = (.@size + .@per_page - 1) / .@per_page;
 
 	while (1) {
-		clear;
 		mes "[Status Tester]";
 		mes "เลือกสถานะที่ต้องการทดสอบ (หน้า " + (.@page + 1) + "/" + .@max_page + ")";
 
@@ -49,8 +48,10 @@ jro_kuma,176,146,4	script	Status Tester	10295,{
 			.@choice = .@start + (.@sel - 1);
 			break;
 		} else if (.@sel == .@next_opt) {
+			clear;
 			.@page++;
 		} else if (.@sel == .@prev_opt) {
+			clear;
 			.@page--;
 		} else {
 			close;
@@ -91,7 +92,7 @@ jro_kuma,176,146,4	script	Status Tester	10295,{
 	mes "[Status Tester]";
 	mes "สถานะ: ^0000FF" + .status_name$[.@choice] + " (Lv." + .@lv + ")^000000";
 	mes "กรุณาระบุระยะเวลา (วินาที)";
-	mes "• ขั้นต่ำ 5 วินาที / สูงสุด 30 วินาที";
+	mes "• ขั้นต่ำ 5 วินาที / สูงสุด 20 วินาที";
 	mes "• พิมพ์ 0 เพื่อยกเลิก";
 	next;
 
@@ -104,8 +105,8 @@ jro_kuma,176,146,4	script	Status Tester	10295,{
 
 	if (.@sec < 5) {
 		.@sec = 5;
-	} else if (.@sec > 30) {
-		.@sec = 30;
+	} else if (.@sec > 20) {
+		.@sec = 20;
 	}
 
 	sc_start .status_id[.@choice], .@sec * 1000, .@lv;
@@ -118,18 +119,18 @@ jro_kuma,176,146,4	script	Status Tester	10295,{
 OnInit:
 	// 1. ชื่อสถานะที่จะแสดงในเมนู
 	setarray .status_name$[0],
-		"All Stat Down";
+		"All Stat Down","EDP";
 
 	// 2. รหัสสถานะ SC_ (เรียงลำดับให้ตรงกับชื่อด้านบน)
 	setarray .status_id[0],
-		SC_ALL_STAT_DOWN;
+		SC_ALL_STAT_DOWN,SC_EDP;
 
 	// 3. เลเวลต่ำสุดที่เลือกได้ของแต่ละสถานะ
 	setarray .status_min_lv[0],
-		1;
+		1,1;
 
 	// 4. เลเวลสูงสุดที่เลือกได้ของแต่ละสถานะ
 	setarray .status_max_lv[0],
-		13;
+		13,5;
 	end;
 }

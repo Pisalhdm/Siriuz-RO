@@ -118010,7 +118010,7 @@ Body:
     ChaseRange: 0
     Size: Medium
     Race: Formless
-    Element: Neutral
+    Element: Fire
     ElementLevel: 1
     WalkSpeed: 1000
     ClientAttackMotion: 0

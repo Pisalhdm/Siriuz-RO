@@ -92,5 +92,5 @@ OnInit:
     end;
 }
 
-jro_kuma,173,153,3	duplicate(Skill_Master)	Skill Master#jro_kuma1	747
+jro_kuma,176,136,3	duplicate(Skill_Master)	Skill Master#jro_kuma1	747
 1@exse,30,52,5	duplicate(Skill_Master)	Skill Master#1@exse	747

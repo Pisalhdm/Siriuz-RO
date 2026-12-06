@@ -319,7 +319,7 @@
 //============================================================
 jro_kuma,185,103,5	duplicate(Kafra Master)	Kafra Master#jro_kuma1	10435
 jro_kuma,139,103,3	duplicate(Kafra Master)	Kafra Master#jro_kuma2	10435
-jro_kuma,153,149,5	duplicate(Kafra Master)	Kafra Master#jro_kuma3	10435
+jro_kuma,146,147,5	duplicate(Kafra Master)	Kafra Master#jro_kuma3	10435
 6@tower,13,90,5	duplicate(Kafra Master)	Kafra Master#6@tower	10435
 1@tower,46,362,5	duplicate(Kafra Master)	Kafra Master#1@tower	10435
 1@ch1a,82,147,5	duplicate(Kafra Master)	Kafra Master#1@ch1a	31225

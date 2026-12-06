@@ -49,6 +49,8 @@
 #include "lowflight.cpp"
 #include "nastyslash.cpp"
 #include "natureprotection.cpp"
+#include "naturerage.cpp"
+#include "plumepiercer.cpp"
 #include "nomercyclaw.cpp"
 #include "pinionshot.cpp"
 #include "primalclaw.cpp"
@@ -117,6 +119,10 @@ std::unique_ptr<const SkillImpl> SkillFactoryDruid::create(const e_skill skill_i
 	switch (skill_id) {
 		case DR_AROUND_FLOWER:
 			return std::make_unique<SkillAroundFlower>();
+		case AT_NATURE_RAGE:
+			return std::make_unique<SkillNatureRage>();
+		case AT_PLUME_PIERCER:
+			return std::make_unique<SkillPlumePiercer>();
 		case DR_BLOOD_HOWLING:
 			return std::make_unique<StatusSkillImpl>(skill_id);
 		case DR_CRUEL_BITE:

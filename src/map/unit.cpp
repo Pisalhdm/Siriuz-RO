@@ -2644,6 +2644,10 @@ int32 unit_skilluse_pos2( block_list *src, int16 skill_x, int16 skill_y, uint16 
 			return 0;
 		if (skill_id == MG_FIREWALL && !skill_pos_maxcount_check(src, skill_x, skill_y, skill_id, skill_lv, BL_PC, true))
 			return 0; // Special check for Firewall only
+		if (skill_id == NW_TACTICAL_REPOSITIONING && (map_getcell(src->m, skill_x, skill_y, CELL_CHKNOPASS) || !path_search(nullptr, src->m, src->x, src->y, skill_x, skill_y, 2, CELL_CHKNOREACH))) {
+			clif_skill_fail(*sd, skill_id);
+			return 0;
+		}
 	}
 
 	if( (skill_id >= SC_MANHOLE && skill_id <= SC_FEINTBOMB) && map_getcell(src->m, skill_x, skill_y, CELL_CHKMAELSTROM) ) {

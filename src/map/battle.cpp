@@ -648,6 +648,12 @@ int64 battle_attr_fix(block_list *src, block_list *target, int64 damage,int32 at
 #else
 					damage += (int64)(damage * tsc->getSCE(SC_VENOMIMPRESS)->val2 / 100);
 #endif
+				if (tsc->getSCE(SC_HANDICAPSTATE_DEADLYPOISON))
+#ifdef RENEWAL
+					ratio += 25;
+#else
+					damage += (int64)(damage * 25 / 100);
+#endif
 				break;
 			case ELE_WIND:
 				if (tsc->getSCE(SC_WATER_INSIGNIA))
@@ -681,6 +687,12 @@ int64 battle_attr_fix(block_list *src, block_list *target, int64 damage,int32 at
 					ratio += 50;
 #else
 					damage += (int64)(damage * 50 / 100);
+#endif
+				if (tsc->getSCE(SC_HANDICAPSTATE_LIGHTNINGSTRIKE))
+#ifdef RENEWAL
+					ratio += 25;
+#else
+					damage += (int64)(damage * 25 / 100);
 #endif
 				status_change_end(target, SC_MAGNETICFIELD); //freed if received earth dmg
 				break;
@@ -2743,6 +2755,10 @@ static int32 battle_range_type(const block_list* src, const block_list* target, 
 		case KR_CLAW_WAVE:
 		case AT_PRIMAL_CLAW:
 		case AT_SAVAGE_LUNGE:
+		case WH_SOLIDTRAP_ATK:
+		case WH_DEEPBLINDTRAP_ATK:
+		case WH_SWIFTTRAP_ATK:
+		case WH_FLAMETRAP_ATK:
 			return BF_SHORT;
 		case CD_PETITIO: { // Skill range is 2 but damage is melee with books and ranged with mace.
 			const map_session_data* sd = BL_CAST(BL_PC,src);
@@ -3073,7 +3089,10 @@ static bool is_attack_critical(struct Damage* wd, block_list *src, const block_l
 	
 	if (skill_id == IQ_BROKENHEAVEN && !(sc_check && sc_check->getSCE(SC_FIRST_FAITH_POWER)))
 		return false;
-	
+
+	if (skill_id == MT_OVERDRIVE_PROTOCAL && !(sc_check && sc_check->getSCE(SC_ABR_INFINITY)))
+		return false;
+
 	status_data* sstatus = status_get_status_data(*src);
 
 	if( sstatus->cri )
@@ -3212,6 +3231,7 @@ static bool is_attack_critical(struct Damage* wd, block_list *src, const block_l
 			case AT_QUILL_SPEAR:
 			case AT_QUILL_SPEAR_S:
 			case AT_TEMPEST_FLAP:
+			case AT_PLUME_PIERCER:
 				if( sc == nullptr ){
 					return false;
 				}
@@ -3734,6 +3754,17 @@ int32 battle_get_magic_element(const block_list* src, const block_list* target, 
 		case SS_ANKOKURYUUAKUMU:
 			if (mflag & SKILL_ALTDMG_FLAG)
 				element = ELE_FIRE;
+			break;
+		case AT_NATURE_RAGE:
+			if (sc != nullptr && !sc->empty()) {
+				if (sc->hasSCE(SC_TRUTH_OF_ICE)) {
+					element = ELE_WATER;
+				} else if (sc->hasSCE(SC_TRUTH_OF_WIND)) {
+					element = ELE_WIND;
+				} else if (sc->hasSCE(SC_TRUTH_OF_EARTH)) {
+					element = ELE_EARTH;
+				}
+			}
 			break;
 	}
 

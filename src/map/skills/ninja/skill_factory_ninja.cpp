@@ -33,6 +33,7 @@
 #include "improviseddefense.cpp"
 #include "infiltrate.cpp"
 #include "kamaitachi.cpp"
+#include "kagegekiryu.cpp"
 #include "kocrossslash.cpp"
 #include "kunaidistortion.cpp"
 #include "kunaiexplosion.cpp"
@@ -46,6 +47,7 @@
 #include "mirage.cpp"
 #include "mirrorimage.cpp"
 #include "moonlightfantasy.cpp"
+#include "noboru.cpp"
 #include "nightmareerasion.cpp"
 #include "ominousmoonlight.cpp"
 #include "ragingfiredragon.cpp"
@@ -61,6 +63,7 @@
 #include "shadowslash.cpp"
 #include "shadowtrampling.cpp"
 #include "shadowwarrior.cpp"
+#include "shinkirougunshu.cpp"
 #include "soulcutter.cpp"
 #include "spearofice.cpp"
 #include "swirlingpetal.cpp"
@@ -187,6 +190,8 @@ std::unique_ptr<const SkillImpl> SkillFactoryNinja::create(const e_skill skill_i
 			return std::make_unique<SkillShadowNightmare>();
 		case SS_KAGEGARI:
 			return std::make_unique<SkillShadowHunting>();
+		case SS_KAGEGEKIRYU:
+			return std::make_unique<SkillKagegekiryu>();
 		case SS_KAGEGISSEN:
 			return std::make_unique<SkillShadowFlash>();
 		case SS_KAGENOMAI:
@@ -199,6 +204,8 @@ std::unique_ptr<const SkillImpl> SkillFactoryNinja::create(const e_skill skill_i
 			return std::make_unique<SkillKunaiRefraction>();
 		case SS_KUNAIWAIKYOKU:
 			return std::make_unique<SkillKunaiDistortion>();
+		case SS_NOBORU:
+			return std::make_unique<SkillNoboru>();
 		case SS_RAIDENPOU:
 			return std::make_unique<SkillThunderingCannon>();
 		case SS_REIKETSUHOU:
@@ -209,6 +216,8 @@ std::unique_ptr<const SkillImpl> SkillFactoryNinja::create(const e_skill skill_i
 			return std::make_unique<SkillInfiltrate>();
 		case SS_SHINKIROU:
 			return std::make_unique<SkillMirage>();
+		case SS_SHINKIROU_GUNSHU:
+			return std::make_unique<SkillShinkirouGunshu>();
 		case SS_TOKEDASU:
 			return std::make_unique<SkillMeltAway>();
 

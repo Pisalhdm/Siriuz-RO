@@ -527,7 +527,7 @@ function	script	COP_F3	{
 	end;
 }
 
-jro_kuma,163,154,4	script	COP4#1	10648,{
+jro_kuma,163,154,4	script	COP4#1	19081,{
 	// ตรวจสอบระดับสิทธิ์ (Id 4 ขึ้นไป)
 	if (getgroupid() < 4 && getgmlevel() < 4) {
 		mes "[ ผู้ดูแลระบบ ]";

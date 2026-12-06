@@ -1891,7 +1891,7 @@ static bool mob_ai_sub_hard(mob_data *md, t_tick tick)
 	// Note: Anything below this point should actually be using a Finite-state machine (FSM)
 	// But we don't have the FSM data in the database at the moment, so we cannot get a fully correct execution order
 
-	if (md->sc.getSCE(SC_BLIND))
+	if (md->sc.getSCE(SC_BLIND) || (md->sc.getSCE(SC_HANDICAPSTATE_DEEPBLIND) && !(status_get_mode(md) & (MD_STATUSIMMUNE | MD_MVP)) && md->db->status.class_ == CLASS_NORMAL))
 		view_range = 1;
 	else
 		view_range = md->db->range2;

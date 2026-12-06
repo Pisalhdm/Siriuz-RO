@@ -1163,6 +1163,7 @@ status_change_entry::status_change_entry(){
 	this->val2 = 0;
 	this->val3 = 0;
 	this->val4 = 0;
+	this->seq = 0; 
 }
 
 status_change_entry::~status_change_entry(){
@@ -1179,6 +1180,7 @@ status_change::status_change(){
 	this->opt2 = OPT2_NONE;
 	this->lastEffect = SC_NONE;
 	this->lastEffectTimer = INVALID_TIMER;
+	this->seq_counter = 0;
 	this->cant = {};
 	this->comet_x = 0;
 	this->comet_y = 0;
@@ -2306,7 +2308,8 @@ bool status_check_visibility(const block_list* src, const block_list* target, bo
 
 	if (checkblind) {
 		const status_change* sc = status_get_sc(src);
-		if (sc != nullptr && sc->getSCE(SC_BLIND) != nullptr)
+		if (sc != nullptr && (sc->getSCE(SC_BLIND) != nullptr ||
+			(sc->getSCE(SC_HANDICAPSTATE_DEEPBLIND) != nullptr && !status_bl_has_mode(src, MD_STATUSIMMUNE | MD_MVP) && status_get_class_(src) == CLASS_NORMAL)))
 			view_range = 1;
 	}
 
@@ -4977,6 +4980,12 @@ int32 status_calc_pc_sub(map_session_data* sd, uint8 opt)
 		if (sc->getSCE(SC_VENOMIGNITION)) {
 			sd->bonus.non_crit_atk_rate += sc->getSCE(SC_VENOMIGNITION)->val3;
 		}
+		if (const status_change_entry* sce = sc->getSCE(SC_NOBORU); sce != nullptr) {
+			sd->bonus.non_crit_atk_rate += 10 * sce->val1;
+			sd->bonus.crit_atk_rate += 10 * sce->val1;
+			sd->bonus.short_attack_atk_rate += 30 * sce->val1;
+			sd->bonus.long_attack_atk_rate += 30 * sce->val1;
+		}
 		if (sc->getSCE(SC_HIDDEN_CARD))
 			sd->bonus.long_attack_atk_rate += sc->getSCE(SC_HIDDEN_CARD)->val3;
 		if (sc->getSCE(SC_DEADLY_DEFEASANCE))
@@ -5703,6 +5712,27 @@ void status_calc_state_sub( block_list& bl, status_change& sc, bool start, std::
 }
 
 /**
+ * Checks whether a target is exempt from Elemental Master handicap restrictions/HP drain (boss/MVP modes or non-Normal monster class).
+ */
+static bool status_is_exempt_from_handicap_effect(const block_list* bl, const status_data* status)
+{
+	if (status == nullptr || (status->mode & (MD_STATUSIMMUNE | MD_MVP)))
+		return true;
+
+	if (status->class_ != CLASS_NORMAL)
+		return true;
+
+	// Use db class for mobs because status_calc_bl_(SCB_MODE) overwrites status->class_ on classes without MD_STATUSIMMUNE (e.g. CLASS_EVENT).
+	if (bl != nullptr && bl->type == BL_MOB) {
+		const mob_data* md = static_cast<const mob_data*>(bl);
+		if (md->db != nullptr && md->db->status.class_ != CLASS_NORMAL)
+			return true;
+	}
+
+	return false;
+}
+
+/**
  * Applies a state to a unit - See [StatusChangeStateTable]
  * @param bl: Object to change state on [PC|MOB|HOM|MER|ELEM]
  * @param sc: Object's status change data
@@ -5801,7 +5831,15 @@ void status_calc_state( block_list& bl, status_change& sc, std::shared_ptr<s_sta
 						restriction = true;
 					}
 					break;
-
+					
+				case SC_HANDICAPSTATE_FROSTBITE:
+				case SC_HANDICAPSTATE_LIGHTNINGSTRIKE:
+				case SC_HANDICAPSTATE_CRYSTALLIZATION:
+					if (!status_is_exempt_from_handicap_effect(&bl, status_get_status_data(bl))) {
+						restriction = true;
+					}
+					break;
+					
 				default:
 					return false;
 			}
@@ -5827,14 +5865,20 @@ void status_calc_state( block_list& bl, status_change& sc, std::shared_ptr<s_sta
                     }
                     break;
 
-                // --- ตรวจสอบว่ามี 3 บรรทัดนี้อยู่ใน switch นี้หรือไม่ ---
                 case SC_CRYSTALIZE:
                 case SC_DEEPSLEEP:
                 case SC_WHITEIMPRISON:
                     restriction = true; 
                     break;
-                // --------------------------------------------------
 
+                case SC_HANDICAPSTATE_FROSTBITE:
+                case SC_HANDICAPSTATE_LIGHTNINGSTRIKE:
+                case SC_HANDICAPSTATE_CRYSTALLIZATION:
+                    if (!status_is_exempt_from_handicap_effect(&bl, status_get_status_data(bl))) {
+                        restriction = true;
+                    }
+                    break;
+					
                 default:
                     return false;
             }
@@ -7843,6 +7887,8 @@ static int16 status_calc_flee(block_list *bl, status_change *sc, int32 flee)
 		flee -= flee * 50/100;
 	if(sc->getSCE(SC_BLIND))
 		flee -= flee * 25/100;
+	if (sc->getSCE(SC_HANDICAPSTATE_DEEPBLIND))
+		flee -= flee * 50 / 100;
 	if(sc->getSCE(SC_FEAR))
 		flee -= flee * 20 / 100;
 	if(sc->getSCE(SC_PARALYSE) && sc->getSCE(SC_PARALYSE)->val3 == 1)
@@ -7897,6 +7943,8 @@ static int16 status_calc_flee2(block_list *bl, status_change *sc, int32 flee2)
 		flee2 += sc->getSCE(SC_HISS)->val2*10;
 	if (sc->getSCE(SC_DORAM_FLEE2))
 		flee2 += sc->getSCE(SC_DORAM_FLEE2)->val1;
+	if (sc->getSCE(SC_HANDICAPSTATE_DEEPBLIND))
+		return (int16)cap_value(flee2 - flee2 * 50 / 100, 0, SHRT_MAX);
 
 	return (int16)cap_value(flee2,10,SHRT_MAX);
 }
@@ -7919,6 +7967,8 @@ static defType status_calc_def(block_list *bl, status_change *sc, int32 def)
 	if(sc->getSCE(SC_ETERNALCHAOS))
 		return 0;
 #endif
+	if (sc->getSCE(SC_HANDICAPSTATE_DEADLYPOISON))
+		return 0;
 	if(sc->getSCE(SC_KEEPING))
 		return 90;
 #ifndef RENEWAL /// Steel Body does not provide 90 DEF in [RENEWAL]
@@ -8006,7 +8056,9 @@ static defType status_calc_def(block_list *bl, status_change *sc, int32 def)
 		def += sc->getSCE(SC_GUARD_STANCE)->val2;
 	if (sc->getSCE(SC_ATTACK_STANCE))
 		def -= sc->getSCE(SC_ATTACK_STANCE)->val2;
-
+	if (sc->getSCE(SC_HANDICAPSTATE_FROSTBITE))
+		def -= def * 50 / 100;
+	
 	return (defType)cap_value(def,DEFTYPE_MIN,DEFTYPE_MAX);
 }
 
@@ -8090,7 +8142,9 @@ static defType status_calc_mdef(block_list *bl, status_change *sc, int32 mdef)
 
 	if(sc->getSCE(SC_BERSERK))
 		return 0;
-
+	if (sc->getSCE(SC_HANDICAPSTATE_CRYSTALLIZATION))
+		return 0;
+	
 #ifndef RENEWAL /// Steel Body does not provide 90 MDEF in [RENEWAL]
 	if(sc->getSCE(SC_STEELBODY))
 		return 90;
@@ -8130,7 +8184,9 @@ static defType status_calc_mdef(block_list *bl, status_change *sc, int32 mdef)
 		mdef += sc->getSCE(SC_STONE_WALL)->val3;
 	if (sc->getSCE(SC_CLIMAX_CRYIMP))
 		mdef += 100;
-
+	if (sc->getSCE(SC_HANDICAPSTATE_FROSTBITE))
+		mdef -= mdef * 50 / 100;
+	
 	return (defType)cap_value(mdef,DEFTYPE_MIN,DEFTYPE_MAX);
 }
 
@@ -8958,7 +9014,27 @@ static unsigned char status_calc_element(block_list *bl, status_change *sc, int3
 		return sc->getSCE(SC_ELEMENTALCHANGE)->val2;
 	if(sc->getSCE(SC_SHAPESHIFT))
 		return sc->getSCE(SC_SHAPESHIFT)->val2;
+	static const struct {
+		enum sc_type type;
+		unsigned char ele;
+	} handicap_eles[] = {
+		{ SC_HANDICAPSTATE_FROSTBITE, ELE_WATER },
+		{ SC_HANDICAPSTATE_LIGHTNINGSTRIKE, ELE_WIND },
+		{ SC_HANDICAPSTATE_CRYSTALLIZATION, ELE_EARTH },
+		{ SC_HANDICAPSTATE_CONFLAGRATION, ELE_FIRE },
+	};
+	const status_change_entry* latest_sce = nullptr;
+	unsigned char latest_ele = 0;
 
+	for (const auto& entry : handicap_eles) {
+		if (const status_change_entry* sce = sc->getSCE(entry.type); sce != nullptr && (latest_sce == nullptr || sce->seq > latest_sce->seq)) {
+			latest_sce = sce;
+			latest_ele = entry.ele;
+		}
+	}
+	if (latest_sce != nullptr)
+		return latest_ele;
+	
 	return (unsigned char)cap_value(element,0,UCHAR_MAX);
 }
 
@@ -8981,6 +9057,9 @@ static unsigned char status_calc_element_lv(block_list *bl, status_change *sc, i
 	if(sc->getSCE(SC_BENEDICTIO))
 		return 1;
 	if(sc->getSCE(SC_CHANGEUNDEAD))
+		return 1;
+	if (sc->getSCE(SC_HANDICAPSTATE_FROSTBITE) || sc->getSCE(SC_HANDICAPSTATE_LIGHTNINGSTRIKE) ||
+		sc->getSCE(SC_HANDICAPSTATE_CRYSTALLIZATION) || sc->getSCE(SC_HANDICAPSTATE_CONFLAGRATION))
 		return 1;
 	if(sc->getSCE(SC_ELEMENTALCHANGE))
 		return sc->getSCE(SC_ELEMENTALCHANGE)->val1;
@@ -9746,12 +9825,14 @@ static int32 status_get_sc_interval(enum sc_type type)
 		case SC_DEATHHURT:
 		case SC_GRADUAL_GRAVITY:
 		case SC_KILLING_AURA:
+		case SC_HANDICAPSTATE_DEADLYPOISON:
 		case SC_BOSSMAPINFO:
 			return 1000;
 		case SC_WINKCHARM:
 		case SC_VOICEOFSIREN:
 			return 2250;
 		case SC_BURNING:
+		case SC_HANDICAPSTATE_CONFLAGRATION:
 		case SC_PYREXIA:
 			return 3000;
 		case SC_MAGICMUSHROOM:
@@ -11333,6 +11414,8 @@ static bool status_change_start_post_delay(block_list* src, block_list* bl, sc_t
 		case SC_POISON:
 		case SC_BLEEDING:
 		case SC_BURNING:
+		case SC_HANDICAPSTATE_CONFLAGRATION:
+		case SC_HANDICAPSTATE_DEADLYPOISON:
 		case SC_KILLING_AURA:
 		case SC_WINKCHARM:
 		case SC_VOICEOFSIREN:
@@ -11940,8 +12023,9 @@ static bool status_change_start_post_delay(block_list* src, block_list* bl, sc_t
 
 		case SC_ARMORCHANGE:
 			if (val2 == NPC_ANTIMAGIC) { // Boost mdef
-				val2 =-20;
+				val2 = -20;
 				val3 = 20;
+				val4 = 0;
 			} else if (val2 == NPC_DUAL_DEFENSE) {
 				// +++ กำหนดเฉพาะสกิล NPC_DUAL_DEFENSE +++
 				// val2 = กายภาพ, val3 = เวทมนตร์, val4 = ดาเมจอื่นๆ (MISC)
@@ -11961,7 +12045,10 @@ static bool status_change_start_post_delay(block_list* src, block_list* bl, sc_t
 					val3 = 10 * val1;
 					val4 = 10 * val1;
 				}
-				break;
+			} else { // Boost def (NPC_STONESKIN)
+				val2 = 20;
+				val3 = -20;
+			break;
 			}
 		case SC_EXPBOOST:
 		case SC_JEXPBOOST:
@@ -13239,6 +13326,8 @@ static bool status_change_start_post_delay(block_list* src, block_list* bl, sc_t
 			case SC_DPOISON:
 			case SC_BLEEDING:
 			case SC_BURNING:
+			case SC_HANDICAPSTATE_CONFLAGRATION:
+			case SC_HANDICAPSTATE_DEADLYPOISON:
 			case SC_TOXIN:
 				tick_time = tick;
 				tick = tick_time + max(val4, 0);
@@ -13416,6 +13505,7 @@ static bool status_change_start_post_delay(block_list* src, block_list* bl, sc_t
 	sce->val1 = val1;
 	sce->val2 = val2;
 	sce->val3 = val3;
+	sce->seq = ++sc->seq_counter;
 
 	//TODO - check if needed: workaround for correct display of SC_WEREWOLF/SC_WERERAPTOR for self in char select / char screen and for others when moving. Maybe something is missing for the transformation to work correctly without this. [munkrej]
 	const bool preserve_body_style = (!sc_isnew && (type == SC_WEREWOLF || type == SC_WERERAPTOR));
@@ -14500,6 +14590,26 @@ TIMER_FUNC(status_change_timer){
 			freeLock.lock();
 			clif_damage(*bl, *bl, tick, 0, 1, damage, 1, DMG_NORMAL, 0, false);
 			status_fix_damage(bl, bl, damage, 1, 0);
+		}
+		break;
+		
+	case SC_HANDICAPSTATE_CONFLAGRATION:
+	case SC_HANDICAPSTATE_DEADLYPOISON:
+		if (sce->val4 >= 0 && status->hp > 1) {
+			int64 damage = 0;
+			if (status_is_exempt_from_handicap_effect(bl, status)) {
+				damage = (type == SC_HANDICAPSTATE_CONFLAGRATION) ? 15000 : 10000;
+			} else {
+				int32 pct = (type == SC_HANDICAPSTATE_CONFLAGRATION) ? 15 : 10;
+				damage = static_cast<int64>(status->max_hp) * pct / 100;
+			}
+			damage = i64min(damage, static_cast<int64>(status->hp) - 1);
+			if (damage > 0) {
+				freeLock.lock();
+				if (bl->type == BL_MOB)
+					clif_damage(*bl, *bl, tick, 0, 1, damage, 1, DMG_NORMAL, 0, false);
+				status_zap(bl, damage, 0);
+			}
 		}
 		break;
 		
