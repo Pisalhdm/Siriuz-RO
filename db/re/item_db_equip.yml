@@ -189453,6 +189453,94 @@ Body:
          bonus bCritAtkRate,20;
          bonus bBaseAtk,150;
       }
+  - Id: 410798
+    AegisName: WishingTree_LT
+    Name: Wishing Tree-LT
+    Type: Armor
+    Buy: 20
+    Weight: 100
+    Slots: 1
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 2
+    EquipLevelMin: 100
+    View: 1270
+    Script: |
+      bonus bInt,15;
+      bonus bMatk,100;
+      bonus bVariableCastrate,-15;
+      .@d = readparam(bDex);
+      .@i = .@d/5;
+      bonus bMatkRate,.@i;
+      bonus bSMatk,.@i;
+      bonus bVariableCastrate,-.@i;
+      if (.@d >= 120) {
+        bonus bInt,15;
+        bonus bMatk,150;
+        bonus bVariableCastrate,-15;
+        bonus bDelayrate,-5;
+      }
+  - Id: 410799
+    AegisName: Eye_of_Necro_LT
+    Name: Eye of Necromancer-LT
+    Type: Armor
+    Buy: 20
+    Weight: 100
+    Slots: 1
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 2
+    EquipLevelMin: 100
+    View: 2809
+    Script: |
+      bonus bBaseAtk,100;
+      bonus bDelayrate,-10;
+      .@sd = (readparam(bStr)+readparam(bDex))/20;
+      bonus bNonCritAtkRate,.@sd;
+      bonus bHit,8*.@sd;
+      .@pow = readparam(bPow);
+      .@con = readparam(bCon);
+      .@pc = (.@pow+.@con)/10;
+      bonus bBaseAtk,3*.@pc;
+      bonus bPAtk,.@pc;
+      if (.@con >= 100) {
+        bonus bNonCritAtkRate,10;
+        bonus2 bAddEle,Ele_All,15;
+      }
+      if (.@pow >= 100) {
+        bonus bNonCritAtkRate,10;
+        bonus2 bAddRace,RC_All,15;
+        bonus2 bAddRace,RC_Player_Human,-15;
+        bonus2 bAddRace,RC_Player_Doram,-15;
+      }
+  - Id: 410800
+    AegisName: Ear_Of_Abyss_LT_TH
+    Name: Ear of Abyss-LT
+    Type: Armor
+    Buy: 20
+    Weight: 100
+    Slots: 1
+    ArmorLevel: 2
+    Locations:
+      Head_Mid: true
+    EquipLevelMin: 190
+    View: 2322
+    Script: |
+      bonus bDelayrate,-15;
+      bonus2 bAddSize,Size_All,10;
+      bonus2 bMagicAddSize,Size_All,10;
+      .@va = readparam(bVit)+readparam(bAgi);
+      bonus bAllTraitStats,.@va/8;
+      .@i = .@va/10;
+      bonus bShortAtkRate,.@i;
+      bonus bLongAtkRate,.@i;
+      bonus bMatkRate,.@i;
+      if (.@va >= 180) {
+        bonus2 bAddClass,Class_All,20;
+        bonus2 bMagicAddClass,Class_All,20;
+        bonus bBaseAtk,120;
+        bonus bMatk,120;
+      }
   - Id: 420000
     AegisName: Isabella_Carrot
     Name: Isabella Carrot
@@ -193563,6 +193651,28 @@ Body:
       bonus bMatk,120;
       bonus2 bAddSize,Size_All,(BaseLevel/12);
       bonus2 bMagicAddSize,Size_All,(BaseLevel/12);
+  - Id: 421081
+    AegisName: Ny27_Hankie_TH
+    Name: Baphomet Depth'27 Hankie
+    Type: Armor
+    Buy: 20
+    Weight: 100
+    Locations:
+      Head_Low: true
+    ArmorLevel: 2
+    EquipLevelMin: 1
+    View: 818
+    Script: |
+      skill "BS_GREED",1;
+      bonus bHPGainValue,777;
+      bonus bLongHPGainValue,777;
+      bonus bMagicHPGainValue,777;
+      bonus bSPGainValue,17;
+      bonus bLongSPGainValue,17;
+      bonus bMagicSPGainValue,17;
+      bonus bDelayrate,-10;
+      bonus2 bExpAddRace,RC_All,10;
+      bonus2 bDropAddRace,RC_All,10;
   - Id: 430001
     AegisName: C_Helm_Of_Ra
     Name: Costume Hat of the Sun God
@@ -294548,6 +294658,71 @@ Body:
       if (getskilllv("KO_SETSUDAN")>=5) {
          bonus2 bVariableCastrate,"KO_HUUMARANKA",-100;
       }
+  - Id: 491150
+    AegisName: FuriousRing_WH2
+    Name: White Furious Ring (Windhawk)
+    Type: Armor
+    Buy: 20
+    Weight: 200
+    Jobs:
+      Hunter: true
+    Classes:
+      Fourth: true
+    Locations:
+      Right_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 205
+    Script: |
+      bonus bBaseAtk,100;
+      bonus bDelayrate,-10;
+      bonus bPow,10;
+      bonus bCritical,15;
+      bonus2 bAddClass,Class_Normal,15;
+      bonus2 bAddClass,Class_Boss,15;
+  - Id: 491151
+    AegisName: FuriousRing_BO
+    Name: Furious Ring (Biolo)
+    Type: Armor
+    Buy: 20
+    Weight: 200
+    Slots: 1
+    Jobs:
+      Alchemist: true
+    Classes:
+      Fourth: true
+    Locations:
+      Right_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 205
+    Script: |
+      bonus bBaseAtk,100;
+      bonus bDelayrate,-10;
+      bonus bPow,10;
+      bonus bAtkRate,10;
+      bonus2 bAddClass,Class_Normal,15;
+      bonus2 bAddClass,Class_Boss,15;
+  - Id: 491152
+    AegisName: FuriousRing_HN
+    Name: Furious Ring (Hyper Novice)
+    Type: Armor
+    Buy: 20
+    Weight: 200
+    Slots: 1
+    Jobs:
+      SuperNovice: true
+    Classes:
+      Fourth: true
+    Locations:
+      Right_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 205
+    Script: |
+      bonus bMatk,100;
+      bonus bMatkRate,10;
+      bonus bSpl,10;
+      bonus bFixedCast,-500;
+      bonus2 bMagicAddClass,Class_Normal,15;
+      bonus2 bMagicAddClass,Class_Boss,15;
   - Id: 460130
     AegisName: Stone_Shield_US
     Name: Legendary Stone Shield
@@ -294955,6 +295130,56 @@ Body:
       if (.@g >= ENCHANTGRADE_A) {
           bonus2 bMagicAddSize,Size_All,20;
           bonus bMatkRate,15;
+      }
+  - Id: 460192
+    AegisName: Powder_Shield_LT_TH
+    Name: Fluffy Powder Shield-LT
+    Type: Armor
+    Buy: 20
+    Weight: 1200
+    Defense: 45
+    Slots: 1
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 2
+    EquipLevelMin: 200
+    Refineable: true
+    Gradable: true
+    View: 4
+    Script: |
+      bonus bAtkRate,15;
+      bonus2 bSubClass,Class_Normal,15;
+      bonus2 bSubClass,Class_Boss,15;
+      .@r = getrefine();
+      .@g = getenchantgrade();
+      if (.@r >= 7) {
+        bonus bAspd,2;
+        bonus bMaxHPrate,5;
+      }
+      if (.@r >= 9) {
+        bonus2 bSkillCooldown,"BO_EXPLOSIVE_POWDER",-200;
+      }
+      if (.@r >= 11) {
+        bonus bDelayrate,-10;
+        bonus bNonCritAtkRate,10;
+      }
+      if (.@r >= 12) {
+        bonus2 bSkillAtk,"BO_EXPLOSIVE_POWDER",20;
+      }
+      if (.@g >= ENCHANTGRADE_D) {
+        bonus bMaxHPrate,10;
+      }
+      if (.@g >= ENCHANTGRADE_C) {
+        bonus bPow,10;
+        bonus bPAtk,4;
+      }
+      if (.@g >= ENCHANTGRADE_B) {
+        bonus bDelayrate,-10;
+        bonus bPAtk,6;
+      }
+      if (.@g >= ENCHANTGRADE_A) {
+        bonus2 bAddSize,Size_All,20;
+        bonus bMaxHP,5000;
       }
   - Id: 401002
     AegisName: Boitata_Cap_US

@@ -58,6 +58,18 @@ Body:
           - Index: 0
             Item: TCG_Card
             Amount: 30000
+      - Index: 9
+        Item: FuriousRing_BO
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 10
+        Item: FuriousRing_HN
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
       - Index: 20
         Item: FuriousRing_ABC2
         RequiredItems:
@@ -102,6 +114,12 @@ Body:
             Amount: 30000
       - Index: 27
         Item: FuriousRing_SOA2
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 28
+        Item: FuriousRing_WH2
         RequiredItems:
           - Index: 0
             Item: TCG_Card

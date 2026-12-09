@@ -124194,7 +124194,7 @@ Body:
             Rate: 49
             Announced: true
           - Index: 73
-            Item: aegis_300756
+            Item: Upd_Kiel_Card
             Rate: 49
             Announced: true
           - Index: 74
@@ -126409,6 +126409,30 @@ Body:
             Rate: 1
           - Index: 225
             Item: FuriousRing_SOA2
+            Rate: 1
+          - Index: 226
+            Item: WishingTree_LT
+            Rate: 1
+          - Index: 227
+            Item: Eye_of_Necro_LT
+            Rate: 1
+          - Index: 228
+            Item: Ear_Of_Abyss_LT_TH
+            Rate: 1
+          - Index: 229
+            Item: Powder_Shield_LT_TH
+            Rate: 1
+          - Index: 230
+            Item: Ny27_Hankie_TH
+            Rate: 1
+          - Index: 231
+            Item: FuriousRing_WH2
+            Rate: 1
+          - Index: 232
+            Item: FuriousRing_BO
+            Rate: 1
+          - Index: 233
+            Item: FuriousRing_HN
             Rate: 1
 #            OCP_TH
   - Group: OCP_TW

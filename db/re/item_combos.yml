@@ -78333,3 +78333,144 @@ Body:
         bonus2 bMagicAddEle,Ele_All,15;
         bonus2 bDropAddRace,RC_All,10;
       }
+  - Combos:
+      - Combo:
+          - WishingTree_LT    # 410798
+          - Tendrilion_Card    # 4463
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bMagicAddEle,Ele_All,4*.@r;
+  - Combos:
+      - Combo:
+          - WishingTree_LT    # 410798
+          - Sakray_Card    # 300192
+    Script: |
+      bonus bMatk,100;
+      bonus bDelayrate,-10;
+      bonus2 bMagicAddSize,Size_All,20;
+  - Combos:
+      - Combo:
+          - WishingTree_LT    # 410798
+          - Tiara_Card    # 300193
+    Script: |
+      bonus bMatk,100;
+      bonus bDelayrate,-10;
+      bonus2 bMagicAddClass,Class_Boss,20;
+  - Combos:
+      - Combo:
+          - Eye_of_Necro_LT    # 410799
+          - Ultra_Limacina_Card    # 300377
+    Script: |
+      bonus bBaseAtk,100;
+      bonus2 bAddSize,Size_All,20;
+      bonus bNonCritAtkRate,12;
+  - Combos:
+      - Combo:
+          - Ear_Of_Abyss_LT_TH    # 410800
+          - Upd_Kiel_Card    # 300756
+    Script: |
+      bonus bFixedCast,-500;
+      bonus2 bAddEle,Ele_All,15;
+      bonus2 bMagicAddEle,Ele_All,15;
+  - Combos:
+      - Combo:
+          - Ny27_Hankie_TH    # 421081
+          - Ny27_Baphomet_th    # 481021
+    Script: |
+      bonus2 bAddRace,RC_All,10;
+      bonus2 bMagicAddRace,RC_All,10;
+      .@r = getequiprefinerycnt(EQI_GARMENT);
+      .@g = getenchantgrade(EQI_GARMENT);
+      bonus bBaseAtk,10*.@r;
+      bonus bMatk,10*.@r;
+      .@r2 = .@r/2;
+      bonus bCritical,5*.@r2;
+      bonus bCRate,2*.@r2;
+      bonus bMatkRate,2*.@r2;
+      bonus bShortAtkRate,2*.@r2;
+      bonus bLongAtkRate,2*.@r2;
+      if (.@g >= ENCHANTGRADE_A) {
+        bonus2 bExpAddRace,RC_All,10;
+        bonus bAllTraitStats,10;
+        bonus2 bAddClass,Class_Boss,25;
+        bonus2 bMagicAddClass,Class_Boss,25;
+      }
+  - Combos:
+      - Combo:
+          - FuriousRing_WH2    # 491150
+          - StormBow_Furious    # 700100
+    Script: |
+      bonus2 bAddSize,Size_All,15;
+      bonus2 bSkillAtk,"WH_GALESTORM",20;
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      .@g = getenchantgrade(EQI_HAND_R);
+      if (.@r >= 10) {
+        bonus2 bAddEle,Ele_All,15;
+        bonus2 bSkillAtk,"WH_GALESTORM",20;
+      }
+      if (.@g >= ENCHANTGRADE_C) {
+        bonus bPAtk,10;
+        bonus2 bSkillCooldown,"WH_GALESTORM",-1200;
+        bonus2 bSkillAtk,"WH_GALESTORM",20;
+      }
+      if (.@g >= ENCHANTGRADE_B) {
+        bonus bCritAtkRate,20;
+        skill "TK_POWER",2;
+        autobonus "{ bonus bPAtk,50; bonus bCon,100; bonus2 bSkillAtk,\"WH_GALESTORM\",100; }",30,10000,BF_WEAPON,"{ specialeffect2 EF_ENHANCE; }";
+        autobonus3 "{ bonus bNoMagicDamage,100; }",1000,10000,"WH_CALAMITYGALE","{ specialeffect2 EF_ENHANCE; }";
+        bonus2 bSkillAtk,"WH_GALESTORM",20;
+      }
+  - Combos:
+      - Combo:
+          - FuriousRing_BO    # 491151
+          - Lapier_Furious    # 500101
+    Script: |
+      bonus2 bAddSize,Size_All,15;
+      bonus2 bSkillAtk,"BO_EXPLOSIVE_POWDER",25;
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      .@g = getenchantgrade(EQI_HAND_R);
+      if (.@r >= 10) {
+        bonus2 bAddEle,Ele_All,15;
+        bonus2 bSkillAtk,"BO_EXPLOSIVE_POWDER",25;
+      }
+      if (.@g >= ENCHANTGRADE_C) {
+        bonus bPAtk,10;
+        bonus2 bSkillCooldown,"BO_EXPLOSIVE_POWDER",-600;
+        bonus2 bSkillAtk,"BO_EXPLOSIVE_POWDER",25;
+      }
+      if (.@g >= ENCHANTGRADE_B) {
+        skill "TK_POWER",4;
+        skill "TK_JUMPKICK",7;
+        bonus4 bAutoSpellOnSkill,"TK_JUMPKICK","BO_EXPLOSIVE_POWDER",max(1,getskilllv("BO_EXPLOSIVE_POWDER")),1000;
+        autobonus "{ bonus bPAtk,25; bonus bPow,50; bonus2 bSkillAtk,\"BO_EXPLOSIVE_POWDER\",50; }",30,10000,BF_WEAPON,"{ specialeffect2 EF_ENHANCE; }";
+        bonus2 bSkillAtk,"BO_EXPLOSIVE_POWDER",25;
+      }
+  - Combos:
+      - Combo:
+          - FuriousRing_HN    # 491152
+          - Stick_Furious    # 550148
+    Script: |
+      bonus2 bMagicAddSize,Size_All,15;
+      bonus2 bSkillAtk,"HN_JUPITEL_THUNDER_STORM",25;
+      bonus2 bSkillAtk,"HN_HELLS_DRIVE",25;
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      .@g = getenchantgrade(EQI_HAND_R);
+      if (.@r >= 10) {
+        bonus2 bMagicAddEle,Ele_All,15;
+        bonus2 bSkillAtk,"HN_JUPITEL_THUNDER_STORM",25;
+        bonus2 bSkillAtk,"HN_HELLS_DRIVE",25;
+      }
+      if (.@g >= ENCHANTGRADE_C) {
+        bonus bSMatk,10;
+        bonus2 bSkillCooldown,"HN_JUPITEL_THUNDER_STORM",-1100;
+        bonus2 bSkillCooldown,"HN_HELLS_DRIVE",-600;
+        bonus2 bSkillAtk,"HN_JUPITEL_THUNDER_STORM",25;
+        bonus2 bSkillAtk,"HN_HELLS_DRIVE",25;
+      }
+      if (.@g >= ENCHANTGRADE_B) {
+        skill "SO_WATER_INSIGNIA",3;
+        bonus2 bSkillCooldown,"SO_WATER_INSIGNIA",-45000;
+        bonus4 bAutoSpellOnSkill,"HN_JUPITEL_THUNDER_STORM","HN_JUPITEL_THUNDER_STORM",max(1,getskilllv("HN_JUPITEL_THUNDER_STORM")),300;
+        bonus2 bSkillAtk,"HN_JUPITEL_THUNDER_STORM",25;
+        bonus2 bSkillAtk,"HN_HELLS_DRIVE",25;
+      }

@@ -49999,6 +49999,9 @@ Body:
       FuriousRing_SOA2: true
       FuriousRing_WH: true
       FuriousRing_SKE2: true
+      FuriousRing_WH2: true
+      FuriousRing_BO: true
+      FuriousRing_HN: true
     Reset:
       Chance: 100000
       Price: 100000
@@ -53394,6 +53397,7 @@ Body:
       AAT_Supreme_LT: true
       Snow_Aura_LT_TH: true
       Subject_Aura_AD: true
+      Ny27_Hankie_TH: true
     Reset:
       Chance: 100000
       Price: 0

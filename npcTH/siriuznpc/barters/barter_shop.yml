@@ -7147,6 +7147,20 @@ Body:
           - Index: 0
             Item: OCP_TH_Fragment
             Amount: 10
+      - Index: 158
+        Item: FuriousRing_BO
+        Zeny: 10000000
+        RequiredItems:
+          - Index: 0
+            Item: OCP_TH_Fragment
+            Amount: 10
+      - Index: 159
+        Item: FuriousRing_HN
+        Zeny: 10000000
+        RequiredItems:
+          - Index: 0
+            Item: OCP_TH_Fragment
+            Amount: 10
       # --- White Furious Ring Series ---
       - Index: 160
         Item: FuriousRing_ABC2
@@ -7206,6 +7220,13 @@ Body:
             Amount: 10
       - Index: 168
         Item: FuriousRing_SOA2
+        Zeny: 10000000
+        RequiredItems:
+          - Index: 0
+            Item: OCP_TH_Fragment
+            Amount: 10
+      - Index: 169
+        Item: FuriousRing_WH2
         Zeny: 10000000
         RequiredItems:
           - Index: 0
@@ -7955,6 +7976,41 @@ Body:
             Amount: 10
       - Index: 403
         Item: Ball_Of_RasenHuuma_LT
+        Zeny: 10000000
+        RequiredItems:
+          - Index: 0
+            Item: OCP_TH_Fragment
+            Amount: 10
+      - Index: 404
+        Item: WishingTree_LT
+        Zeny: 10000000
+        RequiredItems:
+          - Index: 0
+            Item: OCP_TH_Fragment
+            Amount: 10
+      - Index: 405
+        Item: Eye_of_Necro_LT
+        Zeny: 10000000
+        RequiredItems:
+          - Index: 0
+            Item: OCP_TH_Fragment
+            Amount: 10
+      - Index: 406
+        Item: Ear_Of_Abyss_LT_TH
+        Zeny: 10000000
+        RequiredItems:
+          - Index: 0
+            Item: OCP_TH_Fragment
+            Amount: 10
+      - Index: 407
+        Item: Powder_Shield_LT_TH
+        Zeny: 10000000
+        RequiredItems:
+          - Index: 0
+            Item: OCP_TH_Fragment
+            Amount: 10
+      - Index: 408
+        Item: Ny27_Hankie_TH
         Zeny: 10000000
         RequiredItems:
           - Index: 0

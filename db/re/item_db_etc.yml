@@ -56649,7 +56649,7 @@ Body:
       bonus bSMatk,5;
       bonus bUseSPrate,-20;
   - Id: 300756
-    AegisName: aegis_300756
+    AegisName: Upd_Kiel_Card
     Name: Upgrade Kiel-D-01 Card
     Type: Card
     Buy: 20

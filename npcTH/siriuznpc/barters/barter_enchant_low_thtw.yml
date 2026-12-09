@@ -94,6 +94,12 @@ Body:
           - Index: 0
             Item: TCG_Card
             Amount: 30000
+      - Index: 15
+        Item: Ny27_Hankie_TH
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
   - Name: barter_orb4_low_thtw
     Items:
       - Index: 0
