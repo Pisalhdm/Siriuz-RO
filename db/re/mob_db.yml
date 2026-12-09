@@ -118010,7 +118010,7 @@ Body:
     ChaseRange: 0
     Size: Medium
     Race: Formless
-    Element: Fire
+    Element: Neutral
     ElementLevel: 1
     WalkSpeed: 1000
     ClientAttackMotion: 0
@@ -139502,7 +139502,7 @@ Body:
         Rate: 400
   - Id: 22759
     AegisName: JT_MD_BETELGEUSE_T1
-    Name: betelgeuse SS3
+    Name: betelgeuse SS1
     Level: 300
     Hp: 2000000000
     Sp: 0

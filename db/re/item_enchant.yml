@@ -64456,7 +64456,6 @@ Body:
                 Chance: 4150
               - Item: M_Essen_Button_2
                 Chance: 4150
-        Enchants:
           - Enchantgrade: 1
             Items:
               - Item: Con_Button_1
@@ -64495,7 +64494,6 @@ Body:
                 Chance: 4150
               - Item: M_Essen_Button_2
                 Chance: 4150
-        Enchants:
           - Enchantgrade: 2
             Items:
               - Item: Con_Button_1
@@ -64534,7 +64532,6 @@ Body:
                 Chance: 4150
               - Item: M_Essen_Button_2
                 Chance: 4150
-        Enchants:
           - Enchantgrade: 3
             Items:
               - Item: Con_Button_1
@@ -64573,7 +64570,6 @@ Body:
                 Chance: 4150
               - Item: M_Essen_Button_2
                 Chance: 4150
-        Enchants:
           - Enchantgrade: 4
             Items:
               - Item: Con_Button_1

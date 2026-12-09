@@ -7158,22 +7158,28 @@ ACMD_FUNC(bot) {
         return 0; // จบการทำงานของ Skill Buff ส่งค่า Success
     }
 
-	// --- [เพิ่มใหม่ 1] รับค่า Skill Buff แบบตรวจสอบ Status Change ก่อนร่าย ---
-    // รูปแบบคำสั่งจากสคริปต์: atcommand "@bot scbuff <slot> <skill_id> <level> <status_id>";
+	// --- [เพิ่มใหม่ 1] รับค่า Skill Buff แบบตรวจสอบ Status Change ก่อนร่าย (รองรับสกิลทางผ่านสูงสุด 5 ขั้น) ---
+	// รูปแบบคำสั่งจากสคริปต์: atcommand "@bot scbuff <slot> <skill_id> <level> <status_id> <party_flag> [pre1] [pre2] [pre3] [pre4] [pre5]";
 	if (strcmpi(mode, "scbuff") == 0) {
-	    int slot = 0, id = 0, lv = 0, sc_id = 0, party_flag = 0; // เพิ่มตัวแปร party_flag
-	    if (sscanf(message, "%*s %d %d %d %d %d", &slot, &id, &lv, &sc_id, &party_flag) >= 4) { // แก้ไข %d เพิ่มอีกตัว
-	        if (slot >= 1 && slot <= 5) {
-	            if (sd->bot_scbuff_id[slot-1] != id) {
-	                sd->bot_scbuff_id[slot-1] = id;
-	                sd->bot_scbuff_last_tick[slot-1] = 0; 
-	            }
-	            sd->bot_scbuff_lv[slot-1] = lv;
-	            sd->bot_scbuff_sc[slot-1] = sc_id;
-	            sd->bot_scbuff_party[slot-1] = party_flag; // <--- บันทึกค่าลงอาเรย์สล็อตนั้นๆ
-	        }
-	    }
-	    return 0;
+		int slot = 0, id = 0, lv = 0, sc_id = 0, party_flag = 0;
+		int pre[5] = { 0, 0, 0, 0, 0 };
+		if (sscanf(message, "%*s %d %d %d %d %d %d %d %d %d %d",
+			&slot, &id, &lv, &sc_id, &party_flag, &pre[0], &pre[1], &pre[2], &pre[3], &pre[4]) >= 4) {
+			if (slot >= 1 && slot <= 5) {
+				int idx = slot - 1;
+				if (sd->bot_scbuff_id[idx] != id) {
+					sd->bot_scbuff_id[idx] = id;
+					sd->bot_scbuff_last_tick[idx] = 0;
+				}
+				sd->bot_scbuff_lv[idx] = lv;
+				sd->bot_scbuff_sc[idx] = sc_id;
+				sd->bot_scbuff_party[idx] = party_flag;
+				for (int p = 0; p < 5; p++) {
+					sd->bot_scbuff_pre[idx][p] = (id > 0) ? pre[p] : 0;
+				}
+			}
+		}
+		return 0;
 	}
 
     // --- [เพิ่มใหม่ 2] รับค่า Skill Buff เมื่อ HP ต่ำกว่า % ที่กำหนด ---

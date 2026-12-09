@@ -6215,6 +6215,9 @@ struct Damage battle_calc_magic_attack(block_list *src,block_list *target,uint16
 				} else {
 					MATK_ADD(sstatus->matk_min);
 				}
+				if (skill_id == SOA_EXORCISM_OF_MALICIOUS_SOUL && sd != nullptr && sd->soulball < sd->soulball_old) {
+					MATK_ADD(3 * (sd->soulball_old - sd->soulball));
+				}
 
 				if (nk[NK_SPLASHSPLIT]) { // Divide MATK in case of multiple targets skill
 					if (mflag>0)

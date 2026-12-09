@@ -1635,23 +1635,41 @@ int32 skill_onskillusage(map_session_data *sd, block_list *bl, uint16 skill_id, 
 	if( sd == nullptr || !skill_id )
 		return 0;
 
-	for (auto &it : sd->autospell3) {
+	struct s_autospell3_lock {
+		int32 src_id;
+		uint16 trigger_skill;
+		uint16 skill_id;
+	};
+	static std::vector<s_autospell3_lock> active_autospell3;
+
+	int32 src_id = sd->id;
+	auto autospell3_list = sd->autospell3;
+
+	for (const auto &it : autospell3_list) {
 		if (it.trigger_skill != skill_id)
 			continue;
 
-		if (it.lock)
-			continue;  // autospell already being executed
-
 		uint16 skill = it.id;
 
+		bool is_locked = false;
+		for (const auto &lock : active_autospell3) {
+			if (lock.src_id == src_id && lock.trigger_skill == it.trigger_skill && lock.skill_id == skill) {
+				is_locked = true;
+				break;
+			}
+		}
+		if (is_locked)
+			continue; // autospell already being executed
+
+		bool prev_autocast = sd->state.autocast;
 		sd->state.autocast = 1; //set this to bypass sd->canskill_tick check
 
 		if( skill_isNotOk(skill, *sd) ) {
-			sd->state.autocast = 0;
+			sd->state.autocast = prev_autocast;
 			continue;
 		}
 
-		sd->state.autocast = 0;
+		sd->state.autocast = prev_autocast;
 
 		// DANGER DANGER: here force target actually means use yourself as target!
 		block_list *tbl = (it.flag & AUTOSPELL_FORCE_TARGET) ? sd : bl;
@@ -1684,7 +1702,7 @@ int32 skill_onskillusage(map_session_data *sd, block_list *bl, uint16 skill_id, 
 			continue;
 
 		sd->state.autocast = 1;
-		it.lock = true;
+		active_autospell3.push_back({ src_id, it.trigger_skill, skill });
 		skill_consume_requirement(sd,skill,skill_lv,1);
 		switch( type ) {
 			case CAST_GROUND:
@@ -1697,15 +1715,16 @@ int32 skill_onskillusage(map_session_data *sd, block_list *bl, uint16 skill_id, 
 				skill_castend_damage_id(sd, tbl, skill, skill_lv, tick, 0);
 				break;
 		}
-		it.lock = false;
-		sd->state.autocast = 0;
+		active_autospell3.pop_back();
+		sd->state.autocast = prev_autocast;
 	}
 
 	// Check for player and pet autobonuses when being attacked by skill_id
 	if (sd != nullptr) {
 		// Player
 		if (!sd->autobonus3.empty()) {
-			for (auto &it : sd->autobonus3) {
+			auto autobonus3_list = sd->autobonus3;
+			for (auto &it : autobonus3_list) {
 				if (it == nullptr)
 					continue;
 				if (rnd_value(0, 1000) >= it->rate)
@@ -1719,7 +1738,8 @@ int32 skill_onskillusage(map_session_data *sd, block_list *bl, uint16 skill_id, 
 
 		// Pet
 		if (sd->pd != nullptr && !sd->pd->autobonus3.empty()) {
-			for (auto &it : sd->pd->autobonus3) {
+			auto pet_autobonus3_list = sd->pd->autobonus3;
+			for (auto &it : pet_autobonus3_list) {
 				if (it == nullptr)
 					continue;
 				if (rnd_value(0, 1000) >= it->rate)
@@ -6939,6 +6959,11 @@ static int32 skill_unit_onplace(skill_unit *unit, block_list *bl, t_tick tick)
 			if ( !sce && battle_check_target(unit, bl, sg->target_flag) > 0 )
 				sc_start4(ss, bl,type,100,sg->skill_lv,0,0,0,1000);
 			break;
+
+		case UNT_TOTEM_OF_TUTELARY:
+			if (!sce && bl->type == BL_PC && !(sc && sc->option & OPTION_MADOGEAR) && battle_check_target(unit, bl, sg->target_flag) > 0)
+				sc_start(ss, bl, type, 100, sg->skill_lv, sg->interval + 500);
+			break;
 	}
 	return skill_id;
 }
@@ -9914,6 +9939,13 @@ bool skill_check_condition_castend( map_session_data& sd, uint16 skill_id, uint1
 		}
 	}
 
+	if (require.spiritball > 0 && skill_id == SOA_EXORCISM_OF_MALICIOUS_SOUL) {
+		if (sd.soulball < require.spiritball) {
+			clif_skill_fail(sd, skill_id, USESKILL_FAIL_SPIRITS);
+			return false;
+		}
+	}
+
 	return true;
 }
 
@@ -9977,6 +10009,9 @@ void skill_consume_requirement(map_session_data *sd, uint16 skill_id, uint16 ski
 				case SP_SOULEXPLOSION:
 				case SP_KAUTE:
 					pc_delsoulball( *sd, require.spiritball );
+					break;
+				case SOA_EXORCISM_OF_MALICIOUS_SOUL:
+					// Consumes all soulballs inside SkillExorcismOfMaliciousSoul::castendNoDamageId.
 					break;
 
 				// Skills that require servants.

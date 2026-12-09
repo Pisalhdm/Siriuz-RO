@@ -16695,39 +16695,293 @@ TIMER_FUNC(pc_bot_timer) {
     }
 
 	// ==========================================
-	// [เวอร์ชันแก้ไขเสร็จสมบูรณ์] ระบบ บัพตรวจเช็คสถานะอัจฉริยะ รองรับตัวเอง & ปาร์ตี้
+	// [เวอร์ชันแก้ไขเสร็จสมบูรณ์] ระบบ บัพตรวจเช็คสถานะอัจฉริยะ รองรับตัวเอง, ปาร์ตี้, ไต่ขั้นคอมโบ & ระบบภูต Sorcerer/EM
 	// ==========================================
-	for (int i = 0; i < 5; i++) {
-		if (sd->bot_scbuff_id[i] > 0 && pc_checkskill(sd, sd->bot_scbuff_id[i]) > 0) {
+	if (sd->ud.skilltimer == INVALID_TIMER && DIFF_TICK(tick, sd->ud.canact_tick) >= 0) {
+		// แปลงสกิลอัญเชิญภูต C3 / C4 เป็น Elemental Class ID เป้าหมาย (คืนค่า 0 ถ้าไม่ใช่สกิลเรียกภูต)
+		auto get_target_elemental_class = [](int sk_id, int sk_lv) -> int {
+			switch (sk_id) {
+				case SO_SUMMON_AGNI:
+				case SO_SUMMON_AQUA:
+				case SO_SUMMON_VENTUS:
+				case SO_SUMMON_TERA:
+					return skill_get_elemental_type(sk_id, std::clamp(sk_lv, 1, 3));
+				case EM_SUMMON_ELEMENTAL_ARDOR:      return ELEMENTALID_ARDOR;
+				case EM_SUMMON_ELEMENTAL_DILUVIO:    return ELEMENTALID_DILUVIO;
+				case EM_SUMMON_ELEMENTAL_PROCELLA:   return ELEMENTALID_PROCELLA;
+				case EM_SUMMON_ELEMENTAL_TERREMOTUS: return ELEMENTALID_TERREMOTUS;
+				case EM_SUMMON_ELEMENTAL_SERPENS:    return ELEMENTALID_SERPENS;
+				default: return 0;
+			}
+		};
+
+		// ตรวจสอบว่ามีภูต C3 ร่างใหญ่ (Lv.3) ตามเงื่อนไขของภูต C4 ยืนอยู่แล้วหรือไม่
+		auto has_c4_prereq_spirit = [&](int c4_sk_id) -> bool {
+			if (sd->ed == nullptr)
+				return false;
+			int cls = sd->ed->elemental.class_;
+			switch (c4_sk_id) {
+				case EM_SUMMON_ELEMENTAL_ARDOR:      return (cls == ELEMENTALID_AGNI_L);
+				case EM_SUMMON_ELEMENTAL_DILUVIO:    return (cls == ELEMENTALID_AQUA_L);
+				case EM_SUMMON_ELEMENTAL_PROCELLA:   return (cls == ELEMENTALID_VENTUS_L);
+				case EM_SUMMON_ELEMENTAL_TERREMOTUS: return (cls == ELEMENTALID_TERA_L);
+				case EM_SUMMON_ELEMENTAL_SERPENS:
+					return (cls == ELEMENTALID_AGNI_L || cls == ELEMENTALID_AQUA_L ||
+					        cls == ELEMENTALID_VENTUS_L || cls == ELEMENTALID_TERA_L);
+				default: return true;
+			}
+		};
+
+		for (int i = 0; i < 5; i++) {
+			int main_id = sd->bot_scbuff_id[i];
+			int main_lv = sd->bot_scbuff_lv[i];
+			if (main_id <= 0 || pc_checkskill(sd, main_id) <= 0)
+				continue;
+
 			int sc_id = sd->bot_scbuff_sc[i];
-			if (sc_id <= 0) continue;
+			if (sc_id <= 0)
+				continue;
 
 			// หน่วงดีเลย์ภายในบอทไว้ 2 วินาที กันบอทส่งแพ็กเกจร่ายซ้ำรัวๆ ช่วงกำลังร่าย
 			if (sd->bot_scbuff_last_tick[i] > 0 && tick_diff(tick, sd->bot_scbuff_last_tick[i]) <= 2000)
 				continue;
 
-			// --------------------------------------------------
-			// ขั้นตอนที่ 1: ตรวจเช็คและบัพให้ "ตัวเอง" ก่อนเป็นอันดับแรก
-			// --------------------------------------------------
-			if (sd->sc.getSCE(sc_id) == nullptr) {
-				if (unit_skilluse_id(sd, sd->id, sd->bot_scbuff_id[i], sd->bot_scbuff_lv[i]) != 0) {
-					sd->bot_scbuff_last_tick[i] = tick;
-					sd->bot_last_action_tick = tick;
-					return 0; // จบรอบนี้เพื่อให้บอททำแอคชั่นร่ายเวทย์ให้ตัวเอง
+			// ฟังก์ชันเช็ค Cooldown, SP/AP/HP, ไอเทม และเงื่อนไขภูตล่วงหน้า
+			auto can_cast_scbuff_now = [&](int sk_id, int sk_lv) -> bool {
+				if (util::umap_exists(sd->scd, (uint16)sk_id))
+					return false;
+				if (sk_id == ASC_EDP && itemdb_group.item_exists_pc(sd, IG_EDP) < 0)
+					return false;
+				if (sk_id >= EM_SUMMON_ELEMENTAL_ARDOR && sk_id <= EM_SUMMON_ELEMENTAL_SERPENS && !has_c4_prereq_spirit(sk_id))
+					return false;
+
+				if (sk_id == SO_EL_CONTROL) {
+					if (sk_lv < 1 || sk_lv >= 4 || sd->ed == nullptr || sd->ed->db == nullptr)
+						return false;
+					if (sd->ed->ud.skilltimer != INVALID_TIMER || DIFF_TICK(tick, sd->ed->ud.canact_tick) < 0)
+						return false;
+
+					// หากมีช่องอื่นตั้งอัปเกรดภูต C4 ไว้และพร้อมร่ายอัปเกรดแล้ว ให้รออัปเกรดเป็น C4 เสร็จก่อนค่อยกด Control
+					for (int s = 0; s < 5; s++) {
+						int other_id = sd->bot_scbuff_id[s];
+						int other_lv = sd->bot_scbuff_lv[s];
+						int want_ele = get_target_elemental_class(other_id, other_lv);
+						if (want_ele > 0 && sd->ed->elemental.class_ != want_ele && pc_checkskill(sd, other_id) > 0) {
+							if (!util::umap_exists(sd->scd, (uint16)other_id) && has_c4_prereq_spirit(other_id)) {
+								s_skill_condition oreq = skill_get_requirement(sd, other_id, other_lv);
+								bool ready = (sd->battle_status.sp >= oreq.sp && sd->battle_status.ap >= oreq.ap && sd->battle_status.hp > oreq.hp);
+								for (int k = 0; ready && k < MAX_SKILL_ITEM_REQUIRE; k++) {
+									if (oreq.itemid[k] > 0 && oreq.amount[k] > 0) {
+										int idx = pc_search_inventory(sd, oreq.itemid[k]);
+										if (idx < 0 || sd->inventory.u.items_inventory[idx].amount < oreq.amount[k])
+											ready = false;
+									}
+								}
+								if (ready)
+									return false;
+							}
+						}
+					}
+
+					if (sk_lv == 1 || sk_lv == 2) {
+						e_elemental_skillmode smode = (sk_lv == 1) ? EL_SKILLMODE_PASSIVE : EL_SKILLMODE_ASSIST;
+						auto eskill = util::umap_find(sd->ed->db->skill, smode);
+						if (eskill == nullptr || elemental_skillnotok(eskill->id, *sd->ed))
+							return false;
+						s_skill_condition ereq = elemental_skill_get_requirements(eskill->id, eskill->lv);
+						if (sd->ed->battle_status.sp < ereq.sp || sd->ed->battle_status.hp <= ereq.hp)
+							return false;
+					}
 				}
+
+				s_skill_condition req = skill_get_requirement(sd, sk_id, sk_lv);
+				if (sd->battle_status.sp < req.sp || sd->battle_status.ap < req.ap || sd->battle_status.hp <= req.hp)
+					return false;
+				for (int k = 0; k < MAX_SKILL_ITEM_REQUIRE; k++) {
+					if (req.itemid[k] > 0 && req.amount[k] > 0) {
+						int inv_idx = pc_search_inventory(sd, req.itemid[k]);
+						if (inv_idx < 0 || sd->inventory.u.items_inventory[inv_idx].amount < req.amount[k])
+							return false;
+					}
+				}
+				return true;
+			};
+
+			// ฟังก์ชันเช็คว่าบัพ/ภูต/โหมดควบคุมภูต ของช่องนี้ทำงานอยู่แล้วหรือไม่
+			auto is_scbuff_active = [&](int sk_id, int sk_lv, int check_sc) -> bool {
+				if (sk_id == SS_SHINKIROU_GUNSHU) {
+					int mirage_count = 0;
+					for (const auto& sug : sd->ud.skillunits) {
+						if (sug->skill_id == SS_SHINKIROU && sug->unit != nullptr && sug->unit->alive)
+							mirage_count++;
+					}
+					return (mirage_count >= 3);
+				}
+
+				int target_ele = get_target_elemental_class(sk_id, sk_lv);
+				if (target_ele > 0)
+					return (sd->ed != nullptr && sd->ed->elemental.class_ == target_ele);
+
+				if (sk_id == SO_EL_CONTROL) {
+					if (sk_lv >= 4)
+						return true; // ป้องกันบอทกด Lv.4 ลบภูตตัวเอง
+					if (sd->ed == nullptr || sd->ed->db == nullptr)
+						return false;
+					if (sk_lv == 1) {
+						auto eskill = util::umap_find(sd->ed->db->skill, EL_SKILLMODE_PASSIVE);
+						sc_type opt_sc = (eskill != nullptr) ? skill_get_sc(eskill->id) : SC_NONE;
+						return (sd->ed->elemental.mode == EL_MODE_PASSIVE && (opt_sc == SC_NONE || sd->sc.getSCE(opt_sc) != nullptr));
+					}
+					if (sk_lv == 2) {
+						auto eskill = util::umap_find(sd->ed->db->skill, EL_SKILLMODE_ASSIST);
+						if (eskill != nullptr && !(skill_get_inf(eskill->id) & INF_GROUND_SKILL)) {
+							sc_type opt_sc = skill_get_sc(eskill->id);
+							return (sd->ed->elemental.mode == EL_MODE_ASSIST && (opt_sc == SC_NONE || sd->sc.getSCE(opt_sc) != nullptr));
+						}
+						return (sd->ed->elemental.mode == EL_MODE_ASSIST);
+					}
+					if (sk_lv == 3)
+						return (sd->ed->elemental.mode == EL_MODE_AGGRESSIVE);
+				}
+
+				return (check_sc > 0 && check_sc < SC_MAX && sd->sc.getSCE((sc_type)check_sc) != nullptr);
+			};
+
+			// --------------------------------------------------
+			// ขั้นตอนที่ 1: ตรวจเช็คและบัพให้ "ตัวเอง" (รองรับการไต่ขั้นทางผ่านสูงสุด 5 ขั้นอัตโนมัติ)
+			// --------------------------------------------------
+			if (!is_scbuff_active(main_id, main_lv, sc_id)) {
+				// กรณีสกิลอัญเชิญภูต C4 (5375-5379):
+				// 1) เช็คก่อนว่าสกิล C4 เองมีหิน C4 ในตัว + ไม่ติด Cooldown + SP พอหรือไม่ (ถ้าไม่พร้อม ให้ข้ามคอมโบนี้ทันที ไม่ร่าย C3 ให้เปลืองหิน)
+				// 2) สำหรับ 5379 (Serpens): สแกนหาภูต C3 ทั้ง 4 ธาตุแบบเรียลไทม์ ตัวไหนเรียนถึง Lv.3 และมีหินในตัวพร้อมร่ายก็ใช้ตัวนั้นทันที
+				if (main_id >= EM_SUMMON_ELEMENTAL_ARDOR && main_id <= EM_SUMMON_ELEMENTAL_SERPENS) {
+					if (util::umap_exists(sd->scd, (uint16)main_id))
+						continue;
+					s_skill_condition c4_req = skill_get_requirement(sd, main_id, main_lv);
+					if (sd->battle_status.sp < c4_req.sp || sd->battle_status.ap < c4_req.ap || sd->battle_status.hp <= c4_req.hp)
+						continue;
+					bool c4_item_ok = true;
+					for (int k = 0; k < MAX_SKILL_ITEM_REQUIRE; k++) {
+						if (c4_req.itemid[k] > 0 && c4_req.amount[k] > 0) {
+							int inv_idx = pc_search_inventory(sd, c4_req.itemid[k]);
+							if (inv_idx < 0 || sd->inventory.u.items_inventory[inv_idx].amount < c4_req.amount[k]) {
+								c4_item_ok = false;
+								break;
+							}
+						}
+					}
+					if (!c4_item_ok)
+						continue; // หิน C4 หมด -> ข้ามคอมโบนี้ทันที ไม่ร่ายภูต C3
+
+					int cast_id = 0;
+					int cast_lv = 0;
+					if (has_c4_prereq_spirit(main_id)) {
+						cast_id = main_id;
+						cast_lv = main_lv;
+					} else if (main_id == EM_SUMMON_ELEMENTAL_SERPENS) {
+						const int c3_skills[4] = { SO_SUMMON_AGNI, SO_SUMMON_AQUA, SO_SUMMON_VENTUS, SO_SUMMON_TERA };
+						for (int c = 0; c < 4; c++) {
+							if (pc_checkskill(sd, c3_skills[c]) >= 3 && can_cast_scbuff_now(c3_skills[c], 3)) {
+								cast_id = c3_skills[c];
+								cast_lv = 3;
+								break;
+							}
+						}
+					} else {
+						int req_c3 = sd->bot_scbuff_pre[i][0];
+						if (req_c3 > 0 && pc_checkskill(sd, req_c3) >= 3 && can_cast_scbuff_now(req_c3, 3)) {
+							cast_id = req_c3;
+							cast_lv = 3;
+						}
+					}
+
+					if (cast_id > 0 && unit_skilluse_id(sd, sd->id, cast_id, cast_lv) != 0) {
+						sd->bot_scbuff_last_tick[i] = tick;
+						sd->bot_last_action_tick = tick;
+						return 0;
+					}
+					continue; // ถ้าไม่มีภูต C3 ตัวไหนมีหินหรือพร้อมร่ายเลย ให้ข้ามการทำคอมโบนี้ทันที
+				}
+
+				int chain_id[6] = { 0 };
+				int chain_lv[6] = { 0 };
+				int chain_len = 0;
+
+				for (int p = 0; p < 5; p++) {
+					int pre_id = sd->bot_scbuff_pre[i][p];
+					if (pre_id > 0) {
+						int pre_lv = pc_checkskill(sd, pre_id);
+						// กรณีทางผ่านเป็นภูต C3 เพื่ออัปเกรดสู่ภูต C4 ต้องใช้ C3 ที่ Lv.3 เท่านั้น
+						if (main_id >= EM_SUMMON_ELEMENTAL_ARDOR && main_id <= EM_SUMMON_ELEMENTAL_SERPENS &&
+						    pre_id >= SO_SUMMON_AGNI && pre_id <= SO_SUMMON_TERA) {
+							if (pre_lv < 3)
+								continue;
+							pre_lv = 3;
+						}
+						if (pre_lv > 0) {
+							chain_id[chain_len] = pre_id;
+							chain_lv[chain_len] = pre_lv;
+							chain_len++;
+						}
+					}
+				}
+				chain_id[chain_len] = main_id;
+				chain_lv[chain_len] = main_lv;
+				chain_len++;
+
+				// ไล่เช็คย้อนจากขั้นสูงลงมาหาขั้นต้น เพื่อหาขั้นถัดไปที่ต้องร่าย
+				auto is_pre_step_active = [&](int step_sk_id) -> bool {
+					if (step_sk_id == SS_SHINKIROU_GUNSHU || step_sk_id == SS_SHINKIROU) {
+						int mirage_count = 0;
+						for (const auto& sug : sd->ud.skillunits) {
+							if (sug->skill_id == SS_SHINKIROU && sug->unit != nullptr && sug->unit->alive)
+								mirage_count++;
+						}
+						return (mirage_count >= 3);
+					}
+					if (step_sk_id >= SO_SUMMON_AGNI && step_sk_id <= SO_SUMMON_TERA) {
+						if (main_id >= EM_SUMMON_ELEMENTAL_ARDOR && main_id <= EM_SUMMON_ELEMENTAL_SERPENS)
+							return has_c4_prereq_spirit(main_id);
+						return (sd->ed != nullptr && sd->ed->elemental.class_ == skill_get_elemental_type(step_sk_id, pc_checkskill(sd, step_sk_id)));
+					}
+					sc_type step_sc = skill_get_sc(step_sk_id);
+					return (step_sc != SC_NONE && sd->sc.getSCE(step_sc) != nullptr);
+				};
+
+				int next_step = 0;
+				for (int k = chain_len - 2; k >= 0; k--) {
+					if (is_pre_step_active(chain_id[k])) {
+						next_step = k + 1;
+						break;
+					}
+				}
+
+				int cast_id = chain_id[next_step];
+				int cast_lv = chain_lv[next_step];
+
+				if (can_cast_scbuff_now(cast_id, cast_lv)) {
+					if (unit_skilluse_id(sd, sd->id, cast_id, cast_lv) != 0) {
+						sd->bot_scbuff_last_tick[i] = tick;
+						sd->bot_last_action_tick = tick;
+						return 0;
+					}
+				}
+				continue;
 			}
 
 			// --------------------------------------------------
-			// ขั้นตอนที่ 2: ถ้าตัวเองมีบัพแล้ว ให้ตรวจเช็คสมาชิกใน "ปาร์ตี้"
+			// ขั้นตอนที่ 2: ถ้าตัวเองมีบัพแล้ว ให้ตรวจเช็คสมาชิกใน "ปาร์ตี้" (ข้ามสกิลเฉพาะตัวอย่างระบบภูต)
 			// --------------------------------------------------
-			if (sd->bot_scbuff_party[i] && sd->status.party_id > 0) {
+			bool is_personal_only = (get_target_elemental_class(main_id, main_lv) > 0 || main_id == SO_EL_CONTROL || sc_id >= SC_MAX);
+			if (!is_personal_only && sd->bot_scbuff_party[i] && sd->status.party_id > 0 && can_cast_scbuff_now(main_id, main_lv)) {
 				struct party_data *p = party_search(sd->status.party_id);
 				if (p) {
 					bool target_casted = false;
-					
+					int sc_inf = skill_get_inf(main_id);
+
 					for (int j = 0; j < MAX_PARTY; j++) {
 						map_session_data *p_sd = p->data[j].sd;
-						
+
 						if (!p_sd || p_sd == sd) continue;
 						if (p_sd->m != sd->m || pc_isdead(p_sd)) continue;
 
@@ -16736,28 +16990,18 @@ TIMER_FUNC(pc_bot_timer) {
 						int current_dist = (dist_x > dist_y) ? dist_x : dist_y;
 						if (current_dist > 12) continue;
 
-						// ถ้าเพื่อนร่วมปาร์ตี้คนนี้ "ไม่มีไอคอนสถานะนี้อยู่บนตัว"
-						if (p_sd->sc.getSCE(sc_id) == nullptr) {
-							
-							int cast_target_id = p_sd->id; // เริ่มต้นให้ล็อกเป้าไปที่เพื่อนในปาร์ตี้
-							
-							// [ใช้แนวคิดของคุณ]: ดึงค่า INF จากฐานข้อมูลมาเช็คโดยตรง ไม่ต้องเขียนเลขไอดีดักแล้ว
-							int sc_inf = skill_get_inf(sd->bot_scbuff_id[i]);
-							
-							// ถ้าตรวจสอบพบว่าเป็นสกิลประเภทกดใช้ที่ตัวเอง (INF_SELF_SKILL) เช่น Overthrust, Magnificat
-							if (sc_inf & INF_SELF_SKILL) {
-								cast_target_id = sd->id; // เปลี่ยนเป้าหมายกลับมาร่ายลงที่ตัวบอทเองทันที!
-							}
+						if (p_sd->sc.getSCE((sc_type)sc_id) == nullptr) {
+							int cast_target_id = (sc_inf & INF_SELF_SKILL) ? sd->id : p_sd->id;
 
-							if (unit_skilluse_id(sd, cast_target_id, sd->bot_scbuff_id[i], sd->bot_scbuff_lv[i]) != 0) {
+							if (unit_skilluse_id(sd, cast_target_id, main_id, main_lv) != 0) {
 								sd->bot_scbuff_last_tick[i] = tick;
 								sd->bot_last_action_tick = tick;
 								target_casted = true;
-								break; 
+								break;
 							}
 						}
 					}
-					
+
 					if (target_casted) return 0;
 				}
 			}

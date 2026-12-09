@@ -442,11 +442,12 @@ public:
     int bot_buff_delay[5] = {0};
     t_tick bot_buff_last_tick[5] = {0};
 	// ตัวแปรระบบ บัฟตรวจเช็คสถานะ (scbuff)
-	int bot_scbuff_id[5];
-	int bot_scbuff_lv[5];
-	int bot_scbuff_sc[5];
-	uint32 bot_scbuff_last_tick[5];
-	int bot_scbuff_party[5]; // เก็บค่าเปิดปิดปาร์ตี้แยก 5 ช่องสกิล
+	int bot_scbuff_id[5] = {0};
+	int bot_scbuff_lv[5] = {0};
+	int bot_scbuff_sc[5] = {0};
+	uint32 bot_scbuff_last_tick[5] = {0};
+	int bot_scbuff_party[5] = {0};
+	int bot_scbuff_pre[5][5] = {{0}};
 	// ตัวแปรระบบ บัฟเมื่อเลือดต่ำกว่ากำหนด (hpbuff)
 	int bot_hpbuff_id[5];
 	int bot_hpbuff_lv[5];

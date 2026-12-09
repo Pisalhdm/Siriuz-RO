@@ -12048,8 +12048,8 @@ static bool status_change_start_post_delay(block_list* src, block_list* bl, sc_t
 			} else { // Boost def (NPC_STONESKIN)
 				val2 = 20;
 				val3 = -20;
-			break;
 			}
+			break;
 		case SC_EXPBOOST:
 		case SC_JEXPBOOST:
 		case SC_PERIOD_RECEIVEITEM_2ND:

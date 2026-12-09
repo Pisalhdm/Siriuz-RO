@@ -92,6 +92,7 @@ L_StartMenu:
                         case 3004: case 6555: case 6601: case 6603: case 6581: case 6586: case 6588: case 6590:
                         case 6535: case 6551: case 6556: case 6561: case 6562: case 6565: case 6567: case 6569:
                         case 6592: case 6594: case 6595: case 6570: case 6533: case 5405: case 6611:  case 6638:
+                        case 5425:
                             .@range = 5; break;
                         case 5216: case 5237: case 5225: case 5436: case 5437: case 5458: case 5504:
                         case 6596: case 6597:
@@ -125,20 +126,13 @@ L_StartMenu:
                 atcommand "@bot buff " + (.@i+1) + " " + p_bot_buff_id[.@i] + " " + p_bot_buff_lv[.@i] + " " + p_bot_buff_delay[.@i];
             }
 			
-            // [เพิ่มใหม่] 2.1 ส่งค่าสกิลบัพตรวจเช็คสถานะ (scbuff) เข้า C++
-            for(.@i=0; .@i<5; .@i++) {
-                atcommand "@bot scbuff " + (.@i+1) + " " + p_bot_scbuff_id[.@i] + " " + p_bot_scbuff_lv[.@i] + " " + p_bot_scbuff_sc[.@i];
-            }
+            // 2.1 ส่งค่าสกิลบัพตรวจเช็คสถานะ (scbuff) พร้อมกลุ่มคอมโบเข้า C++
+            callsub L_SyncAllSCBuffs;
 
-            // [เพิ่มใหม่] 2.2 ส่งค่าสกิลบัพตาม % เลือด (hpbuff) เข้า C++
+            // 2.2 ส่งค่าสกิลบัพตาม % เลือด (hpbuff) เข้า C++
             for(.@i=0; .@i<5; .@i++) {
                 atcommand "@bot hpbuff " + (.@i+1) + " " + p_bot_hpbuff_id[.@i] + " " + p_bot_hpbuff_lv[.@i] + " " + p_bot_hpbuff_pct[.@i];
             }
-
-			// --- ตัวอย่างลูปส่งข้อมูลตอนเริ่มบอทเวอร์ชันใหม่ ---
-			for(.@i=0; .@i<5; .@i++) {
-				atcommand "@bot scbuff " + (.@i+1) + " " + p_bot_scbuff_id[.@i] + " " + p_bot_scbuff_lv[.@i] + " " + p_bot_scbuff_sc[.@i] + " " + p_bot_scbuff_party[.@i];
-			}
 	
             // 3. ส่งค่ายา HP/SP
             if (p_bot_pot_on) {
@@ -473,6 +467,7 @@ L_SyncBotSettings:
                         case 3004: case 6555: case 6601: case 6603: case 6581: case 6586: case 6588: case 6590:
                         case 6535: case 6551: case 6556: case 6561: case 6562: case 6565: case 6567: case 6569:
                         case 6592: case 6594: case 6595: case 6570: case 6533: case 5405: case 6611:  case 6638:
+                        case 5425:
                             .@range = 5; break;
                         case 5216: case 5237: case 5225: case 5436: case 5437: case 5458: case 5504:
                         case 6596: case 6597:
@@ -498,8 +493,8 @@ L_SyncBotSettings:
     callsub L_SyncAllComboSkills;
 
     // 3. ซิงค์บัพ
+    callsub L_SyncAllSCBuffs;
     for(.@i=0; .@i<5; .@i++) { atcommand "@bot buff " + (.@i+1) + " " + p_bot_buff_id[.@i] + " " + p_bot_buff_lv[.@i] + " " + p_bot_buff_delay[.@i]; }
-    for(.@i=0; .@i<5; .@i++) { atcommand "@bot scbuff " + (.@i+1) + " " + p_bot_scbuff_id[.@i] + " " + p_bot_scbuff_lv[.@i] + " " + p_bot_scbuff_sc[.@i] + " " + p_bot_scbuff_party[.@i]; }
     for(.@i=0; .@i<5; .@i++) { atcommand "@bot hpbuff " + (.@i+1) + " " + p_bot_hpbuff_id[.@i] + " " + p_bot_hpbuff_lv[.@i] + " " + p_bot_hpbuff_pct[.@i]; }
 
     // 4. ซิงค์ยา HP/SP
@@ -1615,6 +1610,7 @@ L_SaveAndSyncCombo:
                         case 3004: case 6555: case 6601: case 6603: case 6581: case 6586: case 6588: case 6590:
                         case 6535: case 6551: case 6556: case 6561: case 6562: case 6565: case 6567: case 6569:
                         case 6592: case 6594: case 6595: case 6570: case 6533: case 5405: case 6611:  case 6638:
+                        case 5425:
                             .@range = 5; break;
                         case 5216: case 5237: case 5225: case 5436: case 5437: case 5458: case 5504:
                         case 6596: case 6597:
@@ -1749,7 +1745,7 @@ L_InputBuffID:
             case 464:  mes "สกิล:^AC6523 Kaupe ^000000"; mes "ระยะเวลาบัพ:^0000FF 600 ^000000วินาที"; break;
             case 462:  mes "สกิล:^AC6523 Kaizel ^000000"; mes "ระยะเวลาบัพ:^0000FF 1800 ^000000วินาที"; break;
             case 463:  mes "สกิล:^AC6523 Kaahi ^000000"; mes "ระยะเวลาบัพ:^0000FF 350 ^000000วินาที"; break;
-            case 425:  mes "สกิล:^AC6523 Mild Wind ^000000"; mes "ระยะเวลาบัพ:^0000FF 300 ^000000วินาที"; break;
+            case 425:  mes "สกิล:^AC6523 Seven Wind ^000000"; mes "ระยะเวลาบัพ:^0000FF 300 ^000000วินาที"; break;
             case 5447:  mes "สกิล:^AC6523 Temporary Communion ^000000"; mes "ระยะเวลาบัพ:^0000FF 30 - 150 ^000000วินาที"; break;
             case 5444:  mes "สกิล:^AC6523 Colors of Hyunrok ^000000"; mes "ระยะเวลาบัพ:^0000FF 300 ^000000วินาที"; break;
             case 5442:  mes "สกิล:^AC6523 Kisul Rampage ^000000"; mes "ระยะเวลาบัพ:^0000FF 4 - 10 ^000000วินาที"; break;
@@ -1894,7 +1890,7 @@ L_InputBuffID:
             case 24:  mes "สกิล:^AC6523 Ruwach ^000000"; mes "ระยะเวลาบัพ:^0000FF 10 ^000000วินาที"; break;
             case 10:  mes "สกิล:^AC6523 Sight ^000000"; mes "ระยะเวลาบัพ:^0000FF 10 ^000000วินาที"; break;
             case 8:  mes "สกิล:^AC6523 Endure ^000000"; mes "ระยะเวลาบัพ:^0000FF 10 - 37 ^000000วินาที"; break;
-            case 2607:  mes "สกิล:^AC6523 Soul Reaper ^000000"; mes "ระยะเวลาบัพ:^0000FF 90 - 210 ^000000วินาที"; break;
+            case 2607:  mes "สกิล:^AC6523 Soul Harvest ^000000"; mes "ระยะเวลาบัพ:^0000FF 90 - 210 ^000000วินาที"; break;
             case 2605:  mes "สกิล:^AC6523 Soul Unity ^000000"; mes "ระยะเวลาบัพ:^0000FF 30 - 210 ^000000วินาที"; break;
             case 2597:  mes "สกิล:^AC6523 Shadow's Soul ^000000"; mes "ระยะเวลาบัพ:^0000FF 60 - 300 ^000000วินาที"; break;
             case 2599:  mes "สกิล:^AC6523 Fairy's Soul ^000000"; mes "ระยะเวลาบัพ:^0000FF 60 - 300 ^000000วินาที"; break;
@@ -1977,20 +1973,48 @@ L_InputSCBuffID:
     
     .@learned = getskilllv(.@tid);
     if(.@learned > 0) {
-        next;
-        mes "ใส่เลเวลสกิล (1 - " + .@learned + ")";
-        mes "^777777ใส่ 0 เพื่อเลือกเลเวลสูงสุด^000000";
-        input .@tlv;
-        .@tlv = (.@tlv > .@learned || .@tlv < 1) ? .@learned : .@tlv;
-		
-        next;
-        mes "[ ^8A2BE2ตั้งค่าเป้าหมายการรับบัพ^000000 ]";
-        mes "สกิล: ^0000FF" + .@tid + "^000000 เลเวล: " + .@tlv;
-        mes "--------------------------------";
-        mes "กรุณาเลือกเงื่อนไขเป้าหมายสำหรับสกิลนี้:";
-        switch(select("ตัวเอง:ปาร์ตี้")) {
-            case 1: .@is_party = 0; break;
-            case 2: .@is_party = 1; break;
+        // ตรวจสอบว่าผู้เล่นที่จะตั้งภูต C4 เรียนภูต C3 ร่างใหญ่ (Lv.3) ที่จำเป็นต้องใช้เป็นทางผ่านแล้วหรือยัง
+        if ((.@tid == 5375 && getskilllv(2457) < 3) ||
+            (.@tid == 5376 && getskilllv(2458) < 3) ||
+            (.@tid == 5377 && getskilllv(2459) < 3) ||
+            (.@tid == 5378 && getskilllv(2460) < 3) ||
+            (.@tid == 5379 && getskilllv(2457) < 3 && getskilllv(2458) < 3 && getskilllv(2459) < 3 && getskilllv(2460) < 3)) {
+            next;
+            mes "[ ^8A2BE2แจ้งเตือนเงื่อนไขสกิล^000000 ]";
+            mes "^FF0000การอัญเชิญภูต C4 จำเป็นต้องเรียนสกิลภูต C3 ธาตุที่เกี่ยวข้องถึงเลเวล 3 ก่อน^000000";
+            next;
+            goto L_InputSCBuffID;
+        }
+
+        if (.@tid == 2456) {
+            next;
+            mes "[ ^8A2BE2เลือกโหมดควบคุมภูต (Spirit Control)^000000 ]";
+            mes "^777777(ระบบตัด Lv.4 ออกเพื่อป้องกันบอทยกเลิกภูต)^000000";
+            .@el_menu$ = "Lv.1 รับบัพเสริมพลังจากภูต (Passive)";
+            if (.@learned >= 2) .@el_menu$ += ":Lv.2 รับบัพป้องกันจากภูต (Defensive)";
+            if (.@learned >= 3) .@el_menu$ += ":Lv.3 สั่งภูตช่วยโจมตี (Offensive)";
+            .@tlv = select(.@el_menu$);
+            .@is_party = 0;
+        } else {
+            next;
+            mes "ใส่เลเวลสกิล (1 - " + .@learned + ")";
+            mes "^777777ใส่ 0 เพื่อเลือกเลเวลสูงสุด^000000";
+            input .@tlv;
+            .@tlv = (.@tlv > .@learned || .@tlv < 1) ? .@learned : .@tlv;
+
+            if ((.@tid >= 2457 && .@tid <= 2460) || (.@tid >= 5375 && .@tid <= 5379)) {
+                .@is_party = 0; // สกิลอัญเชิญภูตใช้ได้เฉพาะตัวเองเท่านั้น
+            } else {
+                next;
+                mes "[ ^8A2BE2ตั้งค่าเป้าหมายการรับบัพ^000000 ]";
+                mes "สกิล: ^0000FF" + .@tid + "^000000 เลเวล: " + .@tlv;
+                mes "--------------------------------";
+                mes "กรุณาเลือกเงื่อนไขเป้าหมายสำหรับสกิลนี้:";
+                switch(select("ตัวเอง:ปาร์ตี้")) {
+                    case 1: .@is_party = 0; break;
+                    case 2: .@is_party = 1; break;
+                }
+            }
         }
         
         // ======================================================
@@ -1998,6 +2022,22 @@ L_InputSCBuffID:
         // ======================================================
         .@sc_id = 0;
         switch(.@tid) {
+            // Elemental Master - ภูต C4
+            case 5379: .@sc_id = SC_SUMMON_ELEMENTAL_SERPENS; break;
+            case 5378: .@sc_id = SC_SUMMON_ELEMENTAL_TERREMOTUS; break;
+            case 5377: .@sc_id = SC_SUMMON_ELEMENTAL_PROCELLA; break;
+            case 5376: .@sc_id = SC_SUMMON_ELEMENTAL_DILUVIO; break;
+            case 5375: .@sc_id = SC_SUMMON_ELEMENTAL_ARDOR; break;
+			
+            case 2460:
+            case 2459:
+            case 2458:
+            case 2457:
+            case 2456: .@sc_id = 9999; break;
+			
+            case 6632: .@sc_id = SC_NOBORU; break;
+            case 6631: .@sc_id = 9999; break;
+			
             case 6612: .@sc_id = SC_VENOMIGNITION; break;
             case 6607: .@sc_id = SC_Nature_Harmony; break;
             case 6585: .@sc_id = SC_Apex_Phase; break;
@@ -2029,6 +2069,7 @@ L_InputSCBuffID:
             case 5423: .@sc_id = SC_Talisman_of_five_Elements; break;
             case 5420: .@sc_id = SC_Talisman_of_Magician; break;
             case 5419: .@sc_id = SC_Talisman_of_Warrior; break;
+            case 5418: .@sc_id = SC_Talisman_of_Protection; break;
             case 5414: .@sc_id = SC_Hidden_Card; break;
             case 5413: .@sc_id = SC_Auto_Firing_Launcher; break;
             case 5403: .@sc_id = SC_Intensive_Aim; break;
@@ -2072,8 +2113,8 @@ L_InputSCBuffID:
             case 5256: .@sc_id = SC_Guardian_S; break;
             case 5255: .@sc_id = SC_Guard_Stance; break;
             case 5254: .@sc_id = SC_Third_Exor_Flame; break;
-            case 5247: .@sc_id = SC_Third_Exor_Flame; break;
-            case 5246: .@sc_id = SC_Third_Exor_Flame; break;
+            case 5247: .@sc_id = SC_Second_Judge; break;
+            case 5246: .@sc_id = SC_First_Faith_Power; break;
             case 5242: .@sc_id = SC_Sincere_Faith; break;
             case 5239: .@sc_id = SC_Firm_Faith; break;
             case 5238: .@sc_id = SC_Powerful_Faith; break;
@@ -2231,13 +2272,48 @@ L_InputSCBuffID:
         }
         // ======================================================
 		
-		p_bot_scbuff_id[.@idx] = .@tid;
+        // ดึงข้อมูลกลุ่มสกิล และลำดับสกิลทางผ่านของสกิลที่ผู้เล่นเพิ่งเลือก
+        callsub L_ConfigSCBuffGroup, .@tid;
+        .@target_group = @sc_group_id;
+        .@p1 = @sc_pre1;
+        .@p2 = @sc_pre2;
+        .@p3 = @sc_pre3;
+        .@p4 = @sc_pre4;
+        .@p5 = @sc_pre5;
+
+        // ตรวจสอบทั้ง 5 ช่องว่ามีสกิลตัวเดิม หรือสกิลใน "กลุ่มเดียวกัน" อยู่แล้วหรือไม่
+        .@replace_idx = -1;
+        for (.@i = 0; .@i < 5; .@i++) {
+            if (p_bot_scbuff_id[.@i] > 0) {
+                callsub L_ConfigSCBuffGroup, p_bot_scbuff_id[.@i];
+                if (p_bot_scbuff_id[.@i] == .@tid || (.@target_group > 0 && @sc_group_id == .@target_group)) {
+                    if (.@replace_idx < 0) {
+                        .@replace_idx = .@i; // ยึดช่องแรกที่เจอเพื่อนำไปเขียนทับทันที
+                    } else {
+                        // ล้างช่องซ้ำส่วนเกิน (เผื่อผู้เล่นเก่าเคยตั้งซ้ำไว้หลายช่องมาก่อน)
+                        p_bot_scbuff_id[.@i] = 0;
+                        p_bot_scbuff_lv[.@i] = 0;
+                        p_bot_scbuff_sc[.@i] = 0;
+                        p_bot_scbuff_party[.@i] = 0;
+                        if (@bot_is_on) atcommand "@bot scbuff " + (.@i+1) + " 0 0 0 0 0 0 0";
+                    }
+                }
+            }
+        }
+
+        if (.@replace_idx >= 0 && .@replace_idx != .@idx) {
+            .@old_id = p_bot_scbuff_id[.@replace_idx];
+            .@idx = .@replace_idx;
+            dispbottom "[ระบบ AI] พบสกิลกลุ่มเดียวกัน [" + .@old_id + "] ในช่องที่ " + (.@idx+1) + " แทนที่ด้วยสกิล " + .@tid + " ทันที";
+        }
+
+        p_bot_scbuff_id[.@idx] = .@tid;
         p_bot_scbuff_lv[.@idx] = .@tlv;
         p_bot_scbuff_sc[.@idx] = .@sc_id;
         p_bot_scbuff_party[.@idx] = .@is_party;
-        
-		if (@bot_is_on) atcommand "@bot scbuff " + (.@idx+1) + " " + p_bot_scbuff_id[.@idx] + " " + p_bot_scbuff_lv[.@idx] + " " + p_bot_scbuff_sc[.@idx] + " " + p_bot_scbuff_party[.@idx];
-        dispbottom "[ระบบ AI] บันทึกสกิลบัพเช็คสถานะสำเร็จ";
+
+        if (@bot_is_on) atcommand "@bot scbuff " + (.@idx+1) + " " + p_bot_scbuff_id[.@idx] + " " + p_bot_scbuff_lv[.@idx] + " " + p_bot_scbuff_sc[.@idx] + " " + p_bot_scbuff_party[.@idx] + " " + .@p1 + " " + .@p2 + " " + .@p3 + " " + .@p4 + " " + .@p5;
+        dispbottom "[ระบบ AI] บันทึกสกิลบัพเช็คสถานะช่องที่ " + (.@idx+1) + " สำเร็จ";
         goto L_SetSCBuff;
     } else {
         next;
@@ -2917,7 +2993,7 @@ L_SubBuffList:
 	if (getskilllv(2612) > 0) { mes "^0000FF 2612 ^000000:^AC6523 Kaute ^000000"; .@has_skill = 1; }
 	if (getskilllv(2609) > 0) { mes "^0000FF 2609 ^000000:^AC6523 Soul Collect ^000000"; .@has_skill = 1; }
 	if (getskilllv(2608) > 0) { mes "^0000FF 2608 ^000000:^AC6523 Soul Revolution ^000000"; .@has_skill = 1; }
-	if (getskilllv(2607) > 0) { mes "^0000FF 2607 ^000000:^AC6523 Soul Reaper ^000000"; .@has_skill = 1; }
+	if (getskilllv(2607) > 0) { mes "^0000FF 2607 ^000000:^AC6523 Soul Harvest ^000000"; .@has_skill = 1; }
 	if (getskilllv(2605) > 0) { mes "^0000FF 2605 ^000000:^AC6523 Soul Unity ^000000"; .@has_skill = 1; }
 	if (getskilllv(2599) > 0) { mes "^0000FF 2599 ^000000:^AC6523 Fairy's Soul ^000000"; .@has_skill = 1; }
 	if (getskilllv(2598) > 0) { mes "^0000FF 2598 ^000000:^AC6523 Falcon's Soul ^000000"; .@has_skill = 1; }
@@ -2963,7 +3039,7 @@ L_SubBuffList:
 	if (getskilllv(464) > 0) { mes "^0000FF 0464 ^000000:^AC6523 Kaupe ^000000"; .@has_skill = 1; }
 	if (getskilllv(463) > 0) { mes "^0000FF 0463 ^000000:^AC6523 Kaahi ^000000"; .@has_skill = 1; }
 	if (getskilllv(462) > 0) { mes "^0000FF 0462 ^000000:^AC6523 Kaizel ^000000"; .@has_skill = 1; }
-	if (getskilllv(425) > 0) { mes "^0000FF 0425 ^000000:^AC6523 Mild Wind ^000000"; .@has_skill = 1; }
+	if (getskilllv(425) > 0) { mes "^0000FF 0425 ^000000:^AC6523 Seven Wind ^000000"; .@has_skill = 1; }
 	if (getskilllv(387) > 0) { mes "^0000FF 0387 ^000000:^AC6523 Cart Boost ^000000"; .@has_skill = 1; }
 	if (getskilllv(384) > 0) { mes "^0000FF 0384 ^000000:^AC6523 Shattering Strike ^000000"; .@has_skill = 1; }
 	if (getskilllv(383) > 0) { mes "^0000FF 0383 ^000000:^AC6523 Wind Walker ^000000"; .@has_skill = 1; }
@@ -3021,6 +3097,19 @@ L_SubSCBuffList:
     .@has_skill = 0;
 
     // ใส่เฉพาะสกิลที่มีใน case และเหมาะกับระบบเช็คไอคอนเปิด/ปิด เท่านั้น
+    if (getskilllv(5379) > 0) { mes "^0000FF 5379 ^000000:^AC6523 Summon Elemental Serpens ^000000"; .@has_skill = 1; }
+    if (getskilllv(5378) > 0) { mes "^0000FF 5378 ^000000:^AC6523 Summon Elemental Terremotus ^000000"; .@has_skill = 1; }
+    if (getskilllv(5377) > 0) { mes "^0000FF 5377 ^000000:^AC6523 Summon Elemental Procella ^000000"; .@has_skill = 1; }
+    if (getskilllv(5376) > 0) { mes "^0000FF 5376 ^000000:^AC6523 Summon Elemental Diluvio ^000000"; .@has_skill = 1; }
+    if (getskilllv(5375) > 0) { mes "^0000FF 5375 ^000000:^AC6523 Summon Elemental Ardor ^000000"; .@has_skill = 1; }
+    if (getskilllv(2460) > 0) { mes "^0000FF 2460 ^000000:^AC6523 Call Tera ^000000"; .@has_skill = 1; }
+    if (getskilllv(2459) > 0) { mes "^0000FF 2459 ^000000:^AC6523 Call Ventus ^000000"; .@has_skill = 1; }
+    if (getskilllv(2458) > 0) { mes "^0000FF 2458 ^000000:^AC6523 Call Aqua ^000000"; .@has_skill = 1; }
+    if (getskilllv(2457) > 0) { mes "^0000FF 2457 ^000000:^AC6523 Call Agni ^000000"; .@has_skill = 1; }
+    if (getskilllv(2456) > 0) { mes "^0000FF 2456 ^000000:^AC6523 Spirit Control (Lv.1-3) ^000000"; .@has_skill = 1; }
+    if (getskilllv(6632) > 0) { mes "^0000FF 6632 ^000000:^AC6523 Noboru ^000000"; .@has_skill = 1; }
+    if (getskilllv(6631) > 0) { mes "^0000FF 6631 ^000000:^AC6523 Mirage - Cluster ^000000"; .@has_skill = 1; }
+	
     if (getskilllv(6612) > 0) { mes "^0000FF 6612 ^000000:^AC6523 Venom Ignition ^000000"; .@has_skill = 1; }
     if (getskilllv(6607) > 0) { mes "^0000FF 6607 ^000000:^AC6523 Nature Harmony ^000000"; .@has_skill = 1; }
     if (getskilllv(6585) > 0) { mes "^0000FF 6585 ^000000:^AC6523 Apex Phase ^000000"; .@has_skill = 1; }
@@ -3051,6 +3140,7 @@ L_SubSCBuffList:
     if (getskilllv(5423) > 0) { mes "^0000FF 5423 ^000000:^AC6523 Talisman Of Five Elements ^000000"; .@has_skill = 1; }
     if (getskilllv(5420) > 0) { mes "^0000FF 5420 ^000000:^AC6523 Talisman Of Magician ^000000"; .@has_skill = 1; }
     if (getskilllv(5419) > 0) { mes "^0000FF 5419 ^000000:^AC6523 Talisman Of Warrior ^000000"; .@has_skill = 1; }
+    if (getskilllv(5418) > 0) { mes "^0000FF 5418 ^000000:^AC6523 Talisman Of Protection ^000000"; .@has_skill = 1; }
     if (getskilllv(5414) > 0) { mes "^0000FF 5414 ^000000:^AC6523 Hidden Card ^000000"; .@has_skill = 1; }
     if (getskilllv(5413) > 0) { mes "^0000FF 5413 ^000000:^AC6523 Auto Firing Launcher ^000000"; .@has_skill = 1; }
     if (getskilllv(5403) > 0) { mes "^0000FF 5403 ^000000:^AC6523 Intensive Aim ^000000"; .@has_skill = 1; }
@@ -3115,7 +3205,7 @@ L_SubSCBuffList:
     if (getskilllv(3022) > 0) { mes "^0000FF 3022 ^000000:^AC6523 16th Night ^000000"; .@has_skill = 1; }
     if (getskilllv(3011) > 0) { mes "^0000FF 3011 ^000000:^AC6523 Pure Soul ^000000"; .@has_skill = 1; }
     if (getskilllv(2609) > 0) { mes "^0000FF 2609 ^000000:^AC6523 Soul Collect ^000000"; .@has_skill = 1; }
-    if (getskilllv(2607) > 0) { mes "^0000FF 2607 ^000000:^AC6523 Soul Reaper ^000000"; .@has_skill = 1; }
+    if (getskilllv(2607) > 0) { mes "^0000FF 2607 ^000000:^AC6523 Soul Harvest ^000000"; .@has_skill = 1; }
     if (getskilllv(2598) > 0) { mes "^0000FF 2598 ^000000:^AC6523 Falcon's Soul ^000000"; .@has_skill = 1; }
     if (getskilllv(2597) > 0) { mes "^0000FF 2597 ^000000:^AC6523 Shadow's Soul ^000000"; .@has_skill = 1; }
     if (getskilllv(2596) > 0) { mes "^0000FF 2596 ^000000:^AC6523 Golem's Soul ^000000"; .@has_skill = 1; }
@@ -3245,6 +3335,176 @@ L_SubSCBuffList:
 
     if (!.@has_skill) { 
         mes "^777777ไม่มีสกิลบัพแบบเปิด/ปิดที่ระบบรองรับในตัวละครนี้^000000"; 
+    }
+    return;
+
+// ==========================================================
+// --- ฟังก์ชันซิงค์และทำความสะอาดข้อมูล SC Buff ทั้ง 5 ช่อง ---
+// ==========================================================
+L_SyncAllSCBuffs:
+    // 1. อัปเดตค่าเก่าของผู้เล่นเดิม และยุบช่องซ้ำหากมีสกิลกลุ่มเดียวกันค้างอยู่หลายช่อง
+    for (.@i = 0; .@i < 5; .@i++) {
+        .@sid = p_bot_scbuff_id[.@i];
+        if (.@sid <= 0) continue;
+
+        // แก้ค่า Status ID เก่าของ 5246 / 5247 ที่เคยบันทึกเป็น SC_Third_Exor_Flame ให้ตรงความจริงอัตโนมัติ
+        if (.@sid == 5246) p_bot_scbuff_sc[.@i] = SC_First_Faith_Power;
+        else if (.@sid == 5247) p_bot_scbuff_sc[.@i] = SC_Second_Judge;
+
+        callsub L_ConfigSCBuffGroup, .@sid;
+        .@grp = @sc_group_id;
+        if (.@grp > 0) {
+            for (.@j = .@i + 1; .@j < 5; .@j++) {
+                if (p_bot_scbuff_id[.@j] > 0) {
+                    callsub L_ConfigSCBuffGroup, p_bot_scbuff_id[.@j];
+                    if (@sc_group_id == .@grp) {
+                        // ยึดสกิลช่องหลังทับลงช่องแรก แล้วล้างช่องหลังทิ้ง
+                        p_bot_scbuff_id[.@i] = p_bot_scbuff_id[.@j];
+                        p_bot_scbuff_lv[.@i] = p_bot_scbuff_lv[.@j];
+                        p_bot_scbuff_sc[.@i] = p_bot_scbuff_sc[.@j];
+                        p_bot_scbuff_party[.@i] = p_bot_scbuff_party[.@j];
+                        if (p_bot_scbuff_id[.@i] == 5246) p_bot_scbuff_sc[.@i] = SC_First_Faith_Power;
+                        else if (p_bot_scbuff_id[.@i] == 5247) p_bot_scbuff_sc[.@i] = SC_Second_Judge;
+
+                        p_bot_scbuff_id[.@j] = 0;
+                        p_bot_scbuff_lv[.@j] = 0;
+                        p_bot_scbuff_sc[.@j] = 0;
+                        p_bot_scbuff_party[.@j] = 0;
+                    }
+                }
+            }
+        }
+    }
+
+    // 2. ส่งข้อมูลทั้ง 5 ช่อง พร้อมสกิลทางผ่าน (@sc_pre1..5) เข้า C++
+    for (.@i = 0; .@i < 5; .@i++) {
+        .@sid = p_bot_scbuff_id[.@i];
+        if (.@sid > 0) {
+            callsub L_ConfigSCBuffGroup, .@sid;
+            atcommand "@bot scbuff " + (.@i+1) + " " + .@sid + " " + p_bot_scbuff_lv[.@i] + " " + p_bot_scbuff_sc[.@i] + " " + p_bot_scbuff_party[.@i] + " " + @sc_pre1 + " " + @sc_pre2 + " " + @sc_pre3 + " " + @sc_pre4 + " " + @sc_pre5;
+        } else {
+            atcommand "@bot scbuff " + (.@i+1) + " 0 0 0 0";
+        }
+    }
+    return;
+
+// ==========================================================
+// --- [จุดตั้งค่ากลุ่มสกิลบัพทับช่องเดิม & สกิลทางผ่านคอมโบ] ---
+// แก้ไขหรือเพิ่มกลุ่มสกิลบัพใหม่ของทุกอาชีพได้ที่จุดนี้จุดเดียว!
+// - @sc_group_id : เลขกลุ่ม (ถ้า > 0 และมีสกิลกลุ่มเดียวกันอยู่ในช่องใดช่องหนึ่ง จะสั่งทับลงช่องเดิมทันที)
+// - @sc_pre1..3  : ลำดับสกิลบัพทางผ่านที่บอทต้องร่ายนำร่องก่อน (ใส่เฉพาะกรณีเป็นคอมโบไต่ขั้น)
+// ==========================================================
+L_ConfigSCBuffGroup:
+    .@check_id = getarg(0);
+    @sc_group_id = 0;
+    @sc_pre1 = 0;
+    @sc_pre2 = 0;
+    @sc_pre3 = 0;
+    @sc_pre4 = 0;
+    @sc_pre5 = 0;
+	
+    switch(.@check_id) {
+        // --------------------------------------------------
+        // กลุ่มที่ 1: Inquisitor - Chapter Combo (5246 -> 5247 -> 5254)
+        // --------------------------------------------------
+        case 5246: @sc_group_id = 1; break;
+        case 5247: @sc_group_id = 1; @sc_pre1 = 5246; break;
+        case 5254: @sc_group_id = 1; @sc_pre1 = 5246; @sc_pre2 = 5247; break;
+
+        // --------------------------------------------------
+        // กลุ่มที่ 2: Shinkiro / Shiranui - Mirage Cluster -> Noboru (6631 -> 6632)
+        // --------------------------------------------------
+        case 6631: @sc_group_id = 2; break;
+        case 6632: @sc_group_id = 2; @sc_pre1 = 6631; break;
+
+        // --------------------------------------------------
+        // กลุ่มที่ 3: Inquisitor - Faith ทั้ง 3 โหมด (ทับกันเอง เลือกเปิดได้ 1 อย่าง)
+        // --------------------------------------------------
+        case 5238: // Powerful Faith
+        case 5239: // Firm Faith
+        case 5242: // Sincere Faith
+            @sc_group_id = 3;
+            break;
+
+        // --------------------------------------------------
+        // กลุ่มที่ 4: Imperial Guard - Guard / Attack Stance (ทับกันเอง)
+        // --------------------------------------------------
+        case 5255: // Guard Stance
+        case 5260: // Attack Stance
+            @sc_group_id = 4;
+            break;
+
+        // --------------------------------------------------
+        // กลุ่มที่ 5: Druid / Alitea - ร่างแปลงและสัจธรรม (ทับกันเอง)
+        // --------------------------------------------------
+        case 6524: // Werewolf
+        case 6531: // Wereraptor
+        case 6538: // Truth of Ice
+        case 6541: // Truth of Wind
+        case 6544: // Truth of Earth
+            @sc_group_id = 5;
+            break;
+
+        // --------------------------------------------------
+        // กลุ่มที่ 6: Star Emperor - Stance ดวงอาทิตย์/จันทร์/ดาว/จักรวาล (ทับกันเอง)
+        // --------------------------------------------------
+        case 2575: // Lunar Stance
+        case 2578: // Star Stance
+        case 2583: // Universe Stance
+        case 2590: // Sun Stance
+        case 2591:
+            @sc_group_id = 6;
+            break;
+
+        // --------------------------------------------------
+        // กลุ่มที่ 7: Meister - หุ่น ABR (เรียกได้ทีละ 1 ตัว ทับกันเอง)
+        // --------------------------------------------------
+        case 5302: // ABR Battle Warrior
+        case 5303: // ABR Dual Cannon
+        case 5304: // ABR Mother Net
+        case 5305: // ABR Infinity
+            @sc_group_id = 7;
+            break;
+
+        // --------------------------------------------------
+        // กลุ่มที่ 8: Sorcerer / Elemental Master - อัญเชิญภูต C3 & C4
+        // (เรียกได้ทีละ 1 ตัวจึงทับช่องเดิมทั้งหมด และภูต C4 จะร่ายภูต C3 Lv.3 นำร่องให้อัตโนมัติ)
+        // --------------------------------------------------
+        case 2457: // Call Agni (ไฟ C3)
+        case 2458: // Call Aqua (น้ำ C3)
+        case 2459: // Call Ventus (ลม C3)
+        case 2460: // Call Tera (ดิน C3)
+            @sc_group_id = 8;
+            break;
+        case 5375: @sc_group_id = 8; @sc_pre1 = 2457; break; // Ardor (ไฟ C4) <- Agni Lv.3
+        case 5376: @sc_group_id = 8; @sc_pre1 = 2458; break; // Diluvio (น้ำ C4) <- Aqua Lv.3
+        case 5377: @sc_group_id = 8; @sc_pre1 = 2459; break; // Procella (ลม C4) <- Ventus Lv.3
+        case 5378: @sc_group_id = 8; @sc_pre1 = 2460; break; // Terremotus (ดิน C4) <- Tera Lv.3
+        case 5379: // Serpens (พิษ C4) <- เลือกภูต C3 ตัวใดก็ได้ที่ผู้เล่นเรียนถึง Lv.3 เป็นทางผ่าน
+            @sc_group_id = 8;
+            if (getskilllv(2460) >= 3) @sc_pre1 = 2460;
+            else if (getskilllv(2458) >= 3) @sc_pre1 = 2458;
+            else if (getskilllv(2459) >= 3) @sc_pre1 = 2459;
+            else if (getskilllv(2457) >= 3) @sc_pre1 = 2457;
+            break;
+
+        // --------------------------------------------------
+        // สกิลบัพตัวเองที่ต้องมีบัพตัวอื่นนำร่องก่อน (ไม่จำเป็นต้องยุบกลุ่มทับกัน)
+        // --------------------------------------------------
+        case 5290: @sc_pre1 = 378; break;  // Potent Venom -> ต้องกด EDP (378) ก่อน
+        case 5256:                         // Guardian Shield
+        case 5257:                         // Rebound Shield
+        case 5261: @sc_pre1 = 5255; break; // Ultimate Sacrifice -> ต้องเปิด Guard Stance (5255) ก่อน
+        case 6525:                         // Enrage Wolf
+        case 6529:                         // Blood Howling
+        case 6553:                         // Iron Howling
+        case 6576:                         // Pulse of Madness
+        case 6577: @sc_pre1 = 6524; break; // Alpha Phase -> ต้องแปลงร่าง Werewolf (6524) ก่อน
+        case 6532:                         // Enrage Raptor
+        case 6536:                         // Preening
+        case 6559:                         // Wind Veil
+        case 6583:                         // Flip Flap
+        case 6585: @sc_pre1 = 6531; break; // Apex Phase -> ต้องแปลงร่าง Wereraptor (6531) ก่อน
     }
     return;
 	
@@ -3612,6 +3872,7 @@ L_SyncAllComboSkills:
                         case 3004: case 6555: case 6601: case 6603: case 6581: case 6586: case 6588: case 6590:
                         case 6535: case 6551: case 6556: case 6561: case 6562: case 6565: case 6567: case 6569:
                         case 6592: case 6594: case 6595: case 6570: case 6533: case 5405: case 6611:  case 6638:
+                        case 5425:
                             .@range = 5; break;
                         case 5216: case 5237: case 5225: case 5436: case 5437: case 5458: case 5504:
                         case 6596: case 6597:
@@ -3655,20 +3916,14 @@ OnPCLoginEvent:
     for(.@i=0; .@i<5; .@i++) {
         atcommand "@bot buff " + (.@i+1) + " " + p_bot_buff_id[.@i] + " " + p_bot_buff_lv[.@i] + " " + p_bot_buff_delay[.@i];
     }
-    // [เพิ่มใหม่] Sync บัพตรวจเช็คสถานะ (scbuff) ตอนเข้าเกม
-    for(.@i=0; .@i<5; .@i++) {
-        atcommand "@bot scbuff " + (.@i+1) + " " + p_bot_scbuff_id[.@i] + " " + p_bot_scbuff_lv[.@i] + " " + p_bot_scbuff_sc[.@i];
-    }
+    // Sync บัพตรวจเช็คสถานะ (scbuff) ตอนเข้าเกม
+    callsub L_SyncAllSCBuffs;
 
-    // [เพิ่มใหม่] Sync บัพตาม % เลือด (hpbuff) ตอนเข้าเกม
+    // Sync บัพตาม % เลือด (hpbuff) ตอนเข้าเกม
     for(.@i=0; .@i<5; .@i++) {
         atcommand "@bot hpbuff " + (.@i+1) + " " + p_bot_hpbuff_id[.@i] + " " + p_bot_hpbuff_lv[.@i] + " " + p_bot_hpbuff_pct[.@i];
     }
 	
-    // ซิงค์ค่าสกิลบัพเช็คสถานะไอคอนตอนเข้าเกม (เพิ่มค่าปาร์ตี้ตัวท้ายสุด)
-    for(.@i=0; .@i<5; .@i++) {
-        atcommand "@bot scbuff " + (.@i+1) + " " + p_bot_scbuff_id[.@i] + " " + p_bot_scbuff_lv[.@i] + " " + p_bot_scbuff_sc[.@i] + " " + p_bot_scbuff_party[.@i];
-    }
 	
 	// ==========================================
     // --- [แก้ไข] Sync ค่า Skill และกำหนดระยะ (Range) --- ระยะสกิลจุดที่ 2
@@ -3719,6 +3974,7 @@ OnPCLoginEvent:
                         case 3004: case 6555: case 6601: case 6603: case 6581: case 6586: case 6588: case 6590:
                         case 6535: case 6551: case 6556: case 6561: case 6562: case 6565: case 6567: case 6569:
                         case 6592: case 6594: case 6595: case 6570: case 6533: case 5405: case 6611:  case 6638:
+                        case 5425:
                             .@range = 5; break;
                         case 5216: case 5237: case 5225: case 5436: case 5437: case 5458: case 5504:
                         case 6596: case 6597:
