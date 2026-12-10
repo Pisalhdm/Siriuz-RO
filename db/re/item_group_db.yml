@@ -21165,6 +21165,12 @@ Body:
           - Index: 109
             Item: LMN_Range_Card
             Rate: 1
+          - Index: 110
+            Item: CLB_BS_Card1
+            Rate: 1
+          - Index: 111
+            Item: CLB_BS_Card2
+            Rate: 1
   - Group: MAGICIAN_CARD_BOX
     SubGroups:
       - SubGroup: 0
@@ -127937,6 +127943,69 @@ Body:
             Rate: 1
           - Index: 41
             Item: aegis_300411
+            Rate: 1
+          - Index: 42
+            Item: ROZG_Card_TH
+            Rate: 1
+          - Index: 43
+            Item: Midgard_Card_TH
+            Rate: 1
+          - Index: 44
+            Item: Issgard_Card_TH
+            Rate: 1
+          - Index: 45
+            Item: Royal_Alphoccio_Card
+            Rate: 1
+          - Index: 46
+            Item: Royal_Trentini_Card
+            Rate: 1
+          - Index: 47
+            Item: Royal_Magaleta_Card
+            Rate: 1
+          - Index: 48
+            Item: Royal_Katrinn_Card
+            Rate: 1
+          - Index: 49
+            Item: Royal_Harword_Card
+            Rate: 1
+          - Index: 50
+            Item: Royal_Randel_Card
+            Rate: 1
+          - Index: 51
+            Item: Royal_Ceila_Card
+            Rate: 1
+          - Index: 52
+            Item: Royal_Chen_Card
+            Rate: 1
+          - Index: 53
+            Item: Royal_Gertie_Card
+            Rate: 1
+          - Index: 54
+            Item: Royal_Eremes_Card
+            Rate: 1
+          - Index: 55
+            Item: Royal_Shecil_Card
+            Rate: 1
+          - Index: 56
+            Item: Royal_Seyren_Card
+            Rate: 1
+          - Index: 57
+            Item: Royal_Rebel_Card
+            Rate: 1
+          - Index: 58
+            Item: Royal_SuNo_Card
+            Rate: 1
+          - Index: 59
+            Item: Royal_Ninja_Card
+            Rate: 1
+          - Index: 60
+            Item: Royal_Taekwon_Card
+            Rate: 1
+          - Index: 61
+            Item: Royal_Summoner_Card
+            Rate: 1
+          - Index: 62
+            Item: Royal_Flamel_Card
             Rate: 1
   - Group: OCA_Legend
     SubGroups:
