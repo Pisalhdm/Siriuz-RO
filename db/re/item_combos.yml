@@ -55002,8 +55002,8 @@ Body:
       if ((eaclass()&EAJL_FOURTH) && (BaseJob == Job_Hunter || BaseJob == Job_Bard || BaseJob == Job_Dancer)) {
          bonus bLongAtkRate,20;
          if (.@r>=14) {
-             bonus2 bSubSize,Size_Medium,8;
-             bonus2 bSubSize,Size_Large,8;
+             bonus2 bWeaponSubSize,Size_Medium,8;
+             bonus2 bWeaponSubSize,Size_Large,8;
          }
       }
   - Combos:
@@ -78473,4 +78473,153 @@ Body:
         bonus4 bAutoSpellOnSkill,"HN_JUPITEL_THUNDER_STORM","HN_JUPITEL_THUNDER_STORM",max(1,getskilllv("HN_JUPITEL_THUNDER_STORM")),300;
         bonus2 bSkillAtk,"HN_JUPITEL_THUNDER_STORM",25;
         bonus2 bSkillAtk,"HN_HELLS_DRIVE",25;
+      }
+  - Combos:
+      - Combo:
+          - Moroc_Slave_TW    # 420236
+          - Loyalty_Enchant_TW    # 313058
+    Script: |
+      bonus2 bAddClass,Class_Boss,25;
+      bonus2 bAddClass,Class_Normal,25;
+      bonus2 bMagicAddClass,Class_Boss,25;
+      bonus2 bMagicAddClass,Class_Normal,25;
+  - Combos:
+      - Combo:
+          - Shnaim_Card    # 27323
+          - Pray_Soul_Enchant_TW    # 313057
+    Script: |
+      bonus2 bSubEle,Ele_All,5;
+      bonus bSpl,10;
+      bonus bCon,10;
+  - Combos:
+      - Combo:
+          - Ahat_Card    # 27322
+          - Pray_Enchant_TW    # 313056
+    Script: |
+      bonus2 bSubEle,Ele_All,5;
+      bonus bPow,10;
+      bonus bCon,10;
+  - Combos:
+      - Combo:
+          - Brinaranea_Card    # 27324
+          - D_L_Wing_Enchant_TW    # 313055
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus bShortAtkRate,8+(2*.@r);
+      bonus bLongAtkRate,8+(2*.@r);
+      bonus2 bMagicAtkEle,Ele_All,8+(2*.@r);
+  - Combos:
+      - Combo:
+          - Muspellskoll_Card    # 27325
+          - D_R_Wing_Enchant_TW    # 313054
+    Script: |
+      bonus2 bSubSize,Size_All,25;
+      bonus2 bIgnoreDefClassRate,Class_Normal,30;
+      bonus2 bIgnoreMdefClassRate,Class_Normal,30;
+      bonus2 bIgnoreDefClassRate,Class_Boss,30;
+      bonus2 bIgnoreMdefClassRate,Class_Boss,30;
+  - Combos:
+      - Combo:
+          - Make_World_Enchant_TW    # 313053
+          - DespairGodMorocc_Card    # 27321
+    Script: |
+      .@r = getequiprefinerycnt(EQI_SHOES);
+      bonus bPAtk,.@r;
+      bonus bSMatk,.@r;
+  - Combos:
+      - Combo:
+          - Soul_Heal_Enchant_TW    # 313052
+          - MinionOfMorocc_Card    # 27326
+    Script: |
+      bonus bAtkRate,30;
+      bonus bMatkRate,30;
+      bonus bMaxHPrate,30;
+      bonus bHealPower,30;
+  - Combos:
+      - Combo:
+          - Birth_Death_Enchant_TW    # 313051
+          - ReaperAnkou_Card    # 27327
+    Script: |
+      bonus2 bAddRace,RC_Angel,18;
+      bonus2 bAddRace,RC_Demon,18;
+      bonus2 bAddRace,RC_DemiHuman,18;
+      bonus2 bAddRace,RC_Player_Human,18;
+      bonus2 bAddRace,RC_Undead,18;
+      bonus2 bMagicAddRace,RC_Angel,18;
+      bonus2 bMagicAddRace,RC_Demon,18;
+      bonus2 bMagicAddRace,RC_DemiHuman,18;
+      bonus2 bMagicAddRace,RC_Player_Human,18;
+      bonus2 bMagicAddRace,RC_Undead,18;
+      bonus2 bAddEle,Ele_Holy,18;
+      bonus2 bAddEle,Ele_Dark,18;
+      bonus2 bAddEle,Ele_Neutral,18;
+      bonus2 bAddEle,Ele_Undead,18;
+      bonus2 bMagicAddEle,Ele_Holy,18;
+      bonus2 bMagicAddEle,Ele_Dark,18;
+      bonus2 bMagicAddEle,Ele_Neutral,18;
+      bonus2 bMagicAddEle,Ele_Undead,18;
+      bonus2 bHPLossRate,6666,4000;
+  - Combos:
+      - Combo:
+          - Life_Soul_Enchant_TW    # 313050
+          - LivingDeath_Card    # 27328
+    Script: |
+      bonus2 bAddRace,RC_Angel,10;
+      bonus2 bAddRace,RC_Demon,10;
+      bonus2 bAddRace,RC_DemiHuman,10;
+      bonus2 bAddRace,RC_Player_Human,10;
+      bonus2 bAddRace,RC_Undead,10;
+      bonus2 bMagicAddRace,RC_Angel,10;
+      bonus2 bMagicAddRace,RC_Demon,10;
+      bonus2 bMagicAddRace,RC_DemiHuman,10;
+      bonus2 bMagicAddRace,RC_Player_Human,10;
+      bonus2 bMagicAddRace,RC_Undead,10;
+      bonus2 bAddEle,Ele_Holy,10;
+      bonus2 bAddEle,Ele_Dark,10;
+      bonus2 bAddEle,Ele_Neutral,10;
+      bonus2 bAddEle,Ele_Undead,10;
+      bonus2 bMagicAddEle,Ele_Holy,10;
+      bonus2 bMagicAddEle,Ele_Dark,10;
+      bonus2 bMagicAddEle,Ele_Neutral,10;
+      bonus2 bMagicAddEle,Ele_Undead,10;
+  - Combos:
+      - Combo:
+          - Lunar_Eclipse_Bless    # 313110
+          - Lunar_E_Armor_LT    # 450263
+    Script: |
+      .@eac = eaclass();
+      if (.@eac&EAJL_FOURTH) {
+        .@r = getequiprefinerycnt(EQI_ARMOR);
+        .@job = .@eac&EAJ_UPPERMASK;
+        if (.@job == EAJ_KNIGHT || .@job == EAJ_CRUSADER || .@job == EAJ_BLACKSMITH) {
+          bonus bLongAtkRate,20;
+          if (.@r >= 14) {
+            bonus bMaxHPrate,15;
+          }
+        } else if (.@job == EAJ_ALCHEMIST || .@job == EAJ_ROGUE || .@job == EAJ_ASSASSIN || .@job == EAJ_MONK) {
+          bonus bCritAtkRate,30;
+          if (.@r >= 14) {
+            bonus bNoSizeFix;
+          }
+        }
+      }
+  - Combos:
+      - Combo:
+          - Half_Eclipse_Bless    # 313145
+          - Lunar_E_Armor_LT    # 450263
+    Script: |
+      .@eac = eaclass();
+      .@r = getequiprefinerycnt(EQI_ARMOR);
+      .@job = .@eac&EAJ_UPPERMASK;
+      if (((.@eac&EAJL_FOURTH) && (.@job == EAJ_STAR_GLADIATOR || .@job == EAJ_SUPER_NOVICE)) || ((.@eac&EAJL_THIRD) && .@job == EAJ_KAGEROUOBORO && Sex == SEX_MALE)) {
+        bonus bShortAtkRate,20;
+        if (.@r >= 14) {
+          bonus bReduceDamageReturn,30;
+        }
+      } else if (((.@eac&EAJL_FOURTH) && .@job == EAJ_SOUL_LINKER) || ((.@eac&EAJL_THIRD) && ((.@job == EAJ_KAGEROUOBORO && Sex == SEX_FEMALE) || .@job == EAJ_REBELLION)) || ((.@eac&EAJL_2_1) && (.@eac&EAJ_BASEMASK) == EAJ_SUMMONER)) {
+        bonus2 bMagicAtkEle,Ele_All,15;
+        bonus bLongAtkRate,15;
+        if (.@r >= 14) {
+          bonus bLongAtkDef,7;
+        }
       }

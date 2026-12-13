@@ -230485,9 +230485,6 @@ Body:
     Weight: 300
     Defense: 0
     Slots: 1
-    Jobs:
-      Gunslinger: true
-      Rebellion: true
     Locations:
       Garment: true
     ArmorLevel: 2

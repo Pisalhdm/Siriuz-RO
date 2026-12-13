@@ -1187,277 +1187,570 @@ F_Format:
 }
 jro_kuma,198,120,5	duplicate(Cash Shop#prtmk0)	Cash Shop#prtmk1	22162
 jro_kuma,133,120,3	duplicate(Cash Shop#prtmk0)	Cash Shop#prtmk2	22162
+
 //==========================================================================================================
 //เรียกร้าน Enchant OCP JRO
 //==========================================================================================================
 jro_kuma,185,93,5	script	Enchant OCP JRO#prtmk0	10071,{
+	.@npc_id = getnpcid(0);
+	.@last_id = getd("@enc_id_" + .@npc_id);
+	.@last_name$ = getd("@enc_nm_" + .@npc_id + "$");
+
+	.@recent_menu$ = (.@last_id > 0) ? "- ^0000FF" + .@last_name$ + "^000000" : "^777777- No Enchant^000000";
+
 	mes "ยินดีต้อนรับ คุณต้องการบริการด้านใด?";
 	next;
-	switch(select("Enchant Jro:Enchant Jro Skill:Enchant Token of Life Accessory ^777777(JRO)^000000:Enchant Frontier Rune Crowns ^777777(JRO)^000000")) {
-		case 1: switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
-				case 1: close2; item_enchant 405; break;
-				case 2: switch(select("- Jro:- Celestial:- Gluttony")){
-						case 1: close2; callshop "barter_items_ocp_jro",1; break;
-						case 2: close2; callshop "barter_items_midgard_jro",1; break;
-						case 3: close2; callshop "barter_items_gluttony_jro",1; break;
-					}
-					break;
-				case 3: close2; callshop "barter_orb2_ocp_jro",1; break;
-				case 4: close2; callshop "barter_orb3_ocp_jro",1; break;
-				case 5: close2; callshop "barter_orb4_ocp_jro",1; break;
-			}
-			break;
-		case 2: switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
-				case 1: close2; item_enchant 406; break;
-				case 2: switch(select("- Jro:- Celestial:- Gluttony")){
-						case 1: close2; callshop "barter_items_jro_skill",1; break;
-						case 2: close2; callshop "barter_items_jro_skill_midgard",1; break;
-						case 3: close2; callshop "barter_items_jro_skill_gluttony",1; break;
-					}
-					break;
-				case 3: close2; callshop "barter_orb2_jro_skill",1; break;
-				case 4: switch(select("Swordman:Magician:Merchant:Thief:Archer:Acolyte:Summoner:Super Novice:Gunslinger:Ninja:TaeKwon:Druid")){
-						case 1: close2; callshop "barter_orb2_jro_skill_sw",1; break;
-						case 2: close2; callshop "barter_orb2_jro_skill_mg",1; break;
-						case 3: close2; callshop "barter_orb2_jro_skill_mc",1; break;
-						case 4: close2; callshop "barter_orb2_jro_skill_th",1; break;
-						case 5: close2; callshop "barter_orb2_jro_skill_ac",1; break;
-						case 6: close2; callshop "barter_orb2_jro_skill_acl",1; break;
-						case 7: close2; callshop "barter_orb2_jro_skill_sm",1; break;
-						case 8: close2; callshop "barter_orb2_jro_skill_sn",1; break;
-						case 9: close2; callshop "barter_orb2_jro_skill_gl",1; break;
-						case 10: close2; callshop "barter_orb2_jro_skill_nj",1; break;
-						case 11: close2; callshop "barter_orb2_jro_skill_tw",1; break;
-						case 12: close2; callshop "barter_orb2_jro_skill_at",1; break;
+	while (1) {
+		switch(select(
+			.@recent_menu$,
+			"Enchant Jro",
+			"Enchant Jro Skill",
+			"Enchant Token of Life Accessory ^777777(JRO)^000000",
+			"Enchant Frontier Rune Crowns ^777777(JRO)^000000"
+		)) {
+			case 1:
+				if (.@last_id > 0) {
+					close2;
+					item_enchant .@last_id;
+					end;
 				}
 				break;
-				case 5: close2; callshop "barter_orb4_jro_skill",1; break;
-			}
-			break;
-		case 3: switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
-				case 1: close2; item_enchant 407; break;
-				case 2: close2; callshop "barter_OCP_JRO_ACCESSORY",1; break;
-				case 3: close2; callshop "barter_orb2_jro_acc",1; break;
-				case 4: close2; callshop "barter_orb3_jro_acc",1; break;
-				case 5: close2; callshop "barter_orb4_jro_acc",1; break;
-			}
-			break;
-		case 4: switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
-				case 1: close2; item_enchant 601; break;
-				case 2: switch(select("- Celestial:- Gluttony")){
-						case 1: close2; callshop "barter_items_midgard_diadem",1; break;
-						case 2: close2; callshop "barter_items_gluttony_diadem",1; break;
-					}
-				case 3: close2; callshop "barter_orb2_time_dim",1; break;
-				case 4: close2; callshop "barter_orb3_time_dim",1; break;
-				case 5: close2; callshop "barter_orb4_time_dim",1; break;
-			}
-			break;
-	}	
+
+			case 2:
+				switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")) {
+					case 1: callsub S_OpenEnchant, 405, "Enchant Jro";
+					case 2:
+						switch(select("- Jro:- Celestial:- Gluttony")) {
+							case 1: close2; callshop "barter_items_ocp_jro", 1; end;
+							case 2: close2; callshop "barter_items_midgard_jro", 1; end;
+							case 3: close2; callshop "barter_items_gluttony_jro", 1; end;
+						}
+						break;
+					case 3: close2; callshop "barter_orb2_ocp_jro", 1; end;
+					case 4: close2; callshop "barter_orb3_ocp_jro", 1; end;
+					case 5: close2; callshop "barter_orb4_ocp_jro", 1; end;
+				}
+				break;
+
+			case 3:
+				switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")) {
+					case 1: callsub S_OpenEnchant, 406, "Enchant Jro Skill";
+					case 2:
+						switch(select("- Jro:- Celestial:- Gluttony")) {
+							case 1: close2; callshop "barter_items_jro_skill", 1; end;
+							case 2: close2; callshop "barter_items_jro_skill_midgard", 1; end;
+							case 3: close2; callshop "barter_items_jro_skill_gluttony", 1; end;
+						}
+						break;
+					case 3: close2; callshop "barter_orb2_jro_skill", 1; end;
+					case 4:
+						switch(select("Swordman:Magician:Merchant:Thief:Archer:Acolyte:Summoner:Super Novice:Gunslinger:Ninja:TaeKwon:Druid")) {
+							case 1: close2; callshop "barter_orb2_jro_skill_sw", 1; end;
+							case 2: close2; callshop "barter_orb2_jro_skill_mg", 1; end;
+							case 3: close2; callshop "barter_orb2_jro_skill_mc", 1; end;
+							case 4: close2; callshop "barter_orb2_jro_skill_th", 1; end;
+							case 5: close2; callshop "barter_orb2_jro_skill_ac", 1; end;
+							case 6: close2; callshop "barter_orb2_jro_skill_acl", 1; end;
+							case 7: close2; callshop "barter_orb2_jro_skill_sm", 1; end;
+							case 8: close2; callshop "barter_orb2_jro_skill_sn", 1; end;
+							case 9: close2; callshop "barter_orb2_jro_skill_gl", 1; end;
+							case 10: close2; callshop "barter_orb2_jro_skill_nj", 1; end;
+							case 11: close2; callshop "barter_orb2_jro_skill_tw", 1; end;
+							case 12: close2; callshop "barter_orb2_jro_skill_at", 1; end;
+						}
+						break;
+					case 5: close2; callshop "barter_orb4_jro_skill", 1; end;
+				}
+				break;
+
+			case 4:
+				switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")) {
+					case 1: callsub S_OpenEnchant, 407, "Enchant Token of Life Accessory";
+					case 2: close2; callshop "barter_OCP_JRO_ACCESSORY", 1; end;
+					case 3: close2; callshop "barter_orb2_jro_acc", 1; end;
+					case 4: close2; callshop "barter_orb3_jro_acc", 1; end;
+					case 5: close2; callshop "barter_orb4_jro_acc", 1; end;
+				}
+				break;
+
+			case 5:
+				switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")) {
+					case 1: callsub S_OpenEnchant, 601, "Enchant Frontier Rune Crowns";
+					case 2:
+						switch(select("- Celestial:- Gluttony")) {
+							case 1: close2; callshop "barter_items_midgard_diadem", 1; end;
+							case 2: close2; callshop "barter_items_gluttony_diadem", 1; end;
+						}
+						break;
+					case 3: close2; callshop "barter_orb2_time_dim", 1; end;
+					case 4: close2; callshop "barter_orb3_time_dim", 1; end;
+					case 5: close2; callshop "barter_orb4_time_dim", 1; end;
+				}
+				break;
+		}
+	}
+	end;
+
+S_OpenEnchant:
+	.@npc_id = getnpcid(0);
+	setd "@enc_id_" + .@npc_id, getarg(0);
+	setd "@enc_nm_" + .@npc_id + "$", getarg(1);
+	close2;
+	item_enchant getarg(0);
+	end;
+
 OnInit:
-    delwaitingroom; 
-    waitingroom "Enchant OCP JRO",0;	
+	delwaitingroom;
+	waitingroom "Enchant OCP JRO", 0;
+	end;
 }
 //1@exse,35,69,5	duplicate(Enchant OCP JRO#prtmk0)	Enchant OCP JRO#1@exse1	10071
 //==========================================================================================================
 //เรียกร้าน Enchant OCP TH
 //==========================================================================================================
 jro_kuma,192,93,5	script	Enchant OCP TH#prtmk1	10072,{
+	.@npc_id = getnpcid(0);
+	.@last_id = getd("@enc_id_" + .@npc_id);
+	.@last_name$ = getd("@enc_nm_" + .@npc_id + "$");
+
+	.@recent_menu$ = (.@last_id > 0) ? "- ^0000FF" + .@last_name$ + "^000000" : "^777777- No Enchant^000000";
+
 	mes "ขอให้ฝันเป็นจริง :)";
 	next;
-	switch(select("Enchant Dim Glacier Ring:Enchant Unknown Watch:Enchant 6th Anniversary:Enchant Orrivane Ring:Enchant Nebula Shadow:Enchant Furious Ring:Enchant Temporal Ring-LT:Enchant Exotic Temporal Ring-LT")) {
-		case 1: 
-			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
-				case 1: close2; item_enchant 331; break;
-				case 2: close2; callshop "barter_items_glacier_ring",1; break;
-				case 3: close2; callshop "barter_orb2_glacier_ring",1; break;
-				case 4: close2; callshop "barter_orb3_glacier_ring",1; break;
-				case 5: close2; callshop "barter_orb4_glacier_ring",1; break;
-			}
-			break;
-		case 2:
-			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
-				case 1: close2; item_enchant 330; break;
-				case 2: close2; callshop "barter_items_unknown_watch",1; break;
-				case 3: close2; callshop "barter_orb2_unknown_watch",1; break;
-				case 4: close2; callshop "barter_orb3_unknown_watch",1; break;
-				case 5: close2; callshop "barter_orb4_unknown_watch",1; break;
-			}
-			break;
-		case 3:
-			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
-				case 1: close2; item_enchant 332; break;
-				case 2: close2; callshop "barter_items_6th",1; break;
-				case 3: close2; callshop "barter_orb2_6th",1; break;
-				case 4: close2; callshop "barter_orb3_6th",1; break;
-				case 5: close2; callshop "barter_orb4_6th",1; break;
-			}
-			break;
-		case 4:
-			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
-				case 1: close2; item_enchant 333; break;
-				case 2: close2; callshop "barter_items_orrivane_ring",1; break;
-				case 3: close2; callshop "barter_orb2_orrivane_ring",1; break;
-				case 4: close2; callshop "barter_orb3_orrivane_ring",1; break;
-				case 5: close2; callshop "barter_orb4_orrivane_ring",1; break;
-			}
-			break;
-		case 5:
-			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
-				case 1: close2; item_enchant 334; break;
-				case 2: close2; callshop "barter_items_sd_nebula",1; break;
-				case 3: close2; callshop "barter_orb2_sd_nebula",1; break;
-				case 4: close2; callshop "barter_orb3_sd_nebula",1; break;
-				case 5: close2; callshop "barter_orb4_sd_nebula",1; break;
-			}
-			break;
-		case 6:
-			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
-				case 1: close2; item_enchant 335; break;
-				case 2: close2; callshop "barter_items_furious_ring",1; break;
-				case 3: close2; callshop "barter_orb2_furious_ring",1; break;
-				case 4: close2; callshop "barter_orb3_furious_ring",1; break;
-				case 5: close2; callshop "barter_orb4_furious_ring",1; break;
-			}
-			break;
-		case 7:
-			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
-				case 1: close2; item_enchant 337; break;
-				case 2: close2; callshop "barter_items_temporal_ring_lt",1; break;
-				case 3: close2; callshop "barter_orb2_temporal_ring_lt",1; break;
-				case 4: close2; callshop "barter_orb3_temporal_ring_lt",1; break;
-				case 5: close2; callshop "barter_orb4_temporal_ring_lt",1; break;
-			}
-			break;
-		case 8:
-			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
-				case 1: close2; item_enchant 338; break;
-				case 2: close2; callshop "barter_items_exotic_temporal_ring_lt",1; break;
-				case 3: close2; callshop "barter_orb2_exotic_temporal_ring_lt",1; break;
-				case 4: close2; callshop "barter_orb3_exotic_temporal_ring_lt",1; break;
-				case 5: close2; callshop "barter_orb4_exotic_temporal_ring_lt",1; break;
-			}
-			break;
+	while (1) {
+		switch(select(
+			.@recent_menu$,
+			"Enchant Dim Glacier Ring",
+			"Enchant Unknown Watch",
+			"Enchant 6th Anniversary",
+			"Enchant Orrivane Ring",
+			"Enchant Nebula Shadow",
+			"Enchant Furious Ring",
+			"Enchant Temporal Ring-LT",
+			"Enchant Exotic Temporal Ring-LT",
+			"Enchant Loyal Servant of the Demon Lord Morroc"
+		)) {
+			case 1:
+				if (.@last_id > 0) {
+					close2;
+					item_enchant .@last_id;
+					end;
+				}
+				break;
+
+			case 2:
+				switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")) {
+					case 1: callsub S_OpenEnchant, 331, "Enchant Dim Glacier Ring";
+					case 2: close2; callshop "barter_items_glacier_ring", 1; end;
+					case 3: close2; callshop "barter_orb2_glacier_ring", 1; end;
+					case 4: close2; callshop "barter_orb3_glacier_ring", 1; end;
+					case 5: close2; callshop "barter_orb4_glacier_ring", 1; end;
+				}
+				break;
+
+			case 3:
+				switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")) {
+					case 1: callsub S_OpenEnchant, 330, "Enchant Unknown Watch";
+					case 2: close2; callshop "barter_items_unknown_watch", 1; end;
+					case 3: close2; callshop "barter_orb2_unknown_watch", 1; end;
+					case 4: close2; callshop "barter_orb3_unknown_watch", 1; end;
+					case 5: close2; callshop "barter_orb4_unknown_watch", 1; end;
+				}
+				break;
+
+			case 4:
+				switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")) {
+					case 1: callsub S_OpenEnchant, 332, "Enchant 6th Anniversary";
+					case 2: close2; callshop "barter_items_6th", 1; end;
+					case 3: close2; callshop "barter_orb2_6th", 1; end;
+					case 4: close2; callshop "barter_orb3_6th", 1; end;
+					case 5: close2; callshop "barter_orb4_6th", 1; end;
+				}
+				break;
+
+			case 5:
+				switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")) {
+					case 1: callsub S_OpenEnchant, 333, "Enchant Orrivane Ring";
+					case 2: close2; callshop "barter_items_orrivane_ring", 1; end;
+					case 3: close2; callshop "barter_orb2_orrivane_ring", 1; end;
+					case 4: close2; callshop "barter_orb3_orrivane_ring", 1; end;
+					case 5: close2; callshop "barter_orb4_orrivane_ring", 1; end;
+				}
+				break;
+
+			case 6:
+				switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")) {
+					case 1: callsub S_OpenEnchant, 334, "Enchant Nebula Shadow";
+					case 2: close2; callshop "barter_items_sd_nebula", 1; end;
+					case 3: close2; callshop "barter_orb2_sd_nebula", 1; end;
+					case 4: close2; callshop "barter_orb3_sd_nebula", 1; end;
+					case 5: close2; callshop "barter_orb4_sd_nebula", 1; end;
+				}
+				break;
+
+			case 7:
+				switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")) {
+					case 1: callsub S_OpenEnchant, 335, "Enchant Furious Ring";
+					case 2: close2; callshop "barter_items_furious_ring", 1; end;
+					case 3: close2; callshop "barter_orb2_furious_ring", 1; end;
+					case 4: close2; callshop "barter_orb3_furious_ring", 1; end;
+					case 5: close2; callshop "barter_orb4_furious_ring", 1; end;
+				}
+				break;
+
+			case 8:
+				switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")) {
+					case 1: callsub S_OpenEnchant, 337, "Enchant Temporal Ring-LT";
+					case 2: close2; callshop "barter_items_temporal_ring_lt", 1; end;
+					case 3: close2; callshop "barter_orb2_temporal_ring_lt", 1; end;
+					case 4: close2; callshop "barter_orb3_temporal_ring_lt", 1; end;
+					case 5: close2; callshop "barter_orb4_temporal_ring_lt", 1; end;
+				}
+				break;
+
+			case 9:
+				switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")) {
+					case 1: callsub S_OpenEnchant, 338, "Enchant Exotic Temporal Ring-LT";
+					case 2: close2; callshop "barter_items_exotic_temporal_ring_lt", 1; end;
+					case 3: close2; callshop "barter_orb2_exotic_temporal_ring_lt", 1; end;
+					case 4: close2; callshop "barter_orb3_exotic_temporal_ring_lt", 1; end;
+					case 5: close2; callshop "barter_orb4_exotic_temporal_ring_lt", 1; end;
+				}
+				break;
+
+			case 10:
+				switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")) {
+					case 1: callsub S_OpenEnchant, 339, "Enchant Loyal Servant of the Demon Lord Morroc";
+					case 2: close2; callshop "barter_items_moroc_slave_tw", 1; end;
+					case 3: close2; callshop "barter_orb2_moroc_slave_tw", 1; end;
+					case 4: close2; callshop "barter_orb3_moroc_slave_tw", 1; end;
+					case 5: close2; callshop "barter_orb4_moroc_slave_tw", 1; end;
+				}
+				break;
+		}
 	}
+	end;
+
+S_OpenEnchant:
+	.@npc_id = getnpcid(0);
+	setd "@enc_id_" + .@npc_id, getarg(0);
+	setd "@enc_nm_" + .@npc_id + "$", getarg(1);
+	close2;
+	item_enchant getarg(0);
+	end;
+
 OnInit:
-    delwaitingroom; 
-    waitingroom "Enchant OCP TH",0;	
-}	
+	delwaitingroom;
+	waitingroom "Enchant OCP TH", 0;
+	end;
+}
+
+//==========================================================================================================
+//เรียกร้าน Enchant OCP TW
+//==========================================================================================================
+jro_kuma,178,93,5	script	Enchant OCP TW#prtmk2	10075,{
+	.@npc_id = getnpcid(0);
+	.@last_id = getd("@enc_id_" + .@npc_id);
+	.@last_name$ = getd("@enc_nm_" + .@npc_id + "$");
+
+	.@recent_menu$ = (.@last_id > 0) ? "- ^0000FF" + .@last_name$ + "^000000" : "^777777- No Enchant^000000";
+
+	mes "ขอให้ฝันเป็นจริง :)";
+	while (1) {
+		switch(select(
+			.@recent_menu$,
+			"Enchant Lunar Eclipse Guardian Heart-LT",
+			"Enchant Ring of Despair-LT"
+		)) {
+			case 1:
+				if (.@last_id > 0) {
+					close2;
+					item_enchant .@last_id;
+					end;
+				}
+				
+				break;
+
+			case 2:
+				switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")) {
+					case 1: callsub S_OpenEnchant, 380, "Enchant Lunar Eclipse Guardian Heart-LT";
+					case 2: close2; callshop "barter_items_lunar_acc", 1; end;
+					case 3: close2; callshop "barter_orb2_lunar_acc", 1; end;
+					case 4: close2; callshop "barter_orb3_lunar_acc", 1; end;
+					case 5: close2; callshop "barter_orb4_lunar_acc", 1; end;
+				}
+				break;
+
+			case 3:
+				switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")) {
+					case 1: callsub S_OpenEnchant, 381, "Enchant Ring of Despair-LT";
+					case 2: close2; callshop "barter_items_ring_of_despair-lt", 1; end;
+					case 3: close2; callshop "barter_orb2_ring_of_despair-lt", 1; end;
+					case 4: close2; callshop "barter_orb3_ring_of_despair-lt", 1; end;
+					case 5: close2; callshop "barter_orb4_ring_of_despair-lt", 1; end;
+				}
+				break;
+		}
+	}
+	end;
+
+S_OpenEnchant:
+	.@npc_id = getnpcid(0);
+	setd "@enc_id_" + .@npc_id, getarg(0);
+	setd "@enc_nm_" + .@npc_id + "$", getarg(1);
+	close2;
+	item_enchant getarg(0);
+	end;
+
+OnInit:
+	delwaitingroom;
+	waitingroom "Enchant OCP TW", 0;
+	end;
+}
 
 //==========================================================================================================
 //เรียกร้าน Enchant OCP Siriuz1
 //==========================================================================================================
 jro_kuma,203,93,3	script	Enchant OCP Siriuz#prtmk1	10074,{
+	.@npc_id = getnpcid(0);
+	.@last_id = getd("@enc_id_" + .@npc_id);
+	.@last_ev$ = getd("@enc_ev_" + .@npc_id + "$");
+	.@last_name$ = getd("@enc_nm_" + .@npc_id + "$");
+
+	.@recent_menu$ = (.@last_id > 0 || .@last_ev$ != "") ? "- ^0000FF" + .@last_name$ + "^000000" : "^777777- No Enchant^000000";
+
 	mes "ขอให้ฝันเป็นจริง :)";
-	switch(select("Enchant Yorscalp Crown ^777777(TH TW)^000000:Enchant Spirit of Knight Low ^777777(TH TW)^000000:Enchant Nebula Armor ^777777(TH TW)^000000:Enchant Spirit of Knight Garment ^777777(TH TW)^000000:Enchant Yorscalp Boots ^777777(TH TW)^000000:Enchant Shadow Traitl")) {
-		case 1:
-			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
-				case 1: close2; item_enchant 402; break;
-				case 2: close2; callshop "barter_items_top_thtw",1; break;
-				case 3: close2; callshop "barter_orb2_top_thtw",1; break;
-				case 4: close2; callshop "barter_orb3_top_thtw",1; break;
-				case 5: close2; callshop "barter_orb4_top_thtw",1; break;
-			}
-			break;
-		case 2:
-			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
-				case 1: close2; item_enchant 401; break;
-				case 2: close2; callshop "barter_items_low_thtw",1; break;
-				case 3: close2; callshop "barter_orb2_low_thtw",1; break;
-				case 4: close2; callshop "barter_orb3_low_thtw",1; break;
-				case 5: close2; callshop "barter_orb4_low_thtw",1; break;
-			}
-			break;
-		case 3:
-			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
-				case 1: close2; item_enchant 400; break;
-				case 2: close2; callshop "barter_items_armor_thtw",1; break;
-				case 3: close2; callshop "barter_orb2_armor_thtw",1; break;
-				case 4: close2; callshop "barter_orb3_armor_thtw",1; break;
-				case 5: close2; callshop "barter_orb4_armor_thtw",1; break;
-			}
-			break;
-		case 4:
-			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
-				case 1: close2; item_enchant 404; break;
-				case 2: close2; callshop "barter_items_garment_thtw",1; break;
-				case 3: close2; callshop "barter_orb2_garment_thtw",1; break;
-				case 4: close2; callshop "barter_orb3_garment_thtw",1; break;
-				case 5: close2; callshop "barter_orb4_garment_thtw",1; break;
-			}
-			break;
-		case 5:
-			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
-				case 1: close2; item_enchant 403; break;
-				case 2: close2; callshop "barter_items_boots_thtw",1; break;
-				case 3: close2; callshop "barter_orb2_boots_thtw",1; break;
-				case 4: close2; callshop "barter_orb3_boots_thtw",1; break;
-				case 5: close2; callshop "barter_orb4_boots_thtw",1; break;
-			}
-			break;
-		case 6:
-			switch(select("- เอนชาน:- อัพเกรดเอนชาน:- ล้างเอนชาน:- อุปกรณ์ที่เอนชานได้")){
-				case 1:
-					doevent "Shadow_Trait_Enchant::OnL_Enchant";
+	while (1) {
+		switch(select(
+			.@recent_menu$,
+			"Enchant Yorscalp Crown ^777777(TH TW)^000000",
+			"Enchant Nebula Min ^777777(TH TW)^000000",
+			"Enchant Spirit of Knight Low ^777777(TH TW)^000000",
+			"Enchant Nebula Armor ^777777(TH TW)^000000",
+			"Enchant Spirit of Knight Garment ^777777(TH TW)^000000",
+			"Enchant Rune Garment ^777777(TH TW)^000000",
+			"Enchant Yorscalp Boots ^777777(TH TW)^000000",
+			"Enchant Comet Life Power Boots ^777777(TH TW)^000000",
+			"Enchant Spirit of Knight Shield ^777777(TH TW)^000000",
+			"Enchant Shadow Traitl"
+		)) {
+			case 1:
+				if (.@last_id > 0) {
 					close2;
-					break;
-				case 2:
-					doevent "SD_Trait_upgrader::OnStart";
+					item_enchant .@last_id;
+					end;
+				} else if (.@last_ev$ != "") {
+					doevent .@last_ev$;
 					close2;
-					break;
-				case 3:
-					doevent "Shadow_Trait_Enchant::OnL_Remove";
-					close2;
-					break;
-				case 4:
-					doevent "Shadow_Trait_Enchant::OnL_ItemInfo";
-					close2;
-					break;
-			}
-			break;
+					end;
+				}
+				break;
+
+			case 2:
+				switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")) {
+					case 1: callsub S_OpenEnchant, 402, "Enchant Yorscalp Crown";
+					case 2: close2; callshop "barter_items_top_thtw", 1; end;
+					case 3: close2; callshop "barter_orb2_top_thtw", 1; end;
+					case 4: close2; callshop "barter_orb3_top_thtw", 1; end;
+					case 5: close2; callshop "barter_orb4_top_thtw", 1; end;
+				}
+				break;
+
+			case 3:
+				switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")) {
+					case 1: callsub S_OpenEnchant, 409, "Enchant Nebula Min";
+					case 2: close2; callshop "barter_items_mid_thtw", 1; end;
+					case 3: close2; callshop "barter_orb2_mid_thtw", 1; end;
+					case 4: close2; callshop "barter_orb3_mid_thtw", 1; end;
+					case 5: close2; callshop "barter_orb4_mid_thtw", 1; end;
+				}
+				break;
+
+			case 4:
+				switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")) {
+					case 1: callsub S_OpenEnchant, 401, "Enchant Spirit of Knight Low";
+					case 2: close2; callshop "barter_items_low_thtw", 1; end;
+					case 3: close2; callshop "barter_orb2_low_thtw", 1; end;
+					case 4: close2; callshop "barter_orb3_low_thtw", 1; end;
+					case 5: close2; callshop "barter_orb4_low_thtw", 1; end;
+				}
+				break;
+
+			case 5:
+				switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")) {
+					case 1: callsub S_OpenEnchant, 400, "Enchant Nebula Armor";
+					case 2: close2; callshop "barter_items_armor_thtw", 1; end;
+					case 3: close2; callshop "barter_orb2_armor_thtw", 1; end;
+					case 4: close2; callshop "barter_orb3_armor_thtw", 1; end;
+					case 5: close2; callshop "barter_orb4_armor_thtw", 1; end;
+				}
+				break;
+
+			case 6:
+				switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")) {
+					case 1: callsub S_OpenEnchant, 404, "Enchant Spirit of Knight Garment";
+					case 2: close2; callshop "barter_items_garment_thtw", 1; end;
+					case 3: close2; callshop "barter_orb2_garment_thtw", 1; end;
+					case 4: close2; callshop "barter_orb3_garment_thtw", 1; end;
+					case 5: close2; callshop "barter_orb4_garment_thtw", 1; end;
+				}
+				break;
+
+			case 7:
+				switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")) {
+					case 1: callsub S_OpenEnchant, 410, "Enchant Rune Garment";
+					case 2: close2; callshop "barter_items_garment_thtw", 1; end;
+					case 3: close2; callshop "barter_orb2_garment_thtw2", 1; end;
+					case 4: close2; callshop "barter_orb3_garment_thtw2", 1; end;
+					case 5: close2; callshop "barter_orb4_garment_thtw2", 1; end;
+				}
+				break;
+
+			case 8:
+				switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")) {
+					case 1: callsub S_OpenEnchant, 403, "Enchant Yorscalp Boots";
+					case 2: close2; callshop "barter_items_boots_thtw", 1; end;
+					case 3: close2; callshop "barter_orb2_boots_thtw", 1; end;
+					case 4: close2; callshop "barter_orb3_boots_thtw", 1; end;
+					case 5: close2; callshop "barter_orb4_boots_thtw", 1; end;
+				}
+				break;
+
+			case 9:
+				switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")) {
+					case 1: callsub S_OpenEnchant, 411, "Enchant Comet Life Power Boots";
+					case 2: close2; callshop "barter_items_boots_thtw", 1; end;
+					case 3: close2; callshop "barter_orb3_boots_thtw2", 1; end;
+					case 4: close2; callshop "barter_orb4_boots_thtw2", 1; end;
+				}
+				break;
+
+			case 10:
+				switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")) {
+					case 1: callsub S_OpenEnchant, 408, "Enchant Spirit of Knight Shield";
+					case 2: close2; callshop "barter_items_shield_thtw", 1; end;
+					case 3: close2; callshop "barter_orb3_shield_thtw", 1; end;
+					case 4: close2; callshop "barter_orb4_shield_thtw", 1; end;
+				}
+				break;
+
+			case 11:
+				switch(select("- เอนชาน:- อัพเกรดเอนชาน:- ล้างเอนชาน:- อุปกรณ์ที่เอนชานได้")) {
+					case 1:
+						callsub S_OpenEvent, "Shadow_Trait_Enchant::OnL_Enchant", "Enchant Shadow Traitl";
+					case 2:
+						doevent "SD_Trait_upgrader::OnStart";
+						close2;
+						end;
+					case 3:
+						doevent "Shadow_Trait_Enchant::OnL_Remove";
+						close2;
+						end;
+					case 4:
+						doevent "Shadow_Trait_Enchant::OnL_ItemInfo";
+						close2;
+						end;
+				}
+				break;
+		}
 	}
+	end;
+
+S_OpenEnchant:
+	.@npc_id = getnpcid(0);
+	setd "@enc_id_" + .@npc_id, getarg(0);
+	setd "@enc_ev_" + .@npc_id + "$", "";
+	setd "@enc_nm_" + .@npc_id + "$", getarg(1);
+	close2;
+	item_enchant getarg(0);
+	end;
+
+S_OpenEvent:
+	.@npc_id = getnpcid(0);
+	setd "@enc_id_" + .@npc_id, 0;
+	setd "@enc_ev_" + .@npc_id + "$", getarg(0);
+	setd "@enc_nm_" + .@npc_id + "$", getarg(1);
+	doevent getarg(0);
+	close2;
+	end;
+
 OnInit:
-    delwaitingroom; 
-    waitingroom "Enchant OCP Siriuz",0;	
+	delwaitingroom;
+	waitingroom "Enchant OCP Siriuz", 0;
+	end;
 }
 
 //==========================================================================================================
-//เรียกร้าน Enchant OCP Siriuz2
+//เรียกร้าน Enchant OCP Siriuz3
 //==========================================================================================================
-jro_kuma,210,93,3	script	Enchant OCP Siriuz#prtmk2	10073,{
+jro_kuma,210,93,3	script	Enchant OCP Siriuz#prtmk3	10072,{
+	.@npc_id = getnpcid(0);
+	.@last_id = getd("@enc_id_" + .@npc_id);
+	.@last_name$ = getd("@enc_nm_" + .@npc_id + "$");
+
+	.@recent_menu$ = (.@last_id > 0) ? "- ^0000FF" + .@last_name$ + "^000000" : "^777777- No Enchant^000000";
+
 	mes "ขอให้ฝันเป็นจริง :)";
-	switch(select("Enchant Rune Armor ^777777(US)^000000:Enchant Dimensional Boots ^777777(US)^000000:Enchant Black Flame Garment ^777777(US)^000000")) {
-		case 1:
-			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
-				case 1: close2; item_enchant 450; break;
-				case 2: close2; callshop "barter_items_armor_us",1; break;
-				case 3: close2; callshop "barter_orb2_armor_us",1; break;
-				case 4: close2; callshop "barter_orb3_armor_us",1; break;
-				case 5: close2; callshop "barter_orb4_armor_us",1; break;
-			}
-			break;
-		case 2:
-			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
-				case 1: close2; item_enchant 451; break;
-				case 2: close2; callshop "barter_items_boots_us",1; break;
-				case 3: close2; callshop "barter_orb2_boots_us",1; break;
-				case 4: close2; callshop "barter_orb3_boots_us",1; break;
-				case 5: close2; callshop "barter_orb4_boots_us",1; break;
-			}
-			break;
-		case 3:
-			switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")){
-				case 1: close2; item_enchant 452; break;
-				case 2: close2; callshop "barter_items_garment_us",1; break;
-				case 3: close2; callshop "barter_orb2_garment_us",1; break;
-				case 4: close2; callshop "barter_orb3_garment_us",1; break;
-				case 5: close2; callshop "barter_orb4_garment_us",1; break;
-			}
-			break;
+	while (1) {
+		switch(select(
+			.@recent_menu$,
+			"Enchant Rune Armor ^777777(US)^000000",
+			"Enchant Dimensional Boots ^777777(US)^000000",
+			"Enchant Black Flame Garment ^777777(US)^000000"
+		)) {
+			case 1:
+				if (.@last_id > 0) {
+					close2;
+					item_enchant .@last_id;
+					end;
+				}
+				break;
+
+			case 2:
+				switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")) {
+					case 1: callsub S_OpenEnchant, 450, "Enchant Rune Armor";
+					case 2: close2; callshop "barter_items_armor_us", 1; end;
+					case 3: close2; callshop "barter_orb2_armor_us", 1; end;
+					case 4: close2; callshop "barter_orb3_armor_us", 1; end;
+					case 5: close2; callshop "barter_orb4_armor_us", 1; end;
+				}
+				break;
+
+			case 3:
+				switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")) {
+					case 1: callsub S_OpenEnchant, 451, "Enchant Dimensional Boots";
+					case 2: close2; callshop "barter_items_boots_us", 1; end;
+					case 3: close2; callshop "barter_orb2_boots_us", 1; end;
+					case 4: close2; callshop "barter_orb3_boots_us", 1; end;
+					case 5: close2; callshop "barter_orb4_boots_us", 1; end;
+				}
+				break;
+
+			case 4:
+				switch(select("- เอนชาน:- อุปกรณ์ที่สามารถเอนชานได้:- หินเอนชานช่อง 2:- หินเอนชานช่อง 3:- หินเอนชานช่อง 4")) {
+					case 1: callsub S_OpenEnchant, 452, "Enchant Black Flame Garment";
+					case 2: close2; callshop "barter_items_garment_us", 1; end;
+					case 3: close2; callshop "barter_orb2_garment_us", 1; end;
+					case 4: close2; callshop "barter_orb3_garment_us", 1; end;
+					case 5: close2; callshop "barter_orb4_garment_us", 1; end;
+				}
+				break;
+		}
 	}
+	end;
+
+S_OpenEnchant:
+	.@npc_id = getnpcid(0);
+	setd "@enc_id_" + .@npc_id, getarg(0);
+	setd "@enc_nm_" + .@npc_id + "$", getarg(1);
+	close2;
+	item_enchant getarg(0);
+	end;
+
 OnInit:
-    delwaitingroom; 
-    waitingroom "Enchant OCP Siriuz",0;	
+	delwaitingroom;
+	waitingroom "Enchant OCP Siriuz", 0;
+	end;
 }
 
 //==========================================================================================================

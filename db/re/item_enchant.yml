@@ -51401,6 +51401,1350 @@ Body:
                 Amount: 600
               - Material: GH_Cursed_Crystal
                 Amount: 1500
+  - Id: 339
+    TargetItems:
+      Moroc_Slave_TW: true
+    Order:
+      - Slot: 3
+      - Slot: 2
+      - Slot: 1
+    Slots:
+      - Slot: 3
+        PerfectEnchants:
+          - Item: Force3
+            Price: 30000000
+            Materials:
+              - Material: Force3
+                Amount: 1
+              - Material: Enchant_Ticket
+                Amount: 1
+          - Item: Intellect3
+            Price: 30000000
+            Materials:
+              - Material: Intellect3
+                Amount: 1
+              - Material: Enchant_Ticket
+                Amount: 1
+          - Item: Swiftness3
+            Price: 30000000
+            Materials:
+              - Material: Swiftness3
+                Amount: 1
+              - Material: Enchant_Ticket
+                Amount: 1
+          - Item: Tough3
+            Price: 30000000
+            Materials:
+              - Material: Tough3
+                Amount: 1
+              - Material: Enchant_Ticket
+                Amount: 1
+          - Item: Artful3
+            Price: 30000000
+            Materials:
+              - Material: Artful3
+                Amount: 1
+              - Material: Enchant_Ticket
+                Amount: 1
+          - Item: Fortune3
+            Price: 30000000
+            Materials:
+              - Material: Fortune3
+                Amount: 1
+              - Material: Enchant_Ticket
+                Amount: 1
+      - Slot: 2
+        PerfectEnchants:
+          - Item: Force3
+            Price: 60000000
+            Materials:
+              - Material: Force3
+                Amount: 1
+              - Material: Enchant_Ticket
+                Amount: 2
+          - Item: Intellect3
+            Price: 60000000
+            Materials:
+              - Material: Intellect3
+                Amount: 1
+              - Material: Enchant_Ticket
+                Amount: 2
+          - Item: Swiftness3
+            Price: 60000000
+            Materials:
+              - Material: Swiftness3
+                Amount: 1
+              - Material: Enchant_Ticket
+                Amount: 2
+          - Item: Tough3
+            Price: 60000000
+            Materials:
+              - Material: Tough3
+                Amount: 1
+              - Material: Enchant_Ticket
+                Amount: 2
+          - Item: Artful3
+            Price: 60000000
+            Materials:
+              - Material: Artful3
+                Amount: 1
+              - Material: Enchant_Ticket
+                Amount: 2
+          - Item: Fortune3
+            Price: 60000000
+            Materials:
+              - Material: Fortune3
+                Amount: 1
+              - Material: Enchant_Ticket
+                Amount: 2
+      - Slot: 1
+        PerfectEnchants:
+          - Item: Force3
+            Price: 90000000
+            Materials:
+              - Material: Force3
+                Amount: 1
+              - Material: Enchant_Ticket
+                Amount: 3
+          - Item: Intellect3
+            Price: 90000000
+            Materials:
+              - Material: Intellect3
+                Amount: 1
+              - Material: Enchant_Ticket
+                Amount: 3
+          - Item: Swiftness3
+            Price: 90000000
+            Materials:
+              - Material: Swiftness3
+                Amount: 1
+              - Material: Enchant_Ticket
+                Amount: 3
+          - Item: Tough3
+            Price: 90000000
+            Materials:
+              - Material: Tough3
+                Amount: 1
+              - Material: Enchant_Ticket
+                Amount: 3
+          - Item: Artful3
+            Price: 90000000
+            Materials:
+              - Material: Artful3
+                Amount: 1
+              - Material: Enchant_Ticket
+                Amount: 3
+          - Item: Fortune3
+            Price: 90000000
+            Materials:
+              - Material: Fortune3
+                Amount: 1
+              - Material: Enchant_Ticket
+                Amount: 3
+  - Id: 380
+    TargetItems:
+      Eclipsedefmind_LT: true
+    Reset:
+      Chance: 80000
+      Materials:
+        - Material: Silvervine
+          Amount: 10
+    Order:
+      - Slot: 3
+      - Slot: 2
+      - Slot: 1
+    Slots:
+      - Slot: 3
+        Price: 3000000
+        Materials:
+          - Material: Silvervine
+            Amount: 3
+          - Material: Zelunium
+            Amount: 20
+          - Material: Shadowdecon
+            Amount: 20
+        Enchants:
+          - Enchantgrade: 0
+            Items:
+              - Item: Wolf_Orb_Str_1
+                Chance: 7500
+              - Item: Wolf_Orb_Dex_1
+                Chance: 7500
+              - Item: Wolf_Orb_Agi_1
+                Chance: 7500
+              - Item: Wolf_Orb_Int_1
+                Chance: 7500
+              - Item: Wolf_Orb_Vit_1
+                Chance: 7500
+              - Item: Wolf_Orb_luk_1
+                Chance: 7500
+              - Item: Wolf_Orb_Str_2
+                Chance: 6000
+              - Item: Wolf_Orb_Dex_2
+                Chance: 6000
+              - Item: Wolf_Orb_Agi_2
+                Chance: 6100
+              - Item: Wolf_Orb_Int_2
+                Chance: 6100
+              - Item: Wolf_Orb_Vit_2
+                Chance: 6100
+              - Item: Wolf_Orb_luk_2
+                Chance: 6100
+              - Item: Wolf_Orb_Str_3
+                Chance: 3100
+              - Item: Wolf_Orb_Dex_3
+                Chance: 3100
+              - Item: Wolf_Orb_Agi_3
+                Chance: 3100
+              - Item: Wolf_Orb_Int_3
+                Chance: 3100
+              - Item: Wolf_Orb_Vit_3
+                Chance: 3100
+              - Item: Wolf_Orb_luk_3
+                Chance: 3100
+          - Enchantgrade: 1
+            Items:
+              - Item: Wolf_Orb_Str_1
+                Chance: 7500
+              - Item: Wolf_Orb_Dex_1
+                Chance: 7500
+              - Item: Wolf_Orb_Agi_1
+                Chance: 7500
+              - Item: Wolf_Orb_Int_1
+                Chance: 7500
+              - Item: Wolf_Orb_Vit_1
+                Chance: 7500
+              - Item: Wolf_Orb_luk_1
+                Chance: 7500
+              - Item: Wolf_Orb_Str_2
+                Chance: 6000
+              - Item: Wolf_Orb_Dex_2
+                Chance: 6000
+              - Item: Wolf_Orb_Agi_2
+                Chance: 6100
+              - Item: Wolf_Orb_Int_2
+                Chance: 6100
+              - Item: Wolf_Orb_Vit_2
+                Chance: 6100
+              - Item: Wolf_Orb_luk_2
+                Chance: 6100
+              - Item: Wolf_Orb_Str_3
+                Chance: 3100
+              - Item: Wolf_Orb_Dex_3
+                Chance: 3100
+              - Item: Wolf_Orb_Agi_3
+                Chance: 3100
+              - Item: Wolf_Orb_Int_3
+                Chance: 3100
+              - Item: Wolf_Orb_Vit_3
+                Chance: 3100
+              - Item: Wolf_Orb_luk_3
+                Chance: 3100
+          - Enchantgrade: 2
+            Items:
+              - Item: Wolf_Orb_Str_1
+                Chance: 7500
+              - Item: Wolf_Orb_Dex_1
+                Chance: 7500
+              - Item: Wolf_Orb_Agi_1
+                Chance: 7500
+              - Item: Wolf_Orb_Int_1
+                Chance: 7500
+              - Item: Wolf_Orb_Vit_1
+                Chance: 7500
+              - Item: Wolf_Orb_luk_1
+                Chance: 7500
+              - Item: Wolf_Orb_Str_2
+                Chance: 6000
+              - Item: Wolf_Orb_Dex_2
+                Chance: 6000
+              - Item: Wolf_Orb_Agi_2
+                Chance: 6100
+              - Item: Wolf_Orb_Int_2
+                Chance: 6100
+              - Item: Wolf_Orb_Vit_2
+                Chance: 6100
+              - Item: Wolf_Orb_luk_2
+                Chance: 6100
+              - Item: Wolf_Orb_Str_3
+                Chance: 3100
+              - Item: Wolf_Orb_Dex_3
+                Chance: 3100
+              - Item: Wolf_Orb_Agi_3
+                Chance: 3100
+              - Item: Wolf_Orb_Int_3
+                Chance: 3100
+              - Item: Wolf_Orb_Vit_3
+                Chance: 3100
+              - Item: Wolf_Orb_luk_3
+                Chance: 3100
+          - Enchantgrade: 3
+            Items:
+              - Item: Wolf_Orb_Str_1
+                Chance: 7500
+              - Item: Wolf_Orb_Dex_1
+                Chance: 7500
+              - Item: Wolf_Orb_Agi_1
+                Chance: 7500
+              - Item: Wolf_Orb_Int_1
+                Chance: 7500
+              - Item: Wolf_Orb_Vit_1
+                Chance: 7500
+              - Item: Wolf_Orb_luk_1
+                Chance: 7500
+              - Item: Wolf_Orb_Str_2
+                Chance: 6000
+              - Item: Wolf_Orb_Dex_2
+                Chance: 6000
+              - Item: Wolf_Orb_Agi_2
+                Chance: 6100
+              - Item: Wolf_Orb_Int_2
+                Chance: 6100
+              - Item: Wolf_Orb_Vit_2
+                Chance: 6100
+              - Item: Wolf_Orb_luk_2
+                Chance: 6100
+              - Item: Wolf_Orb_Str_3
+                Chance: 3100
+              - Item: Wolf_Orb_Dex_3
+                Chance: 3100
+              - Item: Wolf_Orb_Agi_3
+                Chance: 3100
+              - Item: Wolf_Orb_Int_3
+                Chance: 3100
+              - Item: Wolf_Orb_Vit_3
+                Chance: 3100
+              - Item: Wolf_Orb_luk_3
+                Chance: 3100
+          - Enchantgrade: 4
+            Items:
+              - Item: Wolf_Orb_Str_1
+                Chance: 7500
+              - Item: Wolf_Orb_Dex_1
+                Chance: 7500
+              - Item: Wolf_Orb_Agi_1
+                Chance: 7500
+              - Item: Wolf_Orb_Int_1
+                Chance: 7500
+              - Item: Wolf_Orb_Vit_1
+                Chance: 7500
+              - Item: Wolf_Orb_luk_1
+                Chance: 7500
+              - Item: Wolf_Orb_Str_2
+                Chance: 6000
+              - Item: Wolf_Orb_Dex_2
+                Chance: 6000
+              - Item: Wolf_Orb_Agi_2
+                Chance: 6100
+              - Item: Wolf_Orb_Int_2
+                Chance: 6100
+              - Item: Wolf_Orb_Vit_2
+                Chance: 6100
+              - Item: Wolf_Orb_luk_2
+                Chance: 6100
+              - Item: Wolf_Orb_Str_3
+                Chance: 3100
+              - Item: Wolf_Orb_Dex_3
+                Chance: 3100
+              - Item: Wolf_Orb_Agi_3
+                Chance: 3100
+              - Item: Wolf_Orb_Int_3
+                Chance: 3100
+              - Item: Wolf_Orb_Vit_3
+                Chance: 3100
+              - Item: Wolf_Orb_luk_3
+                Chance: 3100
+      - Slot: 2
+        Price: 10000000
+        Materials:
+          - Material: Fang_Of_Garm
+            Amount: 10
+          - Material: M_Dimension_Essence
+            Amount: 1
+          - Material: Ep18_Amethyst_Fragment
+            Amount: 100
+          - Material: Silvervine
+            Amount: 8
+          - Material: Zelunium
+            Amount: 50
+          - Material: Shadowdecon
+            Amount: 50
+        Enchants:
+          - Enchantgrade: 0
+            Items:
+              - Item: Wolf_Orb_A_Delay_1
+                Chance: 5000
+              - Item: Wolf_Orb_E_Archer_1
+                Chance: 5000
+              - Item: Wolf_Orb_Fatal_1
+                Chance: 5000
+              - Item: Wolf_Orb_F_Spirit_1
+                Chance: 5000
+              - Item: Wolf_Orb_Spell_1
+                Chance: 5000
+              - Item: Wolf_Orb_A_Delay_2
+                Chance: 4300
+              - Item: Wolf_Orb_E_Archer_2
+                Chance: 4300
+              - Item: Wolf_Orb_Fatal_2
+                Chance: 4300
+              - Item: Wolf_Orb_F_Spirit_2
+                Chance: 4300
+              - Item: Wolf_Orb_Spell_2
+                Chance: 4300
+              - Item: Wolf_Orb_A_Delay_3
+                Chance: 3000
+              - Item: Wolf_Orb_E_Archer_3
+                Chance: 3000
+              - Item: Wolf_Orb_Fatal_3
+                Chance: 3000
+              - Item: Wolf_Orb_F_Spirit_3
+                Chance: 3000
+              - Item: Wolf_Orb_Spell_3
+                Chance: 3000
+              - Item: Wolf_Orb_A_Delay_4
+                Chance: 2000
+              - Item: Wolf_Orb_E_Archer_4
+                Chance: 2000
+              - Item: Wolf_Orb_Fatal_4
+                Chance: 2000
+              - Item: Wolf_Orb_F_Spirit_4
+                Chance: 2000
+              - Item: Wolf_Orb_Spell_4
+                Chance: 2000
+              - Item: Wolf_Orb_HealHP_1
+                Chance: 5000
+              - Item: Wolf_Orb_HealSP_1
+                Chance: 5000
+              - Item: Wolf_Orb_HealHP_2
+                Chance: 4300
+              - Item: Wolf_Orb_HealSP_2
+                Chance: 4200
+              - Item: Wolf_Orb_HealHP_3
+                Chance: 3000
+              - Item: Wolf_Orb_HealSP_3
+                Chance: 3000
+              - Item: Wolf_Orb_HealHP_4
+                Chance: 2000
+              - Item: Wolf_Orb_HealSP_4
+                Chance: 2000
+          - Enchantgrade: 1
+            Items:
+              - Item: Wolf_Orb_A_Delay_1
+                Chance: 5000
+              - Item: Wolf_Orb_E_Archer_1
+                Chance: 5000
+              - Item: Wolf_Orb_Fatal_1
+                Chance: 5000
+              - Item: Wolf_Orb_F_Spirit_1
+                Chance: 5000
+              - Item: Wolf_Orb_Spell_1
+                Chance: 5000
+              - Item: Wolf_Orb_A_Delay_2
+                Chance: 4300
+              - Item: Wolf_Orb_E_Archer_2
+                Chance: 4300
+              - Item: Wolf_Orb_Fatal_2
+                Chance: 4300
+              - Item: Wolf_Orb_F_Spirit_2
+                Chance: 4300
+              - Item: Wolf_Orb_Spell_2
+                Chance: 4300
+              - Item: Wolf_Orb_A_Delay_3
+                Chance: 3000
+              - Item: Wolf_Orb_E_Archer_3
+                Chance: 3000
+              - Item: Wolf_Orb_Fatal_3
+                Chance: 3000
+              - Item: Wolf_Orb_F_Spirit_3
+                Chance: 3000
+              - Item: Wolf_Orb_Spell_3
+                Chance: 3000
+              - Item: Wolf_Orb_A_Delay_4
+                Chance: 2000
+              - Item: Wolf_Orb_E_Archer_4
+                Chance: 2000
+              - Item: Wolf_Orb_Fatal_4
+                Chance: 2000
+              - Item: Wolf_Orb_F_Spirit_4
+                Chance: 2000
+              - Item: Wolf_Orb_Spell_4
+                Chance: 2000
+              - Item: Wolf_Orb_HealHP_1
+                Chance: 5000
+              - Item: Wolf_Orb_HealSP_1
+                Chance: 5000
+              - Item: Wolf_Orb_HealHP_2
+                Chance: 4300
+              - Item: Wolf_Orb_HealSP_2
+                Chance: 4200
+              - Item: Wolf_Orb_HealHP_3
+                Chance: 3000
+              - Item: Wolf_Orb_HealSP_3
+                Chance: 3000
+              - Item: Wolf_Orb_HealHP_4
+                Chance: 2000
+              - Item: Wolf_Orb_HealSP_4
+                Chance: 2000
+          - Enchantgrade: 2
+            Items:
+              - Item: Wolf_Orb_A_Delay_1
+                Chance: 5000
+              - Item: Wolf_Orb_E_Archer_1
+                Chance: 5000
+              - Item: Wolf_Orb_Fatal_1
+                Chance: 5000
+              - Item: Wolf_Orb_F_Spirit_1
+                Chance: 5000
+              - Item: Wolf_Orb_Spell_1
+                Chance: 5000
+              - Item: Wolf_Orb_A_Delay_2
+                Chance: 4300
+              - Item: Wolf_Orb_E_Archer_2
+                Chance: 4300
+              - Item: Wolf_Orb_Fatal_2
+                Chance: 4300
+              - Item: Wolf_Orb_F_Spirit_2
+                Chance: 4300
+              - Item: Wolf_Orb_Spell_2
+                Chance: 4300
+              - Item: Wolf_Orb_A_Delay_3
+                Chance: 3000
+              - Item: Wolf_Orb_E_Archer_3
+                Chance: 3000
+              - Item: Wolf_Orb_Fatal_3
+                Chance: 3000
+              - Item: Wolf_Orb_F_Spirit_3
+                Chance: 3000
+              - Item: Wolf_Orb_Spell_3
+                Chance: 3000
+              - Item: Wolf_Orb_A_Delay_4
+                Chance: 2000
+              - Item: Wolf_Orb_E_Archer_4
+                Chance: 2000
+              - Item: Wolf_Orb_Fatal_4
+                Chance: 2000
+              - Item: Wolf_Orb_F_Spirit_4
+                Chance: 2000
+              - Item: Wolf_Orb_Spell_4
+                Chance: 2000
+              - Item: Wolf_Orb_HealHP_1
+                Chance: 5000
+              - Item: Wolf_Orb_HealSP_1
+                Chance: 5000
+              - Item: Wolf_Orb_HealHP_2
+                Chance: 4300
+              - Item: Wolf_Orb_HealSP_2
+                Chance: 4200
+              - Item: Wolf_Orb_HealHP_3
+                Chance: 3000
+              - Item: Wolf_Orb_HealSP_3
+                Chance: 3000
+              - Item: Wolf_Orb_HealHP_4
+                Chance: 2000
+              - Item: Wolf_Orb_HealSP_4
+                Chance: 2000
+          - Enchantgrade: 3
+            Items:
+              - Item: Wolf_Orb_A_Delay_1
+                Chance: 5000
+              - Item: Wolf_Orb_E_Archer_1
+                Chance: 5000
+              - Item: Wolf_Orb_Fatal_1
+                Chance: 5000
+              - Item: Wolf_Orb_F_Spirit_1
+                Chance: 5000
+              - Item: Wolf_Orb_Spell_1
+                Chance: 5000
+              - Item: Wolf_Orb_A_Delay_2
+                Chance: 4300
+              - Item: Wolf_Orb_E_Archer_2
+                Chance: 4300
+              - Item: Wolf_Orb_Fatal_2
+                Chance: 4300
+              - Item: Wolf_Orb_F_Spirit_2
+                Chance: 4300
+              - Item: Wolf_Orb_Spell_2
+                Chance: 4300
+              - Item: Wolf_Orb_A_Delay_3
+                Chance: 3000
+              - Item: Wolf_Orb_E_Archer_3
+                Chance: 3000
+              - Item: Wolf_Orb_Fatal_3
+                Chance: 3000
+              - Item: Wolf_Orb_F_Spirit_3
+                Chance: 3000
+              - Item: Wolf_Orb_Spell_3
+                Chance: 3000
+              - Item: Wolf_Orb_A_Delay_4
+                Chance: 2000
+              - Item: Wolf_Orb_E_Archer_4
+                Chance: 2000
+              - Item: Wolf_Orb_Fatal_4
+                Chance: 2000
+              - Item: Wolf_Orb_F_Spirit_4
+                Chance: 2000
+              - Item: Wolf_Orb_Spell_4
+                Chance: 2000
+              - Item: Wolf_Orb_HealHP_1
+                Chance: 5000
+              - Item: Wolf_Orb_HealSP_1
+                Chance: 5000
+              - Item: Wolf_Orb_HealHP_2
+                Chance: 4300
+              - Item: Wolf_Orb_HealSP_2
+                Chance: 4200
+              - Item: Wolf_Orb_HealHP_3
+                Chance: 3000
+              - Item: Wolf_Orb_HealSP_3
+                Chance: 3000
+              - Item: Wolf_Orb_HealHP_4
+                Chance: 2000
+              - Item: Wolf_Orb_HealSP_4
+                Chance: 2000
+          - Enchantgrade: 4
+            Items:
+              - Item: Wolf_Orb_A_Delay_1
+                Chance: 5000
+              - Item: Wolf_Orb_E_Archer_1
+                Chance: 5000
+              - Item: Wolf_Orb_Fatal_1
+                Chance: 5000
+              - Item: Wolf_Orb_F_Spirit_1
+                Chance: 5000
+              - Item: Wolf_Orb_Spell_1
+                Chance: 5000
+              - Item: Wolf_Orb_A_Delay_2
+                Chance: 4300
+              - Item: Wolf_Orb_E_Archer_2
+                Chance: 4300
+              - Item: Wolf_Orb_Fatal_2
+                Chance: 4300
+              - Item: Wolf_Orb_F_Spirit_2
+                Chance: 4300
+              - Item: Wolf_Orb_Spell_2
+                Chance: 4300
+              - Item: Wolf_Orb_A_Delay_3
+                Chance: 3000
+              - Item: Wolf_Orb_E_Archer_3
+                Chance: 3000
+              - Item: Wolf_Orb_Fatal_3
+                Chance: 3000
+              - Item: Wolf_Orb_F_Spirit_3
+                Chance: 3000
+              - Item: Wolf_Orb_Spell_3
+                Chance: 3000
+              - Item: Wolf_Orb_A_Delay_4
+                Chance: 2000
+              - Item: Wolf_Orb_E_Archer_4
+                Chance: 2000
+              - Item: Wolf_Orb_Fatal_4
+                Chance: 2000
+              - Item: Wolf_Orb_F_Spirit_4
+                Chance: 2000
+              - Item: Wolf_Orb_Spell_4
+                Chance: 2000
+              - Item: Wolf_Orb_HealHP_1
+                Chance: 5000
+              - Item: Wolf_Orb_HealSP_1
+                Chance: 5000
+              - Item: Wolf_Orb_HealHP_2
+                Chance: 4300
+              - Item: Wolf_Orb_HealSP_2
+                Chance: 4200
+              - Item: Wolf_Orb_HealHP_3
+                Chance: 3000
+              - Item: Wolf_Orb_HealSP_3
+                Chance: 3000
+              - Item: Wolf_Orb_HealHP_4
+                Chance: 2000
+              - Item: Wolf_Orb_HealSP_4
+                Chance: 2000
+      - Slot: 1
+        Price: 100000000
+        Materials:
+          - Material: Enchant_Ticket
+            Amount: 1
+          - Material: Silvervine
+            Amount: 10
+          - Material: Zelunium
+            Amount: 100
+          - Material: Shadowdecon
+            Amount: 100
+        Enchants:
+          - Enchantgrade: 0
+            Items:
+              - Item: Lunar_Eclipse_Bless
+                Chance: 33300
+              - Item: Crecendo_Eclipse_Bless
+                Chance: 33300
+              - Item: Half_Eclipse_Bless
+                Chance: 33400
+          - Enchantgrade: 1
+            Items:
+              - Item: Lunar_Eclipse_Bless
+                Chance: 33300
+              - Item: Crecendo_Eclipse_Bless
+                Chance: 33300
+              - Item: Half_Eclipse_Bless
+                Chance: 33400
+          - Enchantgrade: 2
+            Items:
+              - Item: Lunar_Eclipse_Bless
+                Chance: 33300
+              - Item: Crecendo_Eclipse_Bless
+                Chance: 33300
+              - Item: Half_Eclipse_Bless
+                Chance: 33400
+          - Enchantgrade: 3
+            Items:
+              - Item: Lunar_Eclipse_Bless
+                Chance: 33300
+              - Item: Crecendo_Eclipse_Bless
+                Chance: 33300
+              - Item: Half_Eclipse_Bless
+                Chance: 33400
+          - Enchantgrade: 4
+            Items:
+              - Item: Lunar_Eclipse_Bless
+                Chance: 33300
+              - Item: Crecendo_Eclipse_Bless
+                Chance: 33300
+              - Item: Half_Eclipse_Bless
+                Chance: 33400
+      - Slot: 1
+        PerfectEnchants:
+          - Item: Lunar_Eclipse_Bless
+            Price: 300000000
+            Materials:
+              - Material: Enchant_Ticket
+                Amount: 3
+              - Material: Silvervine
+                Amount: 100
+              - Material: Zelunium
+                Amount: 1000
+              - Material: Shadowdecon
+                Amount: 1000
+          - Item: Crecendo_Eclipse_Bless
+            Price: 300000000
+            Materials:
+              - Material: Enchant_Ticket
+                Amount: 3
+              - Material: Silvervine
+                Amount: 100
+              - Material: Zelunium
+                Amount: 1000
+              - Material: Shadowdecon
+                Amount: 1000
+          - Item: Half_Eclipse_Bless
+            Price: 300000000
+            Materials:
+              - Material: Enchant_Ticket
+                Amount: 3
+              - Material: Silvervine
+                Amount: 100
+              - Material: Zelunium
+                Amount: 1000
+              - Material: Shadowdecon
+                Amount: 1000
+  - Id: 381
+    TargetItems:
+      2023Seppay_01: true
+    Reset:
+      Chance: 80000
+      Materials:
+        - Material: Silvervine
+          Amount: 10
+    Order:
+      - Slot: 3
+      - Slot: 2
+      - Slot: 1
+    Slots:
+      - Slot: 3
+        Price: 2000000
+        Materials:
+          - Material: Silvervine
+            Amount: 3
+          - Material: Zelunium
+            Amount: 15
+          - Material: Shadowdecon
+            Amount: 15
+        Enchants:
+          - Enchantgrade: 0
+            Items:
+              - Item: Luck5
+                Chance: 1500
+              - Item: Vitality5
+                Chance: 1500
+              - Item: Agility5
+                Chance: 1500
+              - Item: Dexterity5
+                Chance: 1500
+              - Item: Inteligence5
+                Chance: 1500
+              - Item: Strength5
+                Chance: 1500
+              - Item: Luck4
+                Chance: 2700
+              - Item: Vitality4
+                Chance: 2700
+              - Item: Agility4
+                Chance: 2700
+              - Item: Dexterity4
+                Chance: 2700
+              - Item: Inteligence4
+                Chance: 2700
+              - Item: Strength4
+                Chance: 2700
+              - Item: Luck3
+                Chance: 3300
+              - Item: Vitality3
+                Chance: 3300
+              - Item: Agility3
+                Chance: 3300
+              - Item: Dexterity3
+                Chance: 3300
+              - Item: Inteligence3
+                Chance: 3300
+              - Item: Strength3
+                Chance: 3300
+              - Item: Luck2
+                Chance: 4200
+              - Item: Vitality2
+                Chance: 4200
+              - Item: Agility2
+                Chance: 4200
+              - Item: Dexterity2
+                Chance: 4200
+              - Item: Inteligence2
+                Chance: 4200
+              - Item: Strength2
+                Chance: 4200
+              - Item: Luck1
+                Chance: 5000
+              - Item: Vitality1
+                Chance: 5000
+              - Item: Agility1
+                Chance: 5000
+              - Item: Dexterity1
+                Chance: 5000
+              - Item: Inteligence1
+                Chance: 4900
+              - Item: Strength1
+                Chance: 4900
+      - Slot: 2
+        Price: 3000000
+        Materials:
+          - Material: Pow_Meteorite_Fragment
+            Amount: 5
+          - Material: Sta_Meteorite_Fragment
+            Amount: 5
+          - Material: Con_Meteorite_Fragment
+            Amount: 5
+          - Material: Crt_Meteorite_Fragment
+            Amount: 5
+          - Material: Spl_Meteorite_Fragment
+            Amount: 5
+          - Material: Wis_Meteorite_Fragment
+            Amount: 5
+        Enchants:
+          - Enchantgrade: 0
+            Items:
+              - Item: Star_Of_Mettle1
+                Chance: 14300
+              - Item: Star_Of_MasterArcher1
+                Chance: 14300
+              - Item: Star_Of_Sharp1
+                Chance: 14300
+              - Item: Star_Of_Spell1
+                Chance: 14300
+              - Item: Star_Of_Speed1
+                Chance: 14300
+              - Item: Star_Of_Vital1
+                Chance: 14300
+              - Item: Star_Of_Spirit1
+                Chance: 14300
+        Upgrades:
+          - Enchant: Star_Of_Mettle1
+            Upgrade: Star_Of_Mettle2
+            Price: 10000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 30
+              - Material: Sta_Meteorite_Fragment
+                Amount: 30
+              - Material: Con_Meteorite_Fragment
+                Amount: 30
+              - Material: Crt_Meteorite_Fragment
+                Amount: 30
+              - Material: Spl_Meteorite_Fragment
+                Amount: 30
+              - Material: Wis_Meteorite_Fragment
+                Amount: 30
+          - Enchant: Star_Of_MasterArcher1
+            Upgrade: Star_Of_MasterArcher2
+            Price: 10000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 30
+              - Material: Sta_Meteorite_Fragment
+                Amount: 30
+              - Material: Con_Meteorite_Fragment
+                Amount: 30
+              - Material: Crt_Meteorite_Fragment
+                Amount: 30
+              - Material: Spl_Meteorite_Fragment
+                Amount: 30
+              - Material: Wis_Meteorite_Fragment
+                Amount: 30
+          - Enchant: Star_Of_Sharp1
+            Upgrade: Star_Of_Sharp2
+            Price: 10000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 30
+              - Material: Sta_Meteorite_Fragment
+                Amount: 30
+              - Material: Con_Meteorite_Fragment
+                Amount: 30
+              - Material: Crt_Meteorite_Fragment
+                Amount: 30
+              - Material: Spl_Meteorite_Fragment
+                Amount: 30
+              - Material: Wis_Meteorite_Fragment
+                Amount: 30
+          - Enchant: Star_Of_Spell1
+            Upgrade: Star_Of_Spell2
+            Price: 10000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 30
+              - Material: Sta_Meteorite_Fragment
+                Amount: 30
+              - Material: Con_Meteorite_Fragment
+                Amount: 30
+              - Material: Crt_Meteorite_Fragment
+                Amount: 30
+              - Material: Spl_Meteorite_Fragment
+                Amount: 30
+              - Material: Wis_Meteorite_Fragment
+                Amount: 30
+          - Enchant: Star_Of_Speed1
+            Upgrade: Star_Of_Speed2
+            Price: 10000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 30
+              - Material: Sta_Meteorite_Fragment
+                Amount: 30
+              - Material: Con_Meteorite_Fragment
+                Amount: 30
+              - Material: Crt_Meteorite_Fragment
+                Amount: 30
+              - Material: Spl_Meteorite_Fragment
+                Amount: 30
+              - Material: Wis_Meteorite_Fragment
+                Amount: 30
+          - Enchant: Star_Of_Vital1
+            Upgrade: Star_Of_Vital2
+            Price: 10000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 30
+              - Material: Sta_Meteorite_Fragment
+                Amount: 30
+              - Material: Con_Meteorite_Fragment
+                Amount: 30
+              - Material: Crt_Meteorite_Fragment
+                Amount: 30
+              - Material: Spl_Meteorite_Fragment
+                Amount: 30
+              - Material: Wis_Meteorite_Fragment
+                Amount: 30
+          - Enchant: Star_Of_Spirit1
+            Upgrade: Star_Of_Spirit2
+            Price: 10000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 30
+              - Material: Sta_Meteorite_Fragment
+                Amount: 30
+              - Material: Con_Meteorite_Fragment
+                Amount: 30
+              - Material: Crt_Meteorite_Fragment
+                Amount: 30
+              - Material: Spl_Meteorite_Fragment
+                Amount: 30
+              - Material: Wis_Meteorite_Fragment
+                Amount: 30
+          - Enchant: Star_Of_Mettle2
+            Upgrade: Star_Of_Mettle3
+            Price: 20000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 70
+              - Material: Sta_Meteorite_Fragment
+                Amount: 70
+              - Material: Con_Meteorite_Fragment
+                Amount: 70
+              - Material: Crt_Meteorite_Fragment
+                Amount: 70
+              - Material: Spl_Meteorite_Fragment
+                Amount: 70
+              - Material: Wis_Meteorite_Fragment
+                Amount: 70
+          - Enchant: Star_Of_MasterArcher2
+            Upgrade: Star_Of_MasterArcher3
+            Price: 20000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 70
+              - Material: Sta_Meteorite_Fragment
+                Amount: 70
+              - Material: Con_Meteorite_Fragment
+                Amount: 70
+              - Material: Crt_Meteorite_Fragment
+                Amount: 70
+              - Material: Spl_Meteorite_Fragment
+                Amount: 70
+              - Material: Wis_Meteorite_Fragment
+                Amount: 70
+          - Enchant: Star_Of_Sharp2
+            Upgrade: Star_Of_Sharp3
+            Price: 20000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 70
+              - Material: Sta_Meteorite_Fragment
+                Amount: 70
+              - Material: Con_Meteorite_Fragment
+                Amount: 70
+              - Material: Crt_Meteorite_Fragment
+                Amount: 70
+              - Material: Spl_Meteorite_Fragment
+                Amount: 70
+              - Material: Wis_Meteorite_Fragment
+                Amount: 70
+          - Enchant: Star_Of_Spell2
+            Upgrade: Star_Of_Spell3
+            Price: 20000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 70
+              - Material: Sta_Meteorite_Fragment
+                Amount: 70
+              - Material: Con_Meteorite_Fragment
+                Amount: 70
+              - Material: Crt_Meteorite_Fragment
+                Amount: 70
+              - Material: Spl_Meteorite_Fragment
+                Amount: 70
+              - Material: Wis_Meteorite_Fragment
+                Amount: 70
+          - Enchant: Star_Of_Speed2
+            Upgrade: Star_Of_Speed3
+            Price: 20000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 70
+              - Material: Sta_Meteorite_Fragment
+                Amount: 70
+              - Material: Con_Meteorite_Fragment
+                Amount: 70
+              - Material: Crt_Meteorite_Fragment
+                Amount: 70
+              - Material: Spl_Meteorite_Fragment
+                Amount: 70
+              - Material: Wis_Meteorite_Fragment
+                Amount: 70
+          - Enchant: Star_Of_Vital2
+            Upgrade: Star_Of_Vital3
+            Price: 20000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 70
+              - Material: Sta_Meteorite_Fragment
+                Amount: 70
+              - Material: Con_Meteorite_Fragment
+                Amount: 70
+              - Material: Crt_Meteorite_Fragment
+                Amount: 70
+              - Material: Spl_Meteorite_Fragment
+                Amount: 70
+              - Material: Wis_Meteorite_Fragment
+                Amount: 70
+          - Enchant: Star_Of_Spirit2
+            Upgrade: Star_Of_Spirit3
+            Price: 20000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 70
+              - Material: Sta_Meteorite_Fragment
+                Amount: 70
+              - Material: Con_Meteorite_Fragment
+                Amount: 70
+              - Material: Crt_Meteorite_Fragment
+                Amount: 70
+              - Material: Spl_Meteorite_Fragment
+                Amount: 70
+              - Material: Wis_Meteorite_Fragment
+                Amount: 70
+          - Enchant: Star_Of_Mettle3
+            Upgrade: Star_Of_Mettle4
+            Price: 40000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 120
+              - Material: Sta_Meteorite_Fragment
+                Amount: 120
+              - Material: Con_Meteorite_Fragment
+                Amount: 120
+              - Material: Crt_Meteorite_Fragment
+                Amount: 120
+              - Material: Spl_Meteorite_Fragment
+                Amount: 120
+              - Material: Wis_Meteorite_Fragment
+                Amount: 120
+          - Enchant: Star_Of_MasterArcher3
+            Upgrade: Star_Of_MasterArcher4
+            Price: 40000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 120
+              - Material: Sta_Meteorite_Fragment
+                Amount: 120
+              - Material: Con_Meteorite_Fragment
+                Amount: 120
+              - Material: Crt_Meteorite_Fragment
+                Amount: 120
+              - Material: Spl_Meteorite_Fragment
+                Amount: 120
+              - Material: Wis_Meteorite_Fragment
+                Amount: 120
+          - Enchant: Star_Of_Sharp3
+            Upgrade: Star_Of_Sharp4
+            Price: 40000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 120
+              - Material: Sta_Meteorite_Fragment
+                Amount: 120
+              - Material: Con_Meteorite_Fragment
+                Amount: 120
+              - Material: Crt_Meteorite_Fragment
+                Amount: 120
+              - Material: Spl_Meteorite_Fragment
+                Amount: 120
+              - Material: Wis_Meteorite_Fragment
+                Amount: 120
+          - Enchant: Star_Of_Spell3
+            Upgrade: Star_Of_Spell4
+            Price: 40000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 120
+              - Material: Sta_Meteorite_Fragment
+                Amount: 120
+              - Material: Con_Meteorite_Fragment
+                Amount: 120
+              - Material: Crt_Meteorite_Fragment
+                Amount: 120
+              - Material: Spl_Meteorite_Fragment
+                Amount: 120
+              - Material: Wis_Meteorite_Fragment
+                Amount: 120
+          - Enchant: Star_Of_Speed3
+            Upgrade: Star_Of_Speed4
+            Price: 40000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 120
+              - Material: Sta_Meteorite_Fragment
+                Amount: 120
+              - Material: Con_Meteorite_Fragment
+                Amount: 120
+              - Material: Crt_Meteorite_Fragment
+                Amount: 120
+              - Material: Spl_Meteorite_Fragment
+                Amount: 120
+              - Material: Wis_Meteorite_Fragment
+                Amount: 120
+          - Enchant: Star_Of_Vital3
+            Upgrade: Star_Of_Vital4
+            Price: 40000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 120
+              - Material: Sta_Meteorite_Fragment
+                Amount: 120
+              - Material: Con_Meteorite_Fragment
+                Amount: 120
+              - Material: Crt_Meteorite_Fragment
+                Amount: 120
+              - Material: Spl_Meteorite_Fragment
+                Amount: 120
+              - Material: Wis_Meteorite_Fragment
+                Amount: 120
+          - Enchant: Star_Of_Spirit3
+            Upgrade: Star_Of_Spirit4
+            Price: 40000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 120
+              - Material: Sta_Meteorite_Fragment
+                Amount: 120
+              - Material: Con_Meteorite_Fragment
+                Amount: 120
+              - Material: Crt_Meteorite_Fragment
+                Amount: 120
+              - Material: Spl_Meteorite_Fragment
+                Amount: 120
+              - Material: Wis_Meteorite_Fragment
+                Amount: 120
+          - Enchant: Star_Of_Mettle4
+            Upgrade: Star_Of_Mettle5
+            Price: 80000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 250
+              - Material: Sta_Meteorite_Fragment
+                Amount: 250
+              - Material: Con_Meteorite_Fragment
+                Amount: 250
+              - Material: Crt_Meteorite_Fragment
+                Amount: 250
+              - Material: Spl_Meteorite_Fragment
+                Amount: 250
+              - Material: Wis_Meteorite_Fragment
+                Amount: 250
+          - Enchant: Star_Of_MasterArcher4
+            Upgrade: Star_Of_MasterArcher5
+            Price: 80000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 250
+              - Material: Sta_Meteorite_Fragment
+                Amount: 250
+              - Material: Con_Meteorite_Fragment
+                Amount: 250
+              - Material: Crt_Meteorite_Fragment
+                Amount: 250
+              - Material: Spl_Meteorite_Fragment
+                Amount: 250
+              - Material: Wis_Meteorite_Fragment
+                Amount: 250
+          - Enchant: Star_Of_Sharp4
+            Upgrade: Star_Of_Sharp5
+            Price: 80000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 250
+              - Material: Sta_Meteorite_Fragment
+                Amount: 250
+              - Material: Con_Meteorite_Fragment
+                Amount: 250
+              - Material: Crt_Meteorite_Fragment
+                Amount: 250
+              - Material: Spl_Meteorite_Fragment
+                Amount: 250
+              - Material: Wis_Meteorite_Fragment
+                Amount: 250
+          - Enchant: Star_Of_Spell4
+            Upgrade: Star_Of_Spell5
+            Price: 80000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 250
+              - Material: Sta_Meteorite_Fragment
+                Amount: 250
+              - Material: Con_Meteorite_Fragment
+                Amount: 250
+              - Material: Crt_Meteorite_Fragment
+                Amount: 250
+              - Material: Spl_Meteorite_Fragment
+                Amount: 250
+              - Material: Wis_Meteorite_Fragment
+                Amount: 250
+          - Enchant: Star_Of_Speed4
+            Upgrade: Star_Of_Speed5
+            Price: 80000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 250
+              - Material: Sta_Meteorite_Fragment
+                Amount: 250
+              - Material: Con_Meteorite_Fragment
+                Amount: 250
+              - Material: Crt_Meteorite_Fragment
+                Amount: 250
+              - Material: Spl_Meteorite_Fragment
+                Amount: 250
+              - Material: Wis_Meteorite_Fragment
+                Amount: 250
+          - Enchant: Star_Of_Vital4
+            Upgrade: Star_Of_Vital5
+            Price: 80000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 250
+              - Material: Sta_Meteorite_Fragment
+                Amount: 250
+              - Material: Con_Meteorite_Fragment
+                Amount: 250
+              - Material: Crt_Meteorite_Fragment
+                Amount: 250
+              - Material: Spl_Meteorite_Fragment
+                Amount: 250
+              - Material: Wis_Meteorite_Fragment
+                Amount: 250
+          - Enchant: Star_Of_Spirit4
+            Upgrade: Star_Of_Spirit5
+            Price: 80000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 250
+              - Material: Sta_Meteorite_Fragment
+                Amount: 250
+              - Material: Con_Meteorite_Fragment
+                Amount: 250
+              - Material: Crt_Meteorite_Fragment
+                Amount: 250
+              - Material: Spl_Meteorite_Fragment
+                Amount: 250
+              - Material: Wis_Meteorite_Fragment
+                Amount: 250
+      - Slot: 1
+        Price: 10000000
+        Materials:
+          - Material: M_Dimension_Essence
+            Amount: 1
+          - Material: Silvervine
+            Amount: 10
+          - Material: Zelunium
+            Amount: 50
+          - Material: Shadowdecon
+            Amount: 50
+        Enchants:
+          - Enchantgrade: 0
+            Items:
+              - Item: Life_Soul_Enchant_TW
+                Chance: 11100
+              - Item: Birth_Death_Enchant_TW
+                Chance: 11100
+              - Item: Soul_Heal_Enchant_TW
+                Chance: 11100
+              - Item: Make_World_Enchant_TW
+                Chance: 11100
+              - Item: D_R_Wing_Enchant_TW
+                Chance: 11100
+              - Item: D_L_Wing_Enchant_TW
+                Chance: 11100
+              - Item: Pray_Enchant_TW
+                Chance: 11100
+              - Item: Pray_Soul_Enchant_TW
+                Chance: 11100
+              - Item: Loyalty_Enchant_TW
+                Chance: 11200
   - Id: 400
     TargetItems:
       Dungeon_Metal_Armor_LT: true
@@ -60599,6 +61943,3393 @@ Body:
                 Amount: 100
               - Material: Energy_Of_Spring
                 Amount: 100
+  - Id: 408
+    TargetItems:
+      Mad_Bunny_K_LT: true
+      Giant_Shield_TH_LT: true
+      Abyss_Shield_TH_LT: true
+      Doram_Shield_LT: true
+      Melody_Shield_LT_TH: true
+      Novice_Shield_LT_TH: true
+      Guardian_Shield_TH_LT: true
+      Valkyrie_Shield_LT_TH: true
+      Feather_Shield_LT_TH: true
+      Forbidden_Grimoire_LT_T: true
+      Sylvan_Guard_TH_LT: true
+      Trap_Barrier_TH_LT: true
+      Ignis_Guard_LT_TH: true
+      Soul_Shield_TH_LT: true
+      Robot_Shield_TH: true
+      Lyre_Aegis: true
+      Pactum_Celestialis_LT: true
+      Punish_Shield_LT_TH: true
+      Rose_Quartz_Shield_LT: true
+      Laser_Shield_TH: true
+      Soul_Talis_Shield_LT: true
+      Powder_Shield_LT_TH: true
+      Aci_P_Shield_LT_TW: true
+      Fake_Alloy_Pot_LT: true
+      Feather_Shield_LT_TW: true
+      GEMS_DarkBlood_LT: true
+      Hard_T_shell_LT: true
+      Odin_Grace_Sheild_LT: true
+      Ninja_Sheild: true
+    Reset:
+      Chance: 100000
+      Price: 100000
+      Materials:
+        - Material: Silvervine
+          Amount: 10
+    Order:
+      - Slot: 3
+      - Slot: 2
+      - Slot: 1
+    Slots:
+      - Slot: 3
+        Price: 500000
+        Materials:
+          - Material: Silvervine
+            Amount: 1
+          - Material: Zelunium
+            Amount: 10
+          - Material: Shadowdecon
+            Amount: 10
+        Enchants:
+          - Enchantgrade: 0
+            Items:
+              - Item: Luck5
+                Chance: 1500
+              - Item: Vitality5
+                Chance: 1500
+              - Item: Agility5
+                Chance: 1500
+              - Item: Dexterity5
+                Chance: 1500
+              - Item: Inteligence5
+                Chance: 1500
+              - Item: Strength5
+                Chance: 1500
+              - Item: Luck4
+                Chance: 2000
+              - Item: Vitality4
+                Chance: 2000
+              - Item: Agility4
+                Chance: 2000
+              - Item: Dexterity4
+                Chance: 2000
+              - Item: Inteligence4
+                Chance: 2000
+              - Item: Strength4
+                Chance: 2000
+              - Item: Luck3
+                Chance: 3000
+              - Item: Vitality3
+                Chance: 3000
+              - Item: Agility3
+                Chance: 3000
+              - Item: Dexterity3
+                Chance: 3000
+              - Item: Inteligence3
+                Chance: 3000
+              - Item: Strength3
+                Chance: 3000
+              - Item: Luck2
+                Chance: 3500
+              - Item: Vitality2
+                Chance: 3500
+              - Item: Agility2
+                Chance: 3500
+              - Item: Dexterity2
+                Chance: 3500
+              - Item: Inteligence2
+                Chance: 3500
+              - Item: Strength2
+                Chance: 3500
+              - Item: Luck1
+                Chance: 3500
+              - Item: Vitality1
+                Chance: 4500
+              - Item: Agility1
+                Chance: 4500
+              - Item: Dexterity1
+                Chance: 4500
+              - Item: Inteligence1
+                Chance: 4400
+              - Item: Strength1
+                Chance: 4400
+              - Item: Neev_STR_1
+                Chance: 1000
+              - Item: Neev_AGI_1
+                Chance: 1000
+              - Item: Neev_INT_1
+                Chance: 1000
+              - Item: Neev_DEX_1
+                Chance: 1000
+              - Item: Neev_LUK_1
+                Chance: 1000
+              - Item: Neev_VIT_1
+                Chance: 1000
+              - Item: Neev_STR_2
+                Chance: 800
+              - Item: Neev_AGI_2
+                Chance: 800
+              - Item: Neev_INT_2
+                Chance: 800
+              - Item: Neev_DEX_2
+                Chance: 800
+              - Item: Neev_LUK_2
+                Chance: 800
+              - Item: Neev_VIT_2
+                Chance: 800
+              - Item: Neev_STR_3
+                Chance: 400
+              - Item: Neev_AGI_3
+                Chance: 400
+              - Item: Neev_INT_3
+                Chance: 400
+              - Item: Neev_DEX_3
+                Chance: 400
+              - Item: Neev_LUK_3
+                Chance: 400
+              - Item: Neev_VIT_3
+                Chance: 400
+          - Enchantgrade: 1
+            Items:
+              - Item: Luck5
+                Chance: 1500
+              - Item: Vitality5
+                Chance: 1500
+              - Item: Agility5
+                Chance: 1500
+              - Item: Dexterity5
+                Chance: 1500
+              - Item: Inteligence5
+                Chance: 1500
+              - Item: Strength5
+                Chance: 1500
+              - Item: Luck4
+                Chance: 2000
+              - Item: Vitality4
+                Chance: 2000
+              - Item: Agility4
+                Chance: 2000
+              - Item: Dexterity4
+                Chance: 2000
+              - Item: Inteligence4
+                Chance: 2000
+              - Item: Strength4
+                Chance: 2000
+              - Item: Luck3
+                Chance: 3000
+              - Item: Vitality3
+                Chance: 3000
+              - Item: Agility3
+                Chance: 3000
+              - Item: Dexterity3
+                Chance: 3000
+              - Item: Inteligence3
+                Chance: 3000
+              - Item: Strength3
+                Chance: 3000
+              - Item: Luck2
+                Chance: 3500
+              - Item: Vitality2
+                Chance: 3500
+              - Item: Agility2
+                Chance: 3500
+              - Item: Dexterity2
+                Chance: 3500
+              - Item: Inteligence2
+                Chance: 3500
+              - Item: Strength2
+                Chance: 3500
+              - Item: Luck1
+                Chance: 3500
+              - Item: Vitality1
+                Chance: 4500
+              - Item: Agility1
+                Chance: 4500
+              - Item: Dexterity1
+                Chance: 4500
+              - Item: Inteligence1
+                Chance: 4400
+              - Item: Strength1
+                Chance: 4400
+              - Item: Neev_STR_1
+                Chance: 1000
+              - Item: Neev_AGI_1
+                Chance: 1000
+              - Item: Neev_INT_1
+                Chance: 1000
+              - Item: Neev_DEX_1
+                Chance: 1000
+              - Item: Neev_LUK_1
+                Chance: 1000
+              - Item: Neev_VIT_1
+                Chance: 1000
+              - Item: Neev_STR_2
+                Chance: 800
+              - Item: Neev_AGI_2
+                Chance: 800
+              - Item: Neev_INT_2
+                Chance: 800
+              - Item: Neev_DEX_2
+                Chance: 800
+              - Item: Neev_LUK_2
+                Chance: 800
+              - Item: Neev_VIT_2
+                Chance: 800
+              - Item: Neev_STR_3
+                Chance: 400
+              - Item: Neev_AGI_3
+                Chance: 400
+              - Item: Neev_INT_3
+                Chance: 400
+              - Item: Neev_DEX_3
+                Chance: 400
+              - Item: Neev_LUK_3
+                Chance: 400
+              - Item: Neev_VIT_3
+                Chance: 400
+          - Enchantgrade: 2
+            Items:
+              - Item: Luck5
+                Chance: 1500
+              - Item: Vitality5
+                Chance: 1500
+              - Item: Agility5
+                Chance: 1500
+              - Item: Dexterity5
+                Chance: 1500
+              - Item: Inteligence5
+                Chance: 1500
+              - Item: Strength5
+                Chance: 1500
+              - Item: Luck4
+                Chance: 2000
+              - Item: Vitality4
+                Chance: 2000
+              - Item: Agility4
+                Chance: 2000
+              - Item: Dexterity4
+                Chance: 2000
+              - Item: Inteligence4
+                Chance: 2000
+              - Item: Strength4
+                Chance: 2000
+              - Item: Luck3
+                Chance: 3000
+              - Item: Vitality3
+                Chance: 3000
+              - Item: Agility3
+                Chance: 3000
+              - Item: Dexterity3
+                Chance: 3000
+              - Item: Inteligence3
+                Chance: 3000
+              - Item: Strength3
+                Chance: 3000
+              - Item: Luck2
+                Chance: 3500
+              - Item: Vitality2
+                Chance: 3500
+              - Item: Agility2
+                Chance: 3500
+              - Item: Dexterity2
+                Chance: 3500
+              - Item: Inteligence2
+                Chance: 3500
+              - Item: Strength2
+                Chance: 3500
+              - Item: Luck1
+                Chance: 3500
+              - Item: Vitality1
+                Chance: 4500
+              - Item: Agility1
+                Chance: 4500
+              - Item: Dexterity1
+                Chance: 4500
+              - Item: Inteligence1
+                Chance: 4400
+              - Item: Strength1
+                Chance: 4400
+              - Item: Neev_STR_1
+                Chance: 1000
+              - Item: Neev_AGI_1
+                Chance: 1000
+              - Item: Neev_INT_1
+                Chance: 1000
+              - Item: Neev_DEX_1
+                Chance: 1000
+              - Item: Neev_LUK_1
+                Chance: 1000
+              - Item: Neev_VIT_1
+                Chance: 1000
+              - Item: Neev_STR_2
+                Chance: 800
+              - Item: Neev_AGI_2
+                Chance: 800
+              - Item: Neev_INT_2
+                Chance: 800
+              - Item: Neev_DEX_2
+                Chance: 800
+              - Item: Neev_LUK_2
+                Chance: 800
+              - Item: Neev_VIT_2
+                Chance: 800
+              - Item: Neev_STR_3
+                Chance: 400
+              - Item: Neev_AGI_3
+                Chance: 400
+              - Item: Neev_INT_3
+                Chance: 400
+              - Item: Neev_DEX_3
+                Chance: 400
+              - Item: Neev_LUK_3
+                Chance: 400
+              - Item: Neev_VIT_3
+                Chance: 400
+          - Enchantgrade: 3
+            Items:
+              - Item: Luck5
+                Chance: 1500
+              - Item: Vitality5
+                Chance: 1500
+              - Item: Agility5
+                Chance: 1500
+              - Item: Dexterity5
+                Chance: 1500
+              - Item: Inteligence5
+                Chance: 1500
+              - Item: Strength5
+                Chance: 1500
+              - Item: Luck4
+                Chance: 2000
+              - Item: Vitality4
+                Chance: 2000
+              - Item: Agility4
+                Chance: 2000
+              - Item: Dexterity4
+                Chance: 2000
+              - Item: Inteligence4
+                Chance: 2000
+              - Item: Strength4
+                Chance: 2000
+              - Item: Luck3
+                Chance: 3000
+              - Item: Vitality3
+                Chance: 3000
+              - Item: Agility3
+                Chance: 3000
+              - Item: Dexterity3
+                Chance: 3000
+              - Item: Inteligence3
+                Chance: 3000
+              - Item: Strength3
+                Chance: 3000
+              - Item: Luck2
+                Chance: 3500
+              - Item: Vitality2
+                Chance: 3500
+              - Item: Agility2
+                Chance: 3500
+              - Item: Dexterity2
+                Chance: 3500
+              - Item: Inteligence2
+                Chance: 3500
+              - Item: Strength2
+                Chance: 3500
+              - Item: Luck1
+                Chance: 3500
+              - Item: Vitality1
+                Chance: 4500
+              - Item: Agility1
+                Chance: 4500
+              - Item: Dexterity1
+                Chance: 4500
+              - Item: Inteligence1
+                Chance: 4400
+              - Item: Strength1
+                Chance: 4400
+              - Item: Neev_STR_1
+                Chance: 1000
+              - Item: Neev_AGI_1
+                Chance: 1000
+              - Item: Neev_INT_1
+                Chance: 1000
+              - Item: Neev_DEX_1
+                Chance: 1000
+              - Item: Neev_LUK_1
+                Chance: 1000
+              - Item: Neev_VIT_1
+                Chance: 1000
+              - Item: Neev_STR_2
+                Chance: 800
+              - Item: Neev_AGI_2
+                Chance: 800
+              - Item: Neev_INT_2
+                Chance: 800
+              - Item: Neev_DEX_2
+                Chance: 800
+              - Item: Neev_LUK_2
+                Chance: 800
+              - Item: Neev_VIT_2
+                Chance: 800
+              - Item: Neev_STR_3
+                Chance: 400
+              - Item: Neev_AGI_3
+                Chance: 400
+              - Item: Neev_INT_3
+                Chance: 400
+              - Item: Neev_DEX_3
+                Chance: 400
+              - Item: Neev_LUK_3
+                Chance: 400
+              - Item: Neev_VIT_3
+                Chance: 400
+          - Enchantgrade: 4
+            Items:
+              - Item: Luck5
+                Chance: 1500
+              - Item: Vitality5
+                Chance: 1500
+              - Item: Agility5
+                Chance: 1500
+              - Item: Dexterity5
+                Chance: 1500
+              - Item: Inteligence5
+                Chance: 1500
+              - Item: Strength5
+                Chance: 1500
+              - Item: Luck4
+                Chance: 2000
+              - Item: Vitality4
+                Chance: 2000
+              - Item: Agility4
+                Chance: 2000
+              - Item: Dexterity4
+                Chance: 2000
+              - Item: Inteligence4
+                Chance: 2000
+              - Item: Strength4
+                Chance: 2000
+              - Item: Luck3
+                Chance: 3000
+              - Item: Vitality3
+                Chance: 3000
+              - Item: Agility3
+                Chance: 3000
+              - Item: Dexterity3
+                Chance: 3000
+              - Item: Inteligence3
+                Chance: 3000
+              - Item: Strength3
+                Chance: 3000
+              - Item: Luck2
+                Chance: 3500
+              - Item: Vitality2
+                Chance: 3500
+              - Item: Agility2
+                Chance: 3500
+              - Item: Dexterity2
+                Chance: 3500
+              - Item: Inteligence2
+                Chance: 3500
+              - Item: Strength2
+                Chance: 3500
+              - Item: Luck1
+                Chance: 3500
+              - Item: Vitality1
+                Chance: 4500
+              - Item: Agility1
+                Chance: 4500
+              - Item: Dexterity1
+                Chance: 4500
+              - Item: Inteligence1
+                Chance: 4400
+              - Item: Strength1
+                Chance: 4400
+              - Item: Neev_STR_1
+                Chance: 1000
+              - Item: Neev_AGI_1
+                Chance: 1000
+              - Item: Neev_INT_1
+                Chance: 1000
+              - Item: Neev_DEX_1
+                Chance: 1000
+              - Item: Neev_LUK_1
+                Chance: 1000
+              - Item: Neev_VIT_1
+                Chance: 1000
+              - Item: Neev_STR_2
+                Chance: 800
+              - Item: Neev_AGI_2
+                Chance: 800
+              - Item: Neev_INT_2
+                Chance: 800
+              - Item: Neev_DEX_2
+                Chance: 800
+              - Item: Neev_LUK_2
+                Chance: 800
+              - Item: Neev_VIT_2
+                Chance: 800
+              - Item: Neev_STR_3
+                Chance: 400
+              - Item: Neev_AGI_3
+                Chance: 400
+              - Item: Neev_INT_3
+                Chance: 400
+              - Item: Neev_DEX_3
+                Chance: 400
+              - Item: Neev_LUK_3
+                Chance: 400
+              - Item: Neev_VIT_3
+                Chance: 400
+      - Slot: 2
+        Price: 3000000
+        Materials:
+          - Material: Pow_Meteorite_Fragment
+            Amount: 10
+          - Material: Sta_Meteorite_Fragment
+            Amount: 10
+          - Material: Con_Meteorite_Fragment
+            Amount: 10
+          - Material: Crt_Meteorite_Fragment
+            Amount: 10
+          - Material: Spl_Meteorite_Fragment
+            Amount: 10
+          - Material: Wis_Meteorite_Fragment
+            Amount: 10
+        Enchants:
+          - Enchantgrade: 0
+            Items:
+              - Item: Spirit_Of_Star_01_CN
+                Chance: 30000
+              - Item: Spirit_Of_Star_02_CN
+                Chance: 25000
+              - Item: Spirit_Of_Star_03_CN
+                Chance: 22000
+              - Item: Spirit_Of_Star_04_CN
+                Chance: 12000
+              - Item: Spirit_Of_Star_05_CN
+                Chance: 8000
+              - Item: Spirit_Of_Star_06_CN
+                Chance: 2500
+              - Item: Spirit_Of_Star_07_CN
+                Chance: 500
+          - Enchantgrade: 1
+            Items:
+              - Item: Spirit_Of_Star_01_CN
+                Chance: 30000
+              - Item: Spirit_Of_Star_02_CN
+                Chance: 25000
+              - Item: Spirit_Of_Star_03_CN
+                Chance: 22000
+              - Item: Spirit_Of_Star_04_CN
+                Chance: 12000
+              - Item: Spirit_Of_Star_05_CN
+                Chance: 8000
+              - Item: Spirit_Of_Star_06_CN
+                Chance: 2500
+              - Item: Spirit_Of_Star_07_CN
+                Chance: 500
+          - Enchantgrade: 2
+            Items:
+              - Item: Spirit_Of_Star_01_CN
+                Chance: 30000
+              - Item: Spirit_Of_Star_02_CN
+                Chance: 25000
+              - Item: Spirit_Of_Star_03_CN
+                Chance: 22000
+              - Item: Spirit_Of_Star_04_CN
+                Chance: 12000
+              - Item: Spirit_Of_Star_05_CN
+                Chance: 8000
+              - Item: Spirit_Of_Star_06_CN
+                Chance: 2500
+              - Item: Spirit_Of_Star_07_CN
+                Chance: 500
+          - Enchantgrade: 3
+            Items:
+              - Item: Spirit_Of_Star_01_CN
+                Chance: 30000
+              - Item: Spirit_Of_Star_02_CN
+                Chance: 25000
+              - Item: Spirit_Of_Star_03_CN
+                Chance: 22000
+              - Item: Spirit_Of_Star_04_CN
+                Chance: 12000
+              - Item: Spirit_Of_Star_05_CN
+                Chance: 8000
+              - Item: Spirit_Of_Star_06_CN
+                Chance: 2500
+              - Item: Spirit_Of_Star_07_CN
+                Chance: 500
+          - Enchantgrade: 4
+            Items:
+              - Item: Spirit_Of_Star_01_CN
+                Chance: 30000
+              - Item: Spirit_Of_Star_02_CN
+                Chance: 25000
+              - Item: Spirit_Of_Star_03_CN
+                Chance: 22000
+              - Item: Spirit_Of_Star_04_CN
+                Chance: 12000
+              - Item: Spirit_Of_Star_05_CN
+                Chance: 8000
+              - Item: Spirit_Of_Star_06_CN
+                Chance: 2500
+              - Item: Spirit_Of_Star_07_CN
+                Chance: 500
+  - Id: 409
+    TargetItems:
+      Clown_Smiling_: true
+      D_Protect_Shields: true
+      Floating_Ball_LT: true
+      Karasu_TenguMask_: true
+      Little_Garden_LT: true
+      Old_Moroc_Acc_LT: true
+      Snow_Fox_TH_LT: true
+      WishingTree_: true
+      Clown_Smiling_LT: true
+      WishingTree_LT: true
+      Eye_of_Necro_LT: true
+      Ear_Of_Abyss_LT_TH: true
+      Handiness_Telescope_LT: true
+      Magic_Star_TW_LT: true
+      Pre_Snow_Pre_LT: true
+    Reset:
+      Chance: 100000
+      Price: 100000
+      Materials:
+        - Material: Silvervine
+          Amount: 10
+    Order:
+      - Slot: 3
+      - Slot: 2
+      - Slot: 1
+    Slots:
+      - Slot: 3
+        Materials:
+          - Material: Silvervine
+            Amount: 3
+          - Material: Zelunium
+            Amount: 50
+          - Material: Shadowdecon
+            Amount: 50
+        Enchants:
+          - Enchantgrade: 0
+            Items:
+              - Item: Luck10
+                Chance: 400
+              - Item: Luck9
+                Chance: 700
+              - Item: Luck8
+                Chance: 900
+              - Item: Luck7
+                Chance: 1200
+              - Item: Luck6
+                Chance: 1500
+              - Item: Luck5
+                Chance: 1800
+              - Item: Luck4
+                Chance: 2100
+              - Item: Luck3
+                Chance: 2400
+              - Item: Luck2
+                Chance: 2700
+              - Item: Luck1
+                Chance: 3000
+              - Item: Vitality10
+                Chance: 400
+              - Item: Vitality9
+                Chance: 700
+              - Item: Vitality8
+                Chance: 900
+              - Item: Vitality7
+                Chance: 1200
+              - Item: Vitality6
+                Chance: 1500
+              - Item: Vitality5
+                Chance: 1800
+              - Item: Vitality4
+                Chance: 2100
+              - Item: Vitality3
+                Chance: 2400
+              - Item: Vitality2
+                Chance: 2700
+              - Item: Vitality1
+                Chance: 3000
+              - Item: Agility10
+                Chance: 400
+              - Item: Agility9
+                Chance: 700
+              - Item: Agility8
+                Chance: 900
+              - Item: Agility7
+                Chance: 1200
+              - Item: Agility6
+                Chance: 1500
+              - Item: Agility5
+                Chance: 1800
+              - Item: Agility4
+                Chance: 2100
+              - Item: Agility3
+                Chance: 2400
+              - Item: Agility2
+                Chance: 2700
+              - Item: Agility1
+                Chance: 3000
+              - Item: Dexterity10
+                Chance: 400
+              - Item: Dexterity9
+                Chance: 700
+              - Item: Dexterity8
+                Chance: 900
+              - Item: Dexterity7
+                Chance: 1200
+              - Item: Dexterity6
+                Chance: 1500
+              - Item: Dexterity5
+                Chance: 1800
+              - Item: Dexterity4
+                Chance: 2100
+              - Item: Dexterity3
+                Chance: 2400
+              - Item: Dexterity2
+                Chance: 2700
+              - Item: Dexterity1
+                Chance: 3000
+              - Item: Inteligence10
+                Chance: 400
+              - Item: Inteligence9
+                Chance: 700
+              - Item: Inteligence8
+                Chance: 900
+              - Item: Inteligence7
+                Chance: 1200
+              - Item: Inteligence6
+                Chance: 1500
+              - Item: Inteligence5
+                Chance: 1800
+              - Item: Inteligence4
+                Chance: 2100
+              - Item: Inteligence3
+                Chance: 2400
+              - Item: Inteligence2
+                Chance: 2700
+              - Item: Inteligence1
+                Chance: 3000
+              - Item: Strength10
+                Chance: 400
+              - Item: Strength9
+                Chance: 700
+              - Item: Strength8
+                Chance: 900
+              - Item: Strength7
+                Chance: 1200
+              - Item: Strength6
+                Chance: 1500
+              - Item: Strength5
+                Chance: 1800
+              - Item: Strength4
+                Chance: 2100
+              - Item: Strength3
+                Chance: 2400
+              - Item: Strength2
+                Chance: 2700
+              - Item: Strength1
+                Chance: 3000
+          - Enchantgrade: 1
+            Items:
+              - Item: Luck10
+                Chance: 400
+              - Item: Luck9
+                Chance: 700
+              - Item: Luck8
+                Chance: 900
+              - Item: Luck7
+                Chance: 1200
+              - Item: Luck6
+                Chance: 1500
+              - Item: Luck5
+                Chance: 1800
+              - Item: Luck4
+                Chance: 2100
+              - Item: Luck3
+                Chance: 2400
+              - Item: Luck2
+                Chance: 2700
+              - Item: Luck1
+                Chance: 3000
+              - Item: Vitality10
+                Chance: 400
+              - Item: Vitality9
+                Chance: 700
+              - Item: Vitality8
+                Chance: 900
+              - Item: Vitality7
+                Chance: 1200
+              - Item: Vitality6
+                Chance: 1500
+              - Item: Vitality5
+                Chance: 1800
+              - Item: Vitality4
+                Chance: 2100
+              - Item: Vitality3
+                Chance: 2400
+              - Item: Vitality2
+                Chance: 2700
+              - Item: Vitality1
+                Chance: 3000
+              - Item: Agility10
+                Chance: 400
+              - Item: Agility9
+                Chance: 700
+              - Item: Agility8
+                Chance: 900
+              - Item: Agility7
+                Chance: 1200
+              - Item: Agility6
+                Chance: 1500
+              - Item: Agility5
+                Chance: 1800
+              - Item: Agility4
+                Chance: 2100
+              - Item: Agility3
+                Chance: 2400
+              - Item: Agility2
+                Chance: 2700
+              - Item: Agility1
+                Chance: 3000
+              - Item: Dexterity10
+                Chance: 400
+              - Item: Dexterity9
+                Chance: 700
+              - Item: Dexterity8
+                Chance: 900
+              - Item: Dexterity7
+                Chance: 1200
+              - Item: Dexterity6
+                Chance: 1500
+              - Item: Dexterity5
+                Chance: 1800
+              - Item: Dexterity4
+                Chance: 2100
+              - Item: Dexterity3
+                Chance: 2400
+              - Item: Dexterity2
+                Chance: 2700
+              - Item: Dexterity1
+                Chance: 3000
+              - Item: Inteligence10
+                Chance: 400
+              - Item: Inteligence9
+                Chance: 700
+              - Item: Inteligence8
+                Chance: 900
+              - Item: Inteligence7
+                Chance: 1200
+              - Item: Inteligence6
+                Chance: 1500
+              - Item: Inteligence5
+                Chance: 1800
+              - Item: Inteligence4
+                Chance: 2100
+              - Item: Inteligence3
+                Chance: 2400
+              - Item: Inteligence2
+                Chance: 2700
+              - Item: Inteligence1
+                Chance: 3000
+              - Item: Strength10
+                Chance: 400
+              - Item: Strength9
+                Chance: 700
+              - Item: Strength8
+                Chance: 900
+              - Item: Strength7
+                Chance: 1200
+              - Item: Strength6
+                Chance: 1500
+              - Item: Strength5
+                Chance: 1800
+              - Item: Strength4
+                Chance: 2100
+              - Item: Strength3
+                Chance: 2400
+              - Item: Strength2
+                Chance: 2700
+              - Item: Strength1
+                Chance: 3000
+          - Enchantgrade: 2
+            Items:
+              - Item: Luck10
+                Chance: 400
+              - Item: Luck9
+                Chance: 700
+              - Item: Luck8
+                Chance: 900
+              - Item: Luck7
+                Chance: 1200
+              - Item: Luck6
+                Chance: 1500
+              - Item: Luck5
+                Chance: 1800
+              - Item: Luck4
+                Chance: 2100
+              - Item: Luck3
+                Chance: 2400
+              - Item: Luck2
+                Chance: 2700
+              - Item: Luck1
+                Chance: 3000
+              - Item: Vitality10
+                Chance: 400
+              - Item: Vitality9
+                Chance: 700
+              - Item: Vitality8
+                Chance: 900
+              - Item: Vitality7
+                Chance: 1200
+              - Item: Vitality6
+                Chance: 1500
+              - Item: Vitality5
+                Chance: 1800
+              - Item: Vitality4
+                Chance: 2100
+              - Item: Vitality3
+                Chance: 2400
+              - Item: Vitality2
+                Chance: 2700
+              - Item: Vitality1
+                Chance: 3000
+              - Item: Agility10
+                Chance: 400
+              - Item: Agility9
+                Chance: 700
+              - Item: Agility8
+                Chance: 900
+              - Item: Agility7
+                Chance: 1200
+              - Item: Agility6
+                Chance: 1500
+              - Item: Agility5
+                Chance: 1800
+              - Item: Agility4
+                Chance: 2100
+              - Item: Agility3
+                Chance: 2400
+              - Item: Agility2
+                Chance: 2700
+              - Item: Agility1
+                Chance: 3000
+              - Item: Dexterity10
+                Chance: 400
+              - Item: Dexterity9
+                Chance: 700
+              - Item: Dexterity8
+                Chance: 900
+              - Item: Dexterity7
+                Chance: 1200
+              - Item: Dexterity6
+                Chance: 1500
+              - Item: Dexterity5
+                Chance: 1800
+              - Item: Dexterity4
+                Chance: 2100
+              - Item: Dexterity3
+                Chance: 2400
+              - Item: Dexterity2
+                Chance: 2700
+              - Item: Dexterity1
+                Chance: 3000
+              - Item: Inteligence10
+                Chance: 400
+              - Item: Inteligence9
+                Chance: 700
+              - Item: Inteligence8
+                Chance: 900
+              - Item: Inteligence7
+                Chance: 1200
+              - Item: Inteligence6
+                Chance: 1500
+              - Item: Inteligence5
+                Chance: 1800
+              - Item: Inteligence4
+                Chance: 2100
+              - Item: Inteligence3
+                Chance: 2400
+              - Item: Inteligence2
+                Chance: 2700
+              - Item: Inteligence1
+                Chance: 3000
+              - Item: Strength10
+                Chance: 400
+              - Item: Strength9
+                Chance: 700
+              - Item: Strength8
+                Chance: 900
+              - Item: Strength7
+                Chance: 1200
+              - Item: Strength6
+                Chance: 1500
+              - Item: Strength5
+                Chance: 1800
+              - Item: Strength4
+                Chance: 2100
+              - Item: Strength3
+                Chance: 2400
+              - Item: Strength2
+                Chance: 2700
+              - Item: Strength1
+                Chance: 3000
+          - Enchantgrade: 3
+            Items:
+              - Item: Luck10
+                Chance: 400
+              - Item: Luck9
+                Chance: 700
+              - Item: Luck8
+                Chance: 900
+              - Item: Luck7
+                Chance: 1200
+              - Item: Luck6
+                Chance: 1500
+              - Item: Luck5
+                Chance: 1800
+              - Item: Luck4
+                Chance: 2100
+              - Item: Luck3
+                Chance: 2400
+              - Item: Luck2
+                Chance: 2700
+              - Item: Luck1
+                Chance: 3000
+              - Item: Vitality10
+                Chance: 400
+              - Item: Vitality9
+                Chance: 700
+              - Item: Vitality8
+                Chance: 900
+              - Item: Vitality7
+                Chance: 1200
+              - Item: Vitality6
+                Chance: 1500
+              - Item: Vitality5
+                Chance: 1800
+              - Item: Vitality4
+                Chance: 2100
+              - Item: Vitality3
+                Chance: 2400
+              - Item: Vitality2
+                Chance: 2700
+              - Item: Vitality1
+                Chance: 3000
+              - Item: Agility10
+                Chance: 400
+              - Item: Agility9
+                Chance: 700
+              - Item: Agility8
+                Chance: 900
+              - Item: Agility7
+                Chance: 1200
+              - Item: Agility6
+                Chance: 1500
+              - Item: Agility5
+                Chance: 1800
+              - Item: Agility4
+                Chance: 2100
+              - Item: Agility3
+                Chance: 2400
+              - Item: Agility2
+                Chance: 2700
+              - Item: Agility1
+                Chance: 3000
+              - Item: Dexterity10
+                Chance: 400
+              - Item: Dexterity9
+                Chance: 700
+              - Item: Dexterity8
+                Chance: 900
+              - Item: Dexterity7
+                Chance: 1200
+              - Item: Dexterity6
+                Chance: 1500
+              - Item: Dexterity5
+                Chance: 1800
+              - Item: Dexterity4
+                Chance: 2100
+              - Item: Dexterity3
+                Chance: 2400
+              - Item: Dexterity2
+                Chance: 2700
+              - Item: Dexterity1
+                Chance: 3000
+              - Item: Inteligence10
+                Chance: 400
+              - Item: Inteligence9
+                Chance: 700
+              - Item: Inteligence8
+                Chance: 900
+              - Item: Inteligence7
+                Chance: 1200
+              - Item: Inteligence6
+                Chance: 1500
+              - Item: Inteligence5
+                Chance: 1800
+              - Item: Inteligence4
+                Chance: 2100
+              - Item: Inteligence3
+                Chance: 2400
+              - Item: Inteligence2
+                Chance: 2700
+              - Item: Inteligence1
+                Chance: 3000
+              - Item: Strength10
+                Chance: 400
+              - Item: Strength9
+                Chance: 700
+              - Item: Strength8
+                Chance: 900
+              - Item: Strength7
+                Chance: 1200
+              - Item: Strength6
+                Chance: 1500
+              - Item: Strength5
+                Chance: 1800
+              - Item: Strength4
+                Chance: 2100
+              - Item: Strength3
+                Chance: 2400
+              - Item: Strength2
+                Chance: 2700
+              - Item: Strength1
+                Chance: 3000
+          - Enchantgrade: 4
+            Items:
+              - Item: Luck10
+                Chance: 400
+              - Item: Luck9
+                Chance: 700
+              - Item: Luck8
+                Chance: 900
+              - Item: Luck7
+                Chance: 1200
+              - Item: Luck6
+                Chance: 1500
+              - Item: Luck5
+                Chance: 1800
+              - Item: Luck4
+                Chance: 2100
+              - Item: Luck3
+                Chance: 2400
+              - Item: Luck2
+                Chance: 2700
+              - Item: Luck1
+                Chance: 3000
+              - Item: Vitality10
+                Chance: 400
+              - Item: Vitality9
+                Chance: 700
+              - Item: Vitality8
+                Chance: 900
+              - Item: Vitality7
+                Chance: 1200
+              - Item: Vitality6
+                Chance: 1500
+              - Item: Vitality5
+                Chance: 1800
+              - Item: Vitality4
+                Chance: 2100
+              - Item: Vitality3
+                Chance: 2400
+              - Item: Vitality2
+                Chance: 2700
+              - Item: Vitality1
+                Chance: 3000
+              - Item: Agility10
+                Chance: 400
+              - Item: Agility9
+                Chance: 700
+              - Item: Agility8
+                Chance: 900
+              - Item: Agility7
+                Chance: 1200
+              - Item: Agility6
+                Chance: 1500
+              - Item: Agility5
+                Chance: 1800
+              - Item: Agility4
+                Chance: 2100
+              - Item: Agility3
+                Chance: 2400
+              - Item: Agility2
+                Chance: 2700
+              - Item: Agility1
+                Chance: 3000
+              - Item: Dexterity10
+                Chance: 400
+              - Item: Dexterity9
+                Chance: 700
+              - Item: Dexterity8
+                Chance: 900
+              - Item: Dexterity7
+                Chance: 1200
+              - Item: Dexterity6
+                Chance: 1500
+              - Item: Dexterity5
+                Chance: 1800
+              - Item: Dexterity4
+                Chance: 2100
+              - Item: Dexterity3
+                Chance: 2400
+              - Item: Dexterity2
+                Chance: 2700
+              - Item: Dexterity1
+                Chance: 3000
+              - Item: Inteligence10
+                Chance: 400
+              - Item: Inteligence9
+                Chance: 700
+              - Item: Inteligence8
+                Chance: 900
+              - Item: Inteligence7
+                Chance: 1200
+              - Item: Inteligence6
+                Chance: 1500
+              - Item: Inteligence5
+                Chance: 1800
+              - Item: Inteligence4
+                Chance: 2100
+              - Item: Inteligence3
+                Chance: 2400
+              - Item: Inteligence2
+                Chance: 2700
+              - Item: Inteligence1
+                Chance: 3000
+              - Item: Strength10
+                Chance: 400
+              - Item: Strength9
+                Chance: 700
+              - Item: Strength8
+                Chance: 900
+              - Item: Strength7
+                Chance: 1200
+              - Item: Strength6
+                Chance: 1500
+              - Item: Strength5
+                Chance: 1800
+              - Item: Strength4
+                Chance: 2100
+              - Item: Strength3
+                Chance: 2400
+              - Item: Strength2
+                Chance: 2700
+              - Item: Strength1
+                Chance: 3000
+      - Slot: 2
+        Materials:
+          - Material: Pow_Meteorite_Fragment
+            Amount: 3
+          - Material: Sta_Meteorite_Fragment
+            Amount: 3
+          - Material: Con_Meteorite_Fragment
+            Amount: 3
+          - Material: Crt_Meteorite_Fragment
+            Amount: 3
+          - Material: Spl_Meteorite_Fragment
+            Amount: 3
+          - Material: Wis_Meteorite_Fragment
+            Amount: 3
+        Enchants:
+          - Enchantgrade: 0
+            Items:
+              - Item: Fighting_Spirit3
+                Chance: 18500
+              - Item: Spell4
+                Chance: 18500
+              - Item: Sharp3
+                Chance: 18500
+              - Item: Expert_Archer1
+                Chance: 18500
+              - Item: Skill_Delay1
+                Chance: 7500
+              - Item: MHP2
+                Chance: 18500
+          - Enchantgrade: 1
+            Items:
+              - Item: Fighting_Spirit3
+                Chance: 18500
+              - Item: Spell4
+                Chance: 18500
+              - Item: Sharp3
+                Chance: 18500
+              - Item: Expert_Archer1
+                Chance: 18500
+              - Item: Skill_Delay1
+                Chance: 7500
+              - Item: MHP2
+                Chance: 18500
+          - Enchantgrade: 2
+            Items:
+              - Item: Fighting_Spirit3
+                Chance: 18500
+              - Item: Spell4
+                Chance: 18500
+              - Item: Sharp3
+                Chance: 18500
+              - Item: Expert_Archer1
+                Chance: 18500
+              - Item: Skill_Delay1
+                Chance: 7500
+              - Item: MHP2
+                Chance: 18500
+          - Enchantgrade: 3
+            Items:
+              - Item: Fighting_Spirit3
+                Chance: 18500
+              - Item: Spell4
+                Chance: 18500
+              - Item: Sharp3
+                Chance: 18500
+              - Item: Expert_Archer1
+                Chance: 18500
+              - Item: Skill_Delay1
+                Chance: 7500
+              - Item: MHP2
+                Chance: 18500
+          - Enchantgrade: 4
+            Items:
+              - Item: Fighting_Spirit3
+                Chance: 18500
+              - Item: Spell4
+                Chance: 18500
+              - Item: Sharp3
+                Chance: 18500
+              - Item: Expert_Archer1
+                Chance: 18500
+              - Item: Skill_Delay1
+                Chance: 7500
+              - Item: MHP2
+                Chance: 18500
+        Upgrades:
+          - Enchant: Fighting_Spirit3
+            Upgrade: Fighting_Spirit4
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 15
+              - Material: Sta_Meteorite_Fragment
+                Amount: 15
+              - Material: Con_Meteorite_Fragment
+                Amount: 15
+              - Material: Crt_Meteorite_Fragment
+                Amount: 15
+              - Material: Spl_Meteorite_Fragment
+                Amount: 15
+              - Material: Wis_Meteorite_Fragment
+                Amount: 15
+          - Enchant: Spell4
+            Upgrade: Spell5
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 15
+              - Material: Sta_Meteorite_Fragment
+                Amount: 15
+              - Material: Con_Meteorite_Fragment
+                Amount: 15
+              - Material: Crt_Meteorite_Fragment
+                Amount: 15
+              - Material: Spl_Meteorite_Fragment
+                Amount: 15
+              - Material: Wis_Meteorite_Fragment
+                Amount: 15
+          - Enchant: Sharp3
+            Upgrade: Sharp4
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 15
+              - Material: Sta_Meteorite_Fragment
+                Amount: 15
+              - Material: Con_Meteorite_Fragment
+                Amount: 15
+              - Material: Crt_Meteorite_Fragment
+                Amount: 15
+              - Material: Spl_Meteorite_Fragment
+                Amount: 15
+              - Material: Wis_Meteorite_Fragment
+                Amount: 15
+          - Enchant: Expert_Archer1
+            Upgrade: Expert_Archer2
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 15
+              - Material: Sta_Meteorite_Fragment
+                Amount: 15
+              - Material: Con_Meteorite_Fragment
+                Amount: 15
+              - Material: Crt_Meteorite_Fragment
+                Amount: 15
+              - Material: Spl_Meteorite_Fragment
+                Amount: 15
+              - Material: Wis_Meteorite_Fragment
+                Amount: 15
+          - Enchant: Skill_Delay1
+            Upgrade: Skill_Delay2
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 15
+              - Material: Sta_Meteorite_Fragment
+                Amount: 15
+              - Material: Con_Meteorite_Fragment
+                Amount: 15
+              - Material: Crt_Meteorite_Fragment
+                Amount: 15
+              - Material: Spl_Meteorite_Fragment
+                Amount: 15
+              - Material: Wis_Meteorite_Fragment
+                Amount: 15
+          - Enchant: MHP2
+            Upgrade: MHP3
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 15
+              - Material: Sta_Meteorite_Fragment
+                Amount: 15
+              - Material: Con_Meteorite_Fragment
+                Amount: 15
+              - Material: Crt_Meteorite_Fragment
+                Amount: 15
+              - Material: Spl_Meteorite_Fragment
+                Amount: 15
+              - Material: Wis_Meteorite_Fragment
+                Amount: 15
+          - Enchant: Fighting_Spirit4
+            Upgrade: Fighting_Spirit5
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 30
+              - Material: Sta_Meteorite_Fragment
+                Amount: 30
+              - Material: Con_Meteorite_Fragment
+                Amount: 30
+              - Material: Crt_Meteorite_Fragment
+                Amount: 30
+              - Material: Spl_Meteorite_Fragment
+                Amount: 30
+              - Material: Wis_Meteorite_Fragment
+                Amount: 30
+          - Enchant: Spell5
+            Upgrade: Spell6
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 30
+              - Material: Sta_Meteorite_Fragment
+                Amount: 30
+              - Material: Con_Meteorite_Fragment
+                Amount: 30
+              - Material: Crt_Meteorite_Fragment
+                Amount: 30
+              - Material: Spl_Meteorite_Fragment
+                Amount: 30
+              - Material: Wis_Meteorite_Fragment
+                Amount: 30
+          - Enchant: Sharp4
+            Upgrade: Sharp5
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 30
+              - Material: Sta_Meteorite_Fragment
+                Amount: 30
+              - Material: Con_Meteorite_Fragment
+                Amount: 30
+              - Material: Crt_Meteorite_Fragment
+                Amount: 30
+              - Material: Spl_Meteorite_Fragment
+                Amount: 30
+              - Material: Wis_Meteorite_Fragment
+                Amount: 30
+          - Enchant: Expert_Archer2
+            Upgrade: Expert_Archer3
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 30
+              - Material: Sta_Meteorite_Fragment
+                Amount: 30
+              - Material: Con_Meteorite_Fragment
+                Amount: 30
+              - Material: Crt_Meteorite_Fragment
+                Amount: 30
+              - Material: Spl_Meteorite_Fragment
+                Amount: 30
+              - Material: Wis_Meteorite_Fragment
+                Amount: 30
+          - Enchant: Skill_Delay2
+            Upgrade: Skill_Delay3
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 30
+              - Material: Sta_Meteorite_Fragment
+                Amount: 30
+              - Material: Con_Meteorite_Fragment
+                Amount: 30
+              - Material: Crt_Meteorite_Fragment
+                Amount: 30
+              - Material: Spl_Meteorite_Fragment
+                Amount: 30
+              - Material: Wis_Meteorite_Fragment
+                Amount: 30
+          - Enchant: MHP3
+            Upgrade: MHP4
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 30
+              - Material: Sta_Meteorite_Fragment
+                Amount: 30
+              - Material: Con_Meteorite_Fragment
+                Amount: 30
+              - Material: Crt_Meteorite_Fragment
+                Amount: 30
+              - Material: Spl_Meteorite_Fragment
+                Amount: 30
+              - Material: Wis_Meteorite_Fragment
+                Amount: 30
+      - Slot: 1
+        Materials:
+          - Material: Pow_Meteorite_Fragment
+            Amount: 5
+          - Material: Sta_Meteorite_Fragment
+            Amount: 5
+          - Material: Con_Meteorite_Fragment
+            Amount: 5
+          - Material: Crt_Meteorite_Fragment
+            Amount: 5
+          - Material: Spl_Meteorite_Fragment
+            Amount: 5
+          - Material: Wis_Meteorite_Fragment
+            Amount: 5
+        Enchants:
+          - Enchantgrade: 0
+            Items:
+              - Item: Star_Of_Mettle1
+                Chance: 14300
+              - Item: Star_Of_MasterArcher1
+                Chance: 14300
+              - Item: Star_Of_Sharp1
+                Chance: 14300
+              - Item: Star_Of_Spell1
+                Chance: 14300
+              - Item: Star_Of_Speed1
+                Chance: 14300
+              - Item: Star_Of_Vital1
+                Chance: 14300
+              - Item: Star_Of_Spirit1
+                Chance: 14200
+          - Enchantgrade: 1
+            Items:
+              - Item: Star_Of_Mettle1
+                Chance: 14300
+              - Item: Star_Of_MasterArcher1
+                Chance: 14300
+              - Item: Star_Of_Sharp1
+                Chance: 14300
+              - Item: Star_Of_Spell1
+                Chance: 14300
+              - Item: Star_Of_Speed1
+                Chance: 14300
+              - Item: Star_Of_Vital1
+                Chance: 14300
+              - Item: Star_Of_Spirit1
+                Chance: 14200
+          - Enchantgrade: 2
+            Items:
+              - Item: Star_Of_Mettle1
+                Chance: 14300
+              - Item: Star_Of_MasterArcher1
+                Chance: 14300
+              - Item: Star_Of_Sharp1
+                Chance: 14300
+              - Item: Star_Of_Spell1
+                Chance: 14300
+              - Item: Star_Of_Speed1
+                Chance: 14300
+              - Item: Star_Of_Vital1
+                Chance: 14300
+              - Item: Star_Of_Spirit1
+                Chance: 14200
+          - Enchantgrade: 3
+            Items:
+              - Item: Star_Of_Mettle1
+                Chance: 14300
+              - Item: Star_Of_MasterArcher1
+                Chance: 14300
+              - Item: Star_Of_Sharp1
+                Chance: 14300
+              - Item: Star_Of_Spell1
+                Chance: 14300
+              - Item: Star_Of_Speed1
+                Chance: 14300
+              - Item: Star_Of_Vital1
+                Chance: 14300
+              - Item: Star_Of_Spirit1
+                Chance: 14200
+          - Enchantgrade: 4
+            Items:
+              - Item: Star_Of_Mettle1
+                Chance: 14300
+              - Item: Star_Of_MasterArcher1
+                Chance: 14300
+              - Item: Star_Of_Sharp1
+                Chance: 14300
+              - Item: Star_Of_Spell1
+                Chance: 14300
+              - Item: Star_Of_Speed1
+                Chance: 14300
+              - Item: Star_Of_Vital1
+                Chance: 14300
+              - Item: Star_Of_Spirit1
+                Chance: 14200
+        Upgrades:
+          - Enchant: Star_Of_Mettle1
+            Upgrade: Star_Of_Mettle2
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 15
+              - Material: Sta_Meteorite_Fragment
+                Amount: 15
+              - Material: Con_Meteorite_Fragment
+                Amount: 15
+              - Material: Crt_Meteorite_Fragment
+                Amount: 15
+              - Material: Spl_Meteorite_Fragment
+                Amount: 15
+              - Material: Wis_Meteorite_Fragment
+                Amount: 15
+          - Enchant: Star_Of_MasterArcher1
+            Upgrade: Star_Of_MasterArcher2
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 15
+              - Material: Sta_Meteorite_Fragment
+                Amount: 15
+              - Material: Con_Meteorite_Fragment
+                Amount: 15
+              - Material: Crt_Meteorite_Fragment
+                Amount: 15
+              - Material: Spl_Meteorite_Fragment
+                Amount: 15
+              - Material: Wis_Meteorite_Fragment
+                Amount: 15
+          - Enchant: Star_Of_Sharp1
+            Upgrade: Star_Of_Sharp2
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 15
+              - Material: Sta_Meteorite_Fragment
+                Amount: 15
+              - Material: Con_Meteorite_Fragment
+                Amount: 15
+              - Material: Crt_Meteorite_Fragment
+                Amount: 15
+              - Material: Spl_Meteorite_Fragment
+                Amount: 15
+              - Material: Wis_Meteorite_Fragment
+                Amount: 15
+          - Enchant: Star_Of_Spell1
+            Upgrade: Star_Of_Spell2
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 15
+              - Material: Sta_Meteorite_Fragment
+                Amount: 15
+              - Material: Con_Meteorite_Fragment
+                Amount: 15
+              - Material: Crt_Meteorite_Fragment
+                Amount: 15
+              - Material: Spl_Meteorite_Fragment
+                Amount: 15
+              - Material: Wis_Meteorite_Fragment
+                Amount: 15
+          - Enchant: Star_Of_Speed1
+            Upgrade: Star_Of_Speed2
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 15
+              - Material: Sta_Meteorite_Fragment
+                Amount: 15
+              - Material: Con_Meteorite_Fragment
+                Amount: 15
+              - Material: Crt_Meteorite_Fragment
+                Amount: 15
+              - Material: Spl_Meteorite_Fragment
+                Amount: 15
+              - Material: Wis_Meteorite_Fragment
+                Amount: 15
+          - Enchant: Star_Of_Vital1
+            Upgrade: Star_Of_Vital2
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 15
+              - Material: Sta_Meteorite_Fragment
+                Amount: 15
+              - Material: Con_Meteorite_Fragment
+                Amount: 15
+              - Material: Crt_Meteorite_Fragment
+                Amount: 15
+              - Material: Spl_Meteorite_Fragment
+                Amount: 15
+              - Material: Wis_Meteorite_Fragment
+                Amount: 15
+          - Enchant: Star_Of_Spirit1
+            Upgrade: Star_Of_Spirit2
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 15
+              - Material: Sta_Meteorite_Fragment
+                Amount: 15
+              - Material: Con_Meteorite_Fragment
+                Amount: 15
+              - Material: Crt_Meteorite_Fragment
+                Amount: 15
+              - Material: Spl_Meteorite_Fragment
+                Amount: 15
+              - Material: Wis_Meteorite_Fragment
+                Amount: 15
+          - Enchant: Star_Of_Mettle2
+            Upgrade: Star_Of_Mettle3
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 30
+              - Material: Sta_Meteorite_Fragment
+                Amount: 30
+              - Material: Con_Meteorite_Fragment
+                Amount: 30
+              - Material: Crt_Meteorite_Fragment
+                Amount: 30
+              - Material: Spl_Meteorite_Fragment
+                Amount: 30
+              - Material: Wis_Meteorite_Fragment
+                Amount: 30
+          - Enchant: Star_Of_MasterArcher2
+            Upgrade: Star_Of_MasterArcher3
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 30
+              - Material: Sta_Meteorite_Fragment
+                Amount: 30
+              - Material: Con_Meteorite_Fragment
+                Amount: 30
+              - Material: Crt_Meteorite_Fragment
+                Amount: 30
+              - Material: Spl_Meteorite_Fragment
+                Amount: 30
+              - Material: Wis_Meteorite_Fragment
+                Amount: 30
+          - Enchant: Star_Of_Sharp2
+            Upgrade: Star_Of_Sharp3
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 30
+              - Material: Sta_Meteorite_Fragment
+                Amount: 30
+              - Material: Con_Meteorite_Fragment
+                Amount: 30
+              - Material: Crt_Meteorite_Fragment
+                Amount: 30
+              - Material: Spl_Meteorite_Fragment
+                Amount: 30
+              - Material: Wis_Meteorite_Fragment
+                Amount: 30
+          - Enchant: Star_Of_Spell2
+            Upgrade: Star_Of_Spell3
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 30
+              - Material: Sta_Meteorite_Fragment
+                Amount: 30
+              - Material: Con_Meteorite_Fragment
+                Amount: 30
+              - Material: Crt_Meteorite_Fragment
+                Amount: 30
+              - Material: Spl_Meteorite_Fragment
+                Amount: 30
+              - Material: Wis_Meteorite_Fragment
+                Amount: 30
+          - Enchant: Star_Of_Speed2
+            Upgrade: Star_Of_Speed3
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 30
+              - Material: Sta_Meteorite_Fragment
+                Amount: 30
+              - Material: Con_Meteorite_Fragment
+                Amount: 30
+              - Material: Crt_Meteorite_Fragment
+                Amount: 30
+              - Material: Spl_Meteorite_Fragment
+                Amount: 30
+              - Material: Wis_Meteorite_Fragment
+                Amount: 30
+          - Enchant: Star_Of_Vital2
+            Upgrade: Star_Of_Vital3
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 30
+              - Material: Sta_Meteorite_Fragment
+                Amount: 30
+              - Material: Con_Meteorite_Fragment
+                Amount: 30
+              - Material: Crt_Meteorite_Fragment
+                Amount: 30
+              - Material: Spl_Meteorite_Fragment
+                Amount: 30
+              - Material: Wis_Meteorite_Fragment
+                Amount: 30
+          - Enchant: Star_Of_Spirit2
+            Upgrade: Star_Of_Spirit3
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 30
+              - Material: Sta_Meteorite_Fragment
+                Amount: 30
+              - Material: Con_Meteorite_Fragment
+                Amount: 30
+              - Material: Crt_Meteorite_Fragment
+                Amount: 30
+              - Material: Spl_Meteorite_Fragment
+                Amount: 30
+              - Material: Wis_Meteorite_Fragment
+                Amount: 30
+          - Enchant: Star_Of_Mettle3
+            Upgrade: Star_Of_Mettle4
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 70
+              - Material: Sta_Meteorite_Fragment
+                Amount: 70
+              - Material: Con_Meteorite_Fragment
+                Amount: 70
+              - Material: Crt_Meteorite_Fragment
+                Amount: 70
+              - Material: Spl_Meteorite_Fragment
+                Amount: 70
+              - Material: Wis_Meteorite_Fragment
+                Amount: 70
+          - Enchant: Star_Of_MasterArcher3
+            Upgrade: Star_Of_MasterArcher4
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 70
+              - Material: Sta_Meteorite_Fragment
+                Amount: 70
+              - Material: Con_Meteorite_Fragment
+                Amount: 70
+              - Material: Crt_Meteorite_Fragment
+                Amount: 70
+              - Material: Spl_Meteorite_Fragment
+                Amount: 70
+              - Material: Wis_Meteorite_Fragment
+                Amount: 70
+          - Enchant: Star_Of_Sharp3
+            Upgrade: Star_Of_Sharp4
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 70
+              - Material: Sta_Meteorite_Fragment
+                Amount: 70
+              - Material: Con_Meteorite_Fragment
+                Amount: 70
+              - Material: Crt_Meteorite_Fragment
+                Amount: 70
+              - Material: Spl_Meteorite_Fragment
+                Amount: 70
+              - Material: Wis_Meteorite_Fragment
+                Amount: 70
+          - Enchant: Star_Of_Spell3
+            Upgrade: Star_Of_Spell4
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 70
+              - Material: Sta_Meteorite_Fragment
+                Amount: 70
+              - Material: Con_Meteorite_Fragment
+                Amount: 70
+              - Material: Crt_Meteorite_Fragment
+                Amount: 70
+              - Material: Spl_Meteorite_Fragment
+                Amount: 70
+              - Material: Wis_Meteorite_Fragment
+                Amount: 70
+          - Enchant: Star_Of_Speed3
+            Upgrade: Star_Of_Speed4
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 70
+              - Material: Sta_Meteorite_Fragment
+                Amount: 70
+              - Material: Con_Meteorite_Fragment
+                Amount: 70
+              - Material: Crt_Meteorite_Fragment
+                Amount: 70
+              - Material: Spl_Meteorite_Fragment
+                Amount: 70
+              - Material: Wis_Meteorite_Fragment
+                Amount: 70
+          - Enchant: Star_Of_Vital3
+            Upgrade: Star_Of_Vital4
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 70
+              - Material: Sta_Meteorite_Fragment
+                Amount: 70
+              - Material: Con_Meteorite_Fragment
+                Amount: 70
+              - Material: Crt_Meteorite_Fragment
+                Amount: 70
+              - Material: Spl_Meteorite_Fragment
+                Amount: 70
+              - Material: Wis_Meteorite_Fragment
+                Amount: 70
+          - Enchant: Star_Of_Spirit3
+            Upgrade: Star_Of_Spirit4
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 70
+              - Material: Sta_Meteorite_Fragment
+                Amount: 70
+              - Material: Con_Meteorite_Fragment
+                Amount: 70
+              - Material: Crt_Meteorite_Fragment
+                Amount: 70
+              - Material: Spl_Meteorite_Fragment
+                Amount: 70
+              - Material: Wis_Meteorite_Fragment
+                Amount: 70
+          - Enchant: Star_Of_Mettle4
+            Upgrade: Star_Of_Mettle5
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 120
+              - Material: Sta_Meteorite_Fragment
+                Amount: 120
+              - Material: Con_Meteorite_Fragment
+                Amount: 120
+              - Material: Crt_Meteorite_Fragment
+                Amount: 120
+              - Material: Spl_Meteorite_Fragment
+                Amount: 120
+              - Material: Wis_Meteorite_Fragment
+                Amount: 120
+  - Id: 410
+    TargetItems:
+      Scarlet_Hero_Manteau_LT: true
+      Mecha_Engine_Wing_LT: true
+      Cursed_NJ_Blade: true
+      Tele_WG_Cape_LT: true
+      Tristan_Cape_LT: true
+      Potion_P_Cape_LT: true
+      Occult_Nature_Cape_LT: true
+      N_Spirit_Cape_TW_LT: true
+      Hero_Favor_LT: true
+      Hero_Courage_LT: true
+      Giant_Mad_Bunny_TW_LT: true
+      25_ROS_Victory: true
+      Dual_SW_Cape_LT: true
+      Dark_Rot_Cape_LT: true
+      Battle_Aura_Manteau_LT: true
+      C_M_Cape_LT: true
+      WK_Mantle_All_TH_LT: true
+      Angel_R_Wing_WH_LT: true
+      Angel_R_Wing_RD_LT: true
+      Fallen_Angel_Wing_LT: true
+      Auto_E_WingC_TH_LT: true
+      Temporal_Cape_TW_LT: true
+      Astraea_Cape_LT: true
+      Olympus_Wing_LT: true
+      aegis_480908: true
+      Manteau_Of_Fallen_AD: true
+      F_Protect_Manteau_LT: true
+      Kyel_hyre_Ulti_LT: true
+      Lighting_M_Robe_TW: true
+      Devil_F_Manteau_UPD: true
+      Storm_Wings_TH: true
+      Doram_Coat_TH: true
+      Revolver_Cape_LT: true
+      Ny27_Baphomet_th: true
+    Reset:
+      Chance: 100000
+      Price: 100000
+      Materials:
+        - Material: Silvervine
+          Amount: 10
+    Order:
+      - Slot: 3
+      - Slot: 2
+      - Slot: 1
+    Slots:
+      - Slot: 3
+        Price: 1000000
+        Materials:
+          - Material: Silvervine
+            Amount: 1
+          - Material: Pow_Meteorite_Fragment
+            Amount: 5
+          - Material: Sta_Meteorite_Fragment
+            Amount: 5
+          - Material: Con_Meteorite_Fragment
+            Amount: 5
+          - Material: Crt_Meteorite_Fragment
+            Amount: 5
+          - Material: Spl_Meteorite_Fragment
+            Amount: 5
+          - Material: Wis_Meteorite_Fragment
+            Amount: 5
+        Enchants:
+          - Enchantgrade: 0
+            Items:
+              - Item: Attack_Delay_2
+                Chance: 6000
+              - Item: Attack_Delay_3
+                Chance: 5500
+              - Item: Attack_Delay_4
+                Chance: 4800
+              - Item: Thrift1
+                Chance: 6000
+              - Item: Thrift2
+                Chance: 5500
+              - Item: Thrift3
+                Chance: 4800
+              - Item: Skill_Delay1
+                Chance: 6000
+              - Item: Skill_Delay2
+                Chance: 5500
+              - Item: Skill_Delay3
+                Chance: 4800
+              - Item: Star_Of_Mettle1
+                Chance: 2500
+              - Item: Star_Of_Mettle2
+                Chance: 2000
+              - Item: Star_Of_Mettle3
+                Chance: 1500
+              - Item: Star_Of_Mettle4
+                Chance: 800
+              - Item: Star_Of_Mettle5
+                Chance: 500
+              - Item: Star_Of_MasterArcher1
+                Chance: 2500
+              - Item: Star_Of_MasterArcher2
+                Chance: 2000
+              - Item: Star_Of_MasterArcher3
+                Chance: 1500
+              - Item: Star_Of_MasterArcher4
+                Chance: 800
+              - Item: Star_Of_MasterArcher5
+                Chance: 500
+              - Item: Star_Of_Sharp1
+                Chance: 2500
+              - Item: Star_Of_Sharp2
+                Chance: 2000
+              - Item: Star_Of_Sharp3
+                Chance: 1500
+              - Item: Star_Of_Sharp4
+                Chance: 800
+              - Item: Star_Of_Sharp5
+                Chance: 500
+              - Item: Star_Of_Spell1
+                Chance: 2500
+              - Item: Star_Of_Spell2
+                Chance: 2000
+              - Item: Star_Of_Spell3
+                Chance: 1500
+              - Item: Star_Of_Spell4
+                Chance: 800
+              - Item: Star_Of_Spell5
+                Chance: 500
+              - Item: Star_Of_Speed1
+                Chance: 2500
+              - Item: Star_Of_Speed2
+                Chance: 2000
+              - Item: Star_Of_Speed3
+                Chance: 1500
+              - Item: Star_Of_Speed4
+                Chance: 800
+              - Item: Star_Of_Speed5
+                Chance: 500
+              - Item: Star_Of_Vital1
+                Chance: 2500
+              - Item: Star_Of_Vital2
+                Chance: 2000
+              - Item: Star_Of_Vital3
+                Chance: 1500
+              - Item: Star_Of_Vital4
+                Chance: 800
+              - Item: Star_Of_Vital5
+                Chance: 500
+              - Item: Star_Of_Spirit1
+                Chance: 2500
+              - Item: Star_Of_Spirit2
+                Chance: 2000
+              - Item: Star_Of_Spirit3
+                Chance: 1500
+              - Item: Star_Of_Spirit4
+                Chance: 800
+              - Item: Star_Of_Spirit5
+                Chance: 500
+          - Enchantgrade: 2
+            Items:
+              - Item: Attack_Delay_2
+                Chance: 6000
+              - Item: Attack_Delay_3
+                Chance: 5500
+              - Item: Attack_Delay_4
+                Chance: 4800
+              - Item: Thrift1
+                Chance: 6000
+              - Item: Thrift2
+                Chance: 5500
+              - Item: Thrift3
+                Chance: 4800
+              - Item: Skill_Delay1
+                Chance: 6000
+              - Item: Skill_Delay2
+                Chance: 5500
+              - Item: Skill_Delay3
+                Chance: 4800
+              - Item: Star_Of_Mettle1
+                Chance: 2500
+              - Item: Star_Of_Mettle2
+                Chance: 2000
+              - Item: Star_Of_Mettle3
+                Chance: 1500
+              - Item: Star_Of_Mettle4
+                Chance: 800
+              - Item: Star_Of_Mettle5
+                Chance: 500
+              - Item: Star_Of_MasterArcher1
+                Chance: 2500
+              - Item: Star_Of_MasterArcher2
+                Chance: 2000
+              - Item: Star_Of_MasterArcher3
+                Chance: 1500
+              - Item: Star_Of_MasterArcher4
+                Chance: 800
+              - Item: Star_Of_MasterArcher5
+                Chance: 500
+              - Item: Star_Of_Sharp1
+                Chance: 2500
+              - Item: Star_Of_Sharp2
+                Chance: 2000
+              - Item: Star_Of_Sharp3
+                Chance: 1500
+              - Item: Star_Of_Sharp4
+                Chance: 800
+              - Item: Star_Of_Sharp5
+                Chance: 500
+              - Item: Star_Of_Spell1
+                Chance: 2500
+              - Item: Star_Of_Spell2
+                Chance: 2000
+              - Item: Star_Of_Spell3
+                Chance: 1500
+              - Item: Star_Of_Spell4
+                Chance: 800
+              - Item: Star_Of_Spell5
+                Chance: 500
+              - Item: Star_Of_Speed1
+                Chance: 2500
+              - Item: Star_Of_Speed2
+                Chance: 2000
+              - Item: Star_Of_Speed3
+                Chance: 1500
+              - Item: Star_Of_Speed4
+                Chance: 800
+              - Item: Star_Of_Speed5
+                Chance: 500
+              - Item: Star_Of_Vital1
+                Chance: 2500
+              - Item: Star_Of_Vital2
+                Chance: 2000
+              - Item: Star_Of_Vital3
+                Chance: 1500
+              - Item: Star_Of_Vital4
+                Chance: 800
+              - Item: Star_Of_Vital5
+                Chance: 500
+              - Item: Star_Of_Spirit1
+                Chance: 2500
+              - Item: Star_Of_Spirit2
+                Chance: 2000
+              - Item: Star_Of_Spirit3
+                Chance: 1500
+              - Item: Star_Of_Spirit4
+                Chance: 800
+              - Item: Star_Of_Spirit5
+                Chance: 500
+          - Enchantgrade: 3
+            Items:
+              - Item: Attack_Delay_2
+                Chance: 6000
+              - Item: Attack_Delay_3
+                Chance: 5500
+              - Item: Attack_Delay_4
+                Chance: 4800
+              - Item: Thrift1
+                Chance: 6000
+              - Item: Thrift2
+                Chance: 5500
+              - Item: Thrift3
+                Chance: 4800
+              - Item: Skill_Delay1
+                Chance: 6000
+              - Item: Skill_Delay2
+                Chance: 5500
+              - Item: Skill_Delay3
+                Chance: 4800
+              - Item: Star_Of_Mettle1
+                Chance: 2500
+              - Item: Star_Of_Mettle2
+                Chance: 2000
+              - Item: Star_Of_Mettle3
+                Chance: 1500
+              - Item: Star_Of_Mettle4
+                Chance: 800
+              - Item: Star_Of_Mettle5
+                Chance: 500
+              - Item: Star_Of_MasterArcher1
+                Chance: 2500
+              - Item: Star_Of_MasterArcher2
+                Chance: 2000
+              - Item: Star_Of_MasterArcher3
+                Chance: 1500
+              - Item: Star_Of_MasterArcher4
+                Chance: 800
+              - Item: Star_Of_MasterArcher5
+                Chance: 500
+              - Item: Star_Of_Sharp1
+                Chance: 2500
+              - Item: Star_Of_Sharp2
+                Chance: 2000
+              - Item: Star_Of_Sharp3
+                Chance: 1500
+              - Item: Star_Of_Sharp4
+                Chance: 800
+              - Item: Star_Of_Sharp5
+                Chance: 500
+              - Item: Star_Of_Spell1
+                Chance: 2500
+              - Item: Star_Of_Spell2
+                Chance: 2000
+              - Item: Star_Of_Spell3
+                Chance: 1500
+              - Item: Star_Of_Spell4
+                Chance: 800
+              - Item: Star_Of_Spell5
+                Chance: 500
+              - Item: Star_Of_Speed1
+                Chance: 2500
+              - Item: Star_Of_Speed2
+                Chance: 2000
+              - Item: Star_Of_Speed3
+                Chance: 1500
+              - Item: Star_Of_Speed4
+                Chance: 800
+              - Item: Star_Of_Speed5
+                Chance: 500
+              - Item: Star_Of_Vital1
+                Chance: 2500
+              - Item: Star_Of_Vital2
+                Chance: 2000
+              - Item: Star_Of_Vital3
+                Chance: 1500
+              - Item: Star_Of_Vital4
+                Chance: 800
+              - Item: Star_Of_Vital5
+                Chance: 500
+              - Item: Star_Of_Spirit1
+                Chance: 2500
+              - Item: Star_Of_Spirit2
+                Chance: 2000
+              - Item: Star_Of_Spirit3
+                Chance: 1500
+              - Item: Star_Of_Spirit4
+                Chance: 800
+              - Item: Star_Of_Spirit5
+                Chance: 500
+          - Enchantgrade: 4
+            Items:
+              - Item: Attack_Delay_2
+                Chance: 6000
+              - Item: Attack_Delay_3
+                Chance: 5500
+              - Item: Attack_Delay_4
+                Chance: 4800
+              - Item: Thrift1
+                Chance: 6000
+              - Item: Thrift2
+                Chance: 5500
+              - Item: Thrift3
+                Chance: 4800
+              - Item: Skill_Delay1
+                Chance: 6000
+              - Item: Skill_Delay2
+                Chance: 5500
+              - Item: Skill_Delay3
+                Chance: 4800
+              - Item: Star_Of_Mettle1
+                Chance: 2500
+              - Item: Star_Of_Mettle2
+                Chance: 2000
+              - Item: Star_Of_Mettle3
+                Chance: 1500
+              - Item: Star_Of_Mettle4
+                Chance: 800
+              - Item: Star_Of_Mettle5
+                Chance: 500
+              - Item: Star_Of_MasterArcher1
+                Chance: 2500
+              - Item: Star_Of_MasterArcher2
+                Chance: 2000
+              - Item: Star_Of_MasterArcher3
+                Chance: 1500
+              - Item: Star_Of_MasterArcher4
+                Chance: 800
+              - Item: Star_Of_MasterArcher5
+                Chance: 500
+              - Item: Star_Of_Sharp1
+                Chance: 2500
+              - Item: Star_Of_Sharp2
+                Chance: 2000
+              - Item: Star_Of_Sharp3
+                Chance: 1500
+              - Item: Star_Of_Sharp4
+                Chance: 800
+              - Item: Star_Of_Sharp5
+                Chance: 500
+              - Item: Star_Of_Spell1
+                Chance: 2500
+              - Item: Star_Of_Spell2
+                Chance: 2000
+              - Item: Star_Of_Spell3
+                Chance: 1500
+              - Item: Star_Of_Spell4
+                Chance: 800
+              - Item: Star_Of_Spell5
+                Chance: 500
+              - Item: Star_Of_Speed1
+                Chance: 2500
+              - Item: Star_Of_Speed2
+                Chance: 2000
+              - Item: Star_Of_Speed3
+                Chance: 1500
+              - Item: Star_Of_Speed4
+                Chance: 800
+              - Item: Star_Of_Speed5
+                Chance: 500
+              - Item: Star_Of_Vital1
+                Chance: 2500
+              - Item: Star_Of_Vital2
+                Chance: 2000
+              - Item: Star_Of_Vital3
+                Chance: 1500
+              - Item: Star_Of_Vital4
+                Chance: 800
+              - Item: Star_Of_Vital5
+                Chance: 500
+              - Item: Star_Of_Spirit1
+                Chance: 2500
+              - Item: Star_Of_Spirit2
+                Chance: 2000
+              - Item: Star_Of_Spirit3
+                Chance: 1500
+              - Item: Star_Of_Spirit4
+                Chance: 800
+              - Item: Star_Of_Spirit5
+                Chance: 500
+      - Slot: 2
+        Price: 1000000
+        Materials:
+          - Material: Plain_Barmund_Rune2
+            Amount: 3
+          - Material: Flame_Barmund_Rune2
+            Amount: 3
+          - Material: Ice_Barmund_Rune2
+            Amount: 3
+          - Material: Death_Barmund_Rune2
+            Amount: 3
+          - Material: Temple_Barmund_Rune2
+            Amount: 3
+          - Material: Venom_Barmund_Rune2
+            Amount: 3
+          - Material: Soul_Barmund_Rune2
+            Amount: 3
+        Enchants:
+          - Enchantgrade: 0
+            Items:
+              - Item: Ba_Pow1
+                Chance: 5400
+              - Item: Ba_Pow2
+                Chance: 4400
+              - Item: Ba_Pow3
+                Chance: 3300
+              - Item: Ba_Pow4
+                Chance: 2300
+              - Item: Ba_Pow5
+                Chance: 1300
+              - Item: Ba_Con1
+                Chance: 5400
+              - Item: Ba_Con2
+                Chance: 4400
+              - Item: Ba_Con3
+                Chance: 3300
+              - Item: Ba_Con4
+                Chance: 2300
+              - Item: Ba_Con5
+                Chance: 1300
+              - Item: Ba_Crt1
+                Chance: 5400
+              - Item: Ba_Crt2
+                Chance: 4400
+              - Item: Ba_Crt3
+                Chance: 3300
+              - Item: Ba_Crt4
+                Chance: 2300
+              - Item: Ba_Crt5
+                Chance: 1300
+              - Item: Ba_Sta1
+                Chance: 5400
+              - Item: Ba_Sta2
+                Chance: 4400
+              - Item: Ba_Sta3
+                Chance: 3300
+              - Item: Ba_Sta4
+                Chance: 2300
+              - Item: Ba_Sta5
+                Chance: 1300
+              - Item: Ba_Spl1
+                Chance: 5400
+              - Item: Ba_Spl2
+                Chance: 4400
+              - Item: Ba_Spl3
+                Chance: 3300
+              - Item: Ba_Spl4
+                Chance: 2300
+              - Item: Ba_Spl5
+                Chance: 1300
+              - Item: Ba_Wis1
+                Chance: 5400
+              - Item: Ba_Wis2
+                Chance: 4400
+              - Item: Ba_Wis3
+                Chance: 3300
+              - Item: Ba_Wis4
+                Chance: 2300
+              - Item: Ba_Wis5
+                Chance: 1300
+          - Enchantgrade: 1
+            Items:
+              - Item: Ba_Pow1
+                Chance: 5400
+              - Item: Ba_Pow2
+                Chance: 4400
+              - Item: Ba_Pow3
+                Chance: 3300
+              - Item: Ba_Pow4
+                Chance: 2300
+              - Item: Ba_Pow5
+                Chance: 1300
+              - Item: Ba_Con1
+                Chance: 5400
+              - Item: Ba_Con2
+                Chance: 4400
+              - Item: Ba_Con3
+                Chance: 3300
+              - Item: Ba_Con4
+                Chance: 2300
+              - Item: Ba_Con5
+                Chance: 1300
+              - Item: Ba_Crt1
+                Chance: 5400
+              - Item: Ba_Crt2
+                Chance: 4400
+              - Item: Ba_Crt3
+                Chance: 3300
+              - Item: Ba_Crt4
+                Chance: 2300
+              - Item: Ba_Crt5
+                Chance: 1300
+              - Item: Ba_Sta1
+                Chance: 5400
+              - Item: Ba_Sta2
+                Chance: 4400
+              - Item: Ba_Sta3
+                Chance: 3300
+              - Item: Ba_Sta4
+                Chance: 2300
+              - Item: Ba_Sta5
+                Chance: 1300
+              - Item: Ba_Spl1
+                Chance: 5400
+              - Item: Ba_Spl2
+                Chance: 4400
+              - Item: Ba_Spl3
+                Chance: 3300
+              - Item: Ba_Spl4
+                Chance: 2300
+              - Item: Ba_Spl5
+                Chance: 1300
+              - Item: Ba_Wis1
+                Chance: 5400
+              - Item: Ba_Wis2
+                Chance: 4400
+              - Item: Ba_Wis3
+                Chance: 3300
+              - Item: Ba_Wis4
+                Chance: 2300
+              - Item: Ba_Wis5
+                Chance: 1300
+          - Enchantgrade: 2
+            Items:
+              - Item: Ba_Pow1
+                Chance: 5400
+              - Item: Ba_Pow2
+                Chance: 4400
+              - Item: Ba_Pow3
+                Chance: 3300
+              - Item: Ba_Pow4
+                Chance: 2300
+              - Item: Ba_Pow5
+                Chance: 1300
+              - Item: Ba_Con1
+                Chance: 5400
+              - Item: Ba_Con2
+                Chance: 4400
+              - Item: Ba_Con3
+                Chance: 3300
+              - Item: Ba_Con4
+                Chance: 2300
+              - Item: Ba_Con5
+                Chance: 1300
+              - Item: Ba_Crt1
+                Chance: 5400
+              - Item: Ba_Crt2
+                Chance: 4400
+              - Item: Ba_Crt3
+                Chance: 3300
+              - Item: Ba_Crt4
+                Chance: 2300
+              - Item: Ba_Crt5
+                Chance: 1300
+              - Item: Ba_Sta1
+                Chance: 5400
+              - Item: Ba_Sta2
+                Chance: 4400
+              - Item: Ba_Sta3
+                Chance: 3300
+              - Item: Ba_Sta4
+                Chance: 2300
+              - Item: Ba_Sta5
+                Chance: 1300
+              - Item: Ba_Spl1
+                Chance: 5400
+              - Item: Ba_Spl2
+                Chance: 4400
+              - Item: Ba_Spl3
+                Chance: 3300
+              - Item: Ba_Spl4
+                Chance: 2300
+              - Item: Ba_Spl5
+                Chance: 1300
+              - Item: Ba_Wis1
+                Chance: 5400
+              - Item: Ba_Wis2
+                Chance: 4400
+              - Item: Ba_Wis3
+                Chance: 3300
+              - Item: Ba_Wis4
+                Chance: 2300
+              - Item: Ba_Wis5
+                Chance: 1300
+          - Enchantgrade: 3
+            Items:
+              - Item: Ba_Pow1
+                Chance: 5400
+              - Item: Ba_Pow2
+                Chance: 4400
+              - Item: Ba_Pow3
+                Chance: 3300
+              - Item: Ba_Pow4
+                Chance: 2300
+              - Item: Ba_Pow5
+                Chance: 1300
+              - Item: Ba_Con1
+                Chance: 5400
+              - Item: Ba_Con2
+                Chance: 4400
+              - Item: Ba_Con3
+                Chance: 3300
+              - Item: Ba_Con4
+                Chance: 2300
+              - Item: Ba_Con5
+                Chance: 1300
+              - Item: Ba_Crt1
+                Chance: 5400
+              - Item: Ba_Crt2
+                Chance: 4400
+              - Item: Ba_Crt3
+                Chance: 3300
+              - Item: Ba_Crt4
+                Chance: 2300
+              - Item: Ba_Crt5
+                Chance: 1300
+              - Item: Ba_Sta1
+                Chance: 5400
+              - Item: Ba_Sta2
+                Chance: 4400
+              - Item: Ba_Sta3
+                Chance: 3300
+              - Item: Ba_Sta4
+                Chance: 2300
+              - Item: Ba_Sta5
+                Chance: 1300
+              - Item: Ba_Spl1
+                Chance: 5400
+              - Item: Ba_Spl2
+                Chance: 4400
+              - Item: Ba_Spl3
+                Chance: 3300
+              - Item: Ba_Spl4
+                Chance: 2300
+              - Item: Ba_Spl5
+                Chance: 1300
+              - Item: Ba_Wis1
+                Chance: 5400
+              - Item: Ba_Wis2
+                Chance: 4400
+              - Item: Ba_Wis3
+                Chance: 3300
+              - Item: Ba_Wis4
+                Chance: 2300
+              - Item: Ba_Wis5
+                Chance: 1300
+          - Enchantgrade: 4
+            Items:
+              - Item: Ba_Pow1
+                Chance: 5400
+              - Item: Ba_Pow2
+                Chance: 4400
+              - Item: Ba_Pow3
+                Chance: 3300
+              - Item: Ba_Pow4
+                Chance: 2300
+              - Item: Ba_Pow5
+                Chance: 1300
+              - Item: Ba_Con1
+                Chance: 5400
+              - Item: Ba_Con2
+                Chance: 4400
+              - Item: Ba_Con3
+                Chance: 3300
+              - Item: Ba_Con4
+                Chance: 2300
+              - Item: Ba_Con5
+                Chance: 1300
+              - Item: Ba_Crt1
+                Chance: 5400
+              - Item: Ba_Crt2
+                Chance: 4400
+              - Item: Ba_Crt3
+                Chance: 3300
+              - Item: Ba_Crt4
+                Chance: 2300
+              - Item: Ba_Crt5
+                Chance: 1300
+              - Item: Ba_Sta1
+                Chance: 5400
+              - Item: Ba_Sta2
+                Chance: 4400
+              - Item: Ba_Sta3
+                Chance: 3300
+              - Item: Ba_Sta4
+                Chance: 2300
+              - Item: Ba_Sta5
+                Chance: 1300
+              - Item: Ba_Spl1
+                Chance: 5400
+              - Item: Ba_Spl2
+                Chance: 4400
+              - Item: Ba_Spl3
+                Chance: 3300
+              - Item: Ba_Spl4
+                Chance: 2300
+              - Item: Ba_Spl5
+                Chance: 1300
+              - Item: Ba_Wis1
+                Chance: 5400
+              - Item: Ba_Wis2
+                Chance: 4400
+              - Item: Ba_Wis3
+                Chance: 3300
+              - Item: Ba_Wis4
+                Chance: 2300
+              - Item: Ba_Wis5
+                Chance: 1300
+      - Slot: 1
+        Price: 1000000
+        Materials:
+          - Material: Barmund_Plain_Essence
+            Amount: 8
+          - Material: Barmund_Flame_Essence
+            Amount: 8
+          - Material: Barmund_Ice_Essence
+            Amount: 8
+          - Material: Barmund_Death_Essence
+            Amount: 8
+          - Material: Barmund_Temple_Essence
+            Amount: 8
+          - Material: Barmund_Venom_Essence
+            Amount: 8
+          - Material: Barmund_Soul_Essence
+            Amount: 8
+        Enchants:
+          - Enchantgrade: 0
+            Items:
+              - Item: Barmund_Pow1
+                Chance: 12000
+              - Item: Barmund_Pow2
+                Chance: 4000
+              - Item: Barmund_Pow3
+                Chance: 600
+              - Item: Barmund_Spl1
+                Chance: 12000
+              - Item: Barmund_Spl2
+                Chance: 4000
+              - Item: Barmund_Spl3
+                Chance: 600
+              - Item: Barmund_Con1
+                Chance: 12000
+              - Item: Barmund_Con2
+                Chance: 4000
+              - Item: Barmund_Con3
+                Chance: 600
+              - Item: Barmund_Crt1
+                Chance: 12000
+              - Item: Barmund_Crt2
+                Chance: 4000
+              - Item: Barmund_Crt3
+                Chance: 600
+              - Item: Barmund_Wis1
+                Chance: 12000
+              - Item: Barmund_Wis2
+                Chance: 4000
+              - Item: Barmund_Wis3
+                Chance: 600
+              - Item: Barmund_Sta1
+                Chance: 12000
+              - Item: Barmund_Sta2
+                Chance: 4000
+              - Item: Barmund_Sta3
+                Chance: 600
+          - Enchantgrade: 1
+            Items:
+              - Item: Barmund_Pow1
+                Chance: 12000
+              - Item: Barmund_Pow2
+                Chance: 4000
+              - Item: Barmund_Pow3
+                Chance: 600
+              - Item: Barmund_Spl1
+                Chance: 12000
+              - Item: Barmund_Spl2
+                Chance: 4000
+              - Item: Barmund_Spl3
+                Chance: 600
+              - Item: Barmund_Con1
+                Chance: 12000
+              - Item: Barmund_Con2
+                Chance: 4000
+              - Item: Barmund_Con3
+                Chance: 600
+              - Item: Barmund_Crt1
+                Chance: 12000
+              - Item: Barmund_Crt2
+                Chance: 4000
+              - Item: Barmund_Crt3
+                Chance: 600
+              - Item: Barmund_Wis1
+                Chance: 12000
+              - Item: Barmund_Wis2
+                Chance: 4000
+              - Item: Barmund_Wis3
+                Chance: 600
+              - Item: Barmund_Sta1
+                Chance: 12000
+              - Item: Barmund_Sta2
+                Chance: 4000
+              - Item: Barmund_Sta3
+                Chance: 600
+          - Enchantgrade: 2
+            Items:
+              - Item: Barmund_Pow1
+                Chance: 12000
+              - Item: Barmund_Pow2
+                Chance: 4000
+              - Item: Barmund_Pow3
+                Chance: 600
+              - Item: Barmund_Spl1
+                Chance: 12000
+              - Item: Barmund_Spl2
+                Chance: 4000
+              - Item: Barmund_Spl3
+                Chance: 600
+              - Item: Barmund_Con1
+                Chance: 12000
+              - Item: Barmund_Con2
+                Chance: 4000
+              - Item: Barmund_Con3
+                Chance: 600
+              - Item: Barmund_Crt1
+                Chance: 12000
+              - Item: Barmund_Crt2
+                Chance: 4000
+              - Item: Barmund_Crt3
+                Chance: 600
+              - Item: Barmund_Wis1
+                Chance: 12000
+              - Item: Barmund_Wis2
+                Chance: 4000
+              - Item: Barmund_Wis3
+                Chance: 600
+              - Item: Barmund_Sta1
+                Chance: 12000
+              - Item: Barmund_Sta2
+                Chance: 4000
+              - Item: Barmund_Sta3
+                Chance: 600
+          - Enchantgrade: 3
+            Items:
+              - Item: Barmund_Pow1
+                Chance: 12000
+              - Item: Barmund_Pow2
+                Chance: 4000
+              - Item: Barmund_Pow3
+                Chance: 600
+              - Item: Barmund_Spl1
+                Chance: 12000
+              - Item: Barmund_Spl2
+                Chance: 4000
+              - Item: Barmund_Spl3
+                Chance: 600
+              - Item: Barmund_Con1
+                Chance: 12000
+              - Item: Barmund_Con2
+                Chance: 4000
+              - Item: Barmund_Con3
+                Chance: 600
+              - Item: Barmund_Crt1
+                Chance: 12000
+              - Item: Barmund_Crt2
+                Chance: 4000
+              - Item: Barmund_Crt3
+                Chance: 600
+              - Item: Barmund_Wis1
+                Chance: 12000
+              - Item: Barmund_Wis2
+                Chance: 4000
+              - Item: Barmund_Wis3
+                Chance: 600
+              - Item: Barmund_Sta1
+                Chance: 12000
+              - Item: Barmund_Sta2
+                Chance: 4000
+              - Item: Barmund_Sta3
+                Chance: 600
+          - Enchantgrade: 4
+            Items:
+              - Item: Barmund_Pow1
+                Chance: 12000
+              - Item: Barmund_Pow2
+                Chance: 4000
+              - Item: Barmund_Pow3
+                Chance: 600
+              - Item: Barmund_Spl1
+                Chance: 12000
+              - Item: Barmund_Spl2
+                Chance: 4000
+              - Item: Barmund_Spl3
+                Chance: 600
+              - Item: Barmund_Con1
+                Chance: 12000
+              - Item: Barmund_Con2
+                Chance: 4000
+              - Item: Barmund_Con3
+                Chance: 600
+              - Item: Barmund_Crt1
+                Chance: 12000
+              - Item: Barmund_Crt2
+                Chance: 4000
+              - Item: Barmund_Crt3
+                Chance: 600
+              - Item: Barmund_Wis1
+                Chance: 12000
+              - Item: Barmund_Wis2
+                Chance: 4000
+              - Item: Barmund_Wis3
+                Chance: 600
+              - Item: Barmund_Sta1
+                Chance: 12000
+              - Item: Barmund_Sta2
+                Chance: 4000
+              - Item: Barmund_Sta3
+                Chance: 600
+        Upgrades:
+          - Enchant: Barmund_Pow1
+            Upgrade: Barmund_Pow2
+            Price: 100000000
+            Materials:
+              - Material: Bar_D_Fl_Essence
+                Amount: 80
+              - Material: Bar_D_Ea_Essence
+                Amount: 80
+              - Material: Bar_D_Ic_Essence
+                Amount: 80
+              - Material: Bar_D_St_Essence
+                Amount: 80
+              - Material: Bar_D_So_Essence
+                Amount: 80
+              - Material: Bar_D_Pu_Essence
+                Amount: 80
+              - Material: Bar_D_Co_Essence
+                Amount: 80
+              - Material: Bar_D_Po_Essence
+                Amount: 80
+          - Enchant: Barmund_Spl1
+            Upgrade: Barmund_Spl2
+            Price: 100000000
+            Materials:
+              - Material: Bar_D_Fl_Essence
+                Amount: 80
+              - Material: Bar_D_Ea_Essence
+                Amount: 80
+              - Material: Bar_D_Ic_Essence
+                Amount: 80
+              - Material: Bar_D_St_Essence
+                Amount: 80
+              - Material: Bar_D_So_Essence
+                Amount: 80
+              - Material: Bar_D_Pu_Essence
+                Amount: 80
+              - Material: Bar_D_Co_Essence
+                Amount: 80
+              - Material: Bar_D_Po_Essence
+                Amount: 80
+          - Enchant: Barmund_Con1
+            Upgrade: Barmund_Con2
+            Price: 100000000
+            Materials:
+              - Material: Bar_D_Fl_Essence
+                Amount: 80
+              - Material: Bar_D_Ea_Essence
+                Amount: 80
+              - Material: Bar_D_Ic_Essence
+                Amount: 80
+              - Material: Bar_D_St_Essence
+                Amount: 80
+              - Material: Bar_D_So_Essence
+                Amount: 80
+              - Material: Bar_D_Pu_Essence
+                Amount: 80
+              - Material: Bar_D_Co_Essence
+                Amount: 80
+              - Material: Bar_D_Po_Essence
+                Amount: 80
+          - Enchant: Barmund_Crt1
+            Upgrade: Barmund_Crt2
+            Price: 100000000
+            Materials:
+              - Material: Bar_D_Fl_Essence
+                Amount: 80
+              - Material: Bar_D_Ea_Essence
+                Amount: 80
+              - Material: Bar_D_Ic_Essence
+                Amount: 80
+              - Material: Bar_D_St_Essence
+                Amount: 80
+              - Material: Bar_D_So_Essence
+                Amount: 80
+              - Material: Bar_D_Pu_Essence
+                Amount: 80
+              - Material: Bar_D_Co_Essence
+                Amount: 80
+              - Material: Bar_D_Po_Essence
+                Amount: 80
+          - Enchant: Barmund_Wis1
+            Upgrade: Barmund_Wis2
+            Price: 100000000
+            Materials:
+              - Material: Bar_D_Fl_Essence
+                Amount: 80
+              - Material: Bar_D_Ea_Essence
+                Amount: 80
+              - Material: Bar_D_Ic_Essence
+                Amount: 80
+              - Material: Bar_D_St_Essence
+                Amount: 80
+              - Material: Bar_D_So_Essence
+                Amount: 80
+              - Material: Bar_D_Pu_Essence
+                Amount: 80
+              - Material: Bar_D_Co_Essence
+                Amount: 80
+              - Material: Bar_D_Po_Essence
+                Amount: 80
+          - Enchant: Barmund_Sta1
+            Upgrade: Barmund_Sta2
+            Price: 100000000
+            Materials:
+              - Material: Bar_D_Fl_Essence
+                Amount: 80
+              - Material: Bar_D_Ea_Essence
+                Amount: 80
+              - Material: Bar_D_Ic_Essence
+                Amount: 80
+              - Material: Bar_D_St_Essence
+                Amount: 80
+              - Material: Bar_D_So_Essence
+                Amount: 80
+              - Material: Bar_D_Pu_Essence
+                Amount: 80
+              - Material: Bar_D_Co_Essence
+                Amount: 80
+              - Material: Bar_D_Po_Essence
+                Amount: 80
+          - Enchant: Barmund_Pow2
+            Upgrade: Barmund_Pow3
+            Price: 100000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 700
+              - Material: Sta_Meteorite_Fragment
+                Amount: 700
+              - Material: Con_Meteorite_Fragment
+                Amount: 700
+              - Material: Crt_Meteorite_Fragment
+                Amount: 700
+              - Material: Spl_Meteorite_Fragment
+                Amount: 700
+              - Material: Wis_Meteorite_Fragment
+                Amount: 700
+              - Material: Enchant_Ticket
+                Amount: 1
+              - Material: Time_D_Ma_Rune
+                Amount: 50
+          - Enchant: Barmund_Spl2
+            Upgrade: Barmund_Spl3
+            Price: 100000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 700
+              - Material: Sta_Meteorite_Fragment
+                Amount: 700
+              - Material: Con_Meteorite_Fragment
+                Amount: 700
+              - Material: Crt_Meteorite_Fragment
+                Amount: 700
+              - Material: Spl_Meteorite_Fragment
+                Amount: 700
+              - Material: Wis_Meteorite_Fragment
+                Amount: 700
+              - Material: Enchant_Ticket
+                Amount: 1
+              - Material: Time_D_Ma_Rune
+                Amount: 50
+          - Enchant: Barmund_Con2
+            Upgrade: Barmund_Con3
+            Price: 100000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 700
+              - Material: Sta_Meteorite_Fragment
+                Amount: 700
+              - Material: Con_Meteorite_Fragment
+                Amount: 700
+              - Material: Crt_Meteorite_Fragment
+                Amount: 700
+              - Material: Spl_Meteorite_Fragment
+                Amount: 700
+              - Material: Wis_Meteorite_Fragment
+                Amount: 700
+              - Material: Enchant_Ticket
+                Amount: 1
+              - Material: Time_D_Ma_Rune
+                Amount: 50
+          - Enchant: Barmund_Crt2
+            Upgrade: Barmund_Crt3
+            Price: 100000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 700
+              - Material: Sta_Meteorite_Fragment
+                Amount: 700
+              - Material: Con_Meteorite_Fragment
+                Amount: 700
+              - Material: Crt_Meteorite_Fragment
+                Amount: 700
+              - Material: Spl_Meteorite_Fragment
+                Amount: 700
+              - Material: Wis_Meteorite_Fragment
+                Amount: 700
+              - Material: Enchant_Ticket
+                Amount: 1
+              - Material: Time_D_Ma_Rune
+                Amount: 50
+          - Enchant: Barmund_Wis2
+            Upgrade: Barmund_Wis3
+            Price: 100000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 700
+              - Material: Sta_Meteorite_Fragment
+                Amount: 700
+              - Material: Con_Meteorite_Fragment
+                Amount: 700
+              - Material: Crt_Meteorite_Fragment
+                Amount: 700
+              - Material: Spl_Meteorite_Fragment
+                Amount: 700
+              - Material: Wis_Meteorite_Fragment
+                Amount: 700
+              - Material: Enchant_Ticket
+                Amount: 1
+              - Material: Time_D_Ma_Rune
+                Amount: 50
+          - Enchant: Barmund_Sta2
+            Upgrade: Barmund_Sta3
+            Price: 100000000
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 700
+              - Material: Sta_Meteorite_Fragment
+                Amount: 700
+              - Material: Con_Meteorite_Fragment
+                Amount: 700
+              - Material: Crt_Meteorite_Fragment
+                Amount: 700
+              - Material: Spl_Meteorite_Fragment
+                Amount: 700
+              - Material: Wis_Meteorite_Fragment
+                Amount: 700
+              - Material: Enchant_Ticket
+                Amount: 1
+              - Material: Time_D_Ma_Rune
+                Amount: 50
+  - Id: 411
+    TargetItems:
+      Ayothaya_Boots_LT_TH: true
+      Ayothaya_Boots_TH: true
+      Destroy_World_Boots: true
+      Agenda_Boots_LT_TW: true
+      Agenda_Boots_LT_TW2: true
+      Applause_Sandal_LT: true
+      Astraea_Shoes_LT: true
+      Astrolo_Dawn_Boots: true
+      EC_Boots__LT_TW: true
+      Hero_Boots_LT: true
+      Lapine_Pray_Shoes_LT: true
+      Scrap_Remodel_Shoes_LT: true
+      Wine_Shoes_LT: true
+      aegis_470290: true
+      Fierce_Kick_Boots: true
+      D_God_Boots_LT_TW: true
+      Santa_Boots: true
+      Caesar_Boots_LT: true
+      Aladdin_Shoes_LT_TH: true
+    Reset:
+      Chance: 100000
+      Price: 100000
+      Materials:
+        - Material: Silvervine
+          Amount: 10
+    Order:
+      - Slot: 3
+      - Slot: 2
+      - Slot: 1
+    Slots:
+      - Slot: 3
+        Price: 2000000
+        Materials:
+          - Material: Pow_Meteorite_Fragment
+            Amount: 10
+          - Material: Sta_Meteorite_Fragment
+            Amount: 10
+          - Material: Con_Meteorite_Fragment
+            Amount: 10
+          - Material: Crt_Meteorite_Fragment
+            Amount: 10
+          - Material: Spl_Meteorite_Fragment
+            Amount: 10
+          - Material: Wis_Meteorite_Fragment
+            Amount: 10
+        Enchants:
+          - Enchantgrade: 0
+            Items:
+              - Item: Spirit_Of_Star_01_CN
+                Chance: 38000
+              - Item: Spirit_Of_Star_02_CN
+                Chance: 26000
+              - Item: Spirit_Of_Star_03_CN
+                Chance: 22000
+              - Item: Spirit_Of_Star_04_CN
+                Chance: 12370
+              - Item: Spirit_Of_Star_05_CN
+                Chance: 1500
+              - Item: Spirit_Of_Star_06_CN
+                Chance: 100
+              - Item: Spirit_Of_Star_07_CN
+                Chance: 30
+          - Enchantgrade: 1
+            Items:
+              - Item: Spirit_Of_Star_01_CN
+                Chance: 38000
+              - Item: Spirit_Of_Star_02_CN
+                Chance: 26000
+              - Item: Spirit_Of_Star_03_CN
+                Chance: 22000
+              - Item: Spirit_Of_Star_04_CN
+                Chance: 12370
+              - Item: Spirit_Of_Star_05_CN
+                Chance: 1500
+              - Item: Spirit_Of_Star_06_CN
+                Chance: 100
+              - Item: Spirit_Of_Star_07_CN
+                Chance: 30
+          - Enchantgrade: 2
+            Items:
+              - Item: Spirit_Of_Star_01_CN
+                Chance: 38000
+              - Item: Spirit_Of_Star_02_CN
+                Chance: 26000
+              - Item: Spirit_Of_Star_03_CN
+                Chance: 22000
+              - Item: Spirit_Of_Star_04_CN
+                Chance: 12370
+              - Item: Spirit_Of_Star_05_CN
+                Chance: 1500
+              - Item: Spirit_Of_Star_06_CN
+                Chance: 100
+              - Item: Spirit_Of_Star_07_CN
+                Chance: 30
+          - Enchantgrade: 3
+            Items:
+              - Item: Spirit_Of_Star_01_CN
+                Chance: 38000
+              - Item: Spirit_Of_Star_02_CN
+                Chance: 26000
+              - Item: Spirit_Of_Star_03_CN
+                Chance: 22000
+              - Item: Spirit_Of_Star_04_CN
+                Chance: 12370
+              - Item: Spirit_Of_Star_05_CN
+                Chance: 1500
+              - Item: Spirit_Of_Star_06_CN
+                Chance: 100
+              - Item: Spirit_Of_Star_07_CN
+                Chance: 30
+          - Enchantgrade: 4
+            Items:
+              - Item: Spirit_Of_Star_01_CN
+                Chance: 38000
+              - Item: Spirit_Of_Star_02_CN
+                Chance: 26000
+              - Item: Spirit_Of_Star_03_CN
+                Chance: 22000
+              - Item: Spirit_Of_Star_04_CN
+                Chance: 12370
+              - Item: Spirit_Of_Star_05_CN
+                Chance: 1500
+              - Item: Spirit_Of_Star_06_CN
+                Chance: 100
+              - Item: Spirit_Of_Star_07_CN
+                Chance: 30
+      - Slot: 2
+        Price: 2000000
+        Materials:
+          - Material: Genesis_Of_Life
+            Amount: 100
+          - Material: Light_Of_Life
+            Amount: 200
+          - Material: Pow_Meteorite_Fragment
+            Amount: 120
+          - Material: Sta_Meteorite_Fragment
+            Amount: 120
+          - Material: Con_Meteorite_Fragment
+            Amount: 120
+          - Material: Crt_Meteorite_Fragment
+            Amount: 120
+          - Material: Spl_Meteorite_Fragment
+            Amount: 120
+          - Material: Wis_Meteorite_Fragment
+            Amount: 120
+        Enchants:
+          - Enchantgrade: 0
+            Items:
+              - Item: Comet_Life_Power_1
+                Chance: 39500
+              - Item: Comet_Life_Power_2
+                Chance: 31500
+              - Item: Comet_Life_Power_3
+                Chance: 20000
+              - Item: Comet_Life_Power_4
+                Chance: 7500
+              - Item: Comet_Life_Power_5
+                Chance: 1500
+          - Enchantgrade: 1
+            Items:
+              - Item: Comet_Life_Power_1
+                Chance: 39500
+              - Item: Comet_Life_Power_2
+                Chance: 31500
+              - Item: Comet_Life_Power_3
+                Chance: 20000
+              - Item: Comet_Life_Power_4
+                Chance: 7500
+              - Item: Comet_Life_Power_5
+                Chance: 1500
+          - Enchantgrade: 2
+            Items:
+              - Item: Comet_Life_Power_1
+                Chance: 39500
+              - Item: Comet_Life_Power_2
+                Chance: 31500
+              - Item: Comet_Life_Power_3
+                Chance: 20000
+              - Item: Comet_Life_Power_4
+                Chance: 7500
+              - Item: Comet_Life_Power_5
+                Chance: 1500
+          - Enchantgrade: 3
+            Items:
+              - Item: Comet_Life_Power_1
+                Chance: 39500
+              - Item: Comet_Life_Power_2
+                Chance: 31500
+              - Item: Comet_Life_Power_3
+                Chance: 20000
+              - Item: Comet_Life_Power_4
+                Chance: 7500
+              - Item: Comet_Life_Power_5
+                Chance: 1500
+          - Enchantgrade: 4
+            Items:
+              - Item: Comet_Life_Power_1
+                Chance: 39500
+              - Item: Comet_Life_Power_2
+                Chance: 31500
+              - Item: Comet_Life_Power_3
+                Chance: 20000
+              - Item: Comet_Life_Power_4
+                Chance: 7500
+              - Item: Comet_Life_Power_5
+                Chance: 1500
   - Id: 450
     TargetItems:
       Diabolic_Armor_US: true

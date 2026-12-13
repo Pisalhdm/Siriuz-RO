@@ -184,3 +184,79 @@ Body:
           - Index: 0
             Item: TCG_Card
             Amount: 30000
+  - Name: barter_orb4_boots_thtw2
+    Items:
+      - Index: 0
+        Item: Spirit_Of_Star_01_CN
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 1
+        Item: Spirit_Of_Star_02_CN
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 2
+        Item: Spirit_Of_Star_03_CN
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 3
+        Item: Spirit_Of_Star_04_CN
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 4
+        Item: Spirit_Of_Star_05_CN
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 5
+        Item: Spirit_Of_Star_06_CN
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 6
+        Item: Spirit_Of_Star_07_CN
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+  - Name: barter_orb3_boots_thtw2
+    Items:
+      - Index: 0
+        Item: Comet_Life_Power_1
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 1
+        Item: Comet_Life_Power_2
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 2
+        Item: Comet_Life_Power_3
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 3
+        Item: Comet_Life_Power_4
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000
+      - Index: 4
+        Item: Comet_Life_Power_5
+        RequiredItems:
+          - Index: 0
+            Item: TCG_Card
+            Amount: 30000

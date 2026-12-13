@@ -1149,6 +1149,10 @@ Body:
       - Item: S_Max_Shoes_P
       - Item: S_Max_Armor_M
       - Item: S_Max_Shoes_M
+      - Item: S_Luck_Weapon_P_US
+      - Item: S_Luck_Weapon_M_US
+      - Item: S_Luck_Shield_P_US
+      - Item: S_Luck_Shield_M_US
   - Item: Cursed_Blood
     RandomOptionGroup: CURSED_BLOOD
     TargetItems:
@@ -2983,6 +2987,10 @@ Body:
       - Item: S_Max_Shoes_P
       - Item: S_Max_Armor_M
       - Item: S_Max_Shoes_M
+      - Item: S_Luck_Weapon_P_US
+      - Item: S_Luck_Weapon_M_US
+      - Item: S_Luck_Shield_P_US
+      - Item: S_Luck_Shield_M_US
 #  - Item: Abyss_Ddbox
 #    TargetItems:
 #      - Item: DragonA_Red

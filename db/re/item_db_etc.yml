@@ -69188,6 +69188,56 @@ Body:
           bonus2 bMagicAtkEle,Ele_Earth,18;
           bonus2 bMagicAtkEle,Ele_Poison,18;
       }
+  - Id: 315289
+    AegisName: Comet_Life_Power_1
+    Name: Comet Life Power LV1
+    Type: Card
+    SubType: Enchant
+    Script: |
+      bonus bBaseAtk,40;
+      bonus bMatk,40;
+      bonus2 bIgnoreDefRaceRate,RC_All,4;
+      bonus2 bIgnoreMdefRaceRate,RC_All,4;
+  - Id: 315290
+    AegisName: Comet_Life_Power_2
+    Name: Comet Life Power LV2
+    Type: Card
+    SubType: Enchant
+    Script: |
+      bonus bBaseAtk,80;
+      bonus bMatk,80;
+      bonus2 bIgnoreDefRaceRate,RC_All,8;
+      bonus2 bIgnoreMdefRaceRate,RC_All,8;
+  - Id: 315291
+    AegisName: Comet_Life_Power_3
+    Name: Comet Life Power LV3
+    Type: Card
+    SubType: Enchant
+    Script: |
+      bonus bBaseAtk,120;
+      bonus bMatk,120;
+      bonus2 bIgnoreDefRaceRate,RC_All,12;
+      bonus2 bIgnoreMdefRaceRate,RC_All,12;
+  - Id: 315292
+    AegisName: Comet_Life_Power_4
+    Name: Comet Life Power LV4
+    Type: Card
+    SubType: Enchant
+    Script: |
+      bonus bBaseAtk,160;
+      bonus bMatk,160;
+      bonus2 bIgnoreDefRaceRate,RC_All,16;
+      bonus2 bIgnoreMdefRaceRate,RC_All,16;
+  - Id: 315293
+    AegisName: Comet_Life_Power_5
+    Name: Comet Life Power LV5
+    Type: Card
+    SubType: Enchant
+    Script: |
+      bonus bBaseAtk,200;
+      bonus bMatk,200;
+      bonus2 bIgnoreDefRaceRate,RC_All,20;
+      bonus2 bIgnoreMdefRaceRate,RC_All,20;
   - Id: 315287
     AegisName: Orrivane_Enc_ABC
     Name: Orrivane Orb (Abyss Chaser)
@@ -87873,6 +87923,51 @@ Body:
       bonus bRes,50+10*.@sta;
       bonus bDef,20*.@sta;
       bonus bMdef,10*.@wis;
+  - Id: 313050
+    AegisName: Life_Soul_Enchant_TW
+    Name: Soul of Life
+    Type: Card
+    SubType: Enchant
+  - Id: 313051
+    AegisName: Birth_Death_Enchant_TW
+    Name: Power of Life and Death
+    Type: Card
+    SubType: Enchant
+  - Id: 313052
+    AegisName: Soul_Heal_Enchant_TW
+    Name: Soul Recovery
+    Type: Card
+    SubType: Enchant
+  - Id: 313053
+    AegisName: Make_World_Enchant_TW
+    Name: World Creator Ambition
+    Type: Card
+    SubType: Enchant
+  - Id: 313054
+    AegisName: D_R_Wing_Enchant_TW
+    Name: Demon King Right Wing
+    Type: Card
+    SubType: Enchant
+  - Id: 313055
+    AegisName: D_L_Wing_Enchant_TW
+    Name: Demon King Left Wing
+    Type: Card
+    SubType: Enchant
+  - Id: 313056
+    AegisName: Pray_Enchant_TW
+    Name: Spirit of Devotion
+    Type: Card
+    SubType: Enchant
+  - Id: 313057
+    AegisName: Pray_Soul_Enchant_TW
+    Name: Sacrificial Spirit
+    Type: Card
+    SubType: Enchant
+  - Id: 313058
+    AegisName: Loyalty_Enchant_TW
+    Name: Servants Loyalty
+    Type: Card
+    SubType: Enchant
   - Id: 313059
     AegisName: aegis_313059
     Name: Dragon Knight Stone (Garment)
@@ -88699,6 +88794,11 @@ Body:
     Script: |
       bonus2 bMagicAddEle,Ele_All,5;
       bonus bSMatk,5;
+  - Id: 313110
+    AegisName: Lunar_Eclipse_Bless
+    Name: Lunar Eclipse Bless
+    Type: Card
+    SubType: Enchant
   - Id: 313111
     AegisName: FuriousMaterial_Not
     Name: Furious Crystal (Neutral)
@@ -89178,7 +89278,12 @@ Body:
       }
   - Id: 313144
     AegisName: Crecendo_Eclipse_Bless
-    Name: Partial Eclipse Blessing
+    Name: Crecendo Eclipse Blessing
+    Type: Card
+    SubType: Enchant
+  - Id: 313145
+    AegisName: Half_Eclipse_Bless
+    Name: Half Eclipse Bless
     Type: Card
     SubType: Enchant
   - Id: 313216

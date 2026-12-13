@@ -65,6 +65,7 @@ Footer:
   - Path: npcTH/re/merchants/barters/rgsr_in.yml
   - Path: npcTH/re/merchants/barters/Pet_Groomer.yml
   - Path: npcTH/siriuznpc/barters/barter_shop.yml
+  - Path: npcTH/siriuznpc/barters/barter_ammo_1.yml
   - Path: npcTH/siriuznpc/barters/barter_collection.yml
   - Path: npcTH/siriuznpc/barters/barter_enchant_armor_us.yml
   - Path: npcTH/siriuznpc/barters/barter_enchant_armor_thtw.yml
@@ -87,4 +88,8 @@ Footer:
   - Path: npcTH/siriuznpc/barters/barter_enchant_exotic_temporal_ring_lt.yml
   - Path: npcTH/siriuznpc/barters/barter_enchant_boots_us.yml
   - Path: npcTH/siriuznpc/barters/barter_enchant_garment_us.yml
-  - Path: npcTH/siriuznpc/barters/barter_ammo_1.yml
+  - Path: npcTH/siriuznpc/barters/barter_enchant_moroc_slave_tw.yml
+  - Path: npcTH/siriuznpc/barters/barter_enchant_lunar_acc.yml
+  - Path: npcTH/siriuznpc/barters/barter_enchant_ring_of_despair-lt.yml
+  - Path: npcTH/siriuznpc/barters/barter_enchant_shield_thtw.yml
+  - Path: npcTH/siriuznpc/barters/barter_enchant_mid_thtw.yml

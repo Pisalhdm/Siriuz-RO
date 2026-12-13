@@ -10376,6 +10376,8 @@
 	export_constant(HAT_EF_C_JAOW_PIRUN);
 	export_constant(HAT_EF_C_S_THANATOS_WING);
 	export_constant(HAT_EF_C_Thoughts_Window);
+	export_constant(HAT_EF_C_Black_Thunder_BL);
+	export_constant(HAT_EF_C_BLACK_THUNDER_AW);
 
 	/* pet catch */
 	export_constant(PET_CATCH_UNIVERSAL_NO_BOSS);

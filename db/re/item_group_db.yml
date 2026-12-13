@@ -21171,6 +21171,60 @@ Body:
           - Index: 111
             Item: CLB_BS_Card2
             Rate: 1
+          - Index: 112
+            Item: Force1
+            Rate: 1
+          - Index: 113
+            Item: Force2
+            Rate: 1
+          - Index: 114
+            Item: Force3
+            Rate: 1
+          - Index: 115
+            Item: Intellect1
+            Rate: 1
+          - Index: 116
+            Item: Intellect2
+            Rate: 1
+          - Index: 117
+            Item: Intellect3
+            Rate: 1
+          - Index: 118
+            Item: Swiftness1
+            Rate: 1
+          - Index: 119
+            Item: Swiftness2
+            Rate: 1
+          - Index: 120
+            Item: Swiftness3
+            Rate: 1
+          - Index: 121
+            Item: Tough1
+            Rate: 1
+          - Index: 122
+            Item: Tough2
+            Rate: 1
+          - Index: 123
+            Item: Tough3
+            Rate: 1
+          - Index: 124
+            Item: Artful1
+            Rate: 1
+          - Index: 125
+            Item: Artful2
+            Rate: 1
+          - Index: 126
+            Item: Artful3
+            Rate: 1
+          - Index: 127
+            Item: Fortune1
+            Rate: 1
+          - Index: 128
+            Item: Fortune2
+            Rate: 1
+          - Index: 129
+            Item: Fortune3
+            Rate: 1
   - Group: MAGICIAN_CARD_BOX
     SubGroups:
       - SubGroup: 0

@@ -2209,6 +2209,8 @@ enum e_hat_effects : int16{
 	HAT_EF_C_JAOW_PIRUN,
 	HAT_EF_C_S_THANATOS_WING,
 	HAT_EF_C_Thoughts_Window,
+	HAT_EF_C_Black_Thunder_BL,
+	HAT_EF_C_BLACK_THUNDER_AW,
 
 	HAT_EF_MAX
 };
