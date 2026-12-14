@@ -1,17 +1,24 @@
 //---------------------------------------------------------
-// NPC Card to Cash Point Exchanger (Blacklist Version)
+// NPC Card & Card Album to Cash Point Exchanger
 //---------------------------------------------------------
 1@exse,25,59,5	script	ขายการ์ด	21616,{
 	cutin "vr_ink.png",2;
-	mes "คุณต้องการขายการ์ดใบไหน";
-	mes "การ์ดตำนวนราคา : ^0000FF1000 Cash^000000";
+	mes "คุณต้องการขายอะไรดี?";
+	mes "การ์ดตำนานราคา : ^0000FF1000 Cash^000000";
 	mes "การ์ดบอสราคา : ^0000FF30 Cash^000000";
 	mes "การ์ดทั่วไปราคา : ^0000FF1 Cash^000000";
+	mes "อัลบั้มการ์ดราคา : ^0000FF1 Cash^000000";
 	mes " ";
-	mes "^777777*การ์ดในช่องส่วนตัวจะไม่ถูกรับรวม ในรายการขาย^000000";
+	mes "^777777*ไอเทมในช่องส่วนตัวจะไม่ถูกรับรวม ในรายการขาย^000000";
 	next;
 
-	// 1. Clear temp data (ลบเลข 128 ออกเพื่อให้ล้างข้อมูลทั้งอาเรย์)
+	// เลือกโหมดแยกการทำงานชัดเจน
+	.@mode = select("^0000FFขายการ์ด^000000:^008800ขายอัลบั้มการ์ด^000000:^FF0000ยกเลิก^000000");
+	if (.@mode == 3) goto L_Cancel;
+
+	.@item_type$ = (.@mode == 1) ? "การ์ด" : "อัลบั้มการ์ด";
+
+	// 1. Clear temp data
 	deletearray .@temp_id;
 	deletearray .@temp_amt;
 	deletearray .@temp_price;
@@ -24,41 +31,54 @@
 	freeloop 1; // ป้องกัน Infinity Loop ตอนสแกนไอเทมในกระเป๋า
 	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
 		.@id = @inventorylist_id[.@i];
-		
-		// --- เงื่อนไขการสแกน ---
-		// 1. ต้องเป็น Card (Type 6)
-		// 2. ต้องไม่ใช่ Favorite (@inventorylist_favorite == 0)
-		// 3. ต้องไม่อยู่ใน Blacklist (inarray == -1)
-		if (getiteminfo(.@id, 2) == 6 && @inventorylist_favorite[.@i] == 0 && inarray(.card_blacklist, .@id) == -1) { 
-			
-			// --- แยกกลุ่มราคา ---
-			if (inarray(.card_high_value, .@id) != -1) {
-				.@price = 30; 
-			} else if (inarray(.card_mid_value, .@id) != -1) {
-				.@price = 1000;  
-			} else {
-				.@price = 1;   
+
+		// ข้ามไอเทมที่อยู่ในช่องส่วนตัว (Favorite) ทั้ง 2 โหมด
+		if (@inventorylist_favorite[.@i] != 0) continue;
+
+		if (.@mode == 1) {
+			// --- โหมด 1: ขายการ์ด ---
+			// ต้องเป็น Card (Type 6) และไม่อยู่ใน Blacklist
+			if (getiteminfo(.@id, 2) == 6 && inarray(.card_blacklist, .@id) == -1) { 
+				if (inarray(.card_high_value, .@id) != -1) {
+					.@price = 30; 
+				} else if (inarray(.card_mid_value, .@id) != -1) {
+					.@price = 1000;  
+				} else {
+					.@price = 1;   
+				}
+
+				.@temp_id[.@menu_count] = .@id;
+				.@temp_amt[.@menu_count] = @inventorylist_amount[.@i];
+				.@temp_price[.@menu_count] = .@price;
+				.@menu_count++;
+
+				.@total_all_cash += (.@price * @inventorylist_amount[.@i]);
 			}
+		} else if (.@mode == 2) {
+			// --- โหมด 2: ขายอัลบั้มการ์ด (ID 616, 12246) ---
+			if (inarray(.card_albums, .@id) != -1) {
+				.@price = 1; // ราคา 1 Cash เท่าการ์ดปกติ
 
-			.@temp_id[.@menu_count] = .@id;
-			.@temp_amt[.@menu_count] = @inventorylist_amount[.@i];
-			.@temp_price[.@menu_count] = .@price;
-			.@menu_count++;
+				.@temp_id[.@menu_count] = .@id;
+				.@temp_amt[.@menu_count] = @inventorylist_amount[.@i];
+				.@temp_price[.@menu_count] = .@price;
+				.@menu_count++;
 
-			.@total_all_cash += (.@price * @inventorylist_amount[.@i]);
+				.@total_all_cash += (.@price * @inventorylist_amount[.@i]);
+			}
 		}
 	}
 	freeloop 0;
 	
 	if (.@menu_count == 0) {
-		mes "คุณไม่มีการ์ดในกระเป๋าของคุณ";
+		mes "คุณไม่มี" + .@item_type$ + "ในกระเป๋าของคุณ";
 		cutin "",255;
 		close;
 	}
 
 	// 3. ระบบแบ่งหน้า (Pagination)
 	.@page = 0;
-	.@items_per_page = 10; // แสดง 10 ใบต่อหน้า
+	.@items_per_page = 10; // แสดง 10 รายการต่อหน้า
 	.@total_items = .@menu_count;
 
 L_ShowMenu:
@@ -66,14 +86,14 @@ L_ShowMenu:
 	.@end_idx = .@start_idx + .@items_per_page;
 	if(.@end_idx > .@total_items) .@end_idx = .@total_items;
 
-	// 3.1 เมนูแรก: ขายการ์ดทั้งหมดเสมอ
-	.@menu$ = "^FF0000[ขายการ์ดทั้งหมด]^000000 - ^0000FF[" + .@total_all_cash + " Cash]^000000 :";
+	// 3.1 เมนูแรก: ขายทั้งหมดเสมอ
+	.@menu$ = "^FF0000[ขาย" + .@item_type$ + "ทั้งหมด]^000000 - ^0000FF[" + .@total_all_cash + " Cash]^000000 :";
 
 	// 3.2 เมนูสอง: ปุ่มย้อนกลับ
 	if(.@page > 0) .@menu$ = .@menu$ + "^0000FF[ << ย้อนกลับ ]^000000:";
 	else .@menu$ = .@menu$ + "^999999[ << ไม่มีหน้าก่อนหน้า ]^000000:";
 
-	// 3.3 เมนูสาม: รายชื่อการ์ดทีละใบ
+	// 3.3 เมนูสาม: รายชื่อไอเทมทีละรายการ
 	for (.@i = .@start_idx; .@i < .@end_idx; .@i++) {
 		.@menu$ = .@menu$ + getitemname(.@temp_id[.@i]) + " - ^FF0000[" + .@temp_amt[.@i] + "]^000000 - ^0000FF[" + .@temp_price[.@i] + " Cash]^000000:";
 	}
@@ -101,17 +121,16 @@ L_ShowMenu:
 	}
 	if (.@selection == .@current_page_count + 4) goto L_Cancel; // ยกเลิก
 
-	// --- กรณีเลือกแลกทีละใบ ---
-	// หักลบ 3 เพราะตัวเลือกการ์ดใบแรกเริ่มต้นที่ Index 3 (ต่อจากปุ่มย้อนกลับ)
+	// --- กรณีเลือกแลกทีละรายการ ---
 	.@idx = .@start_idx + (.@selection - 3); 
 	.@selected_id = .@temp_id[.@idx];
 	.@max_amount = .@temp_amt[.@idx];
 	.@selected_price = .@temp_price[.@idx];
 	
-	mes "การ์ด ^3b50ce<<ITEM>" + getitemname(.@selected_id) + "<INFO>" + .@selected_id + "</INFO></ITEM>>^000000";
-	mes "มีราคา ^0000FF" + .@selected_price + "^000000 พอยท์ต่อใบ";
-	mes "ในกระเป่าของคุณมีจำนวน ^FF0000" + .@max_amount + "^000000 ใบ";
-	mes "คุณจะขายทั้งหมดกี่ใบ";
+	mes .@item_type$ + " ^3b50ce<<ITEM>" + getitemname(.@selected_id) + "<INFO>" + .@selected_id + "</INFO></ITEM>>^000000";
+	mes "มีราคา ^0000FF" + .@selected_price + "^000000 พอยท์ต่อชิ้น";
+	mes "ในกระเป๋าของคุณมีจำนวน ^FF0000" + .@max_amount + "^000000 ชิ้น";
+	mes "คุณจะขายทั้งหมดกี่ชิ้น";
 	mes "^777777ใส่ 0 เพื่อยกเลิกการขาย^000000";
 	next;
 	
@@ -122,38 +141,37 @@ L_ShowMenu:
 
 	.@total_cash = .@final_amount * .@selected_price;
 	
-	mes "ราคาขายการ์ดทั้งหมด ^0000FF" + .@total_cash + "^000000 แคสพอยท์";
-	mes "คุณจะขายการ์ด ^3b50ce<<ITEM>" + getitemname(.@selected_id) + "<INFO>" + .@selected_id + "</INFO></ITEM>>^000000";
+	mes "ราคาขายทั้งหมด ^0000FF" + .@total_cash + "^000000 แคสพอยท์";
+	mes "คุณจะขาย ^3b50ce<<ITEM>" + getitemname(.@selected_id) + "<INFO>" + .@selected_id + "</INFO></ITEM>>^000000";
 	mes "ทั้งหมดนี้ใช่หรือไม่";
 	next;
-	if (select("^0000FFขายการ์ด^000000:^FF0000ยกเลิก^000000") == 2) goto L_Cancel;
+	if (select("^0000FFขาย" + .@item_type$ + "^000000:^FF0000ยกเลิก^000000") == 2) goto L_Cancel;
 
 	specialeffect2 EF_SPRINGTRAP;
 	delitem .@selected_id, .@final_amount;
 	set #CASHPOINTS, #CASHPOINTS + .@total_cash;
-	mes "ขายการ์ดเสร็จสิ้น!";
+	mes "ขาย" + .@item_type$ + "เสร็จสิ้น!";
 	dispbottom "คุณมีแคสทั้งหมด " + #CASHPOINTS + " แคสพอยท์";
 	cutin "",255;
 	close;
 
 L_Sell_All:
 	mes "[Card Seller]";
-	mes "คุณมีการ์ดทั้งหมด ^FF0000" + .@menu_count + "^000000 ใบ";
+	mes "คุณมี" + .@item_type$ + "ทั้งหมด ^FF0000" + .@menu_count + "^000000 รายการ";
 	mes "รวมเป็นเงินทั้งหมด ^0000FF" + .@total_all_cash + " Cash^000000";
 	mes "คุณจะขายหรือไม่";
-	mes "รายชื่อการ์ดทั้งหมด:";
+	mes "รายชื่อทั้งหมด:";
 	
-	// ป้องกันหน้าต่าง mes ยาวเกินไปจนตัวเกมบัค หากมีหลายชนิด จะแสดงแค่ 10 อันดับแรก
 	.@display_limit = (.@menu_count > 10) ? 10 : .@menu_count;
 	for (.@k = 0; .@k < .@display_limit; .@k++) {
-		mes (.@k+1) + ". ^3b50ce<<ITEM>" + getitemname(.@temp_id[.@k]) + "<INFO>" + .@temp_id[.@k] + "</INFO></ITEM>>^000000 ^FF0000" + .@temp_amt[.@k] + "^000000 ใบ";
+		mes (.@k+1) + ". ^3b50ce<<ITEM>" + getitemname(.@temp_id[.@k]) + "<INFO>" + .@temp_id[.@k] + "</INFO></ITEM>>^000000 ^FF0000" + .@temp_amt[.@k] + "^000000 ชิ้น";
 	}
 	if (.@menu_count > 10) mes "...และอื่นๆ รวม ^FF0000" + .@menu_count + "^000000 รายการ";
 	
 	next;
 	if (select("^0000FFขายทั้งหมด^000000:^FF0000ยกเลิก^000000") == 2) goto L_Cancel;
 
-	freeloop 1; // ป้องกัน Infinity Loop ตอนลบการ์ดจำนวนมากรวดเดียว
+	freeloop 1;
 	for (.@j = 0; .@j < .@menu_count; .@j++) {
 		delitem .@temp_id[.@j], .@temp_amt[.@j];
 	}
@@ -161,7 +179,7 @@ L_Sell_All:
 	
 	specialeffect2 EF_SPRINGTRAP;
 	set #CASHPOINTS, #CASHPOINTS + .@total_all_cash;
-	mes "คุณขายการ์ดทั้งหมดเรียบร้อยแล้ว";
+	mes "คุณขาย" + .@item_type$ + "ทั้งหมดเรียบร้อยแล้ว";
 	mes "รับแคสทั้งหมด ^0000FF" + .@total_all_cash + "^000000 แคสพอยท์";
 	dispbottom "คุณมีแคสทั้งหมด " + #CASHPOINTS + " แคสพอยท์";
 	cutin "",255;
@@ -173,6 +191,9 @@ L_Cancel:
 	close;
 
 OnInit:
+	// 0. กลุ่มอัลบั้มการ์ด (สามารถเพิ่ม ID อัลบั้มอื่นต่อท้ายได้ในอนาคต)
+	setarray .card_albums, 616, 12246;
+
 	// 1. บัญชีดำ (Blacklist): ใส่ ID การ์ดที่ไม่ต้องการให้แลกได้ที่นี่
 	setarray .card_blacklist, 3000101,3000102,3000103,3000104,3000105,3000106,3000107,3000108,3000109,3000110,3000111,3000112,3000113,3000114,3000115,3000116,3000117,3000118,3000119,3000120,3000121,3000122,3000123,3000124,3000125,3000126,3000127,3000128,3000129,3000130,3000131,3000132,3000133,3000134,3000135,3000136,3000137,3000138,3000139,3000140; 
 

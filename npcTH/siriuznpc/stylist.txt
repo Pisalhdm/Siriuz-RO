@@ -54,95 +54,210 @@
 
 	if (.@main_menu == 2) {
         set .@dress_menu, select("เปลี่ยนรูปแบบชุด:เปลี่ยนสีชุด:");
-
         if (.@dress_menu == 1) { // เมนู 1: เปลี่ยนรูปแบบชุด
             set .@c, Class;
+            set .@style, 0;
+            cutin "ep19_friederike02.png",2;
+            mes "กรุณาเลือกรูปแบบชุดที่เธอต้องการได้เลยจ้า";
 
-            if (.@c != 4060 && .@c != 4252 && .@c != 4064 && .@c != 4253 && .@c != 4065 && .@c != 4254 && .@c != 4061 && .@c != 4255 && .@c != 4063 && .@c != 4256 && .@c != 4062 && .@c != 4257 && .@c != 4073 && .@c != 4258 && .@c != 4078 && .@c != 4259 && .@c != 4079 && .@c != 4260 && .@c != 4074 && .@c != 4261 && .@c != 4077 && .@c != 4262 && .@c != 4075 && .@c != 4263 && .@c != 4076 && .@c != 4264) {
+            // 1. Rune Knight / Dragon Knight
+            if (.@c == 4060 || .@c == 4252) {
+                switch(select("1. ชุดคลาส 3:2. ชุดคลาส 3 พิเศษ:3. ชุดคลาส 4")) {
+                    case 1: set .@style, 4060; break;
+                    case 2: set .@style, 4332; break;
+                    case 3: set .@style, 4252; break;
+                    // ตัวอย่างถ้าอยากเพิ่มเคส 4 ให้เติม :4. ชื่อชุด ใน select แล้วเปิดบรรทัดล่างนี้
+                    // case 4: set .@style, เลขIDชุด; break;
+                }
+            }
+            // 2. Mechanic / Meister
+            else if (.@c == 4064 || .@c == 4253) {
+                switch(select("1. ชุดคลาส 2:2. ชุดคลาส 2 Hiclass:3. ชุดคลาส 3:4. ชุดคลาส 3 พิเศษ:5. ชุดคลาส 4")) {
+                    case 1: set .@style, 10; break;
+                    case 2: set .@style, 4011; break;
+                    case 3: set .@style, 4064; break;
+                    case 4: set .@style, 4333; break;
+                    case 5: set .@style, 4253; break;
+                }
+            }
+            // 3. Guillotine Cross / Shadow Cross
+            else if (.@c == 4065 || .@c == 4254) {
+                switch(select("1. ชุดคลาส 2:2. ชุดคลาส 2 Hiclass:3. ชุดคลาส 3:4. ชุดคลาส 3 พิเศษ:5. ชุดคลาส 4")) {
+                    case 1: set .@style, 12; break;
+                    case 2: set .@style, 4013; break;
+                    case 3: set .@style, 4065; break;
+                    case 4: set .@style, 4334; break;
+                    case 5: set .@style, 4254; break;
+                }
+            }
+            // 4. Warlock / Arch Mage
+            else if (.@c == 4061 || .@c == 4255) {
+                switch(select("1. ชุดคลาส 2:2. ชุดคลาส 2 Hiclass:3. ชุดคลาส 3:4. ชุดคลาส 3 พิเศษ:5. ชุดคลาส 4")) {
+                    case 1: set .@style, 9; break;
+                    case 2: set .@style, 4010; break;
+                    case 3: set .@style, 4061; break;
+                    case 4: set .@style, 4335; break;
+                    case 5: set .@style, 4255; break;
+                }
+            }
+            // 5. Arch Bishop / Cardinal
+            else if (.@c == 4063 || .@c == 4256) {
+                switch(select("1. ชุดคลาส 2:2. ชุดคลาส 2 Hiclass:3. ชุดคลาส 3:4. ชุดคลาส 3 พิเศษ:5. ชุดคลาส 4")) {
+                    case 1: set .@style, 8; break;
+                    case 2: set .@style, 4009; break;
+                    case 3: set .@style, 4063; break;
+                    case 4: set .@style, 4336; break;
+                    case 5: set .@style, 4256; break;
+                }
+            }
+            // 6. Ranger / Windhawk
+            else if (.@c == 4062 || .@c == 4257) {
+                switch(select("1. ชุดคลาส 3:2. ชุดคลาส 3 พิเศษ:3. ชุดคลาส 4")) {
+                    case 1: set .@style, 4062; break;
+                    case 2: set .@style, 4337; break;
+                    case 3: set .@style, 4257; break;
+                }
+            }
+            // 7. Royal Guard / Imperial Guard
+            else if (.@c == 4073 || .@c == 4258) {
+                switch(select("1. ชุดคลาส 2:2. ชุดคลาส 2 Hiclass:3. ชุดคลาส 3:4. ชุดคลาส 3 พิเศษ:5. ชุดคลาส 4")) {
+                    case 1: set .@style, 14; break;
+                    case 2: set .@style, 4015; break;
+                    case 3: set .@style, 4073; break;
+                    case 4: set .@style, 4338; break;
+                    case 5: set .@style, 4258; break;
+                }
+            }
+            // 8. Genetic / Biolo
+            else if (.@c == 4078 || .@c == 4259) {
+                switch(select("1. ชุดคลาส 2:2. ชุดคลาส 2 Hiclass:3. ชุดคลาส 3:4. ชุดคลาส 3 พิเศษ:5. ชุดคลาส 4")) {
+                    case 1: set .@style, 18; break;
+                    case 2: set .@style, 4019; break;
+                    case 3: set .@style, 4078; break;
+                    case 4: set .@style, 4339; break;
+                    case 5: set .@style, 4259; break;
+                }
+            }
+            // 9. Shadow Chaser / Abyss Chaser
+            else if (.@c == 4079 || .@c == 4260) {
+                switch(select("1. ชุดคลาส 2:2. ชุดคลาส 2 Hiclass:3. ชุดคลาส 3:4. ชุดคลาส 3 พิเศษ:5. ชุดคลาส 4")) {
+                    case 1: set .@style, 17; break;
+                    case 2: set .@style, 4018; break;
+                    case 3: set .@style, 4079; break;
+                    case 4: set .@style, 4340; break;
+                    case 5: set .@style, 4260; break;
+                }
+            }
+            // 10. Sorcerer / Elemental Master
+            else if (.@c == 4074 || .@c == 4261) {
+                switch(select("1. ชุดคลาส 2:2. ชุดคลาส 2 Hiclass:3. ชุดคลาส 3:4. ชุดคลาส 3 พิเศษ:5. ชุดคลาส 4")) {
+                    case 1: set .@style, 16; break;
+                    case 2: set .@style, 4017; break;
+                    case 3: set .@style, 4074; break;
+                    case 4: set .@style, 4341; break;
+                    case 5: set .@style, 4261; break;
+                }
+            }
+            // 11. Sura / Inquisitor
+            else if (.@c == 4077 || .@c == 4262) {
+                switch(select("1. ชุดคลาส 2:2. ชุดคลาส 2 Hiclass:3. ชุดคลาส 3:4. ชุดคลาส 3 พิเศษ:5. ชุดคลาส 4")) {
+                    case 1: set .@style, 15; break;
+                    case 2: set .@style, 4016; break;
+                    case 3: set .@style, 4077; break;
+                    case 4: set .@style, 4342; break;
+                    case 5: set .@style, 4262; break;
+                }
+            }
+            // 12. Minstrel / Troubadour
+            else if (.@c == 4075 || .@c == 4263) {
+                switch(select("1. ชุดคลาส 2:2. ชุดคลาส 2 Hiclass:3. ชุดคลาส 3:4. ชุดคลาส 3 พิเศษ:5. ชุดคลาส 4")) {
+                    case 1: set .@style, 19; break;
+                    case 2: set .@style, 4020; break;
+                    case 3: set .@style, 4075; break;
+                    case 4: set .@style, 4343; break;
+                    case 5: set .@style, 4263; break;
+                }
+            }
+            // 13. Wanderer / Trouvere
+            else if (.@c == 4076 || .@c == 4264) {
+                switch(select("1. ชุดคลาส 2:2. ชุดคลาส 2 Hiclass:3. ชุดคลาส 3:4. ชุดคลาส 3 พิเศษ:5. ชุดคลาส 4")) {
+                    case 1: set .@style, 20; break;
+                    case 2: set .@style, 4021; break;
+                    case 3: set .@style, 4076; break;
+                    case 4: set .@style, 4344; break;
+                    case 5: set .@style, 4264; break;
+                }
+            }
+            // 14. SP Novice / HP Novice
+            else if (.@c == 4307 || .@c == 4190) {
+                switch(select("1. ชุดคลาส 3:4. ชุดคลาส 4")) {
+                    case 1: set .@style, 4190; break;
+                    case 2: set .@style, 4307; break;
+                }
+            }
+            // 15. Shinkiro / Kagerou
+            else if (.@c == 4304 || .@c == 4211) {
+                switch(select("1. ชุดคลาส 2:2. ชุดคลาส 3:3. ชุดคลาส 4")) {
+                    case 1: set .@style, 25; break;
+                    case 2: set .@style, 4211; break;
+                    case 3: set .@style, 4304; break;
+                }
+            }
+            // 16. Shiranui / Oboro
+            else if (.@c == 4305 || .@c == 4212) {
+                switch(select("1. ชุดคลาส 2:2. ชุดคลาส 3:3. ชุดคลาส 4")) {
+                    case 1: set .@style, 25; break;
+                    case 2: set .@style, 4212; break;
+                    case 3: set .@style, 4305; break;
+                }
+            }
+            // 17. Night Watch / Rebllion
+            else if (.@c == 4306 || .@c == 4215) {
+                switch(select("1. ชุดคลาส 2:2. ชุดคลาส 3:3. ชุดคลาส 4")) {
+                    case 1: set .@style, 24; break;
+                    case 2: set .@style, 4215; break;
+                    case 3: set .@style, 4306; break;
+                }
+            }
+            // 18. Sky Emperor / Star Emperor
+            else if (.@c == 4302 || .@c == 4239) {
+                switch(select("1. ชุดคลาส 2:2. ชุดคลาส 3:3. ชุดคลาส 4")) {
+                    case 1: set .@style, 4047; break;
+                    case 2: set .@style, 4239; break;
+                    case 3: set .@style, 4302; break;
+                }
+            }
+            // 19. Soul Ascetic / Soul Reaper
+            else if (.@c == 4303 || .@c == 4240) {
+                switch(select("1. ชุดคลาส 2:2. ชุดคลาส 3:3. ชุดคลาส 4")) {
+                    case 1: set .@style, 4049; break;
+                    case 2: set .@style, 4240; break;
+                    case 3: set .@style, 4303; break;
+                }
+            }
+            // 20. Alitea / Karnos
+            else if (.@c == 4355 || .@c == 4353) {
+                switch(select("1. ชุดคลาส 2:2. ชุดคลาส 3:3. ชุดคลาส 4")) {
+                    case 1: set .@style, 4351; break;
+                    case 2: set .@style, 4353; break;
+                    case 3: set .@style, 4355; break;
+                }
+            }
+            // อาชีพอื่นๆ ที่ไม่รองรับ
+            else {
+                clear;
                 mes "^FF0000[ ระบบเปลี่ยนรูปแบบชุด ]^000000";
                 mes "ขออภัย อาชีพของท่านไม่รองรับการเปลี่ยนชุดพิเศษในขณะนี้";
                 mes "ID Job ผู้เล่น: ^0000FF" + .@c + "^000000";
                 mes "กรุณาติดต่อทีมงานเพื่อตรวจสอบข้อมูล";
-				cutin "",255;
+                cutin "",255;
                 close;
-            }
-
-
-            next;
-
-            set .@selection, select("1. ชุดคลาส 3:2. ชุดคลาส 3 พิเศษ:3. ชุดคลาส 4");
-            set .@style, 0;
-
-            if (.@c == 4060 || .@c == 4252) {
-                if (.@selection == 1) set .@style, 4060;      
-                else if (.@selection == 2) set .@style, 4332; 
-                else if (.@selection == 3) set .@style, 4252; 
-            }
-            else if (.@c == 4064 || .@c == 4253) {
-                if (.@selection == 1) set .@style, 4064;      
-                else if (.@selection == 2) set .@style, 4333; 
-                else if (.@selection == 3) set .@style, 4253; 
-            }
-            else if (.@c == 4065 || .@c == 4254) {
-                if (.@selection == 1) set .@style, 4065;      
-                else if (.@selection == 2) set .@style, 4334; 
-                else if (.@selection == 3) set .@style, 4254; 
-            }
-            else if (.@c == 4061 || .@c == 4255) {
-                if (.@selection == 1) set .@style, 4061;      
-                else if (.@selection == 2) set .@style, 4335; 
-                else if (.@selection == 3) set .@style, 4255; 
-            }
-            else if (.@c == 4063 || .@c == 4256) {
-                if (.@selection == 1) set .@style, 4063;      
-                else if (.@selection == 2) set .@style, 4336; 
-                else if (.@selection == 3) set .@style, 4256; 
-            }
-            else if (.@c == 4062 || .@c == 4257) {
-                if (.@selection == 1) set .@style, 4062;      
-                else if (.@selection == 2) set .@style, 4337; 
-                else if (.@selection == 3) set .@style, 4257; 
-            }
-            else if (.@c == 4073 || .@c == 4258) {
-                if (.@selection == 1) set .@style, 4073;      
-                else if (.@selection == 2) set .@style, 4338; 
-                else if (.@selection == 3) set .@style, 4258; 
-            }
-            else if (.@c == 4078 || .@c == 4259) {
-                if (.@selection == 1) set .@style, 4078;      
-                else if (.@selection == 2) set .@style, 4339; 
-                else if (.@selection == 3) set .@style, 4259; 
-            }
-            else if (.@c == 4079 || .@c == 4260) {
-                if (.@selection == 1) set .@style, 4079;      
-                else if (.@selection == 2) set .@style, 4340; 
-                else if (.@selection == 3) set .@style, 4260; 
-            }
-            else if (.@c == 4074 || .@c == 4261) {
-                if (.@selection == 1) set .@style, 4074;      
-                else if (.@selection == 2) set .@style, 4341; 
-                else if (.@selection == 3) set .@style, 4261; 
-            }
-            else if (.@c == 4077 || .@c == 4262) {
-                if (.@selection == 1) set .@style, 4077;      
-                else if (.@selection == 2) set .@style, 4342; 
-                else if (.@selection == 3) set .@style, 4262; 
-            }
-            else if (.@c == 4075 || .@c == 4263) {
-                if (.@selection == 1) set .@style, 4075;      
-                else if (.@selection == 2) set .@style, 4343; 
-                else if (.@selection == 3) set .@style, 4263; 
-            }
-            else if (.@c == 4076 || .@c == 4264) {
-                if (.@selection == 1) set .@style, 4076;      
-                else if (.@selection == 2) set .@style, 4344; 
-                else if (.@selection == 3) set .@style, 4264; 
             }
 
             setlook LOOK_BODY2, .@style;
             cutin "ep19_friederike03.png",2;
             mes "อะร่า อะร่า ~ ~";
-            mes "สีชุดนี้ช่างเหมาะกับเธอจริงๆ"; 
+            mes "ชุดนี้ช่างเหมาะกับเธอจริงๆ"; 
             next;
             cutin "",255;
             close;

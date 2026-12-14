@@ -63920,6 +63920,96 @@ Body:
                 Amount: 120
               - Material: Wis_Meteorite_Fragment
                 Amount: 120
+          - Enchant: Star_Of_MasterArcher4
+            Upgrade: Star_Of_MasterArcher5
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 120
+              - Material: Sta_Meteorite_Fragment
+                Amount: 120
+              - Material: Con_Meteorite_Fragment
+                Amount: 120
+              - Material: Crt_Meteorite_Fragment
+                Amount: 120
+              - Material: Spl_Meteorite_Fragment
+                Amount: 120
+              - Material: Wis_Meteorite_Fragment
+                Amount: 120
+          - Enchant: Star_Of_Sharp4
+            Upgrade: Star_Of_Sharp5
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 120
+              - Material: Sta_Meteorite_Fragment
+                Amount: 120
+              - Material: Con_Meteorite_Fragment
+                Amount: 120
+              - Material: Crt_Meteorite_Fragment
+                Amount: 120
+              - Material: Spl_Meteorite_Fragment
+                Amount: 120
+              - Material: Wis_Meteorite_Fragment
+                Amount: 120
+          - Enchant: Star_Of_Spell4
+            Upgrade: Star_Of_Spell5
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 120
+              - Material: Sta_Meteorite_Fragment
+                Amount: 120
+              - Material: Con_Meteorite_Fragment
+                Amount: 120
+              - Material: Crt_Meteorite_Fragment
+                Amount: 120
+              - Material: Spl_Meteorite_Fragment
+                Amount: 120
+              - Material: Wis_Meteorite_Fragment
+                Amount: 120
+          - Enchant: Star_Of_Speed4
+            Upgrade: Star_Of_Speed5
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 120
+              - Material: Sta_Meteorite_Fragment
+                Amount: 120
+              - Material: Con_Meteorite_Fragment
+                Amount: 120
+              - Material: Crt_Meteorite_Fragment
+                Amount: 120
+              - Material: Spl_Meteorite_Fragment
+                Amount: 120
+              - Material: Wis_Meteorite_Fragment
+                Amount: 120
+          - Enchant: Star_Of_Vital4
+            Upgrade: Star_Of_Vital5
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 120
+              - Material: Sta_Meteorite_Fragment
+                Amount: 120
+              - Material: Con_Meteorite_Fragment
+                Amount: 120
+              - Material: Crt_Meteorite_Fragment
+                Amount: 120
+              - Material: Spl_Meteorite_Fragment
+                Amount: 120
+              - Material: Wis_Meteorite_Fragment
+                Amount: 120
+          - Enchant: Star_Of_Spirit4
+            Upgrade: Star_Of_Spirit5
+            Materials:
+              - Material: Pow_Meteorite_Fragment
+                Amount: 120
+              - Material: Sta_Meteorite_Fragment
+                Amount: 120
+              - Material: Con_Meteorite_Fragment
+                Amount: 120
+              - Material: Crt_Meteorite_Fragment
+                Amount: 120
+              - Material: Spl_Meteorite_Fragment
+                Amount: 120
+              - Material: Wis_Meteorite_Fragment
+                Amount: 120
   - Id: 410
     TargetItems:
       Scarlet_Hero_Manteau_LT: true
