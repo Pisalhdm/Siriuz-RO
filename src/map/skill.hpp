@@ -297,6 +297,7 @@ struct s_skill_db {
 	int16 unit_interval;						///< Interval
 	int32 unit_target;							///< Unit target.
 	std::bitset<UF_MAX> unit_flag;				///< Unit flags.
+	uint8 unit_nooverlap_limit;					///< Max overlapping effect hits per interval (0 = bool mode, 1-10 = max N groups)
 
 	int32 cast[MAX_SKILL_LEVEL];				///< Variable casttime
 	int32 delay[MAX_SKILL_LEVEL];				///< Global delay (delay before reusing all skills)
@@ -421,10 +422,11 @@ struct s_skill_unit_group {
 	}
 };
 
-#define MAX_SKILLUNITGROUPTICKSET 25
+#define MAX_SKILLUNITGROUPTICKSET 50 
 struct skill_unit_group_tickset {
 	t_tick tick;
 	int32 id;
+	uint16 skill_id;
 };
 
 /// Ring of Nibelungen bonuses
@@ -554,6 +556,7 @@ bool skill_get_nk_(uint16 skill_id, std::vector<e_skill_nk> nk);
 bool skill_get_inf2_(uint16 skill_id, std::vector<e_skill_inf2> inf2);
 #define skill_get_unit_flag(skill_id, unit) skill_get_unit_flag_(skill_id, { unit })
 bool skill_get_unit_flag_(uint16 skill_id, std::vector<e_skill_unit_flag> unit);
+uint8 skill_get_unit_nooverlap_limit(uint16 skill_id);
 int32 skill_get_unit_range(uint16 skill_id, uint16 skill_lv);
 // Accessor for skill requirements
 int32 skill_get_hp( uint16 skill_id ,uint16 skill_lv );

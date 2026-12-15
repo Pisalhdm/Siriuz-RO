@@ -284,6 +284,18 @@ bool skill_get_unit_flag_(uint16 skill_id, std::vector<e_skill_unit_flag> unit) 
 	return false;
 }
 
+
+uint8 skill_get_unit_nooverlap_limit(uint16 skill_id) {
+	if (skill_id == 0)
+		return 0;
+
+	std::shared_ptr<s_skill_db> skill = skill_db.find(skill_id);
+	if (!skill)
+		return 0;
+
+	return skill->unit_nooverlap_limit;
+}
+
 int32 skill_tree_get_max(uint16 skill_id, int32 b_class) {
 	auto skill = skill_tree_db.get_skill_data(b_class, skill_id);
 	if (skill != nullptr)
@@ -12525,25 +12537,81 @@ struct skill_unit_group_tickset *skill_unitgrouptickset_search(block_list *bl, s
 
 	set = ud->skillunittick;
 
+	uint8 nooverlap_limit = skill_get_unit_nooverlap_limit(group->skill_id);
+	if (nooverlap_limit > 0) {
+		int32 exact_idx = -1;
+		int32 blocked_idx = -1;
+		int32 expired_same_skill_idx = -1;
+		int32 active_count = 0;
+
+		id = s = group->group_id;
+
+		for (i = 0; i < MAX_SKILLUNITGROUPTICKSET; i++) {
+			int32 k = (i + s) % MAX_SKILLUNITGROUPTICKSET;
+
+			if (set[k].id != 0 && set[k].skill_id == group->skill_id) {
+				if (set[k].id == id)
+					exact_idx = k;
+
+				if (DIFF_TICK(tick, set[k].tick) < 0) {
+					active_count++;
+					if (blocked_idx == -1)
+						blocked_idx = k;
+				} else if (expired_same_skill_idx == -1) {
+					expired_same_skill_idx = k;
+				}
+			} else if (j == -1 && (DIFF_TICK(tick, set[k].tick) > 0 || set[k].id == 0)) {
+				j = k;
+			}
+		}
+
+		// วงนี้ถูกบันทึกไว้แล้ว
+		if (exact_idx != -1) {
+			if (DIFF_TICK(tick, set[exact_idx].tick) < 0)
+				return &set[exact_idx]; // ยังไม่ครบ interval ของวงนี้
+			if (active_count >= nooverlap_limit && blocked_idx != -1)
+				return &set[blocked_idx]; // มีวงอื่นทำงานครบจำนวน N แล้วในรอบนี้
+			return &set[exact_idx]; // พร้อมทำงาน
+		}
+
+		// วงใหม่: ถ้ามีวงอื่นติดคูลดาวน์ครบ N วงแล้ว ให้บล็อก
+		if (active_count >= nooverlap_limit && blocked_idx != -1)
+			return &set[blocked_idx];
+
+		// เลือกใช้ slot ของสกิลเดียวกันที่หมดคูลดาวน์แล้วก่อน เพื่อลดการใช้ช่องใน tickset
+		if (expired_same_skill_idx != -1)
+			j = expired_same_skill_idx;
+		else if (j == -1) {
+			ShowWarning("skill_unitgrouptickset_search: tickset is full\n");
+			j = id % MAX_SKILLUNITGROUPTICKSET;
+		}
+
+		set[j].id = id;
+		set[j].skill_id = group->skill_id;
+		set[j].tick = tick;
+		return &set[j];
+	}
+
 	if (skill_get_unit_flag(group->skill_id, UF_NOOVERLAP))
 		id = s = group->skill_id;
 	else
 		id = s = group->group_id;
 
-	for (i=0; i<MAX_SKILLUNITGROUPTICKSET; i++) {
-		int32 k = (i+s) % MAX_SKILLUNITGROUPTICKSET;
+	for (i = 0; i < MAX_SKILLUNITGROUPTICKSET; i++) {
+		int32 k = (i + s) % MAX_SKILLUNITGROUPTICKSET;
 		if (set[k].id == id)
 			return &set[k];
-		else if (j==-1 && (DIFF_TICK(tick,set[k].tick)>0 || set[k].id==0))
-			j=k;
+		else if (j == -1 && (DIFF_TICK(tick, set[k].tick) > 0 || set[k].id == 0))
+			j = k;
 	}
 
 	if (j == -1) {
-		ShowWarning ("skill_unitgrouptickset_search: tickset is full\n");
+		ShowWarning("skill_unitgrouptickset_search: tickset is full\n");
 		j = id % MAX_SKILLUNITGROUPTICKSET;
 	}
 
 	set[j].id = id;
+	set[j].skill_id = group->skill_id;
 	set[j].tick = tick;
 	return &set[j];
 }
@@ -16089,15 +16157,48 @@ uint64 SkillDatabase::parseBodyNode(const ryml::NodeRef& node) {
 					return 0;
 				}
 
-				bool active;
-
-				if (!this->asBool(flagNode, flag, active))
-					return 0;
-
-				if (active)
-					skill->unit_flag.set(static_cast<uint8>(constant));
-				else
-					skill->unit_flag.reset(static_cast<uint8>(constant));
+				if (constant == UF_NOOVERLAP) {
+					std::string val_str;
+	
+					if (!this->asString(flagNode, flag, val_str))
+						return 0;
+	
+					util::tolower(val_str);
+	
+					if (val_str == "true") {
+						skill->unit_flag.set(static_cast<uint8>(constant));
+						skill->unit_nooverlap_limit = 0; // ใช้โหมด true เดิม (จำกัด 1 รอบต่อ interval)
+					} else if (val_str == "false") {
+						skill->unit_flag.reset(static_cast<uint8>(constant));
+						skill->unit_nooverlap_limit = 0; // ไม่จำกัด (เหมือน false เดิม)
+					} else {
+						int32 limit = 0;
+	
+						if (!this->asInt32(flagNode, flag, limit))
+							return 0;
+	
+						if (limit < 0 || limit > 10) {
+							this->invalidWarning(it, "Skill Unit Flag NoOverlap value %d is out of range (0-10).\n", limit);
+							return 0;
+						}
+	
+						skill->unit_nooverlap_limit = static_cast<uint8>(limit);
+						if (limit == 1)
+							skill->unit_flag.set(static_cast<uint8>(constant));
+						else
+							skill->unit_flag.reset(static_cast<uint8>(constant));
+					}
+				} else {
+					bool active;
+	
+					if (!this->asBool(flagNode, flag, active))
+						return 0;
+	
+					if (active)
+						skill->unit_flag.set(static_cast<uint8>(constant));
+					else
+						skill->unit_flag.reset(static_cast<uint8>(constant));
+				}
 			}
 
 			if (skill->unit_flag[UF_NOENEMY] && battle_config.defnotenemy)
@@ -16114,6 +16215,7 @@ uint64 SkillDatabase::parseBodyNode(const ryml::NodeRef& node) {
 		} else {
 			if (!exists){
 				skill->unit_flag = UF_NONE;
+				skill->unit_nooverlap_limit = 0;
 				// By default, target just characters.
 				skill->unit_target |= BL_CHAR;
 			}
