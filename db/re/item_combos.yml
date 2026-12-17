@@ -78623,3 +78623,28 @@ Body:
           bonus bLongAtkDef,7;
         }
       }
+  - Combos:
+      - Combo:
+          - Charm_Of_Luna    # 491155
+          - Eclipsedefmind_LT    # 490440
+    Script: |
+      bonus bAllTraitStats,8;
+      bonus2 bAddRace,RC_All,15;
+      bonus2 bMagicAddRace,RC_All,15;
+      bonus2 bSubEle,Ele_All,5;
+      bonus bNearAtkDef,12;
+      bonus bLongAtkDef,12;
+  - Combos:
+      - Combo:
+          - Charm_Of_Luna    # 491155
+          - Lunar_E_Armor_LT    # 450263
+    Script: |
+      bonus2 bIgnoreResRaceRate,RC_All,20;
+      bonus2 bIgnoreMresRaceRate,RC_All,20;
+      bonus2 bAddClass,Class_Normal,20;
+      bonus2 bAddClass,Class_Boss,20;
+      bonus2 bMagicAddClass,Class_Normal,20;
+      bonus2 bMagicAddClass,Class_Boss,20;
+      bonus2 bResEff,Eff_Freeze,10000;
+      bonus2 bResEff,Eff_Freezing,10000;
+      bonus2 bResEff,Eff_Crystalize,10000;

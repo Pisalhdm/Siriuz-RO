@@ -126979,6 +126979,9 @@ Body:
           - Index: 160
             Item: F_Seraphim_ring_LT
             Rate: 1
+          - Index: 161
+            Item: Charm_Of_Luna
+            Rate: 1
 #            OCP_TW
   - Group: OCP_US
     SubGroups:
@@ -127724,10 +127727,6 @@ Body:
             Item: L_Worsev_Card
             Rate: 1
             Announced: true
-          - Index: 20
-            Item: Dragon_Zilant_Card
-            Rate: 1
-            Announced: true
   - Group: OCA_03
     SubGroups:
       - SubGroup: 1
@@ -128098,17 +128097,21 @@ Body:
             Rate: 1
             Announced: true
           - Index: 9
-            Item: Princess_Meer_Card
-            Rate: 1
-            Announced: true
-          - Index: 10
             Item: Witch_Zilant_Card
             Rate: 1
             Announced: true
-          - Index: 11
-            Item: H_B_Princess_Meer_Card
+          - Index: 10
+            Item: Dragon_Zilant_Card
             Rate: 1
             Announced: true
+#          - Index: 11
+#            Item: Princess_Meer_Card
+#            Rate: 1
+#            Announced: true
+#          - Index: 12
+#            Item: H_B_Princess_Meer_Card
+#            Rate: 1
+#            Announced: true
   - Group: Nightmare_1
     SubGroups:
       - SubGroup: 1

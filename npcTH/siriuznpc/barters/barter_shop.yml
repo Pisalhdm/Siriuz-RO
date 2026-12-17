@@ -9138,6 +9138,13 @@ Body:
           - Index: 0
             Item: OCP_TW_Fragment
             Amount: 10
+      - Index: 161
+        Item: Charm_Of_Luna
+        Zeny: 10000000 
+        RequiredItems:
+          - Index: 0
+            Item: OCP_TW_Fragment
+            Amount: 10
 #            OCP_TW
   - Name: barter_OCP_US
     Items:

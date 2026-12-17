@@ -2736,6 +2736,7 @@ enum e_skill {
 	NPC_WIDE_ALL_STAT_DOWN = 20001,
 	NPC_WIDE_RANDOM_STATUS = 20002,
 	NPC_DUAL_DEFENSE = 20003,
+	NPC_CURSED_FEINTBOMB = 20004,
 };
 
 /// The client view ids for land skills.

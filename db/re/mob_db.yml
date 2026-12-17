@@ -139502,7 +139502,7 @@ Body:
         Rate: 400
   - Id: 22759
     AegisName: JT_MD_BETELGEUSE_T1
-    Name: betelgeuse SS1
+    Name: Betelgeuse SS1
     Level: 300
     Hp: 2000000000
     Sp: 0
@@ -139533,7 +139533,7 @@ Body:
     AttackDelay: 300
     AttackMotion: 300
     ClientAttackMotion: 200
-    DamageMotion: 300300
+    DamageMotion: 300
     DamageTaken: 1
     Ai: 05
     Class: Boss
@@ -139549,7 +139549,7 @@ Body:
         Rate: 1
   - Id: 22760
     AegisName: JT_MD_BETELGEUSE_T2
-    Name: betelgeuse SS2
+    Name: Betelgeuse SS2
     Level: 325
     Hp: 2000000000
     Sp: 0
@@ -139596,7 +139596,7 @@ Body:
         Rate: 1
   - Id: 22761
     AegisName: JT_MD_BETELGEUSE_T3
-    Name: betelgeuse SS3
+    Name: Betelgeuse SS3
     Level: 350
     Hp: 2000000000
     Sp: 0
@@ -140359,3 +140359,144 @@ Body:
   - Id: 30098
     AegisName: Green_Sup_Tower
     Name: Green_Sup_Tower
+  - Id: 29001
+    AegisName: NM_MOB_001
+    Name: Queen of Hearts SS1
+    Level: 300
+    Hp: 2000000000
+    Sp: 0
+    BaseExp: 0
+    JobExp: 0
+    Attack: 10000
+    Attack2: 5000
+    Defense: 5000
+    MagicDefense: 5000
+    Resistance: 5000
+    MagicResistance: 5000
+    Str: 1000
+    Agi: 500
+    Vit: 3000
+    Int: 1000
+    Dex: 3000
+    Luk: 500
+    AttackRange: 12
+    SkillRange: 12
+    ChaseRange: 12
+    Size: Large
+    Race: Insect
+    RaceGroups:
+      Nightmare: true
+    Element: Dark
+    ElementLevel: 4
+    WalkSpeed: 150
+    AttackDelay: 100
+    AttackMotion: 200
+    ClientAttackMotion: 1000
+    DamageMotion: 100
+    DamageTaken: -20
+    Ai: 21
+    Class: Boss
+    Modes:
+      CastSensorChase: true
+      Angry: true
+      Detector: true
+      KnockBackImmune: true
+      StatusImmune: true
+      Mvp: true
+    Drops:
+      - Item: Witch_Zilant_Card
+        Rate: 1
+  - Id: 29002
+    AegisName: NM_MOB_002
+    Name: Queen of Hearts SS2
+    Level: 300
+    Hp: 2000000000
+    Sp: 0
+    BaseExp: 0
+    JobExp: 0
+    Attack: 11000
+    Attack2: 6000
+    Defense: 6000
+    MagicDefense: 6000
+    Resistance: 6000
+    MagicResistance: 6000
+    Str: 1100
+    Agi: 750
+    Vit: 3000
+    Int: 1100
+    Dex: 3000
+    Luk: 750
+    AttackRange: 8
+    SkillRange: 12
+    ChaseRange: 12
+    Size: Medium
+    Race: Fish
+    RaceGroups:
+      Nightmare: true
+    Element: Poison
+    ElementLevel: 4
+    WalkSpeed: 150
+    AttackDelay: 100
+    AttackMotion: 200
+    ClientAttackMotion: 1000
+    DamageMotion: 100
+    DamageTaken: -20
+    Ai: 21
+    Class: Boss
+    Modes:
+      CastSensorChase: true
+      Angry: true
+      Detector: true
+      KnockBackImmune: true
+      StatusImmune: true
+      Mvp: true
+    Drops:
+      - Item: Dragon_Zilant_Card
+        Rate: 1
+  - Id: 29003
+    AegisName: NM_MOB_003
+    Name: Queen of Hearts SS3
+    Level: 300
+    Hp: 2000000000
+    Sp: 0
+    BaseExp: 0
+    JobExp: 0
+    Attack: 12000
+    Attack2: 5000
+    Defense: 8000
+    MagicDefense: 8000
+    Resistance: 8000
+    MagicResistance: 8000
+    Str: 1300
+    Agi: 1000
+    Vit: 3000
+    Int: 1300
+    Dex: 3000
+    Luk: 1000
+    AttackRange: 10
+    SkillRange: 12
+    ChaseRange: 12
+    Size: Small
+    Race: Plant
+    RaceGroups:
+      Nightmare: true
+    Element: Neutral
+    ElementLevel: 4
+    WalkSpeed: 150
+    AttackDelay: 100
+    AttackMotion: 100
+    ClientAttackMotion: 1000
+    DamageMotion: 100
+    DamageTaken: -40
+    Ai: 21
+    Class: Boss
+    Modes:
+      CastSensorChase: true
+      Angry: true
+      Detector: true
+      KnockBackImmune: true
+      StatusImmune: true
+      Mvp: true
+    Drops:
+      - Item: OCA_Legend
+        Rate: 1

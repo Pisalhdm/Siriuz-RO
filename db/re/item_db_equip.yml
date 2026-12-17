@@ -294720,6 +294720,54 @@ Body:
       bonus bFixedCast,-500;
       bonus2 bMagicAddClass,Class_Normal,15;
       bonus2 bMagicAddClass,Class_Boss,15;
+  - Id: 491155
+    AegisName: Charm_Of_Luna
+    Name: Charm of Luna
+    Type: Armor
+    Buy: 20
+    Weight: 100
+    Defense: 20
+    Locations:
+      Right_Accessory: true
+    ArmorLevel: 2
+    EquipLevelMin: 190
+    Refineable: true
+    Gradable: true
+    Script: |
+      bonus bMdef,10;
+      bonus bMaxHPrate,15;
+      .@r = getrefine();
+      .@g = getenchantgrade();
+      .@r2 = .@r/2;
+      bonus bBaseAtk,15*.@r2;
+      bonus bMatk,15*.@r2;
+      if (.@r >= 7) {
+        bonus bDelayrate,-10;
+      }
+      if (.@r >= 9) {
+        bonus bShortAtkRate,12;
+        bonus bLongAtkRate,12;
+        bonus2 bMagicAtkEle,Ele_All,12;
+      }
+      if (.@r >= 13) {
+        bonus2 bAddSize,Size_All,10;
+        bonus2 bMagicAddSize,Size_All,10;
+      }
+      if (.@g >= ENCHANTGRADE_D) {
+        bonus2 bIgnoreDefRaceRate,RC_All,30;
+        bonus2 bIgnoreMdefRaceRate,RC_All,30;
+      }
+      if (.@g >= ENCHANTGRADE_C) {
+        bonus2 bAddEle,Ele_All,10;
+        bonus2 bMagicAddEle,Ele_All,10;
+      }
+      if (.@g >= ENCHANTGRADE_B) {
+        bonus bFixedCast,-200;
+      }
+      if (.@g >= ENCHANTGRADE_A) {
+        bonus2 bAddRace,RC_All,12;
+        bonus2 bMagicAddRace,RC_All,12;
+      }
   - Id: 460130
     AegisName: Stone_Shield_US
     Name: Legendary Stone Shield
@@ -295132,6 +295180,10 @@ Body:
     AegisName: Powder_Shield_LT_TH
     Name: Fluffy Powder Shield-LT
     Type: Armor
+    Jobs:
+      Alchemist: true
+    Classes:
+      Fourth: true
     Buy: 20
     Weight: 1200
     Defense: 45

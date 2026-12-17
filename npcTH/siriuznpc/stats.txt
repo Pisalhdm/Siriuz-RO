@@ -119,18 +119,18 @@ jro_kuma,176,145,3	script	Status Tester	10343,{
 OnInit:
 	// 1. ชื่อสถานะที่จะแสดงในเมนู
 	setarray .status_name$[0],
-		"All Stat Down","EDP";
+		"All Stat Down","EDP","Masquerade-Enervation";
 
 	// 2. รหัสสถานะ SC_ (เรียงลำดับให้ตรงกับชื่อด้านบน)
 	setarray .status_id[0],
-		SC_ALL_STAT_DOWN,SC_EDP;
+		SC_ALL_STAT_DOWN,SC_EDP,SC__Enervation;
 
 	// 3. เลเวลต่ำสุดที่เลือกได้ของแต่ละสถานะ
 	setarray .status_min_lv[0],
-		1,1;
+		1,1,1;
 
 	// 4. เลเวลสูงสุดที่เลือกได้ของแต่ละสถานะ
 	setarray .status_max_lv[0],
-		13,5;
+		13,5,3;
 	end;
 }

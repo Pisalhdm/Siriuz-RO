@@ -4244,6 +4244,82 @@ TIMER_FUNC(skill_timerskill){
 							map_foreachinarea( skill_area_sub, src->m, tmpx - splash, tmpy - splash, tmpx + splash, tmpy + splash, BL_CHAR, src, skl->skill_id, skl->skill_lv, tick, skl->flag | BCT_ENEMY | SD_SPLASH | 1, skill_castend_damage_id );
 						}
 					} break;
+					
+				case NPC_CURSED_FEINTBOMB:
+					if (status_isdead(*src))
+						break;
+					if (skl->type == 1) {
+						// ครบ 200 ms: ปิดเอฟเฟค EFST_KG_KAGEHUMI
+						clif_status_change_sub(src, src->id, EFST_KG_KAGEHUMI, 0, 0, 0, 0, 0, AREA);
+					} else if (skl->type == 2) {
+						// ครบ Duration2 (1000 ms): ปลดล็อกผู้ร่าย -> ย้ายสุ่มไม่ข้ามกำแพง -> หายตัว -> คลายแข็งทั้งหมด
+						int16 old_x = src->x;
+						int16 old_y = src->y;
+
+						// อ่านระยะสุ่มจาก Knockback ใน skill_db.yml (ถ้าไม่ตั้งจะใช้ 4 + skill_lv)
+						int32 dist = skill_get_blewcount(skl->skill_id, skl->skill_lv);
+						if (dist <= 0)
+							dist = 4 + skl->skill_lv;
+
+						int32 splash = skill_get_splash(skl->skill_id, skl->skill_lv);
+
+						// ปลดแข็งตัวผู้ร่ายก่อนย้ายตำแหน่ง
+						status_change_end(src, SC_CURSEDCIRCLE_TARGET);
+
+						// ส่งอนิเมชันสกิล SC_FEINTBOMB ที่จุดเดิมก่อนย้ายตำแหน่ง
+						// (ห้ามเรียก skill_unitsetting(src, SC_FEINTBOMB, ...) จาก BL_MOB เพราะจะทำให้ Client Crash CPaletteRes!)
+						clif_skill_nodamage(src, *src, SC_FEINTBOMB, skl->skill_lv, false);
+
+						// สลับ 8 ทิศแบบสุ่ม: เลือกทิศที่ไปได้ครบ dist ก่อน; ถ้าติดกำแพงหมด ให้เลือกทิศที่ไปได้ไกลสุดก่อนชนกำแพง
+						int8 dirs[8] = { 0, 1, 2, 3, 4, 5, 6, 7 };
+						for (int32 i = 7; i > 0; --i) {
+							int32 j = rnd() % (i + 1);
+							std::swap(dirs[i], dirs[j]);
+						}
+						int8 best_dir = -1;
+						int32 best_dist = 0;
+						for (int32 i = 0; i < 8; ++i) {
+							int8 d = dirs[i];
+							int32 res = path_blownpos(src->m, old_x, old_y, -dirx[d], -diry[d], dist);
+							if (res == -1)
+								continue;
+							int16 nx = res >> 16;
+							int16 ny = res & 0xffff;
+							int32 moved = std::max(std::abs(nx - old_x), std::abs(ny - old_y));
+							if (moved > best_dist) {
+								best_dist = moved;
+								best_dir = d;
+								if (moved >= dist)
+									break; // ได้ทิศที่ไปครบระยะ dist แล้ว (สุ่มจาก dirs ที่สลับไว้)
+							}
+						}
+
+						if (best_dir >= 0 && best_dist > 0) {
+							skill_blown(src, src, dist, best_dir,
+								(enum e_skill_blown)(BLOWN_IGNORE_NO_KNOCKBACK | BLOWN_MD_KNOCKBACK_IMMUNE | BLOWN_NO_KNOCKBACK_MAP));
+						}
+
+						t_tick hide_time = skill_get_time(skl->skill_id, skl->skill_lv);
+						if (hide_time <= 0)
+							hide_time = 1500;
+
+						if (mob_data* md = BL_CAST(BL_MOB, src)) {
+							mob_unlocktarget(md, tick);
+							md->ud.canmove_tick = tick + hide_time;
+							md->ud.canact_tick = tick + hide_time;
+						}
+						unit_stop_attack(src);
+						unit_stop_walking(src, USW_NONE);
+
+						status_change_start(src, src, SC__FEINTBOMB, 10000, skl->skill_lv, skl->skill_id, 0, 0,
+							hide_time, SCSTART_NOAVOID | SCSTART_NOTICKDEF | SCSTART_NORATEDEF);
+
+						// คลายแข็งให้ผู้เล่นและ MOB ทั้งหมดทันทีหลังย้ายตำแหน่ง
+						map_foreachinallrange(status_change_timer_sub, src, AREA_SIZE + dist + splash + 5,
+							BL_CHAR, src, nullptr, SC_CURSEDCIRCLE_TARGET, tick);
+					}
+					break;
+					
 			}
 		}
 	} while (0);

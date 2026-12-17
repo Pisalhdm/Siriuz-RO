@@ -2148,7 +2148,7 @@ static bool mob_ai_sub_hard(mob_data *md, t_tick tick)
 		// Hiding is a special case because it prevents normal attacks but allows skill usage
 		// TODO: Some other states also have this behavior and should be investigated
 		// TODO: EFST_AUTOCOUNTER, EFST_BLADESTOP, NPC_SR_CURSEDCIRCLE
-		if (!(md->sc.option&OPTION_HIDE)) {
+		if (!(md->sc.option&OPTION_HIDE) && !md->sc.getSCE(SC__FEINTBOMB)) {
 			// Target within range and potentially able to use normal attack, engage
 			if (md->ud.target != tbl->id || md->ud.attacktimer == INVALID_TIMER)
 			{ //Only attack if no more attack delay left

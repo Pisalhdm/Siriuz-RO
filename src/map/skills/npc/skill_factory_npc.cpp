@@ -165,6 +165,7 @@
 #include "npcwideallstatdown.cpp"
 #include "npcwiderandomstatus.cpp"
 #include "npcdualdefense.cpp"
+#include "npccursedfeintbomb.cpp"
 
 std::unique_ptr<const SkillImpl> SkillFactoryNpc::create(const e_skill skill_id) const {
 	switch( skill_id ){
@@ -518,6 +519,8 @@ std::unique_ptr<const SkillImpl> SkillFactoryNpc::create(const e_skill skill_id)
 			return std::make_unique<SkillNpcWideRandomStatus>();
 		case NPC_DUAL_DEFENSE:
 			return std::make_unique<SkillNpcDualDefense>();
+		case NPC_CURSED_FEINTBOMB:
+			return std::make_unique<SkillNpcCursedFeintBomb>();
 
 		default:
 			return nullptr;

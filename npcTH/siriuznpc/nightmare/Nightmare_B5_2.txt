@@ -1,0 +1,405 @@
+night_m_05,114,57,5	script	ราชทัณฑ์แดนสอง#night_m_05_2	10649,{
+
+    .@map$ = strnpcinfo(4); 
+    .@event$ = strnpcinfo(0) + "::OnMobKill"; 
+
+    // 1. ตรวจสอบผู้เล่นเจ้าของสิทธิ์เดิม (กรณีตาย/หลุดแมพแล้วกลับมาเข้าซ้ำ หรือมาคุยจบรอบรางวัล)
+    if (.owner$ == strcharinfo(0) && .stage > 0) {
+
+        // --- กรณีอยู่ในรอบรางวัล (Stage 4) ต้องมาคุยจบที่ NPC เพื่อออก ---
+        if (.stage == 4) {
+            if (.summoning) {
+                dispbottom "[ราชทัณฑ์แดนสอง] : กำลังเตรียมของรางวัล กรุณารอสักครู่...";
+                end;
+            }
+
+            if (.reward_cleared) {
+                mes "ยินดีด้วย ^0000FF" + strcharinfo(0) + "^000000";
+                mes "คุณเคลียร์รางวัลพิเศษครบเรียบร้อยแล้ว";
+                mes "ต้องการจบการประลองและออกจากลานประลองหรือไม่?";
+            } else {
+                mes "ขณะนี้คุณอยู่ในรอบรางวัล";
+                mes "หากคุณเก็บของรางวัลเสร็จแล้ว หรือต้องการออกก่อนหมดเวลา";
+                mes "สามารถกดจบการประลองได้ทันที";
+            }
+            next;
+
+            if (select("จบการประลองและออกจากลานประลอง:ยังก่อน") == 1) {
+                // ตรวจสอบซ้ำเผื่อเวลาหมดและระบบรีเซ็ตไประหว่างเปิดหน้าต่างคุยค้างไว้
+                if (.stage != 4 || .owner$ != strcharinfo(0)) {
+                    close;
+                }
+
+                killmonster .@map$, .@event$;
+                .stage = 0;
+                .time_counter = 0;
+                .summoning = 0;
+                .enter_count = 0;
+                .reward_cleared = 0;
+                .owner$ = "";
+                mapannounce .@map$, "[ราชทัณฑ์แดนสอง] : ผู้เล่น " + strcharinfo(0) + " จบการประลองและออกจากลานประลองเรียบร้อยแล้ว!", bc_map, 0x00FF99;
+                close2;
+                warp "night_m_05", 129, 56;
+                end;
+            }
+            close;
+        }
+
+        // --- กรณีอยู่ในรอบบอส (Stage 1 - 3) ---
+        if (.enter_count >= .max_entry) {
+            mes "ขออภัย คุณใช้สิทธิ์เข้าลานประลองครบ ^FF0000" + .max_entry + "/" + .max_entry + "^000000 ครั้งแล้ว!";
+            mes "หากยกเลิกการประลองตอนนี้ จะถือว่าล้มเหลวและถูกส่งออกจากลานประลองทันที";
+            next;
+
+            if (select("ยกเลิกการประลองและออกจากลานประลอง:ยังก่อน") == 1) {
+                // ตรวจสอบซ้ำเผื่อเวลาหมดและระบบรีเซ็ตไประหว่างเปิดหน้าต่างคุยค้างไว้
+                if (.stage == 0 || .owner$ != strcharinfo(0)) {
+                    close;
+                }
+
+                killmonster .@map$, .@event$;
+                .stage = 0;
+                .time_counter = 0;
+                .summoning = 0;
+                .enter_count = 0;
+                .reward_cleared = 0;
+                .owner$ = "";
+                mapannounce .@map$, "[ราชทัณฑ์แดนสอง] : ผู้เล่น " + strcharinfo(0) + " ใช้สิทธิ์เข้าลานประลองครบกำหนดแล้ว เควสจึงถูกยกเลิก!", bc_map, 0xFF0000;
+                close2;
+                warp "night_m_05", 129, 56;
+                end;
+            }
+            close;
+        }
+
+        .@left = .max_entry - .enter_count;
+        mes "ยินดีต้อนรับกลับมา ^0000FF" + strcharinfo(0) + "^000000";
+        mes "คุณใช้สิทธิ์เข้าลานประลองไปแล้ว ^FF0000" + .enter_count + "/" + .max_entry + "^000000 ครั้ง";
+        mes "ยังมีสิทธิ์กลับเข้าได้อีก ^FF0000" + .@left + "^000000 ครั้ง";
+        mes "ต้องการกลับเข้าสู่ลานประลองหรือไม่";
+        next;
+
+        if (select("กลับเข้าสู่ลานประลอง:ยังก่อน") == 1) {
+            if (.stage == 0 || .owner$ != strcharinfo(0)) {
+                close;
+            }
+
+            .enter_count++; 
+            dispbottom "[ราชทัณฑ์แดนสอง] : เข้าสู่ลานประลองครั้งที่ ( " + .enter_count + " / " + .max_entry + " )";
+            close2;
+            warp .@map$, 100, 57;
+            end;
+        }
+        close;
+    }
+
+    // 2. ถ้าไม่ใช่เจ้าของสิทธิ์เดิม และการประลองยังดำเนินอยู่ ให้แจ้งเตือน
+    if (.stage > 0 && .owner$ != "" && .owner$ != strcharinfo(0)) {
+        mes "ขณะนี้การประลองกำลังดำเนินอยู่โดย";
+        mes "^FF0000" + .owner$ + "^000000";
+        mes "กรุณารอให้การประลองเสร็จสิ้นก่อน";
+        close;
+    }
+
+    // 3. ถ้าไม่มีการประลองค้าง ให้ล้างค่าเตรียมรับคนใหม่
+    if (.stage == 0) {
+        .owner$ = "";
+        .enter_count = 0;
+        .reward_cleared = 0;
+    }
+
+    // 4. ป้องกันการกดเบิกตัวซ้ำระหว่างเตรียมการ
+    if (.summoning) {
+        dispbottom "เจ้าหน้าที่กำลังเตรียมการเบิกตัวนักโทษ กรุณารอสักครู่...";
+        end;
+    }
+
+    mes "ยินดีต้อนรับสู่แดนประลองผู้คุมขัง ท่าน";
+    mes "สามารถเข้าลานประลองได้สูงสุด ^FF0000" + .max_entry + "^000000 ครั้ง";
+    mes "รอบที่ 1 มีเวลา ^0000FF" + .stage_time[0] + "^000000 วินาที";
+    mes "รอบที่ 2 มีเวลา ^0000FF" + .stage_time[1] + "^000000 วินาที";
+    mes "รอบที่ 3 มีเวลา ^0000FF" + .stage_time[2] + "^000000 วินาที";
+    mes "รอบรางวัลมีเวลา ^0000FF" + .stage_time[3] + "^000000 วินาที";
+    next;
+
+    // --- ตรวจสอบไอเทมค่าใช้จ่ายและแสดงผล ---
+    .@totalCost = .costAmt; 
+    if (countitem(.costItem) < .@totalCost) {
+       mes "ข้าต้องการเอกสารอนุมัติ ^3b50ce<ITEM>" + getitemname(.costItem) + "<INFO>" + .costItem + "</INFO></ITEM>^000000";
+       mes "จำนวน ^FF0000" + .@totalCost + "^000000 ชิ้น";
+       mes "เพื่อใช้ในการอนุมัติเบิกตัวนักโทษ";
+       next;
+       close;
+    }
+
+    mes "ข้าต้องการเอกสารอนุมัติ ^3b50ce<ITEM>" + getitemname(.costItem) + "<INFO>" + .costItem + "</INFO></ITEM>^000000";
+    mes "จำนวน ^FF0000" + .@totalCost + "^000000 ชิ้น";
+    mes "เพื่อใช้ในการอนุมัติเบิกตัวนักโทษ";
+    next;
+
+    if (select("ยืนยันเบิกตัวนักโทษ:ยังก่อน") == 2) {
+        mes "ตัดสินใจได้ดี ปลอดภัยไว้ก่อน";
+        close;
+    }
+
+    // --- ตรวจสอบซ้ำว่ามีสเตจค้างอยู่หรือไม่ ก่อนหักไอเทมและวาป ---
+    if (.stage > 0) {
+        mes "ขณะนี้มีนักโทษอยู่ในลานประลองแล้ว! กรุณารอให้การประลองเสร็จสิ้น";
+        close;
+    }
+
+    // หักเอกสารอนุมัติ
+    delitem .costItem, .@totalCost;
+
+    // ล็อกสถานะระบบทันที
+    .summoning = 1;
+    .owner$ = strcharinfo(0);
+    .enter_count = 1;    
+    .stage = 1;          
+    .time_counter = 0;  
+    .reward_cleared = 0;
+
+    close2;
+
+    // วาปผู้เล่นไปยังจุดเริ่มต้นลานประลอง
+    warp .@map$, 100, 57;
+
+    mapannounce .@map$, "[ราชทัณฑ์แดนสอง] : ผู้เล่น " + .owner$ + " เริ่มต้นการประลอง! เข้าลานประลองครั้งที่ ( 1 / " + .max_entry + " )", bc_map, 0x00FF99;
+
+    // เสกบอสรอบที่ 1 ทันทีที่พิกัด 104, 86
+    monster .@map$, 104, 86, .mNames$[0], .mobs[0], 1, .@event$;
+
+    mapannounce .@map$, "[ราชทัณฑ์แดนสอง] : นักโทษรอบที่ 1 [" + .mNames$[0] + "] มีเวลากำจัด " + .stage_time[0] + " วินาที", bc_map, 0xFF6600;
+    .summoning = 0;
+    end;
+
+// === [ Event เมื่อมอนสเตอร์/บอสถูกกำจัดก่อนหมดเวลา ] ===
+OnMobKill:
+    .@map$ = strnpcinfo(4);
+    .@event$ = strnpcinfo(0) + "::OnMobKill";
+
+    if (mobcount(.@map$, .@event$) == 0) {
+        if (.stage == 1) {
+            .stage = 2;
+            .time_counter = 0;
+            mapannounce .@map$, "[ราชทัณฑ์แดนสอง] : นักโทษรอบที่ 1 ถูกกำราบแล้ว!", bc_map, 0xFFFF00;
+            
+            for (.@i = 5; .@i > 0; .@i--) {
+                mapannounce .@map$, "[ราชทัณฑ์แดนสอง] : นักโทษรอบที่ 2 จะถูกปลดพันธนาการเข้าสู่ลานประลองในอีก " + .@i + "...", bc_map, 0x00FF99;
+                sleep 1000;
+            }
+
+            if (.stage != 2) end;
+            mapannounce .@map$, "[ราชทัณฑ์แดนสอง] : นักโทษรอบที่ 2 [" + .mNames$[1] + "] มีเวลากำจัด " + .stage_time[1] + " วินาที", bc_map, 0xFF6600;
+            areamonster .@map$, .spawn_x1, .spawn_y1, .spawn_x2, .spawn_y2, .mNames$[1], .mobs[1], 1, .@event$;
+            .time_counter = 0;
+        }
+        else if (.stage == 2) {
+            .stage = 3;
+            .time_counter = 0;
+            mapannounce .@map$, "[ราชทัณฑ์แดนสอง] : นักโทษรอบที่ 2 ถูกกำราบแล้ว!", bc_map, 0xFFFF00;
+            
+            for (.@i = 5; .@i > 0; .@i--) {
+                mapannounce .@map$, "[ราชทัณฑ์แดนสอง] : นักโทษรอบที่ 3 จะถูกปลดพันธนาการเข้าสู่ลานประลองในอีก " + .@i + "...", bc_map, 0x00FF99;
+                sleep 1000;
+            }
+
+            if (.stage != 3) end;
+            mapannounce .@map$, "[ราชทัณฑ์แดนสอง] : นักโทษรอบที่ 3 [" + .mNames$[2] + "] มีเวลากำจัด " + .stage_time[2] + " วินาที", bc_map, 0xFF6600;
+            areamonster .@map$, .spawn_x1, .spawn_y1, .spawn_x2, .spawn_y2, .mNames$[2], .mobs[2], 1, .@event$;
+            .time_counter = 0;
+        }
+        else if (.stage == 3) {
+            .stage = 4; 
+            .summoning = 1;
+            .reward_cleared = 0;
+            .time_counter = 0;
+            mapannounce .@map$, "[ราชทัณฑ์แดนสอง] : บอสตัวสุดท้ายถูกกำราบแล้ว!", bc_map, 0xFFFF00;
+            
+            for (.@i = 5; .@i > 0; .@i--) {
+                mapannounce .@map$, "[ราชทัณฑ์แดนสอง] : รางวัลพิเศษจะปรากฏตัวในอีก " + .@i + "...", bc_map, 0x00FF99;
+                sleep 1000;
+            }
+
+            if (.stage != 4) {
+                .summoning = 0;
+                end;
+            }
+            mapannounce .@map$, "[ราชทัณฑ์แดนสอง] : รางวัลพิเศษปรากฏแล้ว มีเวลาเคลียร์ " + .stage_time[3] + " วินาที (เมื่อเสร็จแล้วกรุณาคุยกับ NPC เพื่อจบการประลอง)", bc_map, 0x00FF99;
+            
+            // --- เงื่อนไขปรับลดจำนวนกล่องตามรอบการเข้า 5 ระดับ (ลดลงทีละ 3 กล่อง: 15 / 12 / 9 / 6 / 3) ---
+            if (.enter_count == 1) {
+                // ระดับ 1 - เข้าครั้งที่ 1 (ตาย 0 รอบ) : 15 กล่อง
+                areamonster .@map$, 93, 83, 93, 83, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 98, 83, 98, 83, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 103, 83, 103, 83, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 108, 83, 108, 83, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 113, 83, 113, 83, .rewardMobName$, .rewardMobID, 1, .@event$;
+
+                areamonster .@map$, 93, 79, 93, 79, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 98, 79, 98, 79, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 103, 79, 103, 79, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 108, 79, 108, 79, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 113, 79, 113, 79, .rewardMobName$, .rewardMobID, 1, .@event$;
+
+                areamonster .@map$, 93, 75, 93, 75, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 98, 75, 98, 75, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 103, 75, 103, 75, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 108, 75, 108, 75, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 113, 75, 113, 75, .rewardMobName$, .rewardMobID, 1, .@event$;
+            }
+            else if (.enter_count == 2) {
+                // ระดับ 2 - เข้าครั้งที่ 2 (ตาย 1 รอบ) : 12 กล่อง
+                areamonster .@map$, 98, 83, 98, 83, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 103, 83, 103, 83, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 108, 83, 108, 83, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 113, 83, 113, 83, .rewardMobName$, .rewardMobID, 1, .@event$;
+
+                areamonster .@map$, 98, 79, 98, 79, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 103, 79, 103, 79, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 108, 79, 108, 79, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 113, 79, 113, 79, .rewardMobName$, .rewardMobID, 1, .@event$;
+
+                areamonster .@map$, 98, 75, 98, 75, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 103, 75, 103, 75, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 108, 75, 108, 75, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 113, 75, 113, 75, .rewardMobName$, .rewardMobID, 1, .@event$;
+            }
+            else if (.enter_count == 3) {
+                // ระดับ 3 - เข้าครั้งที่ 3 (ตาย 2 รอบ) : 9 กล่อง
+                areamonster .@map$, 98, 83, 98, 83, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 103, 83, 103, 83, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 108, 83, 108, 83, .rewardMobName$, .rewardMobID, 1, .@event$;
+
+                areamonster .@map$, 98, 79, 98, 79, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 103, 79, 103, 79, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 108, 79, 108, 79, .rewardMobName$, .rewardMobID, 1, .@event$;
+
+                areamonster .@map$, 98, 75, 98, 75, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 103, 75, 103, 75, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 108, 75, 108, 75, .rewardMobName$, .rewardMobID, 1, .@event$;
+            }
+            else if (.enter_count == 4) {
+                // ระดับ 4 - เข้าครั้งที่ 4 (ตาย 3 รอบ) : 6 กล่อง
+                areamonster .@map$, 103, 83, 103, 83, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 108, 83, 108, 83, .rewardMobName$, .rewardMobID, 1, .@event$;
+
+                areamonster .@map$, 103, 79, 103, 79, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 108, 79, 108, 79, .rewardMobName$, .rewardMobID, 1, .@event$;
+
+                areamonster .@map$, 103, 75, 103, 75, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 108, 75, 108, 75, .rewardMobName$, .rewardMobID, 1, .@event$;
+            }
+            else {
+                // ระดับ 5 - เข้าครั้งที่ 5 (ตาย 4 รอบ) : 3 กล่อง
+                areamonster .@map$, 103, 83, 103, 83, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 103, 79, 103, 79, .rewardMobName$, .rewardMobID, 1, .@event$;
+                areamonster .@map$, 103, 75, 103, 75, .rewardMobName$, .rewardMobID, 1, .@event$;
+            }
+
+            .time_counter = 0;
+            .summoning = 0;
+        }
+        else if (.stage == 4) {
+            // เคลียร์กล่องรางวัลครบแล้ว ยังไม่รีเซ็ตระบบ รอผู้เล่นมาคุยจบที่ NPC หรือจนกว่าเวลารอบรางวัลจะหมด
+            .reward_cleared = 1;
+            .@remain = .stage_time[3] - .time_counter;
+            if (.@remain < 0) .@remain = 0;
+            mapannounce .@map$, "[ราชทัณฑ์แดนสอง] : ผู้เล่น " + .owner$ + " เคลียร์รางวัลพิเศษครบแล้ว! กรุณาคุยกับ NPC เพื่อจบการประลอง (เหลือเวลา " + .@remain + " วินาที)", bc_map, 0x00FF99;
+        }
+    }
+    end;
+
+// === [ ระบบจับเวลาตรวจสอบเวลาหมด ] ===
+OnTimer1000:
+    if (.stage > 0) {
+        .time_counter++;
+
+        if (.time_counter >= .stage_time[.stage - 1]) {
+            .@map$ = strnpcinfo(4);
+            .@event$ = strnpcinfo(0) + "::OnMobKill";
+            .@old_owner$ = .owner$;
+            .@old_stage = .stage;
+
+            killmonster .@map$, .@event$;
+            .stage = 0;
+            .time_counter = 0;
+            .summoning = 0;
+            .enter_count = 0;
+            .reward_cleared = 0;
+            .owner$ = "";
+
+            if (.@old_stage == 4) {
+                mapannounce .@map$, "[ราชทัณฑ์แดนสอง] : หมดเวลารอบรางวัลแล้ว! ระบบทำการส่งตัวผู้เล่น " + .@old_owner$ + " ออกจากลานประลอง", bc_map, 0xFF6600;
+            } else {
+                mapannounce .@map$, "[ราชทัณฑ์แดนสอง] : หมดเวลา! เคลียร์เป้าหมายไม่ทันตามกำหนด การประลองจึงถูกยกเลิก", bc_map, 0xFF0000;
+            }
+
+            // บังคับวาปผู้เล่นเจ้าของสิทธิ์เดิมออกจากลานประลอง (หากยังออนไลน์และอยู่ในแมพนี้)
+            if (.@old_owner$ != "") {
+                .@aid = getcharid(3, .@old_owner$);
+                if (.@aid > 0 && isloggedin(.@aid)) {
+                    if (attachrid(.@aid)) {
+                        if (strcharinfo(3) == .@map$) {
+                            warp "night_m_05", 129, 56;
+                        }
+                        detachrid;
+                    }
+                }
+            }
+        }
+    } else {
+        .time_counter = 0;
+    }
+    initnpctimer;
+    end;
+
+OnInit:
+    .summoning = 0;
+    .stage = 0;
+    .time_counter = 0;
+    .enter_count = 0;
+    .reward_cleared = 0;
+    .owner$ = "";
+    stopnpctimer;
+
+    // ==========================================
+    //  ตั้งค่าแบบไดนามิก (Dynamic Configuration)
+    // ==========================================
+
+    // 1. ไอเทมที่ต้องจ่ายและจำนวน
+    .costItem = 3000146; 
+    .costAmt = 1;     
+
+    // 2. กำหนดจำนวนครั้งที่อนุญาตให้ "เข้าลานประลอง" ได้สูงสุด (ต่อการจ่าย 1 ครั้ง)
+    .max_entry = 5; 
+
+    // 3. ID บอส 1-3 พร้อมชื่อ
+    setarray .mobs[0], 29001, 29002, 29003;
+    setarray .mNames$[0], "Queen of Hearts SS1", "Queen of Hearts SS2", "Queen of Hearts SS3";
+
+    // 4. กำหนดระยะเวลาการต่อสู้ในแต่ละรอบ (หน่วยเป็น "วินาที")
+    setarray .stage_time[0], 150, 210, 360, 60;
+
+    // 5. ID มอนสเตอร์รางวัล พร้อมชื่อ
+    .rewardMobID = 22004;
+    .rewardMobName$ = " ";
+
+    // 6. พิกัดสี่เหลี่ยมสำหรับ "เสกมอนสเตอร์บอส" (Spawn Area รอบ 2-3)
+    .spawn_x1 = 90;  
+    .spawn_x2 = 109; 
+    .spawn_y1 = 44;  
+    .spawn_y2 = 89;  
+
+    // 7. พิกัดสี่เหลี่ยมสำหรับ "ตรวจสอบมอนสเตอร์" (Check Area)
+    .check_x1 = 90;  
+    .check_x2 = 109; 
+    .check_y1 = 44;  
+    .check_y2 = 89;  
+
+    initnpctimer;
+	
+	delwaitingroom;
+	waitingroom "Queen of Hearts", 0;
+	end;
+}

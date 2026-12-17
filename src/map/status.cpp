@@ -2276,7 +2276,7 @@ bool status_check_skilluse(const block_list* src, const block_list* target, uint
 		default:
 			// Check for chase-walk/hiding/cloaking opponents.
 			if( tsc ) {
-				if( tsc->option&hide_flag && !status_has_mode(status,MD_DETECTOR))
+				if( (tsc->option&hide_flag || (tsc->getSCE(SC__FEINTBOMB) && !skill_get_inf2(skill_id, INF2_TARGETHIDDEN))) && !status_has_mode(status,MD_DETECTOR) )
 					return false;
 			}
 	}
@@ -2340,7 +2340,7 @@ bool status_check_visibility(const block_list* src, const block_list* target, bo
 					return false;
 				break;
 			default:
-				if (((tsc->option&(OPTION_HIDE|OPTION_CLOAK|OPTION_CHASEWALK)) || tsc->getSCE(SC_CAMOUFLAGE) || tsc->getSCE(SC_STEALTHFIELD) || tsc->getSCE(SC_SUHIDE)) && !is_boss && !is_detector)
+				if (((tsc->option&(OPTION_HIDE|OPTION_CLOAK|OPTION_CHASEWALK)) || tsc->getSCE(SC__FEINTBOMB) || tsc->getSCE(SC_CAMOUFLAGE) || tsc->getSCE(SC_STEALTHFIELD) || tsc->getSCE(SC_SUHIDE)) && !is_boss && !is_detector)
 					return false;
 		}
 	}
@@ -14349,6 +14349,10 @@ int32 status_change_end( block_list* bl, enum sc_type type, int32 tid ){
 		case SC_BLESSING_OF_M_CREATURES:
 			sc_start(bl,bl, SC_BLESSING_OF_M_C_DEBUFF, 100, 1, skill_get_time2(SH_BLESSING_OF_MYSTICAL_CREATURES, 1));
 			status_percent_change(bl,bl,0, 0, -100,1);
+			break;
+		case SC__FEINTBOMB:
+			if (val2 == NPC_CURSED_FEINTBOMB)
+				map_foreachinallrange(status_change_timer_sub, bl, AREA_SIZE + 16, BL_CHAR, bl, nullptr, SC_CURSEDCIRCLE_TARGET, gettick());
 			break;
 	}
 

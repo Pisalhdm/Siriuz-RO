@@ -55332,9 +55332,67 @@ Body:
       - Level: 10
         Time: 300000
       - Level: 11
-        Time: 5000
+        Time: 3000
       - Level: 12
-        Time: 10000
+        Time: 5000
       - Level: 13
-        Time: 15000
+        Time: 10000
     Status: ArmorChange
+  - Id: 20004
+    Name: NPC_CURSED_FEINTBOMB
+    Description: Cursed Feint Bomb
+    MaxLevel: 10
+    TargetType: Self
+    DamageFlags:
+      NoDamage: true
+      Splash: true
+    Flags:
+      IsNpc: true
+      ShowScale: true
+    Range: 1
+    Hit: Single
+    HitCount: 1
+    SplashArea:          # ระยะแข็ง (รัศมีช่องรอบตัว ปรับได้รายเลเวล)
+      - Level: 1
+        Area: 5
+      - Level: 2
+        Area: 7
+      - Level: 3
+        Area: 9
+      - Level: 4
+        Area: 11
+      - Level: 5
+        Area: 13
+      - Level: 6
+        Area: 5
+      - Level: 7
+        Area: 7
+      - Level: 8
+        Area: 9
+      - Level: 9
+        Area: 11
+      - Level: 10
+        Area: 13
+    Knockback:           # ระยะสุ่มย้ายตำแหน่ง (ปรับได้รายเลเวล)
+      - Level: 1
+        Amount: 5
+      - Level: 2
+        Amount: 7
+      - Level: 3
+        Amount: 9
+      - Level: 4
+        Amount: 11
+      - Level: 5
+        Amount: 13
+      - Level: 6
+        Amount: 5
+      - Level: 7
+        Amount: 7
+      - Level: 8
+        Amount: 9
+      - Level: 9
+        Amount: 11
+      - Level: 10
+        Amount: 13
+    Duration1: 2000      # เวลาหายตัว SC__FEINTBOMB (ms)
+    Duration2: 2000      # เวลารอก่อนย้ายตำแหน่งและคลายแข็ง (ms)

@@ -4698,6 +4698,83 @@ Body:
             Rate: 80000
   - Map: night_m_05
     SpecificDrops:
+      - Monster: EP20_MD_BOX1
+        Drops:
+          - Index: 10
+            Item: Nightmare_box1
+            Rate: 100000
+          - Index: 11
+            Item: Nightmare_box1
+            Rate: 100000
+          - Index: 12
+            Item: Nightmare_box1
+            Rate: 80000
+          - Index: 13
+            Item: Nightmare_box1
+            Rate: 60000
+          - Index: 14
+            Item: Nightmare_box1
+            Rate: 60000
+          - Index: 15
+            Item: Nightmare_box1
+            Rate: 40000
+          - Index: 20
+            Item: Nightmare_box2
+            Rate: 60000
+          - Index: 21
+            Item: Nightmare_box2
+            Rate: 60000
+          - Index: 22
+            Item: Nightmare_box2
+            Rate: 40000
+          - Index: 23
+            Item: Nightmare_box2
+            Rate: 40000
+          - Index: 24
+            Item: Nightmare_box2
+            Rate: 40000
+          - Index: 30
+            Item: Nightmare_box5
+            Rate: 60000
+          - Index: 31
+            Item: Nightmare_box5
+            Rate: 50000
+          - Index: 33
+            Item: Nightmare_box5
+            Rate: 40000
+          - Index: 34
+            Item: Nightmare_box5
+            Rate: 30000
+          - Index: 35
+            Item: Nightmare_box5
+            Rate: 20000
+          - Index: 36
+            Item: Nightmare_box5
+            Rate: 10000
+          - Index: 37
+            Item: Nightmare_box5
+            Rate: 10000
+          - Index: 38
+            Item: Nightmare_box5
+            Rate: 10000
+          - Index: 39
+            Item: Nightmare_box5
+            Rate: 10000
+          - Index: 40
+            Item: Nightmare_box5
+            Rate: 10000
+          - Index: 41
+            Item: Nightmare_box6
+            Rate: 7000
+          - Index: 42
+            Item: Nightmare_box6
+            Rate: 6000
+          - Index: 43
+            Item: Nightmare_box6
+            Rate: 5000
+          - Index: 44
+            Item: Nightmare_box6
+            Rate: 100000
       - Monster: EP20_MD_BOX2
         Drops:
           - Index: 10
@@ -4750,11 +4827,8 @@ Body:
             Rate: 20000
           - Index: 41
             Item: Nightmare_box6
-            Rate: 7000
-          - Index: 43
-            Item: Nightmare_box6
-            Rate: 6000
-          - Index: 44
+            Rate: 5000
+          - Index: 42
             Item: Nightmare_box6
             Rate: 5000
           - Index: 100
